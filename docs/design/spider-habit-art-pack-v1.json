@@ -1,0 +1,404 @@
+{
+  "version": 1,
+  "status": "design-ready-waiting-image-generation",
+  "generatedAssets": 0,
+  "source": "Current Notion Habits + 39 existing Life Reset illustration keys. No generated art is installed.",
+  "masterPrompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.",
+  "layout": {
+    "sourceAspect": "3:2",
+    "masterSuggested": {
+      "width": 1536,
+      "height": 1024
+    },
+    "cardDeliverySuggested": {
+      "width": 768,
+      "height": 512,
+      "format": "webp"
+    },
+    "detailDeliverySuggested": {
+      "width": 1152,
+      "height": 768,
+      "format": "webp"
+    },
+    "thumbnailSuggested": {
+      "width": 128,
+      "height": 128
+    },
+    "focalPoint": {
+      "x": 0.65,
+      "y": 0.32
+    },
+    "safeAreas": {
+      "subject": {
+        "x": [
+          0.45,
+          0.85
+        ],
+        "y": [
+          0.12,
+          0.6
+        ]
+      },
+      "title": {
+        "x": [
+          0.04,
+          0.74
+        ],
+        "y": [
+          0.58,
+          0.92
+        ]
+      },
+      "button": {
+        "x": [
+          0.8,
+          0.97
+        ],
+        "y": [
+          0.72,
+          0.95
+        ]
+      },
+      "badges": {
+        "x": [
+          0.03,
+          0.44
+        ],
+        "y": [
+          0.04,
+          0.19
+        ]
+      }
+    }
+  },
+  "habits": [
+    {
+      "pageId": "272d787636c681d49308fcda4da509cd",
+      "name": "Wake up early",
+      "type": "Good Habit",
+      "artKey": "morning"
+    },
+    {
+      "pageId": "272d787636c681d6ac59e8b05f9b97b4",
+      "name": "Deep work",
+      "type": "Good Habit",
+      "artKey": "focus"
+    },
+    {
+      "pageId": "272d787636c68113b7d5c3f5d97da959",
+      "name": "Sleep early",
+      "type": "Good Habit",
+      "artKey": "sleep"
+    },
+    {
+      "pageId": "272d787636c681619fa4cc873428fbf1",
+      "name": "Tiếng Anh",
+      "type": "Good Habit",
+      "artKey": "language"
+    },
+    {
+      "pageId": "272d787636c681bdaa89f4b90096c90b",
+      "name": "Game",
+      "type": "Bad Habit",
+      "artKey": "gaming"
+    },
+    {
+      "pageId": "272d787636c6817ea28dd58c3a86a02d",
+      "name": "Facebook",
+      "type": "Bad Habit",
+      "artKey": "social"
+    },
+    {
+      "pageId": "272d787636c6811881c5c47b59512196",
+      "name": "Tiktok",
+      "type": "Bad Habit",
+      "artKey": "short-video"
+    },
+    {
+      "pageId": "272d787636c6815b9ec4c638beef98f3",
+      "name": "Youtube",
+      "type": "Bad Habit",
+      "artKey": "video"
+    },
+    {
+      "pageId": "272d787636c68124a78ee8845eecb897",
+      "name": "Straight & Gym",
+      "type": "Good Habit",
+      "artKey": "strength"
+    },
+    {
+      "pageId": "272d787636c6814b828bee38862aab0a",
+      "name": "Fashion",
+      "type": "Good Habit",
+      "artKey": "style"
+    },
+    {
+      "pageId": "272d787636c68161872adce0dc0c8146",
+      "name": "Economy",
+      "type": "Good Habit",
+      "artKey": "money"
+    },
+    {
+      "pageId": "272d787636c68197995ad2e1239495de",
+      "name": "Skincare",
+      "type": "Good Habit",
+      "artKey": "skincare"
+    },
+    {
+      "pageId": "272d787636c681f49ff9cd73d3b59a8a",
+      "name": "Yoga",
+      "type": "Good Habit",
+      "artKey": "yoga"
+    }
+  ],
+  "habit66Defaults": {
+    "alcohol": "self-control",
+    "basketball": "cardio",
+    "business": "money",
+    "cardio": "cardio",
+    "cleaning": "home",
+    "cycling": "cardio",
+    "deep_breathe": "meditation",
+    "fap": "self-control",
+    "gym": "strength",
+    "hike": "cardio",
+    "journal": "creative",
+    "junkfood": "nutrition",
+    "language": "language",
+    "meditate": "meditation",
+    "music": "creative",
+    "pray": "meditation",
+    "protein": "nutrition",
+    "pushup": "strength",
+    "read": "reading",
+    "run": "cardio",
+    "screentime": "social",
+    "screentime_blocked": "social",
+    "shower": "skincare",
+    "side_project": "focus",
+    "situp": "strength",
+    "skincare": "skincare",
+    "sleep": "sleep",
+    "sleephours": "sleep",
+    "smoke": "self-control",
+    "stretch": "yoga",
+    "study": "focus",
+    "swim": "cardio",
+    "take_5_deep_breath": "meditation",
+    "tennis": "cardio",
+    "vitamins": "nutrition",
+    "walk": "cardio",
+    "water": "hydration",
+    "weighttraining": "strength",
+    "yoga": "yoga"
+  },
+  "questScenes": {
+    "Peter Science Lab": "focus",
+    "ESU Study Room": "language",
+    "Spider Training": "strength",
+    "Miles Bedroom": "creative",
+    "Rooftop Patrol": "patrol",
+    "FEAST Center": "community",
+    "Suit Workshop": "focus",
+    "Queens Home": "meditation"
+  },
+  "records": [
+    {
+      "key": "morning",
+      "label": "Dậy sớm",
+      "status": "pending",
+      "asset": null,
+      "scene": "Stretching beside a Queens apartment window at warm sunrise.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nStretching beside a Queens apartment window at warm sunrise."
+    },
+    {
+      "key": "focus",
+      "label": "Tập trung / làm việc",
+      "status": "pending",
+      "asset": null,
+      "scene": "Assembling a simple web-shooter circuit at a desk with a warm lamp and plain notebooks.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nAssembling a simple web-shooter circuit at a desk with a warm lamp and plain notebooks."
+    },
+    {
+      "key": "sleep",
+      "label": "Ngủ và nghỉ",
+      "status": "pending",
+      "asset": null,
+      "scene": "Resting fully costumed on a comfortable bed, dim bedside lamp and blue moonlit window.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nResting fully costumed on a comfortable bed, dim bedside lamp and blue moonlit window."
+    },
+    {
+      "key": "language",
+      "label": "Học ngoại ngữ",
+      "status": "pending",
+      "asset": null,
+      "scene": "Studying an open book with blank flashcards and headphones at a tidy desk.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nStudying an open book with blank flashcards and headphones at a tidy desk."
+    },
+    {
+      "key": "gaming",
+      "label": "Giới hạn chơi game",
+      "status": "pending",
+      "asset": null,
+      "scene": "Setting a controller down beside an hourglass and standing up to take a break.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nSetting a controller down beside an hourglass and standing up to take a break."
+    },
+    {
+      "key": "social",
+      "label": "Giới hạn mạng xã hội",
+      "status": "pending",
+      "asset": null,
+      "scene": "Turning a phone face-down beside a notebook and looking toward an open window.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nTurning a phone face-down beside a notebook and looking toward an open window."
+    },
+    {
+      "key": "short-video",
+      "label": "Giới hạn video ngắn",
+      "status": "pending",
+      "asset": null,
+      "scene": "Putting a vertical phone in a drawer and reaching for a stretching band.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nPutting a vertical phone in a drawer and reaching for a stretching band."
+    },
+    {
+      "key": "video",
+      "label": "Giới hạn xem video",
+      "status": "pending",
+      "asset": null,
+      "scene": "Closing a laptop and choosing a book from a shelf, warm evening light.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nClosing a laptop and choosing a book from a shelf, warm evening light."
+    },
+    {
+      "key": "strength",
+      "label": "Gym và sức mạnh",
+      "status": "pending",
+      "asset": null,
+      "scene": "Warming up beside dumbbells and a training mat on a quiet rooftop.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nWarming up beside dumbbells and a training mat on a quiet rooftop."
+    },
+    {
+      "key": "style",
+      "label": "Trang phục và phong cách",
+      "status": "pending",
+      "asset": null,
+      "scene": "Choosing a neatly hung everyday jacket beside a wardrobe, remaining fully costumed.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nChoosing a neatly hung everyday jacket beside a wardrobe, remaining fully costumed."
+    },
+    {
+      "key": "money",
+      "label": "Tài chính và công việc",
+      "status": "pending",
+      "asset": null,
+      "scene": "Organizing plain envelopes, a calculator and a coin jar at a tidy desk.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nOrganizing plain envelopes, a calculator and a coin jar at a tidy desk."
+    },
+    {
+      "key": "skincare",
+      "label": "Chăm sóc cá nhân",
+      "status": "pending",
+      "asset": null,
+      "scene": "Organizing a clean towel and plain skincare bottles beside a bathroom mirror, fully costumed; no product on the mask.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nOrganizing a clean towel and plain skincare bottles beside a bathroom mirror, fully costumed; no product on the mask."
+    },
+    {
+      "key": "yoga",
+      "label": "Yoga và giãn cơ",
+      "status": "pending",
+      "asset": null,
+      "scene": "Holding a gentle stable stretch on a mat beside a sunny apartment window and greenery.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nHolding a gentle stable stretch on a mat beside a sunny apartment window and greenery."
+    },
+    {
+      "key": "reading",
+      "label": "Đọc sách",
+      "status": "pending",
+      "asset": null,
+      "scene": "Reading an open book while sitting by a Queens window at sunset.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nReading an open book while sitting by a Queens window at sunset."
+    },
+    {
+      "key": "cardio",
+      "label": "Chạy / đi bộ / thể thao",
+      "status": "pending",
+      "asset": null,
+      "scene": "Jogging calmly along a quiet Queens rooftop walkway at dawn.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nJogging calmly along a quiet Queens rooftop walkway at dawn."
+    },
+    {
+      "key": "hydration",
+      "label": "Uống nước",
+      "status": "pending",
+      "asset": null,
+      "scene": "Holding a plain reusable water bottle during a training break, fully masked; no drinking through the mask.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nHolding a plain reusable water bottle during a training break, fully masked; no drinking through the mask."
+    },
+    {
+      "key": "meditation",
+      "label": "Thiền / thở / phục hồi",
+      "status": "pending",
+      "asset": null,
+      "scene": "Sitting calmly on a mat in a quiet rooftop garden at blue hour.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nSitting calmly on a mat in a quiet rooftop garden at blue hour."
+    },
+    {
+      "key": "community",
+      "label": "Giúp đỡ / NPC",
+      "status": "pending",
+      "asset": null,
+      "scene": "Carrying a plain cardboard box toward a neighborhood community-center doorway.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nCarrying a plain cardboard box toward a neighborhood community-center doorway."
+    },
+    {
+      "key": "nutrition",
+      "label": "Ăn uống và chuẩn bị bữa ăn",
+      "status": "pending",
+      "asset": null,
+      "scene": "Preparing vegetables and a simple bowl in an apartment kitchen, fully costumed; no eating through the mask.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nPreparing vegetables and a simple bowl in an apartment kitchen, fully costumed; no eating through the mask."
+    },
+    {
+      "key": "creative",
+      "label": "Viết / nhạc / sáng tạo",
+      "status": "pending",
+      "asset": null,
+      "scene": "Planning a project with a blank notebook, pencil and musical instrument on a desk.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nPlanning a project with a blank notebook, pencil and musical instrument on a desk."
+    },
+    {
+      "key": "home",
+      "label": "Dọn dẹp / việc nhà",
+      "status": "pending",
+      "asset": null,
+      "scene": "Tidying an apartment bookshelf, with folded cloths and a warm desk light.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nTidying an apartment bookshelf, with folded cloths and a warm desk light."
+    },
+    {
+      "key": "self-control",
+      "label": "Tự chủ / thay đổi thói quen",
+      "status": "pending",
+      "asset": null,
+      "scene": "Taking a thoughtful pause on a balcony, setting a plain closed container aside and choosing water. No smoking or intoxicating activity.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nTaking a thoughtful pause on a balcony, setting a plain closed container aside and choosing water. No smoking or intoxicating activity."
+    },
+    {
+      "key": "patrol",
+      "label": "Quest tuần tra",
+      "status": "pending",
+      "asset": null,
+      "scene": "Perched on a Queens rooftop at sunrise watching the neighborhood, calm and hopeful.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nPerched on a Queens rooftop at sunrise watching the neighborhood, calm and hopeful."
+    },
+    {
+      "key": "default",
+      "label": "Quest mặc định",
+      "status": "pending",
+      "asset": null,
+      "scene": "Checking a plain wrist gadget on a city fire escape before starting the day.",
+      "prompt": "Landscape 3:2 original illustration for a Spider-Man habit/quest app. Classic adult Spider-Man fully covered in the red-and-blue suit and mask, with consistent costume and proportions across the set. Polished 2D graphic-novel illustration, clean ink contours, painterly cel shading, restrained amber highlights, deep navy/teal shadows and subtle paper grain. No text, numbers, logos, frame or interface. Head and important hand gestures must be inside x=45–85%, y=12–60%. Leave the lower-left title area and lower-right action-button area simple and dark. Important content stays in the central 80% for 1.5:1 mobile, 1.65:1 desktop and 1.8:1 detail crops.\nChecking a plain wrist gadget on a city fire escape before starting the day."
+    }
+  ],
+  "approvedDirection": "User chose to retain the illustrated Habit 66 direction and wait for image generation; do not substitute pixel-art/game renders.",
+  "generationBlock": {
+    "kind": "image-tool-output-rejected",
+    "generatedAssets": 0
+  }
+}
