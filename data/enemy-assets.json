@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T05:22:07.805Z",
+  "generatedAt": "2026-12-10T05:31:57.749Z",
   "records": [
     {
       "pageId": "3f5d787636c68109a40ee6c3514c768f",
@@ -51,7 +51,7 @@
       "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "missing-art"
+      "status": "portrait-only"
     },
     {
       "pageId": "3f5d787636c6812ba348cf174cc6a9ac",
@@ -103,7 +103,7 @@
       "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "missing-art"
+      "status": "portrait-only"
     },
     {
       "pageId": "3f5d787636c6814695f0f83f3c4b7968",
@@ -153,7 +153,7 @@
       "sprite": "/assets/sprites/minions/generated_swarmer-biter_v1.png",
       "sourceKind": "generated-fanart",
       "animated": false,
-      "notionImage": null,
+      "notionImage": "https://rawcdn.githack.com/huyhoangcva90-lab/spider-man-life-rpg/676dae03b593cd07c9ece80b86fe405cb6d3d7d8/assets/sprites/minions/generated_swarmer-biter_v1.png",
       "hasIdlePose": true,
       "status": "local-sprite"
     },
@@ -192,7 +192,7 @@
       "sprite": "/assets/sprites/minions/generated_swarmer-spiker_v1.png",
       "sourceKind": "generated-fanart",
       "animated": false,
-      "notionImage": null,
+      "notionImage": "https://rawcdn.githack.com/huyhoangcva90-lab/spider-man-life-rpg/676dae03b593cd07c9ece80b86fe405cb6d3d7d8/assets/sprites/minions/generated_swarmer-spiker_v1.png",
       "hasIdlePose": true,
       "status": "local-sprite"
     },
@@ -309,7 +309,7 @@
       "sprite": "/assets/sprites/minions/generated_bug-skiff-reinforced_v1.png",
       "sourceKind": "generated-fanart",
       "animated": false,
-      "notionImage": null,
+      "notionImage": "https://rawcdn.githack.com/huyhoangcva90-lab/spider-man-life-rpg/676dae03b593cd07c9ece80b86fe405cb6d3d7d8/assets/sprites/minions/generated_bug-skiff-reinforced_v1.png",
       "hasIdlePose": true,
       "status": "local-sprite"
     },
@@ -324,7 +324,7 @@
       "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "missing-art"
+      "status": "portrait-only"
     },
     {
       "pageId": "3f5d787636c681d9b468c535d100abe9",
@@ -363,7 +363,7 @@
       "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "missing-art"
+      "status": "portrait-only"
     },
     {
       "pageId": "3f5d787636c681ec8a98e4d0c8395d14",
@@ -376,7 +376,7 @@
       "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "missing-art"
+      "status": "portrait-only"
     },
     {
       "pageId": "3f5d787636c681fa8cd1db69d1b56bfa",
@@ -426,8 +426,8 @@
       "sprite": "/assets/sprites/minions/generated_hoppsak_v1.png",
       "sourceKind": "generated-fanart",
       "animated": false,
-      "notionImage": null,
-      "hasIdlePose": false,
+      "notionImage": "https://rawcdn.githack.com/huyhoangcva90-lab/spider-man-life-rpg/676dae03b593cd07c9ece80b86fe405cb6d3d7d8/assets/sprites/minions/generated_hoppsak_v1.png",
+      "hasIdlePose": true,
       "status": "local-sprite"
     },
     {
@@ -439,8 +439,8 @@
       "sprite": "/assets/sprites/minions/generated_slysax_v1.png",
       "sourceKind": "generated-fanart",
       "animated": false,
-      "notionImage": null,
-      "hasIdlePose": false,
+      "notionImage": "https://rawcdn.githack.com/huyhoangcva90-lab/spider-man-life-rpg/676dae03b593cd07c9ece80b86fe405cb6d3d7d8/assets/sprites/minions/generated_slysax_v1.png",
+      "hasIdlePose": true,
       "status": "local-sprite"
     },
     {
@@ -452,8 +452,8 @@
       "sprite": "/assets/sprites/minions/generated_rolodox_v1.png",
       "sourceKind": "generated-fanart",
       "animated": false,
-      "notionImage": null,
-      "hasIdlePose": false,
+      "notionImage": "https://rawcdn.githack.com/huyhoangcva90-lab/spider-man-life-rpg/676dae03b593cd07c9ece80b86fe405cb6d3d7d8/assets/sprites/minions/generated_rolodox_v1.png",
+      "hasIdlePose": true,
       "status": "local-sprite"
     },
     {
@@ -465,8 +465,8 @@
       "sprite": "/assets/sprites/minions/generated_mastopod_v1.png",
       "sourceKind": "generated-fanart",
       "animated": false,
-      "notionImage": null,
-      "hasIdlePose": false,
+      "notionImage": "https://rawcdn.githack.com/huyhoangcva90-lab/spider-man-life-rpg/676dae03b593cd07c9ece80b86fe405cb6d3d7d8/assets/sprites/minions/generated_mastopod_v1.png",
+      "hasIdlePose": true,
       "status": "local-sprite"
     },
     {
@@ -478,8 +478,8 @@
       "sprite": "/assets/sprites/minions/generated_wormos_v1.png",
       "sourceKind": "generated-fanart",
       "animated": false,
-      "notionImage": null,
-      "hasIdlePose": false,
+      "notionImage": "https://rawcdn.githack.com/huyhoangcva90-lab/spider-man-life-rpg/676dae03b593cd07c9ece80b86fe405cb6d3d7d8/assets/sprites/minions/generated_wormos_v1.png",
+      "hasIdlePose": true,
       "status": "local-sprite"
     },
     {
@@ -491,8 +491,8 @@
       "sprite": "/assets/sprites/minions/generated_swarmers_v1.png",
       "sourceKind": "generated-fanart",
       "animated": false,
-      "notionImage": null,
-      "hasIdlePose": false,
+      "notionImage": "https://rawcdn.githack.com/huyhoangcva90-lab/spider-man-life-rpg/676dae03b593cd07c9ece80b86fe405cb6d3d7d8/assets/sprites/minions/generated_swarmers_v1.png",
+      "hasIdlePose": true,
       "status": "local-sprite"
     },
     {
@@ -504,8 +504,8 @@
       "sprite": "/assets/sprites/minions/generated_buzzopterix-ranged_v1.png",
       "sourceKind": "generated-fanart",
       "animated": false,
-      "notionImage": null,
-      "hasIdlePose": false,
+      "notionImage": "https://rawcdn.githack.com/huyhoangcva90-lab/spider-man-life-rpg/676dae03b593cd07c9ece80b86fe405cb6d3d7d8/assets/sprites/minions/generated_buzzopterix-ranged_v1.png",
+      "hasIdlePose": true,
       "status": "local-sprite"
     },
     {
@@ -530,8 +530,8 @@
       "sprite": "/assets/sprites/minions/generated_quadclaw_v1.png",
       "sourceKind": "generated-fanart",
       "animated": false,
-      "notionImage": null,
-      "hasIdlePose": false,
+      "notionImage": "https://rawcdn.githack.com/huyhoangcva90-lab/spider-man-life-rpg/676dae03b593cd07c9ece80b86fe405cb6d3d7d8/assets/sprites/minions/generated_quadclaw_v1.png",
+      "hasIdlePose": true,
       "status": "local-sprite"
     },
     {

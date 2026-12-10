@@ -2,7 +2,7 @@
 
 Generated from a captured live Notion snapshot and the reviewed Snap source manifest; no gameplay values were changed.
 
-323 records. Actor codes from Notion Notes: 31; local catalog aliases: 20. Local sprite: 128; portrait only: 190; missing art: 5.
+323 records. Actor codes from Notion Notes: 31; local catalog aliases: 20. Local sprite: 128; portrait only: 195; missing art: 0.
 
 Battle ID is runtime state, never an artwork identity. Match page ID first, then a source actor code. Local catalog aliases are not fields written into Notion. An image/portrait does not prove an animated combat rig exists.
 
@@ -11,11 +11,11 @@ Battle ID is runtime state, never an artwork identity. Match page ID first, then
 | 3f5d787636c68109a40ee6c3514c768f | BugCarrier | Notion Notes | Bug Carrier (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c6811eabcbf9c130a76c94 | Worm | Notion Notes | Worm (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c68120aa91d8c671c49d81 | AIMGrenade | Notion Notes | A.I.M. Grenade (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c68128bb27e03857ff2e11 | QueenEradica | Notion Notes | Queen Eradica (Cosmic Invasion) | missing-art | — |
+| 3f5d787636c68128bb27e03857ff2e11 | QueenEradica | Notion Notes | Queen Eradica (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c6812ba348cf174cc6a9ac | AIMJetpack | Notion Notes | A.I.M. Jetpack (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c681319e14c5e4029f760a | Drone | Notion Notes | Drone (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c68138afeccc546cf9b540 | BugGrabber | Notion Notes | Bug Grabber (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c681458b1afcd29f1711ce | PhylaVell | Notion Notes | Phyla-Vell — Boss (Cosmic Invasion) | missing-art | — |
+| 3f5d787636c681458b1afcd29f1711ce | PhylaVell | Notion Notes | Phyla-Vell — Boss (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c6814695f0f83f3c4b7968 | BugRanged | Notion Notes | Bug Ranged (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c6814dbae5d2dcc4395346 | AIMShock | Notion Notes | A.I.M. Shock (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c68160b6bdc0510ced919f | Egg | Notion Notes | Egg (Cosmic Invasion) | portrait-only | — |
@@ -32,11 +32,11 @@ Battle ID is runtime state, never an artwork identity. Match page ID first, then
 | 3f5d787636c681c6898fe34c97aa22ef | BugBrawler | Notion Notes | Bug Brawler (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c681ca87dbc9e7f86ce528 | BugSkiffDropper | Notion Notes | Bug Skiff Dropper (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c681d191f2f8f8fa4da2e8 | BugSkiffReinforced | Notion Notes | Bug Skiff Reinforced (Cosmic Invasion) | local-sprite | /assets/sprites/minions/generated_bug-skiff-reinforced_v1.png |
-| 3f5d787636c681d68336fe945cabfef5 | QueenExtermina | Notion Notes | Queen Extermina (Cosmic Invasion) | missing-art | — |
+| 3f5d787636c681d68336fe945cabfef5 | QueenExtermina | Notion Notes | Queen Extermina (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c681d9b468c535d100abe9 | SwarmerGluer | Notion Notes | Swarmer Gluer (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c681dba4e6e837e98e12c3 | BugFlying | Notion Notes | Bug Flying (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c681e799a6cb6f595cef1c | PossessedSilverSurfer | Notion Notes | Possessed Silver Surfer (Cosmic Invasion) | missing-art | — |
-| 3f5d787636c681ec8a98e4d0c8395d14 | QueenExtirpia | Notion Notes | Queen Extirpia (Cosmic Invasion) | missing-art | — |
+| 3f5d787636c681e799a6cb6f595cef1c | PossessedSilverSurfer | Notion Notes | Possessed Silver Surfer (Cosmic Invasion) | portrait-only | — |
+| 3f5d787636c681ec8a98e4d0c8395d14 | QueenExtirpia | Notion Notes | Queen Extirpia (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c681fa8cd1db69d1b56bfa | BugFlyingRanged | Notion Notes | Bug Flying Ranged (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c681ff8e52dd2ab3889c73 | AIMFlamer | Notion Notes | A.I.M. Flamer (Cosmic Invasion) | portrait-only | — |
 | 3eed787636c681039242f7151a958fda | — | — | Sentinel | portrait-only | — |

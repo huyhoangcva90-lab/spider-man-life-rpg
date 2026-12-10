@@ -18,7 +18,7 @@ const records=rows.map(page=>{
  const generated=generatedSources.find(r=>r.pageId===page.id.replaceAll('-',''));
  const asset=exact.find(f=>!f.url.includes('-idle.'))||exact[0]||(generated?{url:generated.sprite.slice(1)}:null);
  const reviewed=reviewedSources.find(r=>r.pageId===page.id.replaceAll('-',''));
- const notionImage=reviewed?`https://static.marvelsnap.pro/art/${reviewed.defId}.webp`:value(p.Image)||value(p['Marvel Snap'])||null;
+ const notionImage=reviewed?`https://static.marvelsnap.pro/art/${reviewed.defId}.webp`:value(p.Image)||value(p['Marvel Snap'])||value(p['Idle Pose'])||null;
  const publicImage=notionImage&&!new URL(notionImage).search?notionImage:null;
  return {pageId:page.id.replaceAll('-',''),actorCode:code,actorCodeSource:sourceCode?'Notion Notes':definition?.defid?'local catalog':null,name,role:value(p['Enemy Role']),sprite:asset?'/'+asset.url:null,sourceKind:generated&&asset?.url===generated.sprite.slice(1)?'generated-fanart':'existing-asset',animated:generated&&asset?.url===generated.sprite.slice(1)?false:null,notionImage:publicImage,hasIdlePose:!!value(p['Idle Pose']),status:asset?'local-sprite':notionImage?'portrait-only':'missing-art'};
 });
