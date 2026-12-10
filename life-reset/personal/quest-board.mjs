@@ -1,6 +1,6 @@
 // One presentation, original Notion write semantics for each source.
 export function questBoardItems(store) {
-  return (store.data.activeQuests || []).map(q => ({ ...q, kind: 'activeQuests' }));
+  return (store.data.quests || []).map(q => ({ ...q, kind: 'quests' }));
 }
 
 export function safeQuestArt(url, fallback) {

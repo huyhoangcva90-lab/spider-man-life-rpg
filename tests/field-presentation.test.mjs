@@ -4,7 +4,7 @@ import { fieldAppTheme, renderFieldApp } from '../js/ui/FieldApps.js';
 test('Native information layouts keep their presentation inside the shared Spider shell',()=>{
  for(const id of ['finance','timetable','journal','english']){
   assert.equal(fieldAppTheme(id),'original');
-  assert.match(renderFieldApp(id),/spiderTheme=original/);
+  assert.match(renderFieldApp(id),id==='timetable'?/life-reset\/time\/index.html/:/spiderTheme=original/);
   assert.match(renderFieldApp(id),/spider-field-toolbar/);
  }
 });

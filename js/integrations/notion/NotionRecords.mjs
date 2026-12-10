@@ -12,6 +12,7 @@ export const NOTION_GAME_DATABASES = {
   badges: 'a9cdb33816314ddfac39c23ba5a095df',
   spiderVerse: '58e3e157b3c14328bb3b8fa706138cd8',
   activeQuests: 'aaad787636c682b1a61b0119fca3398b',
+  quests: '4f91990085d3423b8ae3b0a252d55fed',
   workoutPlans: '272d787636c6813cb980c9ec774fdee0',
   exerciseLogs: '272d787636c681a4b176fe8a43775c5f',
   cardioLogs: '272d787636c681bf8d0dd3631b206caa',
@@ -58,6 +59,14 @@ export function normalizeNotionPage(page, kind) {
   const title = text(titleProperty) || 'Chưa có tên';
   const status = named(properties.Status);
   const base = { id: page.id, title, name: title, sourceUrl: page.url || '', editedAt: page.last_edited_time || null, imageUrl: notionValue(properties['Ảnh Quest']) || page.cover?.external?.url || page.cover?.file?.url || null };
+  if (kind === 'quests') return {
+    ...base, status, type: named(properties.Type),
+    done: properties.Done?.formula?.boolean === true || status === 'Complete',
+    xp: properties['Reward XP']?.number || 0,
+    dueDate: properties.Deadline?.date?.start || properties.Date?.date?.start || null,
+    description: text(properties['Quest Brief']),
+    taskIds: notionValue(properties.Tasks) || [], habitIds: notionValue(properties.Habits) || []
+  };
   if (kind === 'activeQuests') return {
     ...base,
     done: Boolean(properties.Completed?.checkbox),

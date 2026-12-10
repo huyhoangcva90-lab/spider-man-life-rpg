@@ -1,4 +1,5 @@
 import {missionBrief,combatLogView} from '../game/GamePresentation.mjs';
+import { paintHeroPortrait } from './HeroPortrait.mjs';
 import {skillGroup} from '../game/SkillPresentation.mjs';
 import {heroVitals,newerGameSnapshot} from '../game/HeroVitals.mjs';
 import { HeroLoadout } from './HeroLoadout.js?v=shared-notion-sync-1';
@@ -248,6 +249,8 @@ export class NotionGamePresenter {
     // Unknown skills are never replaced with a random or default attack.
   }
 
+  bindPortrait(content){paintHeroPortrait(content.querySelector('[data-hero-portrait]'));}
+
   renderHero(tab) {
     if (['SUITS','SKILLS','MAPS','BADGES'].includes(tab)) return this.loadout.render(tab);
     const v = this.view(), p = v.profile,health=heroVitals(p,this.vitalsConfirmed);
@@ -256,7 +259,7 @@ export class NotionGamePresenter {
     if (tab === 'MAPS') return header + (v.map ? this.recordCard(v.map, v.map.Map, 'CURRENT MAP // NOTION', '', `${v.map.District || ''} · ${v.map.Weather || ''}`) : '<div class="notion-empty-card"><h3>Chưa chọn Current Map</h3><p>Chọn map trong Hero Notion để đổi khung cảnh sân đấu.</p></div>');
     if (tab === 'SUITS') return header + (v.suit ? this.recordCard(v.suit, v.suit.Suit, 'TRANG PHỤC ĐANG CHỌN', picture(v.suit)) : '<div class="notion-empty-card"><h3>Chưa chọn Equipped Suit</h3><p>Hero đang để trống quan hệ này. Chọn một trang phục trên Notion để hiện ở đây.</p></div>');
     if (tab === 'BADGES') return header + `<div class="notion-record-grid">${v.badges.map((badge) => `<article class="notion-record-card">${this.ui.badgeArtwork(badge)}<small>${badge.Equipped && badge.Unlocked ? 'ĐANG TRANG BỊ' : badge.Unlocked ? 'ĐÃ MỞ KHÓA' : 'CHƯA MỞ KHÓA'}</small><h3>${e(badge.Medal)}</h3><p>${e(badge.Requirement)}</p>${link(badge.sourceUrl, 'XEM TRONG NOTION')}</article>`).join('') || '<p>Chưa chọn huy hiệu trên Hero.</p>'}</div>`;
-    return `<section class="notion-hero-profile"><div class="notion-hero-portrait">${v.suit && picture(v.suit) ? `<img src="${e(picture(v.suit))}" alt="${e(v.suit.Suit)}">` : '<span class="hero-source-portrait" role="img" aria-label="Sprite Spider-Man từ Cosmic Invasion; chưa trang bị suit"></span>'}</div><div><small>HERO // NOTION</small><h3>${e(p.Hero || 'Chưa đọc được Hero')}</h3><p>${e(v.suit?.Suit || 'Chưa chọn trang phục trong Equipped Suit')}</p><div class="notion-stat-grid"><span>LEVEL<b>${n(p.Level)}</b></span><span>EXP<b>${n(p.Exp)}</b></span><span>HP<b>${health.known?n(health.hp)+' / '+n(health.max):'ĐANG ĐỌC'}</b></span><span>ENERGY<b>${n(p.Energy)} / ${n(p['Max Energy'])}</b></span></div></div></section>${this.loadout.equipped()}<details class="hero-mission-brief"><summary>NHIỆM VỤ & CÁC ĐỢT ĐỐI THỦ</summary>${this.missionContent()}</details>`;
+    return `<section class="notion-hero-profile"><div class="notion-hero-portrait"><canvas class="hero-character-canvas" data-hero-portrait width="280" height="340" role="img" aria-label="Spider-Man, minh họa nhân vật game"></canvas></div><div><small>HERO // NOTION</small><h3>${e(p.Hero || 'Chưa đọc được Hero')}</h3><p>${e(v.suit?.Suit || 'Chưa chọn trang phục trong Equipped Suit')}</p><div class="notion-stat-grid"><span>LEVEL<b>${n(p.Level)}</b></span><span>EXP<b>${n(p.Exp)}</b></span><span>HP<b>${health.known?n(health.hp)+' / '+n(health.max):'ĐANG ĐỌC'}</b></span><span>ENERGY<b>${n(p.Energy)} / ${n(p['Max Energy'])}</b></span></div></div></section>${this.loadout.equipped()}<details class="hero-mission-brief"><summary>NHIỆM VỤ & CÁC ĐỢT ĐỐI THỦ</summary>${this.missionContent()}</details>`;
   }
 
   skillCard(skill) {

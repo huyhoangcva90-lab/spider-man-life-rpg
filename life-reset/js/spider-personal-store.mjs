@@ -1,4 +1,4 @@
-import { queryAllNotionPages, normalizeNotionPage, normalizeNotionCatalogPage, NOTION_GAME_DATABASES } from '../../js/integrations/notion/NotionGameData.js';
+import { queryAllNotionPages, normalizeNotionPage, normalizeNotionCatalogPage, NOTION_GAME_DATABASES } from '../../js/integrations/notion/NotionGameData.js?build=canonical-quests-2';
 import { readDailyHabitHistory, recordedHabitDays, HABIT_PLANNER_DATABASE_ID, normalizeHabitPlan } from '../../js/integrations/notion/NotionHabitHistory.mjs';
 import { createSessionReader } from './session-reader.mjs';
 import { pendingHabitActions, saveHabitAction, settleHabitAction } from './habit-actions.mjs';
@@ -17,6 +17,7 @@ export class SpiderPersonalStore {
     this.busy=new Set(); this.writable=new Set(); this.connected=false; this.loading=false;
     this.revision=0; this.request=0; this.status='Đang kiểm tra kết nối Notion…'; this.data=read(storage,PERSONAL_CACHE_KEY);
     this.data.habits||=[]; this.data.tasks||=[]; this.data.activeQuests||=[]; this.data.habitPlans||=[];
+    this.data.quests||=[];
   }
   notify(){this.onChange(this);}
   persist(){this.storage.setItem(PERSONAL_CACHE_KEY,JSON.stringify({...read(this.storage,PERSONAL_CACHE_KEY),...this.data}));}
@@ -30,7 +31,7 @@ export class SpiderPersonalStore {
       const session=await this.sessionReader({force:true}); if(request!==this.request)return;
       this.configured=session?.configured;this.connected=!!session?.connected;
       if(!this.connected)throw Error('Dùng kết nối Gambit / Notion hiện có để tải dữ liệu.');
-      const specs=[['habits',NOTION_GAME_DATABASES.habits],['tasks',NOTION_GAME_DATABASES.masterCalendar],['activeQuests',NOTION_GAME_DATABASES.activeQuests],['profile',NOTION_GAME_DATABASES.heroProfile],['habitPlans',HABIT_PLANNER_DATABASE_ID]];
+      const specs=[['habits',NOTION_GAME_DATABASES.habits],['tasks',NOTION_GAME_DATABASES.masterCalendar],['activeQuests',NOTION_GAME_DATABASES.activeQuests],['profile',NOTION_GAME_DATABASES.heroProfile],['habitPlans',HABIT_PLANNER_DATABASE_ID],['quests',NOTION_GAME_DATABASES.quests]];
       const results=await Promise.allSettled(specs.map(([,id])=>queryAllNotionPages(id,this.fetcher)));
       if(request!==this.request||revision!==this.revision)return;
       const next={...this.data},errors=[];const writable=new Set();
@@ -70,6 +71,7 @@ export class SpiderPersonalStore {
     finally{this.busy.delete(key);if(saved)await this.refresh();else this.notify();}return saved;
   }
   async setQuest(quest,checked){
+    if(quest.kind==='quests')return false; // Done is a Notion formula, never a writable checkbox.
     const key='quest:'+cleanId(quest.id);if(this.busy.has(key)||!this.writable.has(quest.kind))return false;
     this.busy.add(key);this.revision++;this.notify();let saved=false;
     try{
@@ -86,5 +88,22 @@ export class SpiderPersonalStore {
     }catch(e){this.writable.delete(quest.kind);this.status=e.message;this.notify();}finally{this.busy.delete(key);if(saved)await this.refresh();else this.notify();}return saved;
   }
   async retryHabits(){for(const a of this.pending().filter(a=>a.status==='pending')){const h=this.data.habits.find(h=>cleanId(h.rawId)===cleanId(a.habitId));if(h)await this.setHabit(h,a.checked);}}
+  async acceptQuest(id){
+    const q=this.data.quests.find(q=>q.id===id),key='quest:'+cleanId(id);
+    if(!q||q.done||q.status!=='Available'||!this.writable.has('quests')||this.busy.has(key))return false;
+    this.busy.add(key);this.revision++;this.notify();let saved=false;
+    try{
+      const url='/api/notion?path='+encodeURIComponent('/v1/pages/'+cleanId(id));
+      const before=await this.fetcher(url,{cache:'no-store'}),read=await before.json();
+      const parent=read.data?.parent;
+      if(!before.ok||!read.ok||cleanId(read.data?.id)!==cleanId(id)||cleanId(parent?.database_id)!==cleanId(NOTION_GAME_DATABASES.quests)||read.data.properties?.Status?.select?.name!=='Available'||read.data.properties?.Done?.formula?.boolean===true)throw Error('Quest đã đổi trong Notion; hãy làm mới.');
+      const r=await this.fetcher(url,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({properties:{Status:{select:{name:'Active'}}}})}),p=await r.json();
+      if(!r.ok||!p.ok)throw Error('Chưa nhận được nhiệm vụ trong Notion.');
+      const after=await this.fetcher(url,{cache:'no-store'}),confirmed=await after.json();
+      if(!after.ok||!confirmed.ok||cleanId(confirmed.data?.id)!==cleanId(id)||confirmed.data.properties?.Status?.select?.name!=='Active')throw Error('Chưa xác nhận trạng thái Quest; hãy làm mới.');
+      saved=true;this.onSaved({kind:'quests',id,status:'Active'});
+    }catch(e){this.writable.delete('quests');this.status=e.message;}
+    finally{this.busy.delete(key);if(saved)await this.refresh();else this.notify();}return saved;
+  }
   discardReviewed(){for(const a of this.pending().filter(a=>a.status==='review'))settleHabitAction(a.id,false,this.storage);this.notify();}
 }

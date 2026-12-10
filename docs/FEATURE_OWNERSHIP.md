@@ -4,7 +4,7 @@
 
 Chủ dự án cho phép tự quyết bố cục riêng theo chức năng, nhưng các app cần cùng phong cách hoặc khung Spider. Quyết định hiện tại ưu tiên hơn các ghi chú lịch sử phía dưới:
 
-- Quest chỉ đọc Active Quests, dùng thẻ có ảnh Spider. Không đưa Habit hoặc Calendar tasks vào bảng Quest.
+- Quest chỉ đọc database Quests của Hero Vision, dùng thẻ có ảnh Spider. Không đưa Habit hoặc Calendar tasks vào bảng Quest.
 - Habit giữ bố cục HelloHabit: danh sách, lịch ngày, chi tiết, báo cáo và lịch sử. Giữ tông sáng/pastel mặc định và chế độ tối riêng; khung Spider là lớp ngoài.
 - Nút cuối thanh điều hướng là Time và mở timetable trực tiếp, không mở launcher Apps.
 - Intro dùng sprite treo ngược SpiderMan_web.png từ bộ asset SpideyTracker đã nhập, không dùng sprite Cosmic để thay thế nhân vật tracker.
@@ -65,3 +65,7 @@ Giữ mã giao diện gốc của các app được nhập vào mà chủ dự �
 - DB Habit có thể chứa cả trang ghi chú/đề xuất. Cần trường phân loại rõ để những bản ghi này không trở thành việc cần check; không lọc theo tên tùy đoán và không tự xóa.
 - Chế độ lịch Google và Routine Notion là hai nguồn lịch khác nhau. Cần chọn nguồn mặc định rõ ràng và đánh dấu nguồn khi đưa cả hai lên Time; không tự dịch giờ để lấp kín mặt đồng hồ.
 - Mã màn cũ và dữ liệu cục bộ vẫn còn để tránh mất thông tin. Chỉ xóa sau khi kiểm kê và chuyển dữ liệu, không coi việc giấu menu là đã di chuyển dữ liệu.
+
+## Sửa nguồn Quest và Time
+
+Quest dùng database Quests (4f91990085d3423b8ae3b0a252d55fed), không dùng Active Quests làm lớp nhiệm vụ RPG. Habit vẫn dùng Habits/Daily. Time được nhập từ source Gambit tại life-reset/time; không phụ thuộc bản UI cũ ở /field/apps/timetable. Chi tiết ở QUEST_HERO_TIME_CORRECTION_2026-12-10.md.

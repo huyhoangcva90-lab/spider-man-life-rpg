@@ -1,4 +1,11 @@
 @font-face{font-family:'Spider UI';src:url('../assets/fonts/spider-vietnam-400.ttf') format('truetype');font-weight:400;font-display:swap}
+body[data-game-section=HERO] .hero-character-canvas{width:280px;height:340px;max-width:100%;image-rendering:pixelated;position:relative;z-index:1}
+body[data-game-section=HERO] .notion-hero-portrait::after{content:'';position:absolute;bottom:12px;left:15%;right:15%;height:18px;border:2px solid #54b6d0;background:#102c4599;border-radius:50%}
+/* Time owns its native toolbar; the iframe must occupy the full remaining stage. */
+#game-panel-content .spider-field-app[data-field-app=timetable]{grid-template-rows:minmax(0,1fr)!important}
+#game-panel-content .spider-field-app[data-field-app=timetable]>.spider-field-toolbar{display:none!important}
+#game-panel-content .spider-field-app[data-field-app=timetable]>.spider-field-app-frame{grid-area:1/1;height:100%!important;min-height:0}
+#game-panel-content .spider-field-app[data-field-app=timetable]>.spider-field-app-loading{inset:0}
 @font-face{font-family:'Spider UI';src:url('../assets/fonts/spider-vietnam-600.ttf') format('truetype');font-weight:600 900;font-display:swap}
 
 /* Game artwork stays expressive; controls share one readable, quiet surface. */
@@ -16,15 +23,6 @@ html:not([data-pk-embed]) #game-panel-close{border:1px solid #4b606f!important;b
 html:not([data-pk-embed]) #game-panel-tabs{gap:0;background:#101c27!important;padding:0 24px!important;border-bottom:1px solid #344653}
 html:not([data-pk-embed]) #game-panel-tabs button{min-height:48px;padding:12px 18px;background:transparent!important;border:0!important;border-bottom:3px solid transparent!important;box-shadow:none!important;color:#aebdc6!important;font:600 12px/1.4 'Spider UI',system-ui,sans-serif}
 html:not([data-pk-embed]) #game-panel-tabs button[aria-selected=true]{color:#fff!important;border-bottom-color:#e45b52!important}
-html:not([data-pk-embed]) #tracker-main>.game-primary-nav{width:min(calc(100% - 24px),900px)!important;left:50%!important;right:auto!important;transform:translateX(-50%);gap:0!important;bottom:6px!important;padding:0!important;background:#101a24;border:1px solid #3b4e5c}
-html:not([data-pk-embed]) #tracker-main>.game-primary-nav button{min-width:0!important;min-height:58px!important;display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:10px;padding:10px 12px!important;background:#101a24!important;color:#aebdc6!important;border:0!important;border-top:3px solid transparent!important;border-right:1px solid #283b49!important;box-shadow:none!important;font:600 12px/1.4 'Spider UI',system-ui,sans-serif!important}
-html:not([data-pk-embed]) #tracker-main>.game-primary-nav button:last-child{border-right:0!important}
-html:not([data-pk-embed]) #tracker-main>.game-primary-nav button{transform:none!important;align-self:stretch}
-html:not([data-pk-embed]) #tracker-main>.game-primary-nav button.active{background:#29333c!important;color:#fff!important;border-top-color:#e45b52!important}
-html:not([data-pk-embed]) #tracker-main>.game-primary-nav button::after{display:none!important}
-html:not([data-pk-embed]) #tracker-main>.game-primary-nav svg{width:20px;height:20px;fill:none;stroke:currentColor}
-html:not([data-pk-embed]) .ticker-content{font-family:'Spider UI',system-ui,sans-serif;font-size:10px;animation:none!important;transform:none!important}
-html:not([data-pk-embed]) .ticker-wrap{background:#101a24!important;filter:saturate(.5)}
 html:not([data-pk-embed]) :is(.game-primary-nav button,#game-panel-tabs button,#game-panel-close):focus-visible{outline:3px solid #f2c06b!important;outline-offset:-4px}
 
 /* Home is the activity selection screen, with a real pixel-art scene. */
@@ -85,11 +83,8 @@ body[data-game-section=HERO] .hero-equipped-slots{gap:8px}
 body[data-game-section=HERO] .hero-equipped-slots>button{background:#1a2c3a;border:1px solid #3b4f5e;min-height:76px;box-shadow:none;padding:12px}
 body[data-game-section=HERO] .hero-equipped-slots small{color:#a9bac5;font:400 10px/1.5 'Spider UI',system-ui,sans-serif}
 body[data-game-section=HERO] .hero-equipped-slots b{color:#f1ebdf;font:600 12px/1.5 'Spider UI',system-ui,sans-serif}
-@media(max-width:900px){.today-home__layout{grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);gap:16px}.today-home__scene{min-height:410px}.today-home__spider{right:0;transform:scale(.86);transform-origin:bottom right}.today-home__card{padding:16px}html:not([data-pk-embed]) #tracker-main>.game-primary-nav button{gap:6px;padding:8px!important;font-size:11px!important}}
+@media(max-width:900px){.today-home__layout{grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);gap:16px}.today-home__scene{min-height:410px}.today-home__spider{right:0;transform:scale(.86);transform-origin:bottom right}.today-home__card{padding:16px}}
 @media(max-width:600px){
- html:not([data-pk-embed]) #tracker-main>.game-primary-nav{width:calc(100% - 8px)!important;bottom:4px!important}
- html:not([data-pk-embed]) #tracker-main>.game-primary-nav button{flex-direction:column!important;gap:5px;min-height:56px!important;font-size:9px!important;padding:6px 3px!important}
- html:not([data-pk-embed]) #tracker-main>.game-primary-nav svg{width:19px;height:19px}
  html:not([data-pk-embed]) .game-panel>header{padding:10px 14px!important;min-height:58px}
  html:not([data-pk-embed]) .game-panel>header h2{font-size:16px!important}
  html:not([data-pk-embed]) #game-panel-tabs{padding:0 6px!important}

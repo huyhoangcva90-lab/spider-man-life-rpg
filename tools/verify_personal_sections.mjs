@@ -7,7 +7,7 @@ const results=[];await fs.mkdir('output/personal-sections',{recursive:true});
 try{
  for(const width of [1280,390]){
   const context=await browser.newContext({viewport:{width,height:900}});
-  await context.addInitScript(()=>localStorage.setItem('life_reset_notion_cache_v1',JSON.stringify({habits:[{id:'notion_test',rawId:'test',title:'Đọc sách mỗi ngày'}],activeQuests:[{id:'quest',title:'Giao nhiệm vụ từ agent',frequency:'Daily'}],remoteHabitHistory:{}})));
+  await context.addInitScript(()=>localStorage.setItem('life_reset_notion_cache_v1',JSON.stringify({habits:[{id:'notion_test',rawId:'test',title:'Đọc sách mỗi ngày'}],quests:[{id:'quest',title:'Giao nhiệm vụ từ agent',type:'Daily',status:'Active'}],remoteHabitHistory:{}})));
   await context.route('**/api/**',r=>r.fulfill({status:503,contentType:'application/json',body:'{"ok":false,"connected":false}'}));
   await context.route('https://fonts.googleapis.com/**',r=>r.abort());
   await context.route('https://gambit-d9b.pages.dev/field/**',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Time fixture</title><p>Lịch giờ</p>'}));
@@ -23,11 +23,14 @@ try{
   await personal.locator('.quest-card-wide').waitFor();
   const questText=await personal.locator('#app').innerText();assert.match(questText,/Giao nhiệm vụ từ agent/);assert.doesNotMatch(questText,/Đọc sách mỗi ngày/);
   await page.screenshot({path:`output/personal-sections/quest-${width}.png`});
+  await page.locator('.game-primary-nav [data-game-section="HERO"]').click();
+  await page.locator('[data-hero-portrait]').waitFor();await page.waitForTimeout(150);await page.screenshot({path:`output/personal-sections/hero-${width}.png`});
   const time=page.locator('.game-primary-nav [data-primary-app="timetable"]');
   assert.equal(await time.innerText(),'TIME');await time.click();
   const frame=page.locator('[data-field-app-frame]');await frame.waitFor();
-  assert.match(await frame.getAttribute('src'),/apps\/timetable\/index.html/);
+  assert.match(await frame.getAttribute('src'),/life-reset\/time\/index.html/);
   assert.equal(await time.getAttribute('aria-current'),'page');assert.match(page.url(),/spiderApp=timetable/);
+  await page.frameLocator('[data-field-app-frame]').locator('#settBtn').waitFor();await page.locator('.spider-field-app-loading').waitFor({state:'hidden'});assert.ok((await frame.boundingBox()).height>400);await page.waitForTimeout(800);await page.screenshot({path:`output/personal-sections/time-${width}.png`});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.deepEqual(errors,[]);
   results.push({width,habitList:true,questsExcludeHabits:true,timeOpensCalendar:true,errors});await context.close();
  }

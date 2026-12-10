@@ -4,10 +4,10 @@ import { homeNotionPreview } from '../js/ui/HomeNotionPreview.mjs';
 
 test('home preview shows Active Quests and dated Habits without Master Calendar tasks', () => {
   const store = {
-    connected: true, loading: false, writable: new Set(['activeQuests', 'habits']),
+    connected: true, loading: false, writable: new Set(['quests', 'habits']),
     data: {
       tasks: [{ title: 'Master Calendar task' }],
-      activeQuests: [{ title: 'Save New York', done: false }, { title: 'Patrol', done: true }],
+      quests: [{ title: 'Save New York', done: false }, { title: 'Patrol', done: true }],
       habits: [{ title: 'Drink water' }, { title: 'Gym' }],
     },
     checked: (habit, day) => habit.title === 'Drink water' && day === '2026-10-28',

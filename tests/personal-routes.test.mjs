@@ -21,9 +21,9 @@ test('Habit legacy links share the one Notion-backed Habit screen', () => {
   assert.equal(personalAppRoute('HERO', 'PROFILE'), null);
 });
 
-test('Spider Quest cards use Active Quests from Notion, not Calendar tasks or a local 66-day counter', () => {
+test('Spider Quest cards use the canonical Quests database from Notion, not Calendar tasks or a local 66-day counter', () => {
   const view=dayView({
-    store:{data:{tasks:[{id:'calendar',title:'Calendar task'}],activeQuests:[{id:'quest',title:'Notion Quest',done:false,sourceUrl:'https://www.notion.so/quest'}]},writable:new Set(['activeQuests']),busy:new Set()},
+    store:{data:{tasks:[{id:'calendar',title:'Calendar task'}],quests:[{id:'quest',title:'Notion Quest',done:false,sourceUrl:'https://www.notion.so/quest'}]},writable:new Set(['quests']),busy:new Set()},
     state:{questGroup:'side',search:'',filter:'all',bucket:'todo',date:'2026-10-28'},
     esc:value=>String(value),icon:()=>'',flavor:()=> 'patrol',status:()=>'',safeLink:()=>''
   });

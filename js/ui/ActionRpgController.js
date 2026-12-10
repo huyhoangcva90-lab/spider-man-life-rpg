@@ -1,10 +1,10 @@
 import { relayFieldRequest } from '../integrations/FieldDataBridge.mjs';
 import { NOTION_GAME_DATABASES, normalizeNotionPage, normalizeNotionCatalogPage, queryAllNotionPages, queueNotionWrite, flushPendingNotionWrites, readPendingNotionWrites } from '../integrations/notion/NotionGameData.js?build=arena-maps-1';
 import { vietnamDay } from '../core/GameDay.mjs';
-import { NotionGamePresenter } from './NotionGamePresenter.js?build=shared-notion-sync-1';
+import { NotionGamePresenter } from './NotionGamePresenter.js?build=hero-game-2';
 import { personalAppRoute } from './PersonalAppRoutes.mjs?build=local-hello-1';
 import { SpiderPersonalStore } from '../../life-reset/js/spider-personal-store.mjs';
-import { homeNotionPreview, homeTodayDashboard } from './HomeNotionPreview.mjs';
+import { homeNotionPreview, homeTodayDashboard } from './HomeNotionPreview.mjs?build=canonical-quests-2';
 import { linkGambitSession } from '../integrations/GambitSessionLink.mjs';
 
 export class ActionRpgController {
@@ -2053,6 +2053,7 @@ export class ActionRpgController {
       if (!ok) this.toast('Mở Gambit trên trình duyệt này rồi thử nối lại.');
     });
     this.notionPresenter?.loadout?.bind(content);
+    this.notionPresenter?.bindPortrait?.(content);
     content.querySelector('[data-open-quests]')?.addEventListener('click', () => this.selectSection('QUESTS'));
     content.querySelectorAll('[data-open-hero-maps]').forEach((button) => button.addEventListener('click', () => {
       this.panelTab = 'MAPS';
@@ -2588,4 +2589,4 @@ export class ActionRpgController {
   text(id, value) { const el = document.getElementById(id); if (el) el.textContent = String(value); }
   width(id, value) { const el = document.getElementById(id); if (el) el.style.width = `${Math.max(0,Math.min(100,value))}%`; }
 }
-import { FIELD_APPS, fieldAppUrl, renderFieldApp, bindFieldApps } from './FieldApps.js?v=remote-field-1';
+import { FIELD_APPS, fieldAppUrl, renderFieldApp, bindFieldApps } from './FieldApps.js?v=time-native-2';

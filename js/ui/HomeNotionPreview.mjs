@@ -1,13 +1,13 @@
 import { vietnamDay } from '../core/GameDay.mjs';
 
 export function homeNotionPreview(store, day = vietnamDay()) {
-  const quests = store.data.activeQuests || [];
+  const quests = store.data.quests || [];
   const habits = store.data.habits || [];
   const quest = quests.find(item => !item.done) || quests[0];
   const habit = habits.find(item => !store.checked(item, day)) || habits[0];
   const questDone = quests.filter(item => item.done).length;
   const habitDone = habits.filter(item => store.checked(item, day)).length;
-  const source = store.connected && !store.loading && store.writable.has('activeQuests') && store.writable.has('habits')
+  const source = store.connected && !store.loading && store.writable.has('quests') && store.writable.has('habits')
     ? 'live' : quests.length || habits.length ? 'cache' : 'empty';
   return {
     source,
@@ -20,7 +20,7 @@ export function homeNotionPreview(store, day = vietnamDay()) {
 
 export function homeTodayDashboard(store, day = vietnamDay()) {
   const preview = homeNotionPreview(store, day);
-  const quests = store.data.activeQuests || [];
+  const quests = store.data.quests || [];
   const habits = store.data.habits || [];
   return {
     ...preview,

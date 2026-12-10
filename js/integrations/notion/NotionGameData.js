@@ -1,4 +1,4 @@
-export * from './NotionRecords.mjs';
+export * from './NotionRecords.mjs?build=canonical-quests-2';
 
 export async function queryAllNotionPages(databaseId, fetcher = fetch) {
   const results = [];
