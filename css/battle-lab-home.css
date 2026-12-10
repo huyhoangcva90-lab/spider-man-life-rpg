@@ -1,4 +1,7 @@
 /* The main Battle screen displays the selected Notion encounter. */
+.notion-native-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;image-rendering:pixelated}
+.has-native-arena .action-fighter--hero{visibility:hidden}
+.has-native-arena .action-fighter--enemy,.has-native-arena .combat-info-panel{z-index:4}
 html[data-notion-authority]:not([data-pk-embed]) .notion-battle-home{visibility:visible;display:grid;grid-template-rows:auto minmax(200px,1fr) auto auto;gap:8px;overflow:auto;min-height:0;padding:12px 14px 78px;background:#081929;border:2px solid #397c9b}
 html:not([data-pk-embed]) .notion-battle-home .action-combat-stage{min-height:240px}
 html:not([data-pk-embed]) .notion-battle-home .combat-info-panel{max-width:210px}

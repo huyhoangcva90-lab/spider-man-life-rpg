@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';import fs from 'node:fs/promises';import {pathToFileURL} from 'node:url';
+import {NOTION_GAME_DATABASES as DB} from '../js/integrations/notion/NotionRecords.mjs';
+import {HABIT_PLANNER_DATABASE_ID,DAILY_DATABASE_ID} from '../js/integrations/notion/NotionHabitHistory.mjs';
+import {ROUTINE_DATABASE} from '../js/integrations/notion/RoutineData.mjs';
+const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href),browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE});
+const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date()),id='a'.repeat(32),skill='b'.repeat(32),enemy='c'.repeat(32),writes=[];
+const pageRecord=(id,name,properties={})=>({id,properties:{Name:{type:'title',title:[{plain_text:name}]},...properties}});
+await fs.mkdir('output/habit-time-battle',{recursive:true});const results=[];
+try{for(const width of [1280,390]){const context=await browser.newContext({viewport:{width,height:900},timezoneId:'Asia/Ho_Chi_Minh'}),errors=[];
+ await context.route('https://fonts.googleapis.com/**',r=>r.abort());
+ await context.route('**/api/**',r=>{const req=r.request(),url=new URL(req.url()),pathname=url.pathname;const send=body=>r.fulfill({contentType:'application/json',body:JSON.stringify(body)});
+  if(['PATCH','PUT','DELETE'].includes(req.method())||req.method==='POST'&&!url.searchParams.get('path')?.endsWith('/query')){writes.push(pathname);return r.abort();}
+  if(pathname==='/api/notion-session')return send({ok:true,configured:true,connected:true});
+  if(pathname==='/api/google/status')return send({connected:true});if(pathname==='/api/google/calendars')return send({items:[{id:'calendar',summary:'Lịch Gambit'}]});
+  if(pathname==='/api/google/events')return send({calendars:[{calendar:{id:'calendar',summary:'Lịch Gambit'},items:[{id:'g',summary:'Lịch Google Gambit',start:{date:day},end:{date:day}}]}]});
+  if(pathname==='/api/routine')return send({routines:[{id:'r',name:'Routine Notion',time:'08:00–08:30'}]});
+  if(pathname==='/api/game-state')return send({ok:true,data:{metadata:{source:'Notion',syncedAt:new Date().toISOString()},profile:{Hero:'Spider-Man',HP:80,'Max HP':100,Energy:4,'Max Energy':10,'Skill Slot 1':[skill],'👹 Bosses & Minion':[enemy]},skills:[{id:skill,Skill:'Web Pull','Skill Type':'Active','Animation Key':'native-pull','Animation Effect':'pull'}],enemies:[{id:enemy,Boss:'Đối thủ Notion','Current HP':77,'Max HP':100,'Idle Pose':'/assets/notion-actors/bug-spiked-shield.png'}],missions:[],maps:[],logs:[]}});
+  if(pathname==='/api/notion'){const path=url.searchParams.get('path')||'';let rows=[];
+   if(path.includes(DB.habits))rows=Array.from({length:13},(_,i)=>pageRecord(i?String(i).padStart(32,'d'):id,'Habit '+(i+1),{Streak:{type:'formula',formula:{string:'Curr: 7🔥 Long: 19🔥'}}}));
+   if(path.includes(DB.masterCalendar))rows=[pageRecord('m','Lịch Notion',{Date:{date:{start:day}}})];
+   if(path.includes(ROUTINE_DATABASE))rows=[pageRecord('r','Routine Notion',{Time:{rich_text:[{plain_text:'08:00–08:30'}]}})];
+   if(path.includes(DB.quests))rows=[pageRecord('q','Quest agent',{Type:{select:{name:'Daily'}},Status:{select:{name:'Active'}},Deadline:{date:{start:day}},'Reward XP':{number:12}})];
+   if(path.includes(HABIT_PLANNER_DATABASE_ID))rows=[pageRecord('p','Kế hoạch đang có',{Habits:{relation:[{id}]},Frequency:{number:3},Unit:{select:{name:'Week'}}})];
+   if(path.includes(DAILY_DATABASE_ID))rows=[];return send({ok:true,data:{results:rows,has_more:false}});
+  }return send({ok:false});
+ });
+ const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:4187/?intro=0',{waitUntil:'domcontentloaded'});
+ await page.locator('.game-primary-nav [data-game-section="HABITS"]').click();const personal=page.frameLocator('.habit-app-frame');await personal.locator('.habit-row').nth(12).waitFor();assert.equal(await personal.locator('.habit-row').count(),13);assert.match(await personal.locator('.habit-row').first().innerText(),/7/);await page.screenshot({path:`output/habit-time-battle/habits-${width}.png`});
+ await page.locator('.game-primary-nav [data-game-section="QUESTS"]').click();await personal.locator('.quest-card-wide').waitFor();assert.equal(await personal.locator('[data-refresh],[data-connect]').count(),0);assert.doesNotMatch(await personal.locator('body').innerText(),/Hoàn thành và lịch sử|Mở kết nối|Làm mới/);await page.screenshot({path:`output/habit-time-battle/quests-${width}.png`});
+ await page.locator('.game-primary-nav [data-primary-app="timetable"]').click();const time=page.frameLocator('[data-field-app-frame]');await time.locator('.sg-clock').waitFor();await time.getByText('Lịch Notion',{exact:true}).waitFor();await time.getByText('Lịch Google Gambit',{exact:true}).waitFor();await page.screenshot({path:`output/habit-time-battle/time-${width}.png`});
+ await page.locator('.game-primary-nav [data-game-section="ARENA"]').click();await page.locator('.notion-native-canvas').waitFor();await page.locator('[data-notion-skill]').filter({hasText:'Web Pull'}).click();await page.locator('.notion-native-canvas[data-visual="native-pull"]').waitFor();assert.match(await page.locator('#enemy-hp-text').innerText(),/77/);await page.screenshot({path:`output/habit-time-battle/battle-${width}.png`});assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);results.push({width,habits:13,questClean:true,calendarSources:true,nativeAnimation:true,errors});await context.close();
+}assert.deepEqual(writes,[]);console.log(JSON.stringify({passed:true,results,writes}));}finally{await browser.close()}

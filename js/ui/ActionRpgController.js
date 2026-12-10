@@ -1,7 +1,7 @@
 import { relayFieldRequest } from '../integrations/FieldDataBridge.mjs';
 import { NOTION_GAME_DATABASES, normalizeNotionPage, normalizeNotionCatalogPage, queryAllNotionPages, queueNotionWrite, flushPendingNotionWrites, readPendingNotionWrites } from '../integrations/notion/NotionGameData.js?build=arena-maps-1';
 import { vietnamDay } from '../core/GameDay.mjs';
-import { NotionGamePresenter } from './NotionGamePresenter.js?build=notion-battle-3';
+import { NotionGamePresenter } from './NotionGamePresenter.js?build=habit-time-native-1';
 import { personalAppRoute } from './PersonalAppRoutes.mjs?build=local-hello-1';
 import { SpiderPersonalStore } from '../../life-reset/js/spider-personal-store.mjs';
 import { homeNotionPreview, homeTodayDashboard } from './HomeNotionPreview.mjs?build=canonical-quests-2';
@@ -92,6 +92,9 @@ export class ActionRpgController {
     this.bus.on('OPEN_FIELD_APP',({id})=>this.openEmbeddedFieldApp(id));
     window.addEventListener('message', event => {
       const personalFrame = document.querySelector('.habit-app-frame[data-personal-app]');
+      if(event.origin===location.origin&&event.source===personalFrame?.contentWindow&&event.data?.type==='SPIDEY_NOTION_CONNECTED'){
+        window.dispatchEvent(new Event('spider:session-linked'));return;
+      }
       if (event.origin === location.origin && event.source === personalFrame?.contentWindow && event.data?.type === 'spider:open-connection') {
         this.selectSection('SETTINGS'); return;
       }
@@ -2590,4 +2593,4 @@ export class ActionRpgController {
   text(id, value) { const el = document.getElementById(id); if (el) el.textContent = String(value); }
   width(id, value) { const el = document.getElementById(id); if (el) el.style.width = `${Math.max(0,Math.min(100,value))}%`; }
 }
-import { FIELD_APPS, fieldAppUrl, renderFieldApp, bindFieldApps } from './FieldApps.js?v=time-native-2';
+import { FIELD_APPS, fieldAppUrl, renderFieldApp, bindFieldApps } from './FieldApps.js?v=sectograph-native-1';

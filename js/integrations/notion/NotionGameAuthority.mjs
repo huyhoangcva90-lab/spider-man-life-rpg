@@ -11,7 +11,7 @@ export const logFingerprint = (log) => log ? JSON.stringify([log.id, log['Resolu
 // Public scope explicitly approved by the owner: selected game state only.
 export const GAME_FIELDS = {
   profile: ['Hero', 'Level', 'Exp', 'HP', 'Max HP', 'Energy', 'Max Energy', 'Equipped Suit', 'Current Map', '🎖️ Badges & Medals', '👹 Bosses & Minion', '🚨 Missions'],
-  skills: ['Skill', 'Description', 'Skill Type', 'Energy Cost', 'Cooldown', 'image'],
+  skills: ['Skill', 'Description', 'Skill Type', 'Energy Cost', 'Cooldown', 'image', 'Animation Key', 'Animation Effect', 'Animation Source'],
   suits: ['Suit', 'Image', 'Suit Preview'],
   // The owner separately requested the selected Notion map to drive the public app.
   maps: ['Map', 'Map Key', 'District', 'Weather'],

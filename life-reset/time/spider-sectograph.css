@@ -1,0 +1,5 @@
+/* Keep the APK-grounded dial and editor; the surrounding shell belongs to Spider. */
+:root{--accent:#b63445}
+.toolbar,.sg-toolbar{border-bottom:2px solid #b63445}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #b63445;outline-offset:3px}
+@media(max-width:600px){.sg-layout{min-width:0}.sg-clock{max-width:100%}}

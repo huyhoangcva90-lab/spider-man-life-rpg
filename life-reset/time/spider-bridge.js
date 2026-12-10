@@ -1,5 +1,3 @@
-// Spider owns the surrounding frame and login; Time keeps Gambit's native UI.
-window.addEventListener('message',event=>{
- if(event.origin!==location.origin||event.source!==parent)return;
- if(event.data?.type==='spider:open-app-settings')document.getElementById('settBtn')?.click();
-});
+// Sectograph handles the settings/session messages; announce iframe readiness once.
+const ready=()=>parent.postMessage({type:'spider:field-ready'},location.origin);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();

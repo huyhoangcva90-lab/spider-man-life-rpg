@@ -1,4 +1,6 @@
 import { enemyHp } from '../game/NotionEnemyVitals.mjs';
+import { NotionArenaCanvas } from './NotionArenaCanvas.mjs';
+import { notionCombatVisual } from '../game/NotionCombatVisuals.mjs';
 import {missionBrief,combatLogView} from '../game/GamePresentation.mjs';
 import { paintHeroPortrait } from './HeroPortrait.mjs';
 import {skillGroup} from '../game/SkillPresentation.mjs';
@@ -32,6 +34,7 @@ export class NotionGamePresenter {
   }
 
   async init() {
+    const stage=document.getElementById('action-combat-stage');if(stage)this.nativeArena=new NotionArenaCanvas(stage);
     void this.loadout.init();
     let saved=null;
     try{saved=newerGameSnapshot(JSON.parse(localStorage.getItem('spidey_public_game_cache_v1')||'null'));}catch{}
@@ -94,6 +97,7 @@ export class NotionGamePresenter {
     if (!root) return;
     root.classList.add('notion-ready');
     const view = this.view(), p = view.profile,vitals=heroVitals(p,this.vitalsConfirmed);
+    if(this.nativeArena)this.nativeArena.ko=vitals.ko;
     this.ui.applyArenaMap();
     this.ui.text('hud-level', n(p.Level));
     this.ui.text('hud-rank', view.suit?.Suit || 'CHƯA CHỌN EQUIPPED SUIT');
@@ -193,7 +197,11 @@ export class NotionGamePresenter {
     const passive=skills.filter(skill=>skillGroup(skill)==='passive'),active=skills.filter(skill=>skillGroup(skill)!=='passive');
     const action=skill=>'<button type="button" data-notion-skill="'+e(skill.id)+'" class="'+(skillGroup(skill)==='ultimate'?'combat-action--ultimate':'')+'" title="'+e(skill.Description)+'"><svg aria-hidden="true"><use href="#'+(/web/i.test(skill.Skill)?'icon-web-map':skillGroup(skill)==='ultimate'?'icon-bolt':'icon-arena')+'"></use></svg><strong>'+e(skill.Skill)+'</strong><small>'+e(Number.isFinite(skill['Energy Cost'])?skill['Energy Cost']+' ENERGY':skill['Skill Type'])+'</small></button>';
     bar.innerHTML='<div class="notion-active-skills" aria-label="Chiêu chủ động và Ultimate">'+(active.map(action).join('')||'<p>Chưa chọn chiêu chủ động trong Notion.</p>')+'</div>'+(passive.length?'<div class="notion-passive-skills"><span>NỘI TẠI / BỔ TRỢ</span>'+passive.map(skill=>'<button type="button" data-notion-skill="'+e(skill.id)+'">'+e(skill.Skill)+'</button>').join('')+'</div>':'');
-    bar.querySelectorAll('[data-notion-skill]').forEach((button) => button.addEventListener('click', () => { this.detailSkillId = button.dataset.notionSkill; this.showSkillDetail(); document.querySelector('#notion-skill-detail .notion-detail-close')?.focus({preventScroll:true}); }));
+    bar.querySelectorAll('[data-notion-skill]').forEach((button) => button.addEventListener('click', () => {
+      const skill=skills.find(s=>sameId(s.id,button.dataset.notionSkill));
+      if(notionCombatVisual(skill)){void this.playSkill(skill,true);return;}
+      this.detailSkillId=button.dataset.notionSkill;this.showSkillDetail();document.querySelector('#notion-skill-detail .notion-detail-close')?.focus({preventScroll:true});
+    }));
   }
 
   showSkillDetail() {
@@ -215,6 +223,7 @@ export class NotionGamePresenter {
   }
 
   async playSkill(skill, preview = false, targetId=this.selectedEnemyId, impact=true) {
+    if(this.nativeArena&&notionCombatVisual(skill)){await this.nativeArena.play(skill,targetId);return;}
     const visual = notionSkillAnimation(skill);
     if (!visual || !this.ui.heroAnimation) return;
     const token = ++this.previewToken;

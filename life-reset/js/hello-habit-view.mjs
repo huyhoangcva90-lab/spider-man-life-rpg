@@ -233,8 +233,7 @@ export class HelloHabitView {
       for (const plan of plans) {
         const card = element('article', 'hh-plan');
         card.append(element('strong', '', plan.name || 'Habit Planner'));
-        const unit = { Week: 'tuần', Month: 'tháng', Quarter: 'quý' }[plan.unit] || plan.unit;
-        if (plan.frequency !== null && unit) card.append(element('p', '', `${plan.frequency} lần / ${unit}`));
+        card.append(element('p', '', `Streak: ${habit.streak ?? '—'} ngày · Kỷ lục: ${habit.bestStreak ?? '—'} ngày`));
         if (plan.start || plan.end) card.append(element('p', '', `${plan.start?.slice(0, 10) || 'Chưa đặt ngày đầu'} → ${plan.end?.slice(0, 10) || 'Chưa đặt ngày cuối'}`));
         if (plan.completed !== null && plan.target !== null) {
           card.append(element('p', '', `Toàn kế hoạch: ${plan.completed} / ${plan.target} · theo công thức Notion`));

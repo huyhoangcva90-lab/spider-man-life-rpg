@@ -32,19 +32,23 @@ export class SpiderPersonalStore {
       this.configured=session?.configured;this.connected=!!session?.connected;
       if(!this.connected)throw Error('Dùng kết nối Gambit / Notion hiện có để tải dữ liệu.');
       const specs=[['habits',NOTION_GAME_DATABASES.habits],['tasks',NOTION_GAME_DATABASES.masterCalendar],['activeQuests',NOTION_GAME_DATABASES.activeQuests],['profile',NOTION_GAME_DATABASES.heroProfile],['habitPlans',HABIT_PLANNER_DATABASE_ID],['quests',NOTION_GAME_DATABASES.quests]];
-      const results=await Promise.allSettled(specs.map(([,id])=>queryAllNotionPages(id,this.fetcher)));
-      if(request!==this.request||revision!==this.revision)return;
       const next={...this.data},errors=[];const writable=new Set();
-      results.forEach((r,i)=>{const kind=specs[i][0];if(r.status!=='fulfilled'){errors.push(kind);return;}
-        if(kind==='habits')next.habits=r.value.map(p=>{const h=normalizeNotionPage(p,'habits');return {...h,rawId:h.id,id:'notion_'+h.id};});
-        else if(kind==='profile'){const p=r.value.map(normalizeNotionCatalogPage)[0];next.heroXp=typeof p?.Exp==='number'?p.Exp:null;}
-        else if(kind==='habitPlans')next.habitPlans=r.value.map(normalizeHabitPlan).filter(p=>!p.archived);
-        else {next[kind]=r.value.map(p=>normalizeNotionPage(p,kind==='tasks'?'masterCalendar':'activeQuests'));writable.add(kind==='tasks'?'masterCalendar':kind);}
-      });
-      if(results[0].status==='fulfilled'){
-        try {next.remoteHabitHistory=await readDailyHabitHistory(next.habits.map(h=>h.rawId),this.fetcher);next.habitHistorySyncedAt=new Date().toISOString();next.habitSyncedAt=next.habitHistorySyncedAt;writable.add('habits');}
-        catch{errors.push('lịch sử Habit');}
-      }
+      const current=()=>request===this.request&&revision===this.revision;
+      const publish=()=>{if(current()){this.data={...next};this.writable=new Set(writable);this.persist();this.notify();}};
+      // Show each collection as soon as it arrives. Slow calendars/history must not hide Habits.
+      const results=await Promise.allSettled(specs.map(async([kind,id])=>{
+        const pages=await queryAllNotionPages(id,this.fetcher);if(!current())return;
+        if(kind==='habits'){next.habits=pages.filter(p=>!p.archived&&!p.in_trash).map(p=>{const h=normalizeNotionPage(p,'habits');return {...h,rawId:h.id,id:'notion_'+h.id};});next.habitsLoadedAt=new Date().toISOString();}
+        else if(kind==='profile'){const p=pages.map(normalizeNotionCatalogPage)[0];next.heroXp=typeof p?.Exp==='number'?p.Exp:null;}
+        else if(kind==='habitPlans')next.habitPlans=pages.map(normalizeHabitPlan).filter(p=>!p.archived);
+        else {next[kind]=pages.map(p=>normalizeNotionPage(p,kind==='tasks'?'masterCalendar':kind));writable.add(kind==='tasks'?'masterCalendar':kind);}
+        this.status='Đang đồng bộ Notion…';publish();
+        if(kind==='habits'){
+          try {const history=await readDailyHabitHistory(next.habits.map(h=>h.rawId),this.fetcher);if(!current())return;next.remoteHabitHistory=history;next.habitHistorySyncedAt=new Date().toISOString();next.habitSyncedAt=next.habitHistorySyncedAt;writable.add('habits');publish();}
+          catch{errors.push('lịch sử Habit');}
+        }
+      }));
+      results.forEach((r,i)=>{if(r.status==='rejected')errors.push(specs[i][0]);});
       if(request!==this.request||revision!==this.revision)return;
       if(results.every(r=>r.status==='rejected'))throw Error('Chưa tải được dữ liệu Notion. Bản lưu vẫn được giữ.');
       next.syncedAt=new Date().toISOString();this.data=next;this.writable=writable;

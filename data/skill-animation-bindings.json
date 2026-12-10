@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "source": "cosmic-native-v1",
+  "records": [
+    {
+      "pageId": "3f0d7876-36c6-8103-9ad3-d62479cef9fb",
+      "name": "Heavy Punch",
+      "key": "native-attack4",
+      "effect": "launch"
+    },
+    {
+      "pageId": "3f0d7876-36c6-8105-a916-e9e069554b19",
+      "name": "Web Strike",
+      "key": "native-slide",
+      "effect": "dash"
+    },
+    {
+      "pageId": "3f0d7876-36c6-8123-9272-e5c710144c17",
+      "name": "Air Kick",
+      "key": "native-airkick",
+      "effect": "kick"
+    },
+    {
+      "pageId": "3f0d7876-36c6-8153-bf11-d849dc831f18",
+      "name": "Kick",
+      "key": "native-attack3",
+      "effect": "kick"
+    },
+    {
+      "pageId": "3f0d7876-36c6-8173-8361-d0a59228fe1b",
+      "name": "Punch",
+      "key": "native-attack1",
+      "effect": "impact"
+    },
+    {
+      "pageId": "3f0d7876-36c6-81b8-8336-f9c737e350f2",
+      "name": "Air Punch",
+      "key": "native-team",
+      "effect": "launch"
+    },
+    {
+      "pageId": "3f0d7876-36c6-81ea-a2af-daf6dff0a52c",
+      "name": "Swing Kick",
+      "key": "native-swing",
+      "effect": "kick"
+    },
+    {
+      "pageId": "3efd7876-36c6-8123-b3f0-d42759f6a73f",
+      "name": "Maximum Spider",
+      "key": "native-combo",
+      "effect": "barrage"
+    },
+    {
+      "pageId": "3efd7876-36c6-8150-96e6-ed0ff991b370",
+      "name": "Web Trap",
+      "key": "native-web-chain",
+      "effect": "web"
+    },
+    {
+      "pageId": "3efd7876-36c6-8181-95f6-f3b005df79c4",
+      "name": "Web Shot",
+      "key": "native-web1",
+      "effect": "web"
+    },
+    {
+      "pageId": "3efd7876-36c6-81e1-8046-fa95c03f6068",
+      "name": "Swing Kick",
+      "key": "native-swing",
+      "effect": "kick"
+    },
+    {
+      "pageId": "3efd7876-36c6-81f0-a802-df3a6a785151",
+      "name": "Web Strike",
+      "key": "native-slide",
+      "effect": "dash"
+    },
+    {
+      "pageId": "3efd7876-36c6-81fe-acdb-ddf9c236c74d",
+      "name": "Perfect Dodge",
+      "key": "native-dodge-perfect",
+      "effect": "dodge"
+    },
+    {
+      "pageId": "3d7d7876-36c6-8107-b02b-dbc18d979fb3",
+      "name": "Maximum Spider",
+      "key": "native-combo",
+      "effect": "barrage"
+    },
+    {
+      "pageId": "3d7d7876-36c6-818a-9e6b-faf361fffb0c",
+      "name": "Web Shot",
+      "key": "native-web1",
+      "effect": "web"
+    },
+    {
+      "pageId": "3efd7876-36c6-81ee-b7a9-db75493f8818",
+      "name": "Basic Combo",
+      "key": "native-combo",
+      "effect": "barrage"
+    },
+    {
+      "pageId": "407d7876-36c6-812b-88f3-ee50298b2461",
+      "name": "Spider-Slide",
+      "key": "native-slide",
+      "effect": "dash"
+    },
+    {
+      "pageId": "3efd7876-36c6-8166-aac8-ee19079d5abb",
+      "name": "Web Pull",
+      "key": "native-pull",
+      "effect": "pull"
+    },
+    {
+      "pageId": "407d7876-36c6-8136-a91d-fa48297d0f72",
+      "name": "Webbings",
+      "key": "native-web-chain",
+      "effect": "web"
+    },
+    {
+      "pageId": "3efd7876-36c6-813e-bf75-fa97f11df5e8",
+      "name": "Web Swing",
+      "key": "native-webswing",
+      "effect": "swing"
+    },
+    {
+      "pageId": "407d7876-36c6-8160-94fd-cfd0c6ec459e",
+      "name": "Web Shooters · Battle Lab Ultimate",
+      "key": "native-special",
+      "effect": "web"
+    }
+  ]
+}

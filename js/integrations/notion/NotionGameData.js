@@ -1,15 +1,16 @@
 export * from './NotionRecords.mjs?build=canonical-quests-2';
+import { notionReadRequest } from './NotionReadRequest.mjs';
 
 export async function queryAllNotionPages(databaseId, fetcher = fetch) {
   const results = [];
   const cursors = new Set();
   let cursor;
   do {
-    const response = await fetcher(`/api/notion?path=${encodeURIComponent(`/v1/databases/${databaseId}/query`)}`, {
+    const response = await notionReadRequest(`/api/notion?path=${encodeURIComponent(`/v1/databases/${databaseId}/query`)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ page_size: 100, ...(cursor ? { start_cursor: cursor } : {}) })
-    });
+    },fetcher);
     if (!response.ok) throw new Error(`Notion proxy HTTP ${response.status}`);
     const payload = await response.json();
     if (!payload.ok || !Array.isArray(payload.data?.results)) {

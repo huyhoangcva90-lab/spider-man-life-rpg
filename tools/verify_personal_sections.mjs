@@ -30,7 +30,7 @@ try{
   const frame=page.locator('[data-field-app-frame]');await frame.waitFor();
   assert.match(await frame.getAttribute('src'),/life-reset\/time\/index.html/);
   assert.equal(await time.getAttribute('aria-current'),'page');assert.match(page.url(),/spiderApp=timetable/);
-  await page.frameLocator('[data-field-app-frame]').locator('#settBtn').waitFor();await page.locator('.spider-field-app-loading').waitFor({state:'hidden'});assert.ok((await frame.boundingBox()).height>400);await page.waitForTimeout(800);await page.screenshot({path:`output/personal-sections/time-${width}.png`});
+  await page.frameLocator('[data-field-app-frame]').locator('.sg-clock').waitFor();await page.locator('.spider-field-app-loading').waitFor({state:'hidden'});assert.ok((await frame.boundingBox()).height>400);await page.waitForTimeout(800);await page.screenshot({path:`output/personal-sections/time-${width}.png`});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.deepEqual(errors,[]);
   results.push({width,habitList:true,questsExcludeHabits:true,timeOpensCalendar:true,errors});await context.close();
  }

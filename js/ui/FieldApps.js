@@ -3,7 +3,7 @@ export const FIELD_APPS = Object.freeze({
   launcher: { title: 'Spider Field', launcher: true },
   routine: { title: 'Nhịp sinh học', backend: false },
   dopamine: { title: 'Dopamine Menu', backend: true },
-  timetable: { title: 'Time · Gambit', backend: true, src: './life-reset/time/index.html' },
+  timetable: { title: 'Time · Sectograph', backend: true, src: './life-reset/time/index.html' },
   animations: { title: 'Hoạt ảnh Spider-Man', src: './battle-lab/clip-library.html' },
   gym: { title: 'Gym OS', backend: true },
   habits: { title: 'Thói quen', backend: true },

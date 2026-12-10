@@ -1,3 +1,4 @@
+import { notionReadRequest } from './NotionReadRequest.mjs';
 export const DAILY_DATABASE_ID = '272d787636c681c8b8adc9d6fdada0b7';
 export const HABIT_PLANNER_DATABASE_ID = '272d787636c681228446e717b8137af1';
 const cleanId = id => String(id || '').replaceAll('-', '').toLowerCase();
@@ -58,10 +59,10 @@ export async function readDailyHabitHistory(habitIds, fetcher = fetch) {
   const cursors = new Set();
   let cursor;
   do {
-    const response = await fetcher(`/api/notion?path=${encodeURIComponent(`/v1/databases/${DAILY_DATABASE_ID}/query`)}`, {
+    const response = await notionReadRequest(`/api/notion?path=${encodeURIComponent(`/v1/databases/${DAILY_DATABASE_ID}/query`)}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ page_size: 100, filter: { property: 'Habits', relation: { is_not_empty: true } }, ...(cursor ? { start_cursor: cursor } : {}) })
-    });
+    },fetcher);
     if (!response.ok) throw new Error(`Không đọc được lịch sử Notion (HTTP ${response.status})`);
     const payload = await response.json();
     if (!payload.ok || !Array.isArray(payload.data?.results)) throw new Error('Phản hồi lịch sử Notion không hợp lệ');
