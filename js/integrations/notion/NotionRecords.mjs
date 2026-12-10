@@ -65,6 +65,12 @@ export function normalizeNotionPage(page, kind) {
     xp: properties['Reward XP']?.number || 0,
     dueDate: properties.Deadline?.date?.start || properties.Date?.date?.start || null,
     description: text(properties['Quest Brief']),
+    focusTarget: properties['Focus Target']?.number ?? null,
+    streakTarget: properties['Streak Target']?.number ?? null,
+    scene: named(properties['Focus Scene']),
+    playMode: named(properties['Play Mode']),
+    gold: properties['Reward Gold']?.number ?? 0,
+    gems: properties['Reward Gem']?.number ?? 0,
     taskIds: notionValue(properties.Tasks) || [], habitIds: notionValue(properties.Habits) || []
   };
   if (kind === 'activeQuests') return {

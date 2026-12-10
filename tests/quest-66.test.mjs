@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {normalizeNotionPage} from '../js/integrations/notion/NotionRecords.mjs';
+import {quest66Bucket,quest66Objectives,quest66Art,questBrief,isSampleQuest,quest66View} from '../life-reset/personal/quest-66-view.mjs';
+test('Quest 66 uses actual Notion objectives and statuses instead of cloned habit counters',()=>{
+ const q=normalizeNotionPage({properties:{Quest:{title:[{plain_text:'Phòng lab'}]},'Focus Target':{number:25},'Streak Target':{number:0},'Focus Scene':{select:{name:'Peter Science Lab'}},Status:{select:{name:'Available'}}}},'quests');
+ assert.equal(q.focusTarget,25);assert.deepEqual(quest66Objectives(q),[{icon:'timer',label:'25 phút'}]);assert.equal(quest66Bucket(q),'todo');assert.equal(quest66Bucket({...q,status:'Locked'}),'locked');assert.equal(quest66Bucket({...q,done:true}),'done');assert.match(quest66Art(q),/read_bg_men_2025/);
+});
+test('Sample markers stay out of visible briefs and missing targets never become invented progress',()=>{
+ const q={description:'[SPIDER_QUEST_SAMPLE_V1:LAB]\nViệc cần làm'};assert.equal(isSampleQuest(q),true);assert.equal(questBrief(q),'Việc cần làm');assert.deepEqual(quest66Objectives(q),[]);
+ assert.equal(quest66Art({imageUrl:'https://spider.huykl.id.vn/life-reset/assets/images/read_bg_men_2025.webp'}),'/life-reset/assets/images/read_bg_men_2025.webp');
+});
+test('All quest categories are visible by default and technical connection controls remain absent',()=>{
+ const data={quests:[{id:'a',title:'Một việc chính',type:'Main',status:'Available'},{id:'b',title:'Việc mỗi ngày',type:'Daily',status:'Active'}]};
+ const html=quest66View({store:{data,busy:new Set(),writable:new Set(['quests']),connected:true},state:{bucket:'todo'},esc:s=>String(s??''),icon:()=>''});assert.match(html,/Một việc chính/);assert.match(html,/Việc mỗi ngày/);assert.doesNotMatch(html,/data-refresh|data-connect|0 \/ 1|66 ngày/);
+});

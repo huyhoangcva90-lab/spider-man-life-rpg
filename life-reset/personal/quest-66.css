@@ -1,0 +1,40 @@
+/* Geometry from the Life Reset study; Spider illustration and Notion objectives. */
+body.quest .reset-app.quest-layout.quest-66-layout{--q-paper:#eee5ce;--q-red:#d65344;--q-surface:#17232f;--q-line:#596169;background:#111d28;color:var(--q-paper);padding:22px 24px 36px;max-width:1000px;min-height:100dvh}
+.quest-66-layout>main{padding:0;max-width:none;min-width:0}
+.quest-66-layout .quest-page-heading{align-items:center;margin:0 0 22px;padding:0;border:0;gap:14px}
+.quest-66-layout .quest-page-heading h1{font:900 36px/1.1 Archivo,Arial,sans-serif;letter-spacing:-1.3px;color:var(--q-paper);margin:6px 0 0}
+.quest-66-layout .quest-page-heading .quest-66-date{font:500 11px/1.5 'Spider Personal',Arial,sans-serif;color:#b4b9b7;text-transform:capitalize;margin:0}
+.quest-66-count{display:grid;grid-template-columns:20px auto;align-items:center;gap:3px 8px;padding:9px 11px;background:#26313a;border:1px solid #62675f;border-radius:6px;box-shadow:inset 0 1px #b9b69522;color:var(--q-paper)}
+.quest-66-count>svg{color:#ec9a75;width:19px;height:19px}.quest-66-count strong{font:900 20px/1 Archivo,Arial,sans-serif}.quest-66-count span{grid-column:1/-1;font-size:9px;text-align:center;color:#c5c8bf}
+.quest-66-buckets{display:flex;gap:18px;border-bottom:1px solid #56616a;margin:0 0 14px;overflow:auto;scrollbar-width:none}
+.quest-66-buckets button{display:flex;align-items:center;gap:7px;min-height:45px;white-space:nowrap;padding:8px 0 12px;background:none;border:0;border-bottom:3px solid transparent;color:#a4acae;font:700 13px/1.3 Archivo,Arial,sans-serif}
+.quest-66-buckets button[aria-pressed=true]{color:var(--q-paper);border-bottom-color:#e47956}.quest-66-buckets small{background:#2e3b45;color:inherit;border-radius:5px;padding:3px 5px;font:600 10px/1 Arial,sans-serif}
+.quest-66-layout .quest-category-tabs{gap:7px;border:0;padding:0 0 4px;margin-bottom:18px;scrollbar-width:none}
+.quest-66-layout .quest-category-tabs button{flex:0 0 auto;min-width:0;min-height:34px;padding:7px 11px;border:1px solid #44535e;border-radius:5px;background:#192a37;color:#bac3c4;font:600 11px/1.4 'Spider Personal',Arial,sans-serif}
+.quest-66-layout .quest-category-tabs button[aria-pressed=true]{border-color:#cf9176;background:#553735;color:#ffe5c7}.quest-66-layout .quest-category-tabs small{font-size:9px;margin-left:5px;color:inherit;opacity:.75}
+.quest-66-layout .quest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;min-width:0;width:100%}
+.quest-66-layout .quest-66-card{position:relative;isolation:isolate;min-width:0;width:100%;min-height:245px;height:auto;aspect-ratio:1.65;margin:0;padding:0;overflow:hidden;border:2px solid #7c796b;border-radius:7px;background:#243548;box-shadow:inset 0 0 0 2px #151d23,0 3px 0 #050e15}
+.quest-66-card:before,.quest-66-card:after{display:none!important}
+.quest-66-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.quest-66-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#07101b3b 0%,transparent 35%,#080e1690 64%,#080e16ef 100%);box-shadow:inset 0 0 0 3px #0b17243d;pointer-events:none}
+.quest-66-badges{position:absolute;top:11px;left:11px;right:11px;z-index:2;display:flex;align-items:center;gap:6px;pointer-events:none}
+.quest-66-badges>span{padding:5px 7px;border:1px solid #e1cba175;border-radius:3px;color:#f7e6ca;background:#192327dc;font:700 9px/1.2 Archivo,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.quest-66-badges em{font-style:normal;font-size:8px;background:#e9d9b4;color:#3e3328;padding:4px 5px;border-radius:2px;letter-spacing:.08em}
+.quest-66-badges b{margin-left:auto;font:800 10px/1.2 Archivo,Arial,sans-serif;color:#ffe0a3;text-shadow:1px 1px #151923}
+.quest-66-layout .quest-66-card .quest-info{position:absolute;left:0;right:0;bottom:0;width:auto;max-width:none;padding:18px 80px 20px 17px;z-index:2}
+.quest-66-layout .quest-66-card .quest-name{padding:0;border:0;background:none;font:900 25px/1.12 Archivo,Arial,sans-serif;letter-spacing:-.7px;color:#fff0d4;text-shadow:1px 2px #132030;overflow-wrap:anywhere;text-align:left}
+.quest-66-layout .quest-66-card .quest-meta{gap:7px;margin-top:10px;color:#e4e3d7;font:500 10px/1.45 'Spider Personal',Arial,sans-serif;text-shadow:0 1px #0c1522}
+.quest-66-card .quest-meta>span{display:inline-flex;align-items:center;gap:4px;padding:0;border:0}.quest-66-card .quest-meta svg{width:13px;height:13px;color:#efc28a}
+.quest-66-layout .quest-66-card .quest-check{bottom:20px;right:15px;min-width:46px;width:46px;height:48px;border:2px solid #efe3c5;border-radius:4px;background:#e3d9c0;color:#334452;box-shadow:inset 0 0 0 2px #c5baa0,2px 3px #3b3a33;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px}
+.quest-66-card .quest-check svg{width:23px;height:23px}.quest-66-card .quest-check span{font:800 9px/1 Archivo,Arial,sans-serif}
+.quest-66-card .quest-check:not(.done) svg{opacity:1}
+.quest-66-layout .quest-66-card .quest-check.done{background:#cf7f4c;border-color:#f0c393;color:#241c17;box-shadow:inset 0 0 0 2px #aa5d37,2px 3px #3b3a33}
+.quest-66-card[data-status=Active]{border-color:#d49469}.quest-66-card[data-status=Locked] .quest-66-scene{filter:saturate(.45) brightness(.65)}.quest-66-card.is-complete .quest-66-scene{filter:saturate(.65)}
+.quest-66-layout .empty-state{min-height:215px;background:#182633;border:1px dashed #59676e;border-radius:5px;color:#c7ccbf}
+body.quest #detail{width:min(540px,calc(100vw - 24px));padding:0;border:2px solid #7d7a6c;border-radius:8px;background:#142331;color:#eee5ce;max-height:88dvh;overflow:auto}
+.quest-66-detail-art{position:relative;aspect-ratio:1.8;overflow:hidden}.quest-66-detail-art img{width:100%;height:100%;object-fit:cover}.quest-66-detail-art:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent,#142331)}
+.quest-66-detail-close{position:absolute;right:10px;top:10px;z-index:2;width:38px;height:38px;border:1px solid #d2c6a2;background:#182633e6;color:#fff0d4;border-radius:5px;font-size:26px}
+.quest-66-detail-body{padding:0 22px 24px}.quest-66-detail-body h2{font:900 27px/1.18 Archivo,Arial,sans-serif;color:#fff0d4;margin:0 0 12px}.quest-66-detail-body p{font:400 14px/1.75 'Spider Personal',Arial,sans-serif;color:#c5cdc9;white-space:pre-line}
+.quest-66-objectives{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.quest-66-objectives>span{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #5a6770;border-radius:4px;color:#edddbd;font-size:11px}.quest-66-objectives svg{width:16px;height:16px}
+.quest-66-detail-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}.quest-66-detail-actions button{border:1px solid #f0c393;border-radius:4px;background:#c3734b;color:#fff0d4;padding:12px 18px;min-height:44px;font-weight:700}.quest-66-detail-actions a{color:#b6c7cd;font-size:11px}
+@media(max-width:700px){body.quest .reset-app.quest-layout.quest-66-layout{padding:20px 12px 28px}.quest-66-layout .quest-page-heading h1{font-size:31px}.quest-66-layout .quest-grid{grid-template-columns:minmax(0,1fr);gap:16px}.quest-66-layout .quest-66-card{aspect-ratio:1.65;min-height:205px}.quest-66-layout .quest-66-card .quest-name{font-size:23px}.quest-66-layout .quest-66-card .quest-info{padding:16px 75px 20px 15px}.quest-66-buckets{gap:16px}.quest-66-buckets button{font-size:12px}}

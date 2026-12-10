@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-10",
+  "notes": "Owner-requested demo quests in the canonical Notion Quests database. Rewards are zero. Illustrations reuse the existing Life Reset APK study assets.",
+  "records": [
+    {
+      "pageId": "432d7876-36c6-812d-8880-fa47ee618f58",
+      "key": "LAB",
+      "title": "Phòng lab — 25 phút tập trung",
+      "type": "Main",
+      "focusTarget": 25,
+      "art": "/life-reset/assets/images/read_bg_men_2025.webp"
+    },
+    {
+      "pageId": "432d7876-36c6-810c-91f9-f94c81348dec",
+      "key": "ENGLISH",
+      "title": "Học 10 phút tiếng Anh ở ESU",
+      "type": "Daily",
+      "focusTarget": 10,
+      "art": "/life-reset/assets/images/read_bg_men_2025.webp"
+    },
+    {
+      "pageId": "432d7876-36c6-81e5-b454-d8b97b654fab",
+      "key": "TRAINING",
+      "title": "Khởi động 10 phút trên mái nhà",
+      "type": "Challenge",
+      "focusTarget": 10,
+      "art": "/life-reset/assets/images/run_bg_men_2025.webp"
+    },
+    {
+      "pageId": "432d7876-36c6-81bb-aed2-ec4496379a70",
+      "key": "RECOVERY",
+      "title": "Nghỉ 5 phút — nạp lại năng lượng",
+      "type": "Side",
+      "focusTarget": 5,
+      "art": "/life-reset/assets/images/meditate_bg_men_2025.webp"
+    }
+  ]
+}
