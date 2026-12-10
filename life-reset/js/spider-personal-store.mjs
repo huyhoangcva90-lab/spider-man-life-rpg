@@ -6,7 +6,7 @@ import { vietnamDay } from './personal-progress.mjs';
 
 export const PERSONAL_CACHE_KEY = 'life_reset_notion_cache_v1';
 export const LEGACY_STATE_KEY = 'life_reset_screenshot_v5';
-const read = (storage,key) => { try { return JSON.parse(storage.getItem(key)||'null') || {}; } catch { return {}; } };
+const read = (storage,key) => { try { const value=JSON.parse(storage.getItem(key)||'null');return value&&typeof value==='object'&&!Array.isArray(value)?value:{}; } catch { return {}; } };
 export const cleanId = value => String(value||'').replace(/^notion_/,'').replaceAll('-','').toLowerCase();
 
 // Shared with the previous Life 66 screen: caches are observations, never write authority.
@@ -16,16 +16,21 @@ export class SpiderPersonalStore {
     this.sessionReader=sessionReader||createSessionReader(fetcher);
     this.busy=new Set(); this.writable=new Set(); this.connected=false; this.loading=false;
     this.revision=0; this.request=0; this.status='Đang kiểm tra kết nối Notion…'; this.data=read(storage,PERSONAL_CACHE_KEY);
-    this.data.habits||=[]; this.data.tasks||=[]; this.data.activeQuests||=[]; this.data.habitPlans||=[];
-    this.data.quests||=[];
+    for(const kind of ['habits','tasks','activeQuests','habitPlans','quests'])this.data[kind]=Array.isArray(this.data[kind])?this.data[kind].filter(item=>item&&typeof item==='object'&&!Array.isArray(item)):[];
+    this.inFlight=null;this.inFlightRevision=null;this.refreshAfterFlight=false;this.cacheWarning='';
   }
   notify(){this.onChange(this);}
-  persist(){this.storage.setItem(PERSONAL_CACHE_KEY,JSON.stringify({...read(this.storage,PERSONAL_CACHE_KEY),...this.data}));}
+  persist(){try{this.storage.setItem(PERSONAL_CACHE_KEY,JSON.stringify({...read(this.storage,PERSONAL_CACHE_KEY),...this.data}));this.cacheWarning='';return true;}catch{this.cacheWarning='Chưa lưu được bản ngoại tuyến trên thiết bị.';return false;}}
   days(habit){return recordedHabitDays(habit,this.data.remoteHabitHistory,read(this.storage,LEGACY_STATE_KEY).notionHistory);}
   checked(habit,day=vietnamDay()){return this.days(habit).includes(day);}
   quests(){return [...this.data.tasks.map(q=>({...q,kind:'masterCalendar'})),...this.data.activeQuests.map(q=>({...q,kind:'activeQuests',date:q.dueDate}))];}
   pending(){return pendingHabitActions(this.storage);}
-  async refresh(){
+  refresh({force=false}={}){
+    if(this.inFlight){if(force||this.inFlightRevision!==this.revision)this.refreshAfterFlight=true;return this.inFlight;}
+    this.inFlight=(async()=>{do{this.refreshAfterFlight=false;this.inFlightRevision=this.revision;await this.readCycle();}while(this.refreshAfterFlight);})().finally(()=>{this.inFlight=null;this.inFlightRevision=null;});
+    return this.inFlight;
+  }
+  async readCycle(){
     const request=++this.request, revision=this.revision; this.loading=true; this.writable.clear();this.notify();
     try {
       const session=await this.sessionReader({force:true}); if(request!==this.request)return;
@@ -52,8 +57,9 @@ export class SpiderPersonalStore {
       if(request!==this.request||revision!==this.revision)return;
       if(results.every(r=>r.status==='rejected'))throw Error('Chưa tải được dữ liệu Notion. Bản lưu vẫn được giữ.');
       next.syncedAt=new Date().toISOString();this.data=next;this.writable=writable;
-      this.storage.setItem(PERSONAL_CACHE_KEY,JSON.stringify({...read(this.storage,PERSONAL_CACHE_KEY),...next}));
+      this.persist();
       this.status=errors.length?'Notion cập nhật một phần · Chưa tải: '+errors.join(', '):'Notion đã cập nhật · '+new Date().toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'});
+      if(this.cacheWarning)this.status+=' · '+this.cacheWarning;
     } catch(error){if(request===this.request){this.writable.clear();this.status=error.message;}}
     finally{if(request===this.request){this.loading=false;this.notify();}}
   }
@@ -62,7 +68,7 @@ export class SpiderPersonalStore {
     const id=habit.rawId||habit.id, key='habit:'+cleanId(id);if(this.busy.has(key)||!this.writable.has('habits'))return false;
     this.busy.add(key);this.revision++;this.notify();let saved=false;
     try {
-      const action=saveHabitAction({id:crypto.randomUUID(),habitId:id,day:vietnamDay(),checked,expectedEditedAt:habit.editedAt},this.storage);
+      let action;try{action=saveHabitAction({id:crypto.randomUUID(),habitId:id,day:vietnamDay(),checked,expectedEditedAt:habit.editedAt},this.storage);}catch{throw Error('Chưa lưu được yêu cầu trên thiết bị. Chưa gửi thay đổi tới Notion.');}
       if(action.status==='review'||action.checked!==checked||action.day!==vietnamDay()){
         settleHabitAction(action.id,true,this.storage);throw Error('Có thao tác cũ cần xem lại; chưa ghi thêm.');
       }

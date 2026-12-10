@@ -7,6 +7,7 @@ const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh'}).format(
 const pageRecord=(id,name,properties={})=>({id,properties:{Name:{type:'title',title:[{plain_text:name}]},...properties}});
 await fs.mkdir('output/habit-time-battle',{recursive:true});const results=[];
 try{for(const width of [1280,390]){const context=await browser.newContext({viewport:{width,height:900},timezoneId:'Asia/Ho_Chi_Minh'}),errors=[];
+ if(process.env.SPIDER_FAULT_CACHE==='1')await context.addInitScript(()=>{localStorage.setItem('life_reset_notion_cache_v1',JSON.stringify({habits:'broken',tasks:{},quests:3,habitPlans:[null]}));const original=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key==='life_reset_notion_cache_v1')throw new DOMException('Cache full','QuotaExceededError');return original.call(this,key,value);};});
  await context.route('https://fonts.googleapis.com/**',r=>r.abort());
  await context.route('**/api/**',r=>{const req=r.request(),url=new URL(req.url()),pathname=url.pathname;const send=body=>r.fulfill({contentType:'application/json',body:JSON.stringify(body)});
   if(['PATCH','PUT','DELETE'].includes(req.method())||req.method==='POST'&&!url.searchParams.get('path')?.endsWith('/query')){writes.push(pathname);return r.abort();}

@@ -11,7 +11,7 @@ import {
   validEvent,
 } from "./calendar-model.mjs";
 import ICAL from "./vendor/ical.js";
-import { googleEvents, notionEvents, notionRoutineEvents, mergeEvents } from './spider-calendar-sources.mjs';
+import { googleEvents, notionEvents, notionRoutineEvents, mergeEvents, resetDatedSources } from './spider-calendar-sources.mjs';
 import { ROUTINE_DATABASE } from '../../js/integrations/notion/RoutineData.mjs';
 import { queryAllNotionPages, NOTION_GAME_DATABASES } from '../../js/integrations/notion/NotionGameData.js?build=habit-time-1';
 const storage = "spider_sectograph_v1",
@@ -433,9 +433,9 @@ function render() {
 function sourceLink(url,label){try{const u=new URL(url);return u.protocol==='https:'?`<a class="primary" href="${esc(u.href)}" target="_blank" rel="noopener">${label}</a>`:'';}catch{return '';}}
 function sourceControls(){return `<div class="sg-setting-title">SPIDER · LỊCH ĐANG KẾT NỐI</div><p class="sg-info" role="status">${esc(sources.status)}</p><div class="sg-actions"><button class="primary" data-action="source-refresh" ${sources.loading?'disabled':''}>${sources.loading?'Đang tải…':'Đồng bộ lịch'}</button><button class="secondary" data-action="google-connect">${sources.googleConnected?'Kết nối lại Google':'Kết nối Google'}</button><button class="secondary" data-action="notion-connect">Kết nối Notion hiện có</button></div>${sources.calendars.map(c=>`<label class="sg-setting"><span>${esc(c.summaryOverride||c.summary||c.id)}</span><input type="checkbox" data-google-calendar="${esc(c.id)}" ${selectedGoogleIds().includes(c.id)?'checked':''}></label>`).join('')}<p class="sg-info">Notion: Master Calendar, Quest và Routine. Google: ngày đang chọn và hai ngày liền kề. Lịch tháng chỉ phản ánh những sự kiện Google đã tải. Các sự kiện có nguồn được sửa tại nguồn; dấu + tạo sự kiện riêng trên thiết bị.</p>`;}
 function selectedGoogleIds(){return Array.isArray(calendarConfig.calendarIds)?calendarConfig.calendarIds:sources.calendars.map(c=>c.id);}
-async function jsonGet(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
+async function jsonGet(url){const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(25000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
 async function loadSources(){
-  const request=++sources.request,day=s.date;sources.date=day;sources.loading=true;sources.status='Đang đọc Notion và Google Calendar…';
+  const request=++sources.request,day=s.date;sources=resetDatedSources(sources,day);sources.loading=true;sources.status='Đang đọc Notion và Google Calendar…';
   const offset=n=>{const d=new Date(day+'T12:00:00');d.setDate(d.getDate()+n);return key(d);};
   const jobs=await Promise.allSettled([
     (async()=>{const status=await jsonGet('/api/google/status');if(!status.connected)return {connected:false,calendars:[],events:[]};const calendars=(await jsonGet('/api/google/calendars')).items||[];const ids=Array.isArray(calendarConfig.calendarIds)?calendarConfig.calendarIds:calendars.map(c=>c.id);const days=await Promise.all([-1,0,1].map(async n=>ids.length?jsonGet('/api/google/events?'+new URLSearchParams({date:offset(n),calendarIds:ids.join(',')})):{calendars:[]}));return {connected:true,calendars,events:mergeEvents(...days.map(d=>googleEvents(d.calendars||[])))};})(),

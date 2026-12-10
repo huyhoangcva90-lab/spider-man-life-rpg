@@ -1,5 +1,5 @@
 import { helloRail, helloList, helloDetails } from './reference-views.mjs?build=habit-time-native-1';
-import { SpiderPersonalStore, cleanId } from '../js/spider-personal-store.mjs?build=quest66-1';
+import { SpiderPersonalStore, cleanId } from '../js/spider-personal-store.mjs?build=sync-resilience-1';
 import { vietnamDay } from '../js/personal-progress.mjs';
 import { HabitEditor } from './habit-editor.mjs';
 import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs';
