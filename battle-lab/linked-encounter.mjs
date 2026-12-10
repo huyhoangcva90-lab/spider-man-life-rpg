@@ -43,8 +43,8 @@ export async function loadLinkedEncounter(fetcher = fetch) {
       const damage = value(enemy, 'ATK');
       const name = value(enemy, 'Boss');
       const role = value(enemy, 'Enemy Role');
-      const code = value(enemy, 'Battle ID');
-      const asset = resolveEnemyAsset(registry.records, { pageId: enemy.id, battleId: code, name });
+      const code = String(value(enemy, 'Notes') || '').match(/mã nội bộ ([a-zA-Z0-9]+)/)?.[1];
+      const asset = resolveEnemyAsset(registry.records, { pageId: enemy.id, actorCode: code, name });
       const legacy = minionSprites.get(cleanId(enemyIds[index]));
       const sprite = asset?.sprite || (legacy ? '../assets/sprites/minions/' + legacy : null);
       if (!sprite) throw new Error(`${name || 'Enemy'}: chưa có sprite chiến đấu (${code || cleanId(enemy.id)}). Ảnh thẻ không thay thế sprite.`);

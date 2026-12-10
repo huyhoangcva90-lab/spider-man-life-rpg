@@ -1,9 +1,10 @@
 {
-  "generatedAt": "2026-12-09T16:57:48.252Z",
+  "generatedAt": "2026-12-10T00:49:21.224Z",
   "records": [
     {
       "pageId": "3f5d787636c68109a40ee6c3514c768f",
-      "battleId": null,
+      "actorCode": "BugCarrier",
+      "actorCodeSource": "Notion Notes",
       "name": "Bug Carrier (Cosmic Invasion)",
       "role": "Summoner",
       "sprite": null,
@@ -13,7 +14,8 @@
     },
     {
       "pageId": "3f5d787636c6811eabcbf9c130a76c94",
-      "battleId": null,
+      "actorCode": "Worm",
+      "actorCodeSource": "Notion Notes",
       "name": "Worm (Cosmic Invasion)",
       "role": "Beast",
       "sprite": null,
@@ -23,7 +25,8 @@
     },
     {
       "pageId": "3f5d787636c68120aa91d8c671c49d81",
-      "battleId": null,
+      "actorCode": "AIMGrenade",
+      "actorCodeSource": "Notion Notes",
       "name": "A.I.M. Grenade (Cosmic Invasion)",
       "role": "Ranged",
       "sprite": null,
@@ -33,7 +36,8 @@
     },
     {
       "pageId": "3f5d787636c68128bb27e03857ff2e11",
-      "battleId": null,
+      "actorCode": "QueenEradica",
+      "actorCodeSource": "Notion Notes",
       "name": "Queen Eradica (Cosmic Invasion)",
       "role": "Melee",
       "sprite": null,
@@ -43,7 +47,8 @@
     },
     {
       "pageId": "3f5d787636c6812ba348cf174cc6a9ac",
-      "battleId": null,
+      "actorCode": "AIMJetpack",
+      "actorCodeSource": "Notion Notes",
       "name": "A.I.M. Jetpack (Cosmic Invasion)",
       "role": "Flying",
       "sprite": null,
@@ -53,7 +58,8 @@
     },
     {
       "pageId": "3f5d787636c681319e14c5e4029f760a",
-      "battleId": null,
+      "actorCode": "Drone",
+      "actorCodeSource": "Notion Notes",
       "name": "Drone (Cosmic Invasion)",
       "role": "Drone",
       "sprite": null,
@@ -63,7 +69,8 @@
     },
     {
       "pageId": "3f5d787636c68138afeccc546cf9b540",
-      "battleId": null,
+      "actorCode": "BugGrabber",
+      "actorCodeSource": "Notion Notes",
       "name": "Bug Grabber (Cosmic Invasion)",
       "role": "Melee",
       "sprite": null,
@@ -73,7 +80,8 @@
     },
     {
       "pageId": "3f5d787636c681458b1afcd29f1711ce",
-      "battleId": null,
+      "actorCode": "PhylaVell",
+      "actorCodeSource": "Notion Notes",
       "name": "Phyla-Vell — Boss (Cosmic Invasion)",
       "role": "Flying",
       "sprite": null,
@@ -83,7 +91,8 @@
     },
     {
       "pageId": "3f5d787636c6814695f0f83f3c4b7968",
-      "battleId": null,
+      "actorCode": "BugRanged",
+      "actorCodeSource": "Notion Notes",
       "name": "Bug Ranged (Cosmic Invasion)",
       "role": "Melee",
       "sprite": null,
@@ -93,7 +102,8 @@
     },
     {
       "pageId": "3f5d787636c6814dbae5d2dcc4395346",
-      "battleId": null,
+      "actorCode": "AIMShock",
+      "actorCodeSource": "Notion Notes",
       "name": "A.I.M. Shock (Cosmic Invasion)",
       "role": "Melee",
       "sprite": null,
@@ -103,7 +113,8 @@
     },
     {
       "pageId": "3f5d787636c68160b6bdc0510ced919f",
-      "battleId": null,
+      "actorCode": "Egg",
+      "actorCodeSource": "Notion Notes",
       "name": "Egg (Cosmic Invasion)",
       "role": "Summoner",
       "sprite": null,
@@ -113,7 +124,8 @@
     },
     {
       "pageId": "3f5d787636c68161b2abdf41e8d4c825",
-      "battleId": null,
+      "actorCode": "SwarmerBiter",
+      "actorCodeSource": "Notion Notes",
       "name": "Swarmer Biter (Cosmic Invasion)",
       "role": "Swarm",
       "sprite": null,
@@ -123,7 +135,8 @@
     },
     {
       "pageId": "3f5d787636c681629d65ddd4ce7a0347",
-      "battleId": null,
+      "actorCode": "AIMRifle",
+      "actorCodeSource": "Notion Notes",
       "name": "A.I.M. Rifle (Cosmic Invasion)",
       "role": "Ranged",
       "sprite": null,
@@ -133,7 +146,8 @@
     },
     {
       "pageId": "3f5d787636c6816e9335f9b7f9f6e096",
-      "battleId": null,
+      "actorCode": "BugCarrierFat",
+      "actorCodeSource": "Notion Notes",
       "name": "Bug Carrier Fat (Cosmic Invasion)",
       "role": "Summoner",
       "sprite": null,
@@ -143,7 +157,8 @@
     },
     {
       "pageId": "3f5d787636c68176b480e8a41854193b",
-      "battleId": null,
+      "actorCode": "SwarmerSpiker",
+      "actorCodeSource": "Notion Notes",
       "name": "Swarmer Spiker (Cosmic Invasion)",
       "role": "Swarm",
       "sprite": null,
@@ -153,7 +168,8 @@
     },
     {
       "pageId": "3f5d787636c6817bad03dc6b77191008",
-      "battleId": null,
+      "actorCode": "BugTank",
+      "actorCodeSource": "Notion Notes",
       "name": "Bug Tank (Cosmic Invasion)",
       "role": "Tank",
       "sprite": null,
@@ -163,7 +179,8 @@
     },
     {
       "pageId": "3f5d787636c68181bceee006ba180b2d",
-      "battleId": null,
+      "actorCode": "Bug",
+      "actorCodeSource": "Notion Notes",
       "name": "Bug (Cosmic Invasion)",
       "role": "Beast",
       "sprite": null,
@@ -173,17 +190,19 @@
     },
     {
       "pageId": "3f5d787636c68191bc2eefa43ad60aad",
-      "battleId": null,
+      "actorCode": "BugSpikedShield",
+      "actorCodeSource": "Notion Notes",
       "name": "Bug Spiked Shield (Cosmic Invasion)",
       "role": "Shield",
-      "sprite": null,
+      "sprite": "/assets/notion-actors/bug-spiked-shield.png",
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c68197b01ada5e61e6a95d",
-      "battleId": null,
+      "actorCode": "BugArmadillo",
+      "actorCodeSource": "Notion Notes",
       "name": "Bug Armadillo (Cosmic Invasion)",
       "role": "Tank",
       "sprite": null,
@@ -193,7 +212,8 @@
     },
     {
       "pageId": "3f5d787636c681bc8e8ede173f7cc3f0",
-      "battleId": null,
+      "actorCode": "BugSkiffGunner",
+      "actorCodeSource": "Notion Notes",
       "name": "Bug Skiff Gunner (Cosmic Invasion)",
       "role": "Ranged",
       "sprite": null,
@@ -203,7 +223,8 @@
     },
     {
       "pageId": "3f5d787636c681bd9dc9feec861ade11",
-      "battleId": null,
+      "actorCode": "BugShield",
+      "actorCodeSource": "Notion Notes",
       "name": "Bug Shield (Cosmic Invasion)",
       "role": "Shield",
       "sprite": null,
@@ -213,7 +234,8 @@
     },
     {
       "pageId": "3f5d787636c681c6898fe34c97aa22ef",
-      "battleId": null,
+      "actorCode": "BugBrawler",
+      "actorCodeSource": "Notion Notes",
       "name": "Bug Brawler (Cosmic Invasion)",
       "role": "Melee",
       "sprite": null,
@@ -223,7 +245,8 @@
     },
     {
       "pageId": "3f5d787636c681ca87dbc9e7f86ce528",
-      "battleId": null,
+      "actorCode": "BugSkiffDropper",
+      "actorCodeSource": "Notion Notes",
       "name": "Bug Skiff Dropper (Cosmic Invasion)",
       "role": "Summoner",
       "sprite": null,
@@ -233,7 +256,8 @@
     },
     {
       "pageId": "3f5d787636c681d191f2f8f8fa4da2e8",
-      "battleId": null,
+      "actorCode": "BugSkiffReinforced",
+      "actorCodeSource": "Notion Notes",
       "name": "Bug Skiff Reinforced (Cosmic Invasion)",
       "role": "Shield",
       "sprite": null,
@@ -243,7 +267,8 @@
     },
     {
       "pageId": "3f5d787636c681d68336fe945cabfef5",
-      "battleId": null,
+      "actorCode": "QueenExtermina",
+      "actorCodeSource": "Notion Notes",
       "name": "Queen Extermina (Cosmic Invasion)",
       "role": "Melee",
       "sprite": null,
@@ -253,7 +278,8 @@
     },
     {
       "pageId": "3f5d787636c681d9b468c535d100abe9",
-      "battleId": null,
+      "actorCode": "SwarmerGluer",
+      "actorCodeSource": "Notion Notes",
       "name": "Swarmer Gluer (Cosmic Invasion)",
       "role": "Swarm",
       "sprite": null,
@@ -263,7 +289,8 @@
     },
     {
       "pageId": "3f5d787636c681dba4e6e837e98e12c3",
-      "battleId": null,
+      "actorCode": "BugFlying",
+      "actorCodeSource": "Notion Notes",
       "name": "Bug Flying (Cosmic Invasion)",
       "role": "Flying",
       "sprite": null,
@@ -273,7 +300,8 @@
     },
     {
       "pageId": "3f5d787636c681e799a6cb6f595cef1c",
-      "battleId": null,
+      "actorCode": "PossessedSilverSurfer",
+      "actorCodeSource": "Notion Notes",
       "name": "Possessed Silver Surfer (Cosmic Invasion)",
       "role": "Flying",
       "sprite": null,
@@ -283,7 +311,8 @@
     },
     {
       "pageId": "3f5d787636c681ec8a98e4d0c8395d14",
-      "battleId": null,
+      "actorCode": "QueenExtirpia",
+      "actorCodeSource": "Notion Notes",
       "name": "Queen Extirpia (Cosmic Invasion)",
       "role": "Melee",
       "sprite": null,
@@ -293,7 +322,8 @@
     },
     {
       "pageId": "3f5d787636c681fa8cd1db69d1b56bfa",
-      "battleId": null,
+      "actorCode": "BugFlyingRanged",
+      "actorCodeSource": "Notion Notes",
       "name": "Bug Flying Ranged (Cosmic Invasion)",
       "role": "Flying",
       "sprite": null,
@@ -303,7 +333,8 @@
     },
     {
       "pageId": "3f5d787636c681ff8e52dd2ab3889c73",
-      "battleId": null,
+      "actorCode": "AIMFlamer",
+      "actorCodeSource": "Notion Notes",
       "name": "A.I.M. Flamer (Cosmic Invasion)",
       "role": "Ranged",
       "sprite": null,
@@ -313,7 +344,8 @@
     },
     {
       "pageId": "3eed787636c681039242f7151a958fda",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sentinel",
       "role": "Melee",
       "sprite": null,
@@ -323,7 +355,8 @@
     },
     {
       "pageId": "3eed787636c68110865fcccaf657c9bc",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Hoppsak",
       "role": "Beast",
       "sprite": null,
@@ -333,7 +366,8 @@
     },
     {
       "pageId": "3eed787636c6812ca589fb24b5689245",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Slysax",
       "role": "Assassin",
       "sprite": null,
@@ -343,7 +377,8 @@
     },
     {
       "pageId": "3eed787636c68161b22effe1e6ae03a6",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Rolodox",
       "role": "Melee",
       "sprite": null,
@@ -353,7 +388,8 @@
     },
     {
       "pageId": "3eed787636c681678ec5d535cc80fcd9",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Mastopod",
       "role": "Brute",
       "sprite": null,
@@ -363,7 +399,8 @@
     },
     {
       "pageId": "3eed787636c6816d95c8fee67537c1ae",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Wormos",
       "role": "Beast",
       "sprite": null,
@@ -373,7 +410,8 @@
     },
     {
       "pageId": "3eed787636c681868b8ec4189e975e81",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Swarmers",
       "role": "Swarm",
       "sprite": null,
@@ -383,7 +421,8 @@
     },
     {
       "pageId": "3eed787636c681aa9d8ae9c3cdaf073a",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Buzzopterix (Ranged)",
       "role": "Ranged",
       "sprite": null,
@@ -393,7 +432,8 @@
     },
     {
       "pageId": "3eed787636c681ac8fa5e2c5b7b3a17a",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Buzzopterix",
       "role": "Flying",
       "sprite": null,
@@ -403,7 +443,8 @@
     },
     {
       "pageId": "3eed787636c681ae8e61dbe19aa8cc31",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Quadclaw",
       "role": "Beast",
       "sprite": null,
@@ -413,7 +454,8 @@
     },
     {
       "pageId": "3eed787636c681eeb016c03cb4b54466",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Arthrosian",
       "role": "Melee",
       "sprite": null,
@@ -423,7 +465,8 @@
     },
     {
       "pageId": "3e8d787636c681789956d133a10dedeb",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Bulwarx",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Bulwarx.png",
@@ -433,7 +476,8 @@
     },
     {
       "pageId": "3e8d787636c68153b7e4ea20e0009c4c",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Arthrosian (Ranged)",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Arthrosian_Ranged.png",
@@ -443,7 +487,8 @@
     },
     {
       "pageId": "3e8d787636c6819ab812dee2ade7c6ad",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Cosmic Drone",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Cosmic_Drone.png",
@@ -453,7 +498,8 @@
     },
     {
       "pageId": "3e8d787636c6813b8cf1f9ec1db46f2a",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "S.H.I.E.L.D. Soldier",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/SHIELD_Soldier.png",
@@ -463,7 +509,8 @@
     },
     {
       "pageId": "3e8d787636c6812e829edf4b72c71ea2",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sentinel MK2",
       "role": "Tank",
       "sprite": "/assets/sprites/minions/Sentinel_MK2.png",
@@ -473,7 +520,8 @@
     },
     {
       "pageId": "3e8d787636c6819c9051c785c985594f",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sentinel (Cannon)",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Sentinel_Cannon.png",
@@ -483,7 +531,8 @@
     },
     {
       "pageId": "3e8d787636c681119ad2e82dc7028c42",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Symbiote Goon",
       "role": "Swarm",
       "sprite": "/assets/sprites/minions/Symbiote_Goon.png",
@@ -493,7 +542,8 @@
     },
     {
       "pageId": "3e8d787636c68131afc9c02dcbe02dfa",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Symbiote Crawler",
       "role": "Beast",
       "sprite": "/assets/sprites/minions/Symbiote_Crawler.png",
@@ -503,7 +553,8 @@
     },
     {
       "pageId": "3e8d787636c681738011f68e738488a9",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Symbiote Bat",
       "role": "Flying",
       "sprite": "/assets/sprites/minions/Symbiote_Bat.png",
@@ -513,7 +564,8 @@
     },
     {
       "pageId": "3e0d787636c68112a13cd299a36057c0",
-      "battleId": null,
+      "actorCode": "BlackSwan",
+      "actorCodeSource": "local catalog",
       "name": "Black Swan",
       "role": "Ranged",
       "sprite": null,
@@ -523,7 +575,8 @@
     },
     {
       "pageId": "3e0d787636c68119bebcd8038dbf14d4",
-      "battleId": null,
+      "actorCode": "Orka",
+      "actorCodeSource": "local catalog",
       "name": "Orka",
       "role": "Brute",
       "sprite": null,
@@ -533,7 +586,8 @@
     },
     {
       "pageId": "3e0d787636c681628199f848ee6ae148",
-      "battleId": null,
+      "actorCode": "MorganLeFay",
+      "actorCodeSource": "local catalog",
       "name": "Morgan Le Fay",
       "role": "Caster",
       "sprite": null,
@@ -543,7 +597,8 @@
     },
     {
       "pageId": "3e0d787636c681d48deef59b9f32e19e",
-      "battleId": null,
+      "actorCode": "Mojo",
+      "actorCodeSource": "local catalog",
       "name": "Mojo",
       "role": "Support",
       "sprite": null,
@@ -553,7 +608,8 @@
     },
     {
       "pageId": "3e0d787636c681e2ac7cf486beb21bd0",
-      "battleId": null,
+      "actorCode": "Maximus",
+      "actorCodeSource": "local catalog",
       "name": "Maximus the Mad",
       "role": "Support",
       "sprite": null,
@@ -563,7 +619,8 @@
     },
     {
       "pageId": "3e0d787636c68172ba9ccc1a77db9528",
-      "battleId": null,
+      "actorCode": "Leech",
+      "actorCodeSource": "local catalog",
       "name": "Leech",
       "role": "Support",
       "sprite": "/assets/sprites/minions/Leech.png",
@@ -573,7 +630,8 @@
     },
     {
       "pageId": "3e0d787636c681988e58cfed00e7d3e4",
-      "battleId": null,
+      "actorCode": "FinFangFoom",
+      "actorCodeSource": "local catalog",
       "name": "Fin Fang Foom",
       "role": "Brute",
       "sprite": null,
@@ -583,7 +641,8 @@
     },
     {
       "pageId": "3e0d787636c6810ba2e8c11b6fb9c782",
-      "battleId": null,
+      "actorCode": "Destroyer",
+      "actorCodeSource": "local catalog",
       "name": "Destroyer",
       "role": "Tank",
       "sprite": null,
@@ -593,7 +652,8 @@
     },
     {
       "pageId": "3e0d787636c68112bfd9ce8e55cd0558",
-      "battleId": null,
+      "actorCode": "Batroc",
+      "actorCodeSource": "local catalog",
       "name": "Batroc the Leaper",
       "role": "Melee",
       "sprite": null,
@@ -603,7 +663,8 @@
     },
     {
       "pageId": "3e0d787636c681808a7bf8c39da7381f",
-      "battleId": null,
+      "actorCode": "Attuma",
+      "actorCodeSource": "local catalog",
       "name": "Attuma",
       "role": "Brute",
       "sprite": null,
@@ -613,7 +674,8 @@
     },
     {
       "pageId": "3e0d787636c68199a19cd615b80a82a7",
-      "battleId": null,
+      "actorCode": "Terrax",
+      "actorCodeSource": "local catalog",
       "name": "Terrax the Tamer",
       "role": "Brute",
       "sprite": null,
@@ -623,7 +685,8 @@
     },
     {
       "pageId": "3e0d787636c681419be7c4c1d6adc258",
-      "battleId": null,
+      "actorCode": "Supergiant",
+      "actorCodeSource": "local catalog",
       "name": "Supergiant",
       "role": "Caster",
       "sprite": null,
@@ -633,7 +696,8 @@
     },
     {
       "pageId": "3e0d787636c68181a14fd58bfa4c70c7",
-      "battleId": null,
+      "actorCode": "Stryfe",
+      "actorCodeSource": "local catalog",
       "name": "Stryfe",
       "role": "Caster",
       "sprite": null,
@@ -643,7 +707,8 @@
     },
     {
       "pageId": "3dcd787636c68129b213f6b32145c73a",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Ozymandias",
       "role": "Support",
       "sprite": null,
@@ -653,7 +718,8 @@
     },
     {
       "pageId": "3dcd787636c68134b6e3cf361f45c753",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Dragon Lord",
       "role": "Caster",
       "sprite": null,
@@ -663,7 +729,8 @@
     },
     {
       "pageId": "3dcd787636c68137aa79e5b0f7e8f18a",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Dragon of the Moon",
       "role": "Beast",
       "sprite": null,
@@ -673,7 +740,8 @@
     },
     {
       "pageId": "3dcd787636c68162a90fdb28409252e2",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Quicksand",
       "role": "Caster",
       "sprite": null,
@@ -683,7 +751,8 @@
     },
     {
       "pageId": "3dcd787636c681758804e02e86223f63",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Ikari",
       "role": "Assassin",
       "sprite": null,
@@ -693,7 +762,8 @@
     },
     {
       "pageId": "3dcd787636c681b3b606d127d98345f7",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Caliban",
       "role": "Brute",
       "sprite": null,
@@ -703,7 +773,8 @@
     },
     {
       "pageId": "3dcd787636c681c79621cb0aabbc7a6e",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Monstro",
       "role": "Beast",
       "sprite": null,
@@ -713,7 +784,8 @@
     },
     {
       "pageId": "3dcd787636c681de93b8d223ad115b4d",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Hellcow",
       "role": "Beast",
       "sprite": null,
@@ -723,7 +795,8 @@
     },
     {
       "pageId": "3dcd787636c6812ba348d6cff1d444ad",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "The Burglar - Dennis Carradine",
       "role": "Melee",
       "sprite": null,
@@ -733,7 +806,8 @@
     },
     {
       "pageId": "3dbd787636c68102a989c18eb01b9f45",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "The Living Tribunal",
       "role": "Caster",
       "sprite": null,
@@ -743,7 +817,8 @@
     },
     {
       "pageId": "3dbd787636c681ddb169d0c5d9158f1a",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Lady Bullseye",
       "role": "Sniper",
       "sprite": null,
@@ -753,7 +828,8 @@
     },
     {
       "pageId": "3dbd787636c681e697b1cbfd1368da0e",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Mad Thinker",
       "role": "Summoner",
       "sprite": null,
@@ -763,7 +839,8 @@
     },
     {
       "pageId": "3dbd787636c6810f83a5f903505fcf1d",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Verna — Inheritor",
       "role": "Summoner",
       "sprite": null,
@@ -773,7 +850,8 @@
     },
     {
       "pageId": "3dbd787636c681229c39d41301105bfb",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Daemos — Inheritor",
       "role": "Brute",
       "sprite": null,
@@ -783,7 +861,8 @@
     },
     {
       "pageId": "3dbd787636c681359e85e1380de5b62b",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Bora — Inheritor",
       "role": "Melee",
       "sprite": null,
@@ -793,7 +872,8 @@
     },
     {
       "pageId": "3dbd787636c68149ae34c9d4ba511742",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Brix — Inheritor",
       "role": "Melee",
       "sprite": null,
@@ -803,7 +883,8 @@
     },
     {
       "pageId": "3dbd787636c6817c9e1eedb6d6138e92",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Solus — Patriarch of the Inheritors",
       "role": "Brute",
       "sprite": null,
@@ -813,7 +894,8 @@
     },
     {
       "pageId": "3dbd787636c681a58592ec4b5fd10d5e",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "The Inheritors — Spider-Totem Hunters",
       "role": "Summoner",
       "sprite": null,
@@ -823,7 +905,8 @@
     },
     {
       "pageId": "3dbd787636c681f98497d62367059610",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Jennix — Inheritor",
       "role": "Summoner",
       "sprite": null,
@@ -833,7 +916,8 @@
     },
     {
       "pageId": "3dbd787636c6811fb005c7ef4c813787",
-      "battleId": null,
+      "actorCode": "Titania",
+      "actorCodeSource": "local catalog",
       "name": "Titania — Mary MacPherran",
       "role": "Brute",
       "sprite": null,
@@ -843,7 +927,8 @@
     },
     {
       "pageId": "3dbd787636c681209751d854db7c19b4",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Arnim Zola",
       "role": "Summoner",
       "sprite": null,
@@ -853,7 +938,8 @@
     },
     {
       "pageId": "3dbd787636c681468c52f287b7cda7c7",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Ajax — Francis Freeman",
       "role": "Melee",
       "sprite": null,
@@ -863,7 +949,8 @@
     },
     {
       "pageId": "3dbd787636c681508007e8413beb3737",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Selene Gallio",
       "role": "Caster",
       "sprite": null,
@@ -873,7 +960,8 @@
     },
     {
       "pageId": "3dbd787636c68155aa48c3d25b25e8bb",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Klaw — Ulysses Klaue",
       "role": "Ranged",
       "sprite": null,
@@ -883,7 +971,8 @@
     },
     {
       "pageId": "3dbd787636c6816399afe2c0abd55d7b",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Typhoid Mary",
       "role": "Assassin",
       "sprite": null,
@@ -893,7 +982,8 @@
     },
     {
       "pageId": "3dbd787636c6816782a3da71580ed605",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Magus",
       "role": "Caster",
       "sprite": null,
@@ -903,7 +993,8 @@
     },
     {
       "pageId": "3dbd787636c6818987a5e854237086fa",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Alioth",
       "role": "Caster",
       "sprite": null,
@@ -913,7 +1004,8 @@
     },
     {
       "pageId": "3dbd787636c681cd8eb1fb827dfda2e2",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Death",
       "role": "Caster",
       "sprite": null,
@@ -923,7 +1015,8 @@
     },
     {
       "pageId": "3dbd787636c681dd86dee194ec300b19",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Ravonna Renslayer",
       "role": "Melee",
       "sprite": null,
@@ -933,7 +1026,8 @@
     },
     {
       "pageId": "3dbd787636c681e0a151f5cf06587de0",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "The Fallen One",
       "role": "Caster",
       "sprite": null,
@@ -943,7 +1037,8 @@
     },
     {
       "pageId": "3dbd787636c681fda041e88ae6ddf96c",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Muse",
       "role": "Assassin",
       "sprite": null,
@@ -953,7 +1048,8 @@
     },
     {
       "pageId": "3d6d787636c68148a310f9df6e08cff6",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Symbiote Organism",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Symbiote_Organism.png",
@@ -963,7 +1059,8 @@
     },
     {
       "pageId": "3d6d787636c6816fb40cc1df38729464",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Mysterio Illusion",
       "role": "Summoner",
       "sprite": "/assets/sprites/minions/Mysterio_Illusion.png",
@@ -973,7 +1070,8 @@
     },
     {
       "pageId": "3d6d787636c6812d9762f48ed48823a5",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Broodling",
       "role": "Beast",
       "sprite": "/assets/sprites/minions/Broodling.png",
@@ -983,7 +1081,8 @@
     },
     {
       "pageId": "3d6d787636c681d69d39e6871f6207fc",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Demon - Netherworld Minion",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Demon_Netherworld_Minion.png",
@@ -993,7 +1092,8 @@
     },
     {
       "pageId": "3d6d787636c6817d81f4d7fe2d8704a2",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sinister Clone",
       "role": "Summoner",
       "sprite": "/assets/sprites/minions/Sinister_Clone.png",
@@ -1003,7 +1103,8 @@
     },
     {
       "pageId": "3d6d787636c681659d2ef9eb22ae1a48",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Doombot",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Doombot.png",
@@ -1013,7 +1114,8 @@
     },
     {
       "pageId": "3d6d787636c6817ab820d9c53c3c80a6",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Zabu",
       "role": "Beast",
       "sprite": null,
@@ -1023,7 +1125,8 @@
     },
     {
       "pageId": "3d6d787636c6818a8ea9eafab649f087",
-      "battleId": null,
+      "actorCode": "Viper",
+      "actorCodeSource": "local catalog",
       "name": "Viper - Madame Hydra",
       "role": "Assassin",
       "sprite": null,
@@ -1033,7 +1136,8 @@
     },
     {
       "pageId": "3d6d787636c6811b8e9bf3ee1aadc67e",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sebastian Shaw",
       "role": "Tank",
       "sprite": null,
@@ -1043,7 +1147,8 @@
     },
     {
       "pageId": "3d6d787636c68147b022da8ce252a691",
-      "battleId": null,
+      "actorCode": "Sauron",
+      "actorCodeSource": "local catalog",
       "name": "Sauron - Karl Lykos",
       "role": "Flying",
       "sprite": null,
@@ -1053,7 +1158,8 @@
     },
     {
       "pageId": "3d6d787636c681db9e26cc1ef7b2f88d",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Dracula - Vlad Dracula",
       "role": "Caster",
       "sprite": null,
@@ -1063,7 +1169,8 @@
     },
     {
       "pageId": "3d6d787636c6813fae34dee28c3396a8",
-      "battleId": null,
+      "actorCode": "Crossbones",
+      "actorCodeSource": "local catalog",
       "name": "Crossbones - Brock Rumlow",
       "role": "Melee",
       "sprite": null,
@@ -1073,7 +1180,8 @@
     },
     {
       "pageId": "3d6d787636c681479fa0d194daf6858a",
-      "battleId": null,
+      "actorCode": "Blob",
+      "actorCodeSource": "local catalog",
       "name": "Blob - Fred Dukes",
       "role": "Tank",
       "sprite": null,
@@ -1083,7 +1191,8 @@
     },
     {
       "pageId": "3d6d787636c681189236e04293813dca",
-      "battleId": null,
+      "actorCode": "BaronMordo",
+      "actorCodeSource": "local catalog",
       "name": "Baron Mordo - Karl Mordo",
       "role": "Caster",
       "sprite": null,
@@ -1093,7 +1202,8 @@
     },
     {
       "pageId": "3d6d787636c6813fa496d93b35d272fc",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Absorbing Man - Crusher Creel",
       "role": "Brute",
       "sprite": null,
@@ -1103,7 +1213,8 @@
     },
     {
       "pageId": "3d6d787636c681af8495c0e6ed8a67e6",
-      "battleId": null,
+      "actorCode": "BaronZemo",
+      "actorCodeSource": "local catalog",
       "name": "Baron Zemo - Helmut Zemo",
       "role": "Melee",
       "sprite": null,
@@ -1113,7 +1224,8 @@
     },
     {
       "pageId": "3d5d787636c6810b8027e202dc4da09d",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Chitauri Leviathan",
       "role": "Flying",
       "sprite": "/assets/sprites/minions/Chitauri_Leviathan.png",
@@ -1123,7 +1235,8 @@
     },
     {
       "pageId": "3d5d787636c68190aca8eb83c6cd8b60",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Mysterio Hologram Clone",
       "role": "Summoner",
       "sprite": "/assets/sprites/minions/Mysterio_Hologram_Clone.png",
@@ -1133,7 +1246,8 @@
     },
     {
       "pageId": "3cfd787636c681238843c9d909439561",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Hammer Drone",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Hammer_Drone.png",
@@ -1143,7 +1257,8 @@
     },
     {
       "pageId": "3cfd787636c68150b4bec351ae2ed1e6",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "TVA Minuteman",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/TVA_Minuteman.png",
@@ -1153,7 +1268,8 @@
     },
     {
       "pageId": "3cfd787636c6818196acf52157f68483",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Zealot — Kamar-Taj",
       "role": "Caster",
       "sprite": "/assets/sprites/minions/Zealot_Kamar_Taj.png",
@@ -1163,7 +1279,8 @@
     },
     {
       "pageId": "3cfd787636c681969aa6c02ba04bd328",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Vulture Crew Salvager",
       "role": "Flying",
       "sprite": "/assets/sprites/minions/Vulture_Crew_Salvager.png",
@@ -1173,7 +1290,8 @@
     },
     {
       "pageId": "3cfd787636c681bc9abed9d622b581c6",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Deviant Creature",
       "role": "Beast",
       "sprite": "/assets/sprites/minions/Deviant_Creature.png",
@@ -1183,7 +1301,8 @@
     },
     {
       "pageId": "3cfd787636c681f28f36d1abea4359a5",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "DODC Tactical Agent",
       "role": "Tank",
       "sprite": "/assets/sprites/minions/DODC_Tactical_Agent.png",
@@ -1193,7 +1312,8 @@
     },
     {
       "pageId": "3cfd787636c681fb8158c0a98474ab5a",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Mysterio EDITH Drone",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Mysterio_EDITH_Drone.png",
@@ -1203,7 +1323,8 @@
     },
     {
       "pageId": "3cfd787636c681fcaa13d6e7f115f238",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Extremis Soldier",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Extremis_Soldier.png",
@@ -1213,7 +1334,8 @@
     },
     {
       "pageId": "3ccd787636c6810e8276dcfb99bbfec0",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Screwball",
       "role": "Summoner",
       "sprite": null,
@@ -1223,7 +1345,8 @@
     },
     {
       "pageId": "3ccd787636c68114b0f3c457bae28ec3",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Carrion — Malcolm McBride",
       "role": "Caster",
       "sprite": null,
@@ -1233,7 +1356,8 @@
     },
     {
       "pageId": "3ccd787636c68132a98bf8f04526fa49",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Simon Krieger",
       "role": "Support",
       "sprite": null,
@@ -1243,7 +1367,8 @@
     },
     {
       "pageId": "3ccd787636c68146b319d6d14bed6963",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Doppelganger",
       "role": "Beast",
       "sprite": null,
@@ -1253,7 +1378,8 @@
     },
     {
       "pageId": "3ccd787636c68146bedcd958b9fddc94",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "White Rabbit — Lorina Dodson",
       "role": "Ranged",
       "sprite": null,
@@ -1263,7 +1389,8 @@
     },
     {
       "pageId": "3ccd787636c681529c1dcc52eada9a9b",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Alistair Smythe — Spider-Slayer",
       "role": "Drone",
       "sprite": null,
@@ -1273,7 +1400,8 @@
     },
     {
       "pageId": "3ccd787636c68154aafed38fa0f5eb9d",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Tarantula — Anton Miguel Rodriguez",
       "role": "Assassin",
       "sprite": null,
@@ -1283,7 +1411,8 @@
     },
     {
       "pageId": "3ccd787636c681579c91c8a04e2c007f",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Overdrive",
       "role": "Support",
       "sprite": null,
@@ -1293,7 +1422,8 @@
     },
     {
       "pageId": "3ccd787636c6815da4dce10914f5c032",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Stegron",
       "role": "Beast",
       "sprite": null,
@@ -1303,7 +1433,8 @@
     },
     {
       "pageId": "3ccd787636c68164b9f2dea0d6fc772c",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Beetle — Abner Jenkins",
       "role": "Flying",
       "sprite": null,
@@ -1313,7 +1444,8 @@
     },
     {
       "pageId": "3ccd787636c68173a07dc6d1fbdd350d",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Tinkerer — Phin Mason (Insomniac)",
       "role": "Support",
       "sprite": null,
@@ -1323,7 +1455,8 @@
     },
     {
       "pageId": "3ccd787636c681809aaef27fc89b20d3",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sin-Eater — Stanley Carter",
       "role": "Ranged",
       "sprite": null,
@@ -1333,7 +1466,8 @@
     },
     {
       "pageId": "3ccd787636c68181bbf4c588a1ebd783",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Man-Wolf — John Jameson",
       "role": "Beast",
       "sprite": null,
@@ -1343,7 +1477,8 @@
     },
     {
       "pageId": "3ccd787636c681839191e452d0b8a9cd",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Scream — Symbiote",
       "role": "Melee",
       "sprite": null,
@@ -1353,7 +1488,8 @@
     },
     {
       "pageId": "3ccd787636c6818cb05ce8c89c50cc3f",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Spencer Smythe",
       "role": "Summoner",
       "sprite": null,
@@ -1363,7 +1499,8 @@
     },
     {
       "pageId": "3ccd787636c6819ab398ca061d478c32",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Grizzly — Maxwell Markham",
       "role": "Brute",
       "sprite": null,
@@ -1373,7 +1510,8 @@
     },
     {
       "pageId": "3ccd787636c6819b8207de7dfbbd94d5",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Demogoblin",
       "role": "Flying",
       "sprite": null,
@@ -1383,7 +1521,8 @@
     },
     {
       "pageId": "3ccd787636c681a08422d57066f213b6",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "The Rose — Richard Fisk",
       "role": "Support",
       "sprite": null,
@@ -1393,7 +1532,8 @@
     },
     {
       "pageId": "3ccd787636c681d1aa9dd066b669c8ca",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Silvermane — Silvio Manfredi",
       "role": "Tank",
       "sprite": null,
@@ -1403,7 +1543,8 @@
     },
     {
       "pageId": "3ccd787636c681d5a523dd2f7093dac0",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Calypso Ezili",
       "role": "Caster",
       "sprite": null,
@@ -1413,7 +1554,8 @@
     },
     {
       "pageId": "3ccd787636c681d6bf88e87a50cd3bd2",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Boomerang — Fred Myers",
       "role": "Ranged",
       "sprite": null,
@@ -1423,7 +1565,8 @@
     },
     {
       "pageId": "3ccd787636c681eaa51fca798956b6a1",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Speed Demon — James Sanders",
       "role": "Assassin",
       "sprite": null,
@@ -1433,7 +1576,8 @@
     },
     {
       "pageId": "3ccd787636c681eb838ae5ff831d524a",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Vermin — Edward Whelan",
       "role": "Caster",
       "sprite": null,
@@ -1443,7 +1587,8 @@
     },
     {
       "pageId": "3ccd787636c681ebb5c8e36b3acebd62",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Swarm — Fritz von Meyer",
       "role": "Swarm",
       "sprite": null,
@@ -1453,7 +1598,8 @@
     },
     {
       "pageId": "3ccd787636c6812fa81cc8ef4925849c",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Aldrich Killian",
       "role": "Ranged",
       "sprite": null,
@@ -1463,7 +1609,8 @@
     },
     {
       "pageId": "3ccd787636c6816fb7dcd7e093c9d3a3",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Iron Monger — Obadiah Stane",
       "role": "Ranged",
       "sprite": null,
@@ -1473,7 +1620,8 @@
     },
     {
       "pageId": "3ccd787636c68189af1ae8afff118f3a",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Kaecilius",
       "role": "Caster",
       "sprite": null,
@@ -1483,7 +1631,8 @@
     },
     {
       "pageId": "3ccd787636c6819aa8b7c9c670ce9346",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Yellowjacket — Darren Cross",
       "role": "Flying",
       "sprite": null,
@@ -1493,7 +1642,8 @@
     },
     {
       "pageId": "3ccd787636c681cb976ae35bb37a4953",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Cull Obsidian",
       "role": "Brute",
       "sprite": null,
@@ -1503,7 +1653,8 @@
     },
     {
       "pageId": "3ccd787636c681fc9e46cd8c7c721a34",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Whiplash — Ivan Vanko",
       "role": "Ranged",
       "sprite": null,
@@ -1513,7 +1664,8 @@
     },
     {
       "pageId": "3ccd787636c6816fa17df47294cda184",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Shuma-Gorath",
       "role": "Caster",
       "sprite": null,
@@ -1523,7 +1675,8 @@
     },
     {
       "pageId": "3ccd787636c6817ab641ce3383a165d9",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Blackheart",
       "role": "Caster",
       "sprite": null,
@@ -1533,7 +1686,8 @@
     },
     {
       "pageId": "3ccd787636c681a08415e20c94be90b6",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Chthon",
       "role": "Caster",
       "sprite": null,
@@ -1543,7 +1697,8 @@
     },
     {
       "pageId": "3ccd787636c681a48702c1498016298a",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Cassandra Nova",
       "role": "Caster",
       "sprite": null,
@@ -1553,7 +1708,8 @@
     },
     {
       "pageId": "3ccd787636c681bd9982ee6b833bf640",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Bastion",
       "role": "Drone",
       "sprite": null,
@@ -1563,7 +1719,8 @@
     },
     {
       "pageId": "3ccd787636c681c08002fb2781170ae8",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Nightmare",
       "role": "Caster",
       "sprite": null,
@@ -1573,7 +1730,8 @@
     },
     {
       "pageId": "3ccd787636c68100b491ee590816dd51",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Roxxon Shield Guard",
       "role": "Shield",
       "sprite": "/assets/sprites/minions/Roxxon_Shield_Guard.png",
@@ -1583,7 +1741,8 @@
     },
     {
       "pageId": "3ccd787636c68102becfd83f7c5b0d3a",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Underground Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Underground_Brute.png",
@@ -1593,7 +1752,8 @@
     },
     {
       "pageId": "3ccd787636c68108893bd324250d0c47",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Inner Demon — Rifleman",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Inner_Demon_Rifleman.png",
@@ -1603,7 +1763,8 @@
     },
     {
       "pageId": "3ccd787636c68110bea6dab0e76d1cc7",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Kree Accuser Trooper",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Kree_Accuser_Trooper.png",
@@ -1613,7 +1774,8 @@
     },
     {
       "pageId": "3ccd787636c6811f8ab1e87549d290b3",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Street Thug — Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Street_Thug_Brute.png",
@@ -1623,7 +1785,8 @@
     },
     {
       "pageId": "3ccd787636c68126aa1fefd2ea4545f8",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Dark Elf Berserker",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Dark_Elf_Berserker.png",
@@ -1633,7 +1796,8 @@
     },
     {
       "pageId": "3ccd787636c681299540cf7e61cc5178",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "HYDRA Heavy Trooper",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/HYDRA_Heavy_Trooper.png",
@@ -1643,7 +1807,8 @@
     },
     {
       "pageId": "3ccd787636c6812b87d4c55f4b8b6cf5",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Ten Rings Warrior",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Ten_Rings_Warrior.png",
@@ -1653,7 +1818,8 @@
     },
     {
       "pageId": "3ccd787636c6812cbb7be0194ae682c3",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Reaver Cyborg",
       "role": "Assassin",
       "sprite": "/assets/sprites/minions/Reaver_Cyborg.png",
@@ -1663,7 +1829,8 @@
     },
     {
       "pageId": "3ccd787636c6812eaa9cebd58f311100",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Inner Demon — Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Inner_Demon_Brute.png",
@@ -1673,7 +1840,8 @@
     },
     {
       "pageId": "3ccd787636c6812fbd62ee93b61c234b",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Hunter Beastmaster",
       "role": "Summoner",
       "sprite": "/assets/sprites/minions/Hunter_Beastmaster.png",
@@ -1683,7 +1851,8 @@
     },
     {
       "pageId": "3ccd787636c681309e8af11761fc4d58",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sable RPG Trooper",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Sable_RPG_Trooper.png",
@@ -1693,7 +1862,8 @@
     },
     {
       "pageId": "3ccd787636c681338f50f6d796db5761",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Flame Cultist — Melee",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Flame_Cultist_Melee.png",
@@ -1703,7 +1873,8 @@
     },
     {
       "pageId": "3ccd787636c68135acddd8de76aeb04c",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Kree Soldier",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Kree_Soldier.png",
@@ -1713,7 +1884,8 @@
     },
     {
       "pageId": "3ccd787636c681399bfaffbb29363b52",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Maggia Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Maggia_Brute.png",
@@ -1723,7 +1895,8 @@
     },
     {
       "pageId": "3ccd787636c6813b8352e768d060a56c",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Hunter Swordsman",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Hunter_Swordsman.png",
@@ -1733,7 +1906,8 @@
     },
     {
       "pageId": "3ccd787636c6813fb7e2c8d85ebe6fa5",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Skrull Infiltrator",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Skrull_Infiltrator.png",
@@ -1743,7 +1917,8 @@
     },
     {
       "pageId": "3ccd787636c68140a902dedc6d39a178",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Flame Cultist — Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Flame_Cultist_Brute.png",
@@ -1753,7 +1928,8 @@
     },
     {
       "pageId": "3ccd787636c68145bfa2cf739f3d3e8f",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sable Riot Shield Trooper",
       "role": "Shield",
       "sprite": "/assets/sprites/minions/Sable_Riot_Shield_Trooper.png",
@@ -1763,7 +1939,8 @@
     },
     {
       "pageId": "3ccd787636c681488687ce93358e11df",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Dark Elf Soldier",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Dark_Elf_Soldier.png",
@@ -1773,7 +1950,8 @@
     },
     {
       "pageId": "3ccd787636c681499619e29f46e169ae",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Flame Cultist — Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Flame_Cultist_Gunner.png",
@@ -1783,7 +1961,8 @@
     },
     {
       "pageId": "3ccd787636c681499abbd55bf4a45a26",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Maggia Jetpack Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Maggia_Jetpack_Gunner.png",
@@ -1793,7 +1972,8 @@
     },
     {
       "pageId": "3ccd787636c6814f9493cc31627d92f4",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Chitauri Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Chitauri_Gunner.png",
@@ -1803,7 +1983,8 @@
     },
     {
       "pageId": "3ccd787636c681508d8fd2b36b20b989",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Underground Shield Fighter",
       "role": "Shield",
       "sprite": "/assets/sprites/minions/Underground_Shield_Fighter.png",
@@ -1813,7 +1994,8 @@
     },
     {
       "pageId": "3ccd787636c681608a07fd0d0e6b3944",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Underground Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Underground_Gunner.png",
@@ -1823,7 +2005,8 @@
     },
     {
       "pageId": "3ccd787636c68162938fcd73fa4b80c6",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Tracksuit Mafia",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Tracksuit_Mafia.png",
@@ -1833,7 +2016,8 @@
     },
     {
       "pageId": "3ccd787636c68165871bc656a4e64eb6",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sable Minigun Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Sable_Minigun_Brute.png",
@@ -1843,7 +2027,8 @@
     },
     {
       "pageId": "3ccd787636c6816d91aef8707a2b72bd",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sable Whip Soldier",
       "role": "Assassin",
       "sprite": "/assets/sprites/minions/Sable_Whip_Soldier.png",
@@ -1853,7 +2038,8 @@
     },
     {
       "pageId": "3ccd787636c68173ba57d7d6df1c2969",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Roxxon Camo Detector",
       "role": "Sniper",
       "sprite": "/assets/sprites/minions/Roxxon_Camo_Detector.png",
@@ -1863,7 +2049,8 @@
     },
     {
       "pageId": "3ccd787636c68177aab3c2ef099d8455",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Purifier Soldier",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Purifier_Soldier.png",
@@ -1873,7 +2060,8 @@
     },
     {
       "pageId": "3ccd787636c6817c84a2ed85e1f556d7",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Red Room Widow",
       "role": "Assassin",
       "sprite": "/assets/sprites/minions/Red_Room_Widow.png",
@@ -1883,7 +2071,8 @@
     },
     {
       "pageId": "3ccd787636c6817ea927d01694c9b549",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sovereign Drone",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Sovereign_Drone.png",
@@ -1893,7 +2082,8 @@
     },
     {
       "pageId": "3ccd787636c6817f8458f57a111d3258",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Phalanx Drone",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Phalanx_Drone.png",
@@ -1903,7 +2093,8 @@
     },
     {
       "pageId": "3ccd787636c6818a845bfbe9ef75d42f",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Roxxon Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Roxxon_Gunner.png",
@@ -1913,7 +2104,8 @@
     },
     {
       "pageId": "3ccd787636c6818f98f0e58d3cf399d4",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Ultron Heavy Sentry",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Ultron_Heavy_Sentry.png",
@@ -1923,7 +2115,8 @@
     },
     {
       "pageId": "3ccd787636c681929758cc83e6af9ba1",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Outrider",
       "role": "Swarm",
       "sprite": "/assets/sprites/minions/Outrider.png",
@@ -1933,7 +2126,8 @@
     },
     {
       "pageId": "3ccd787636c68192999cd1a07a145025",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Street Thug — RPG Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Street_Thug_RPG_Gunner.png",
@@ -1943,7 +2137,8 @@
     },
     {
       "pageId": "3ccd787636c6819b9818cbbbb240cd65",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Frost Giant Warrior",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Frost_Giant_Warrior.png",
@@ -1953,7 +2148,8 @@
     },
     {
       "pageId": "3ccd787636c681a3b49dda3e80f60e67",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Flag Smasher",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Flag_Smasher.png",
@@ -1963,7 +2159,8 @@
     },
     {
       "pageId": "3ccd787636c681a7862fffea9b63f323",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Roxxon Heavy",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Roxxon_Heavy.png",
@@ -1973,7 +2170,8 @@
     },
     {
       "pageId": "3ccd787636c681a99239c1e8bc571d89",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Underground Sword Fighter",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Underground_Sword_Fighter.png",
@@ -1983,7 +2181,8 @@
     },
     {
       "pageId": "3ccd787636c681a9a8a3f4b3e09e95ba",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "HYDRA Rifleman",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/HYDRA_Rifleman.png",
@@ -1993,7 +2192,8 @@
     },
     {
       "pageId": "3ccd787636c681ad829cdfc9bd7f8343",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Flame Cultist — Shield",
       "role": "Shield",
       "sprite": "/assets/sprites/minions/Flame_Cultist_Shield.png",
@@ -2003,7 +2203,8 @@
     },
     {
       "pageId": "3ccd787636c681b28fe8f76bcaa7f893",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Raft Prisoner — Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Raft_Prisoner_Brute.png",
@@ -2013,7 +2214,8 @@
     },
     {
       "pageId": "3ccd787636c681bd8e19ccb8a3d16b57",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "TVA Hunter",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/TVA_Hunter.png",
@@ -2023,7 +2225,8 @@
     },
     {
       "pageId": "3ccd787636c681c289f8f0a0b24fdea7",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Hunter Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Hunter_Gunner.png",
@@ -2033,7 +2236,8 @@
     },
     {
       "pageId": "3ccd787636c681c2b964cbb13eeee2ca",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Raft Prisoner — Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Raft_Prisoner_Gunner.png",
@@ -2043,7 +2247,8 @@
     },
     {
       "pageId": "3ccd787636c681c5879acdf0d6e92ef5",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Maggia Minigun Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Maggia_Minigun_Brute.png",
@@ -2053,7 +2258,8 @@
     },
     {
       "pageId": "3ccd787636c681c7b384e33030de89c9",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Hunter War Dog",
       "role": "Beast",
       "sprite": "/assets/sprites/minions/Hunter_War_Dog.png",
@@ -2063,7 +2269,8 @@
     },
     {
       "pageId": "3ccd787636c681c88aa4c5707db7d95e",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Inner Demon — Whip Fighter",
       "role": "Assassin",
       "sprite": "/assets/sprites/minions/Inner_Demon_Whip_Fighter.png",
@@ -2073,7 +2280,8 @@
     },
     {
       "pageId": "3ccd787636c681cd969ce6d9ecfceb70",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sakaaran Guard",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Sakaaran_Guard.png",
@@ -2083,7 +2291,8 @@
     },
     {
       "pageId": "3ccd787636c681d390c4e2c6d048c490",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sable Rifleman",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Sable_Rifleman.png",
@@ -2093,7 +2302,8 @@
     },
     {
       "pageId": "3ccd787636c681d48ef9e545a49ba5d5",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Street Thug — Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Street_Thug_Gunner.png",
@@ -2103,7 +2313,8 @@
     },
     {
       "pageId": "3ccd787636c681dbb5b8c63876d55b06",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sable Sniper",
       "role": "Sniper",
       "sprite": "/assets/sprites/minions/Sable_Sniper.png",
@@ -2113,7 +2324,8 @@
     },
     {
       "pageId": "3ccd787636c681dfbd84f0b8c9229a9c",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Raft Prisoner — Whip Fighter",
       "role": "Assassin",
       "sprite": "/assets/sprites/minions/Raft_Prisoner_Whip_Fighter.png",
@@ -2123,7 +2335,8 @@
     },
     {
       "pageId": "3ccd787636c681ecb039e13098e8cb30",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Brood Drone",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Brood_Drone.png",
@@ -2133,7 +2346,8 @@
     },
     {
       "pageId": "3ccd787636c681f3b799c64e6508f8a9",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sentinel Hunter Unit",
       "role": "Tank",
       "sprite": "/assets/sprites/minions/Sentinel_Hunter_Unit.png",
@@ -2143,7 +2357,8 @@
     },
     {
       "pageId": "3ccd787636c681fab574d9f9194d921a",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Maggia Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Maggia_Gunner.png",
@@ -2153,7 +2368,8 @@
     },
     {
       "pageId": "3ccd787636c68139bbeace5a2a606ad7",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Ego the Living Planet",
       "role": "Caster",
       "sprite": null,
@@ -2163,7 +2379,8 @@
     },
     {
       "pageId": "3ccd787636c68145bd06e28a214eda1d",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Nimrod",
       "role": "Drone",
       "sprite": null,
@@ -2173,7 +2390,8 @@
     },
     {
       "pageId": "3ccd787636c68150ad31ec1cc6d7f647",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Beyonder",
       "role": "Caster",
       "sprite": null,
@@ -2183,7 +2401,8 @@
     },
     {
       "pageId": "3ccd787636c681b9b54feeb2b56f87bf",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Master Mold",
       "role": "Summoner",
       "sprite": null,
@@ -2193,7 +2412,8 @@
     },
     {
       "pageId": "3ccd787636c681bd9f2fe2b20d9f5c9a",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Wenwu — The Mandarin",
       "role": "Caster",
       "sprite": null,
@@ -2203,7 +2423,8 @@
     },
     {
       "pageId": "3ccd787636c681e3b51ceb6450c88e86",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Korvac — Michael Korvac",
       "role": "Caster",
       "sprite": null,
@@ -2213,7 +2434,8 @@
     },
     {
       "pageId": "3ccd787636c681148311edb79123aafd",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Hunter Shieldbearer",
       "role": "Shield",
       "sprite": "/assets/sprites/minions/Hunter_Shieldbearer.png",
@@ -2223,7 +2445,8 @@
     },
     {
       "pageId": "3ccd787636c6814eb9d3d824ee6c88e8",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Hunter Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Hunter_Brute.png",
@@ -2233,7 +2456,8 @@
     },
     {
       "pageId": "3ccd787636c6815b9946c7bc23bfd2fb",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Symbiote — Ranged",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Symbiote_Ranged.png",
@@ -2243,7 +2467,8 @@
     },
     {
       "pageId": "3ccd787636c6815ba6d6cd58712ccb66",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sable Jetpack Agent",
       "role": "Flying",
       "sprite": "/assets/sprites/minions/Sable_Jetpack_Agent.png",
@@ -2253,7 +2478,8 @@
     },
     {
       "pageId": "3ccd787636c6816c8355dfa599e38e16",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sable Heavy",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Sable_Heavy.png",
@@ -2263,7 +2489,8 @@
     },
     {
       "pageId": "3ccd787636c68185ac02d6ecd6c31c49",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Demon Swordsman",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Demon_Swordsman.png",
@@ -2273,7 +2500,8 @@
     },
     {
       "pageId": "3ccd787636c6819c8569d60e8b56bd4f",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Symbiote — Grabber",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Symbiote_Grabber.png",
@@ -2283,7 +2511,8 @@
     },
     {
       "pageId": "3ccd787636c681b48ebdd5053ac7642e",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Maggia Thug",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Maggia_Thug.png",
@@ -2293,7 +2522,8 @@
     },
     {
       "pageId": "3ccd787636c681bbbaedef9efdf3c67b",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Hunter Drone",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Hunter_Drone.png",
@@ -2303,7 +2533,8 @@
     },
     {
       "pageId": "3ccd787636c681d6b3d2d6b4fed11edc",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Symbiote — Rusher",
       "role": "Beast",
       "sprite": "/assets/sprites/minions/Symbiote_Rusher.png",
@@ -2313,7 +2544,8 @@
     },
     {
       "pageId": "3ccd787636c681e2932dd285a61fcbf3",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Hunter Archer",
       "role": "Sniper",
       "sprite": "/assets/sprites/minions/Hunter_Archer.png",
@@ -2323,7 +2555,8 @@
     },
     {
       "pageId": "3cbd787636c6811387fcd0e52fcdd869",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Corvus Glaive",
       "role": "Melee",
       "sprite": null,
@@ -2333,7 +2566,8 @@
     },
     {
       "pageId": "3cbd787636c6819d911de62526327bd3",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Proxima Midnight",
       "role": "Melee",
       "sprite": null,
@@ -2343,7 +2577,8 @@
     },
     {
       "pageId": "3cbd787636c6819daf2cf02d9eb41cad",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Prowler — Aaron Davis",
       "role": "Assassin",
       "sprite": null,
@@ -2353,7 +2588,8 @@
     },
     {
       "pageId": "3cbd787636c681c1abf8e1607e8e8d52",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Red Hulk — Thaddeus Ross",
       "role": "Brute",
       "sprite": null,
@@ -2363,7 +2599,8 @@
     },
     {
       "pageId": "3cbd787636c681228114f90fb07fa707",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Lady Deathstrike — Yuriko Oyama",
       "role": "Assassin",
       "sprite": null,
@@ -2373,7 +2610,8 @@
     },
     {
       "pageId": "3cbd787636c6813e9fd0efc1d19e0d5b",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Mystique — Raven Darkhölme",
       "role": "Assassin",
       "sprite": null,
@@ -2383,7 +2621,8 @@
     },
     {
       "pageId": "3cbd787636c6816787aced3568639a5f",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Tinkerer — Phineas Mason",
       "role": "Support",
       "sprite": null,
@@ -2393,7 +2632,8 @@
     },
     {
       "pageId": "3cbd787636c68168b7e2e7aaf1b3e4fa",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Wraith — Yuri Watanabe",
       "role": "Assassin",
       "sprite": null,
@@ -2403,7 +2643,8 @@
     },
     {
       "pageId": "3cbd787636c681e3b271df11fdd4dacb",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Taskmaster — Tony Masters",
       "role": "Melee",
       "sprite": null,
@@ -2413,7 +2654,8 @@
     },
     {
       "pageId": "3cbd787636c681e49226de8b2617f93d",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Enchantress — Amora",
       "role": "Caster",
       "sprite": null,
@@ -2423,7 +2665,8 @@
     },
     {
       "pageId": "3cbd787636c681e9bd77db179b8fbc97",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Omega Red — Arkady Rossovich",
       "role": "Melee",
       "sprite": null,
@@ -2433,7 +2676,8 @@
     },
     {
       "pageId": "3cbd787636c681138aaed1666c4d5df9",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Symbiote — Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Symbiote_Brute.png",
@@ -2443,7 +2687,8 @@
     },
     {
       "pageId": "3cbd787636c6812391e6c11d06953c85",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Symbiote — Grunt",
       "role": "Swarm",
       "sprite": "/assets/sprites/minions/Symbiote_Grunt.png",
@@ -2453,7 +2698,8 @@
     },
     {
       "pageId": "3cbd787636c68124a82af028c98d25c4",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sable Agent",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Sable_Agent.png",
@@ -2463,7 +2709,8 @@
     },
     {
       "pageId": "3cbd787636c681308be8f4dc924d8237",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "HYDRA Agent",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/HYDRA_Agent.png",
@@ -2473,7 +2720,8 @@
     },
     {
       "pageId": "3cbd787636c68131826be1a6d62d20fd",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Inner Demon",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/InnerDemon.png",
@@ -2483,7 +2731,8 @@
     },
     {
       "pageId": "3cbd787636c68141a189fa06db9ae0c2",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Hand Ninja",
       "role": "Assassin",
       "sprite": "/assets/sprites/minions/HandNinja.png",
@@ -2493,7 +2742,8 @@
     },
     {
       "pageId": "3cbd787636c68150a1ded1a921b869a2",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Raft Prisoner",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Raft_Prisoner.png",
@@ -2503,7 +2753,8 @@
     },
     {
       "pageId": "3cbd787636c6815da124f0a5c61dbd61",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Underground Fighter",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Underground_Fighter.png",
@@ -2513,7 +2764,8 @@
     },
     {
       "pageId": "3cbd787636c681618c3ec9a52e72ceae",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Roxxon Trooper",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Roxxon_Trooper.png",
@@ -2523,7 +2775,8 @@
     },
     {
       "pageId": "3cbd787636c68162a5e3c713afea13c5",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sentinel Drone",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Sentinel_Drone.png",
@@ -2533,7 +2786,8 @@
     },
     {
       "pageId": "3cbd787636c6816eaedeeaa34ee9034d",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Fisk Enforcer",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Fisk_Enforcer.png",
@@ -2543,7 +2797,8 @@
     },
     {
       "pageId": "3cbd787636c6817f8ea2f2526f5759ca",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Chitauri Soldier",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Chitauri_Soldier.png",
@@ -2553,7 +2808,8 @@
     },
     {
       "pageId": "3cbd787636c6818383aafa47f1eec013",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "A.I.M. Trooper",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/AIM_Trooper.png",
@@ -2563,7 +2819,8 @@
     },
     {
       "pageId": "3cbd787636c681979ed7f29be5b2454b",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Symbiote — Behemoth",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Symbiote_Behemoth.png",
@@ -2573,7 +2830,8 @@
     },
     {
       "pageId": "3cbd787636c681b0a607fc8a6f066f53",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Ultron Sentry",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Ultron_Sentry.png",
@@ -2583,7 +2841,8 @@
     },
     {
       "pageId": "3cbd787636c681b78721edad16d53d75",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Skrull Soldier",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Skrull_Soldier.png",
@@ -2593,7 +2852,8 @@
     },
     {
       "pageId": "3cbd787636c681eb9c84c13336f4bd55",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Kraven Hunter",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/KravenHunter.png",
@@ -2603,7 +2863,8 @@
     },
     {
       "pageId": "3cbd787636c681efa9f4ddf90559eaf1",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Flame Cultist",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/FlameCultist.png",
@@ -2613,7 +2874,8 @@
     },
     {
       "pageId": "3cbd787636c681f29f26c2562631e453",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Street Thug",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/StreetThug.png",
@@ -2623,7 +2885,8 @@
     },
     {
       "pageId": "3cbd787636c6810bbe61e4a30f22c11c",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Hammerhead",
       "role": "Brute",
       "sprite": null,
@@ -2633,7 +2896,8 @@
     },
     {
       "pageId": "3cbd787636c6810e99ced2ecbf2d0e53",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Scorpion — Mac Gargan",
       "role": "Beast",
       "sprite": null,
@@ -2643,7 +2907,8 @@
     },
     {
       "pageId": "3cbd787636c681139f8aff98e4289b99",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Doctor Doom — Victor von Doom",
       "role": "Caster",
       "sprite": null,
@@ -2653,7 +2918,8 @@
     },
     {
       "pageId": "3cbd787636c68116b2a8d3b76ca9a729",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Red Skull — Johann Schmidt",
       "role": "Support",
       "sprite": null,
@@ -2663,7 +2929,8 @@
     },
     {
       "pageId": "3cbd787636c6811ab7c9fc551022379f",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Purple Man — Zebediah Killgrave",
       "role": "Caster",
       "sprite": null,
@@ -2673,7 +2940,8 @@
     },
     {
       "pageId": "3cbd787636c68126ab76ccd05f1504f0",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Shocker — Herman Schultz",
       "role": "Ranged",
       "sprite": null,
@@ -2683,7 +2951,8 @@
     },
     {
       "pageId": "3cbd787636c6812dafd8dfc13681d282",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Malekith the Accursed",
       "role": "Caster",
       "sprite": null,
@@ -2693,7 +2962,8 @@
     },
     {
       "pageId": "3cbd787636c6812e8769e127e25f22b1",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Hela",
       "role": "Caster",
       "sprite": null,
@@ -2703,7 +2973,8 @@
     },
     {
       "pageId": "3cbd787636c68134a5a2dc472692db26",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Shadow King",
       "role": "Caster",
       "sprite": null,
@@ -2713,7 +2984,8 @@
     },
     {
       "pageId": "3cbd787636c6813893befa08d672d225",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Lizard — Curt Connors",
       "role": "Beast",
       "sprite": null,
@@ -2723,7 +2995,8 @@
     },
     {
       "pageId": "3cbd787636c6813a8a6cfac2702e06da",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Chameleon — Dmitri Smerdyakov",
       "role": "Assassin",
       "sprite": null,
@@ -2733,7 +3006,8 @@
     },
     {
       "pageId": "3cbd787636c6813b80a8d9f9bad10d0a",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Morlun",
       "role": "Melee",
       "sprite": null,
@@ -2743,7 +3017,8 @@
     },
     {
       "pageId": "3cbd787636c68146844ecdd7eaf5c53a",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Hydro-Man — Morris Bench",
       "role": "Caster",
       "sprite": null,
@@ -2753,7 +3028,8 @@
     },
     {
       "pageId": "3cbd787636c68146bacbe1613983cfb3",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "M.O.D.O.K.",
       "role": "Melee",
       "sprite": null,
@@ -2763,7 +3039,8 @@
     },
     {
       "pageId": "3cbd787636c6814987ddfe9fa9c4d540",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Mister Negative — Martin Li",
       "role": "Caster",
       "sprite": null,
@@ -2773,7 +3050,8 @@
     },
     {
       "pageId": "3cbd787636c681549f76e9b8493235f4",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Molten Man — Mark Raxton",
       "role": "Caster",
       "sprite": null,
@@ -2783,7 +3061,8 @@
     },
     {
       "pageId": "3cbd787636c68160a7baf87fd5b8ff02",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Annihilus",
       "role": "Summoner",
       "sprite": null,
@@ -2793,7 +3072,8 @@
     },
     {
       "pageId": "3cbd787636c68162862cfb2f4b7c503f",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Loki Laufeyson",
       "role": "Caster",
       "sprite": null,
@@ -2803,7 +3083,8 @@
     },
     {
       "pageId": "3cbd787636c68171875ee593229154e7",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Morbius — Michael Morbius",
       "role": "Beast",
       "sprite": null,
@@ -2813,7 +3094,8 @@
     },
     {
       "pageId": "3cbd787636c681739108eea00b8156fd",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Shriek — Frances Barrison",
       "role": "Caster",
       "sprite": null,
@@ -2823,7 +3105,8 @@
     },
     {
       "pageId": "3cbd787636c68174a514e739ca2cd9ff",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Doctor Octopus — Otto Octavius",
       "role": "Melee",
       "sprite": null,
@@ -2833,7 +3116,8 @@
     },
     {
       "pageId": "3cbd787636c6817ba5efc13d573d9426",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Gorr the God Butcher",
       "role": "Assassin",
       "sprite": null,
@@ -2843,7 +3127,8 @@
     },
     {
       "pageId": "3cbd787636c6817ebf31ca157d9a2b39",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Green Goblin — Norman Osborn",
       "role": "Flying",
       "sprite": null,
@@ -2853,7 +3138,8 @@
     },
     {
       "pageId": "3cbd787636c6817fa3c9c2ca4b129f6a",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Hobgoblin",
       "role": "Flying",
       "sprite": null,
@@ -2863,7 +3149,8 @@
     },
     {
       "pageId": "3cbd787636c681819372e7f3783f6b5f",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Leader — Samuel Sterns",
       "role": "Support",
       "sprite": null,
@@ -2873,7 +3160,8 @@
     },
     {
       "pageId": "3cbd787636c68182807cfc4841e73712",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Ebony Maw",
       "role": "Caster",
       "sprite": null,
@@ -2883,7 +3171,8 @@
     },
     {
       "pageId": "3cbd787636c68182a2f1cbe09a384e6e",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Abomination — Emil Blonsky",
       "role": "Brute",
       "sprite": null,
@@ -2893,7 +3182,8 @@
     },
     {
       "pageId": "3cbd787636c68183afa9c5ef5ff6e04d",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Rhino — Aleksei Sytsevich",
       "role": "Brute",
       "sprite": null,
@@ -2903,7 +3193,8 @@
     },
     {
       "pageId": "3cbd787636c681869f0cc9446affc3cd",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Surtur",
       "role": "Brute",
       "sprite": null,
@@ -2913,7 +3204,8 @@
     },
     {
       "pageId": "3cbd787636c6818d833fdb2d7e8b9a40",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Knull",
       "role": "Caster",
       "sprite": null,
@@ -2923,7 +3215,8 @@
     },
     {
       "pageId": "3cbd787636c6818f8e78e56ec606e31a",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Tombstone — Lonnie Lincoln",
       "role": "Melee",
       "sprite": null,
@@ -2933,7 +3226,8 @@
     },
     {
       "pageId": "3cbd787636c68198ac9acc4e930d9efc",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Mandarin",
       "role": "Caster",
       "sprite": null,
@@ -2943,7 +3237,8 @@
     },
     {
       "pageId": "3cbd787636c68198bf19f0450095ebee",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Killmonger — Erik Killmonger",
       "role": "Assassin",
       "sprite": null,
@@ -2953,7 +3248,8 @@
     },
     {
       "pageId": "3cbd787636c6819ea958cd8cb97447a6",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Kingpin — Wilson Fisk",
       "role": "Melee",
       "sprite": null,
@@ -2963,7 +3259,8 @@
     },
     {
       "pageId": "3cbd787636c6819faa0ecb7d561dadd7",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Ronan the Accuser",
       "role": "Caster",
       "sprite": null,
@@ -2973,7 +3270,8 @@
     },
     {
       "pageId": "3cbd787636c681a085b7f6aae9d5201e",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Carnage — Cletus Kasady",
       "role": "Beast",
       "sprite": null,
@@ -2983,7 +3281,8 @@
     },
     {
       "pageId": "3cbd787636c681aa81b6f4c3411ddb08",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "The Spot — Jonathan Ohnn",
       "role": "Caster",
       "sprite": null,
@@ -2993,7 +3292,8 @@
     },
     {
       "pageId": "3cbd787636c681b48af2da997c4f4226",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Vulture — Adrian Toomes",
       "role": "Flying",
       "sprite": null,
@@ -3003,7 +3303,8 @@
     },
     {
       "pageId": "3cbd787636c681bca6b8c3e8a5d0cb14",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sabretooth — Victor Creed",
       "role": "Beast",
       "sprite": null,
@@ -3013,7 +3314,8 @@
     },
     {
       "pageId": "3cbd787636c681c2a8ade4efd80d92b6",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Dormammu",
       "role": "Caster",
       "sprite": null,
@@ -3023,7 +3325,8 @@
     },
     {
       "pageId": "3cbd787636c681c38481fd68cb6f7140",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Mysterio — Quentin Beck",
       "role": "Caster",
       "sprite": null,
@@ -3033,7 +3336,8 @@
     },
     {
       "pageId": "3cbd787636c681c4ab08fa5d0a5a0f94",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Sandman — Flint Marko",
       "role": "Tank",
       "sprite": null,
@@ -3043,7 +3347,8 @@
     },
     {
       "pageId": "3cbd787636c681c5abd1d092a4ae39f1",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Dark Phoenix",
       "role": "Flying",
       "sprite": null,
@@ -3053,7 +3358,8 @@
     },
     {
       "pageId": "3cbd787636c681cab155d9f00409ad1b",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Juggernaut — Cain Marko",
       "role": "Tank",
       "sprite": null,
@@ -3063,7 +3369,8 @@
     },
     {
       "pageId": "3cbd787636c681cba86ec24e6016dd8c",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Ultron",
       "role": "Summoner",
       "sprite": "/assets/sprites/minions/Ultron.png",
@@ -3073,7 +3380,8 @@
     },
     {
       "pageId": "3cbd787636c681d19e87ec5554216caa",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Mister Sinister — Nathaniel Essex",
       "role": "Summoner",
       "sprite": null,
@@ -3083,7 +3391,8 @@
     },
     {
       "pageId": "3cbd787636c681d5aba9cc9a5524dc43",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Electro — Max Dillon",
       "role": "Caster",
       "sprite": null,
@@ -3093,7 +3402,8 @@
     },
     {
       "pageId": "3cbd787636c681d7ad62ebf62697bae3",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Jackal — Miles Warren",
       "role": "Summoner",
       "sprite": null,
@@ -3103,7 +3413,8 @@
     },
     {
       "pageId": "3cbd787636c681d8883fe71889b3ae77",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Mephisto",
       "role": "Caster",
       "sprite": null,
@@ -3113,7 +3424,8 @@
     },
     {
       "pageId": "3cbd787636c681dfbf82f48425798f7f",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "High Evolutionary",
       "role": "Support",
       "sprite": null,
@@ -3123,7 +3435,8 @@
     },
     {
       "pageId": "3cbd787636c681e38973fbb300ea0d09",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Galactus",
       "role": "Tank",
       "sprite": null,
@@ -3133,7 +3446,8 @@
     },
     {
       "pageId": "3cbd787636c681e5ae96d1a863ebdbcd",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Kang the Conqueror",
       "role": "Melee",
       "sprite": null,
@@ -3143,7 +3457,8 @@
     },
     {
       "pageId": "3cbd787636c681eb9494e0187a8d7b88",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Bullseye",
       "role": "Sniper",
       "sprite": null,
@@ -3153,7 +3468,8 @@
     },
     {
       "pageId": "3cbd787636c681eebf20ef5f70f7a220",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Kraven the Hunter — Sergei Kravinoff",
       "role": "Assassin",
       "sprite": null,
@@ -3163,7 +3479,8 @@
     },
     {
       "pageId": "3cbd787636c681f5a863c96dd2f321fa",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Apocalypse — En Sabah Nur",
       "role": "Caster",
       "sprite": null,
@@ -3173,7 +3490,8 @@
     },
     {
       "pageId": "3cbd787636c681f7a4a4e26235e149c5",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Magneto — Erik Lehnsherr",
       "role": "Caster",
       "sprite": null,
@@ -3183,7 +3501,8 @@
     },
     {
       "pageId": "3cbd787636c681f7b11fc1fcc8f302b1",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Thanos",
       "role": "Caster",
       "sprite": "/assets/notion-actors/thanos.png",
@@ -3193,7 +3512,8 @@
     },
     {
       "pageId": "3cbd787636c681fb8da9ed452876d580",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Venom — Eddie Brock",
       "role": "Beast",
       "sprite": null,
@@ -3203,7 +3523,8 @@
     },
     {
       "pageId": "3cbd787636c681fca0cafc951ccd3868",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Maestro",
       "role": "Brute",
       "sprite": null,
@@ -3213,7 +3534,8 @@
     },
     {
       "pageId": "3cbd787636c681fdbfecf83075f18e39",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Super-Skrull — Kl’rt",
       "role": "Caster",
       "sprite": null,
@@ -3223,7 +3545,8 @@
     },
     {
       "pageId": "3cbd787636c681ffa87ccc6cd3794864",
-      "battleId": null,
+      "actorCode": null,
+      "actorCodeSource": null,
       "name": "Onslaught",
       "role": "Caster",
       "sprite": null,

@@ -83,7 +83,7 @@ export class SpiderPersonalStore {
       }
       const original=(quest.kind==='activeQuests'?this.data.activeQuests:this.data.tasks).find(q=>q.id===quest.id);if(original)original.done=checked;
       this.persist();this.onSaved({kind:quest.kind,id:quest.id,checked});saved=true;
-    }catch(e){this.status=e.message;this.notify();}finally{this.busy.delete(key);if(saved)await this.refresh();else this.notify();}return saved;
+    }catch(e){this.writable.delete(quest.kind);this.status=e.message;this.notify();}finally{this.busy.delete(key);if(saved)await this.refresh();else this.notify();}return saved;
   }
   async retryHabits(){for(const a of this.pending().filter(a=>a.status==='pending')){const h=this.data.habits.find(h=>cleanId(h.rawId)===cleanId(a.habitId));if(h)await this.setHabit(h,a.checked);}}
   discardReviewed(){for(const a of this.pending().filter(a=>a.status==='review'))settleHabitAction(a.id,false,this.storage);this.notify();}

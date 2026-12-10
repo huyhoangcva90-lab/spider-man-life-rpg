@@ -1,3 +1,4 @@
+import { playOpening } from './ui/OpeningSequence.mjs';
 /* WEB OPS TRACKER V6 - MAIN APPLICATION BOOTSTRAPPER */
 
 import { EventBus } from './core/EventBus.js';
@@ -211,6 +212,7 @@ class App {
 
 // Instantiate and start app on DOM ready
 document.addEventListener('DOMContentLoaded', () => {
+  void playOpening();
   const app = new App();
   app.init();
 });
