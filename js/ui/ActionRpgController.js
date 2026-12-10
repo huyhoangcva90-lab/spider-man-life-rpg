@@ -1,7 +1,7 @@
 import { relayFieldRequest } from '../integrations/FieldDataBridge.mjs';
 import { NOTION_GAME_DATABASES, normalizeNotionPage, normalizeNotionCatalogPage, queryAllNotionPages, queueNotionWrite, flushPendingNotionWrites, readPendingNotionWrites } from '../integrations/notion/NotionGameData.js?build=arena-maps-1';
 import { vietnamDay } from '../core/GameDay.mjs';
-import { NotionGamePresenter } from './NotionGamePresenter.js?build=hero-game-2';
+import { NotionGamePresenter } from './NotionGamePresenter.js?build=notion-battle-3';
 import { personalAppRoute } from './PersonalAppRoutes.mjs?build=local-hello-1';
 import { SpiderPersonalStore } from '../../life-reset/js/spider-personal-store.mjs';
 import { homeNotionPreview, homeTodayDashboard } from './HomeNotionPreview.mjs?build=canonical-quests-2';
@@ -531,6 +531,7 @@ export class ActionRpgController {
       this.closePanel();
       this.updateRoute('ARENA');
       if (playSound) this.playIntroOnce();
+      if(this.notionPresenter)void this.notionPresenter.refresh({force:true});
       return;
     }
     document.body.dataset.gameMode = 'ARENA';

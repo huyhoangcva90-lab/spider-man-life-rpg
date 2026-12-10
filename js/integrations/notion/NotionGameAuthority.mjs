@@ -16,8 +16,8 @@ export const GAME_FIELDS = {
   // The owner separately requested the selected Notion map to drive the public app.
   maps: ['Map', 'Map Key', 'District', 'Weather'],
   badges: ['Medal', 'Image', 'Requirement', 'Unlocked', 'Equipped'],
-  missions: ['Encounter', 'Status', 'Bosses & Minions', 'Turn 1 (Wave 1)', 'Turn 2 (Wave 2)', 'Turn 3 (Boss / Climax)', 'Turn 4 (Bonus / Phase 2)'],
-  enemies: ['Boss', 'Image', 'Idle Pose', 'Max HP', 'HP - (1)', 'Combat Turn'],
+  missions: ['Encounter', 'Status', 'Arena Map', 'Bosses & Minions', 'Turn 1 (Wave 1)', 'Turn 2 (Wave 2)', 'Turn 3 (Boss / Climax)', 'Turn 4 (Bonus / Phase 2)'],
+  enemies: ['Boss', 'Image', 'Idle Pose', 'Max HP', 'Current HP', 'HP - (1)', 'ATK', 'DEF', 'Enemy Role', 'Enemy Class', 'Combat Turn'],
   logs: ['Turn', 'Combat Skill', 'Boss Skill', '👹 Bosses & Minion', 'Outcome', 'Boss Outcome', 'Resolution Status', 'Direct Damage', 'Boss Direct Damage', 'HP Δ', 'Energy Δ', 'Enemy HP Δ']
 };
 
@@ -47,13 +47,15 @@ export function publicGameRecord(page, kind) {
 
 export function selectedGameView(data) {
   const profile = data.profile || {};
+  const missions = linkedRecords(data.missions, profile['🚨 Missions']);
+  const heroEnemyIds = relationIds(profile['👹 Bosses & Minion']);
   return {
     profile,
     skills: linkedRecords(data.skills, skillIds(profile)),
     suit: linkedRecords(data.suits, profile['Equipped Suit'])[0] || null,
     map: linkedRecords(data.maps, profile['Current Map'])[0] || null,
     badges: linkedRecords(data.badges, profile['🎖️ Badges & Medals']),
-    missions: linkedRecords(data.missions, profile['🚨 Missions']),
-    enemies: linkedRecords(data.enemies, profile['👹 Bosses & Minion'])
+    missions,
+    enemies: linkedRecords(data.enemies, heroEnemyIds.length ? heroEnemyIds : [...new Set(missions.flatMap(mission => relationIds(mission['Bosses & Minions'])))])
   };
 }

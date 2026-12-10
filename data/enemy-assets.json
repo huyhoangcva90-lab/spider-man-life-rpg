@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T00:49:21.224Z",
+  "generatedAt": "2026-12-10T05:22:07.805Z",
   "records": [
     {
       "pageId": "3f5d787636c68109a40ee6c3514c768f",
@@ -8,6 +8,8 @@
       "name": "Bug Carrier (Cosmic Invasion)",
       "role": "Summoner",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -19,6 +21,8 @@
       "name": "Worm (Cosmic Invasion)",
       "role": "Beast",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -30,6 +34,8 @@
       "name": "A.I.M. Grenade (Cosmic Invasion)",
       "role": "Ranged",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -41,6 +47,8 @@
       "name": "Queen Eradica (Cosmic Invasion)",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "missing-art"
@@ -52,6 +60,8 @@
       "name": "A.I.M. Jetpack (Cosmic Invasion)",
       "role": "Flying",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -63,6 +73,8 @@
       "name": "Drone (Cosmic Invasion)",
       "role": "Drone",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -74,6 +86,8 @@
       "name": "Bug Grabber (Cosmic Invasion)",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -85,6 +99,8 @@
       "name": "Phyla-Vell — Boss (Cosmic Invasion)",
       "role": "Flying",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "missing-art"
@@ -96,6 +112,8 @@
       "name": "Bug Ranged (Cosmic Invasion)",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -107,6 +125,8 @@
       "name": "A.I.M. Shock (Cosmic Invasion)",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -118,6 +138,8 @@
       "name": "Egg (Cosmic Invasion)",
       "role": "Summoner",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -128,10 +150,12 @@
       "actorCodeSource": "Notion Notes",
       "name": "Swarmer Biter (Cosmic Invasion)",
       "role": "Swarm",
-      "sprite": null,
+      "sprite": "/assets/sprites/minions/generated_swarmer-biter_v1.png",
+      "sourceKind": "generated-fanart",
+      "animated": false,
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "missing-art"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c681629d65ddd4ce7a0347",
@@ -140,6 +164,8 @@
       "name": "A.I.M. Rifle (Cosmic Invasion)",
       "role": "Ranged",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -151,6 +177,8 @@
       "name": "Bug Carrier Fat (Cosmic Invasion)",
       "role": "Summoner",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -161,10 +189,12 @@
       "actorCodeSource": "Notion Notes",
       "name": "Swarmer Spiker (Cosmic Invasion)",
       "role": "Swarm",
-      "sprite": null,
+      "sprite": "/assets/sprites/minions/generated_swarmer-spiker_v1.png",
+      "sourceKind": "generated-fanart",
+      "animated": false,
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "missing-art"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c6817bad03dc6b77191008",
@@ -173,6 +203,8 @@
       "name": "Bug Tank (Cosmic Invasion)",
       "role": "Tank",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -184,6 +216,8 @@
       "name": "Bug (Cosmic Invasion)",
       "role": "Beast",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -195,6 +229,8 @@
       "name": "Bug Spiked Shield (Cosmic Invasion)",
       "role": "Shield",
       "sprite": "/assets/notion-actors/bug-spiked-shield.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "local-sprite"
@@ -206,6 +242,8 @@
       "name": "Bug Armadillo (Cosmic Invasion)",
       "role": "Tank",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -217,6 +255,8 @@
       "name": "Bug Skiff Gunner (Cosmic Invasion)",
       "role": "Ranged",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -228,6 +268,8 @@
       "name": "Bug Shield (Cosmic Invasion)",
       "role": "Shield",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -239,6 +281,8 @@
       "name": "Bug Brawler (Cosmic Invasion)",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -250,6 +294,8 @@
       "name": "Bug Skiff Dropper (Cosmic Invasion)",
       "role": "Summoner",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -260,10 +306,12 @@
       "actorCodeSource": "Notion Notes",
       "name": "Bug Skiff Reinforced (Cosmic Invasion)",
       "role": "Shield",
-      "sprite": null,
+      "sprite": "/assets/sprites/minions/generated_bug-skiff-reinforced_v1.png",
+      "sourceKind": "generated-fanart",
+      "animated": false,
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "missing-art"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c681d68336fe945cabfef5",
@@ -272,6 +320,8 @@
       "name": "Queen Extermina (Cosmic Invasion)",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "missing-art"
@@ -283,6 +333,8 @@
       "name": "Swarmer Gluer (Cosmic Invasion)",
       "role": "Swarm",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -294,6 +346,8 @@
       "name": "Bug Flying (Cosmic Invasion)",
       "role": "Flying",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -305,6 +359,8 @@
       "name": "Possessed Silver Surfer (Cosmic Invasion)",
       "role": "Flying",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "missing-art"
@@ -316,6 +372,8 @@
       "name": "Queen Extirpia (Cosmic Invasion)",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "missing-art"
@@ -327,6 +385,8 @@
       "name": "Bug Flying Ranged (Cosmic Invasion)",
       "role": "Flying",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -338,6 +398,8 @@
       "name": "A.I.M. Flamer (Cosmic Invasion)",
       "role": "Ranged",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -349,6 +411,8 @@
       "name": "Sentinel",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Sentinel.webp",
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -359,10 +423,12 @@
       "actorCodeSource": null,
       "name": "Hoppsak",
       "role": "Beast",
-      "sprite": null,
+      "sprite": "/assets/sprites/minions/generated_hoppsak_v1.png",
+      "sourceKind": "generated-fanart",
+      "animated": false,
       "notionImage": null,
       "hasIdlePose": false,
-      "status": "missing-art"
+      "status": "local-sprite"
     },
     {
       "pageId": "3eed787636c6812ca589fb24b5689245",
@@ -370,10 +436,12 @@
       "actorCodeSource": null,
       "name": "Slysax",
       "role": "Assassin",
-      "sprite": null,
+      "sprite": "/assets/sprites/minions/generated_slysax_v1.png",
+      "sourceKind": "generated-fanart",
+      "animated": false,
       "notionImage": null,
       "hasIdlePose": false,
-      "status": "missing-art"
+      "status": "local-sprite"
     },
     {
       "pageId": "3eed787636c68161b22effe1e6ae03a6",
@@ -381,10 +449,12 @@
       "actorCodeSource": null,
       "name": "Rolodox",
       "role": "Melee",
-      "sprite": null,
+      "sprite": "/assets/sprites/minions/generated_rolodox_v1.png",
+      "sourceKind": "generated-fanart",
+      "animated": false,
       "notionImage": null,
       "hasIdlePose": false,
-      "status": "missing-art"
+      "status": "local-sprite"
     },
     {
       "pageId": "3eed787636c681678ec5d535cc80fcd9",
@@ -392,10 +462,12 @@
       "actorCodeSource": null,
       "name": "Mastopod",
       "role": "Brute",
-      "sprite": null,
+      "sprite": "/assets/sprites/minions/generated_mastopod_v1.png",
+      "sourceKind": "generated-fanart",
+      "animated": false,
       "notionImage": null,
       "hasIdlePose": false,
-      "status": "missing-art"
+      "status": "local-sprite"
     },
     {
       "pageId": "3eed787636c6816d95c8fee67537c1ae",
@@ -403,10 +475,12 @@
       "actorCodeSource": null,
       "name": "Wormos",
       "role": "Beast",
-      "sprite": null,
+      "sprite": "/assets/sprites/minions/generated_wormos_v1.png",
+      "sourceKind": "generated-fanart",
+      "animated": false,
       "notionImage": null,
       "hasIdlePose": false,
-      "status": "missing-art"
+      "status": "local-sprite"
     },
     {
       "pageId": "3eed787636c681868b8ec4189e975e81",
@@ -414,10 +488,12 @@
       "actorCodeSource": null,
       "name": "Swarmers",
       "role": "Swarm",
-      "sprite": null,
+      "sprite": "/assets/sprites/minions/generated_swarmers_v1.png",
+      "sourceKind": "generated-fanart",
+      "animated": false,
       "notionImage": null,
       "hasIdlePose": false,
-      "status": "missing-art"
+      "status": "local-sprite"
     },
     {
       "pageId": "3eed787636c681aa9d8ae9c3cdaf073a",
@@ -425,10 +501,12 @@
       "actorCodeSource": null,
       "name": "Buzzopterix (Ranged)",
       "role": "Ranged",
-      "sprite": null,
+      "sprite": "/assets/sprites/minions/generated_buzzopterix-ranged_v1.png",
+      "sourceKind": "generated-fanart",
+      "animated": false,
       "notionImage": null,
       "hasIdlePose": false,
-      "status": "missing-art"
+      "status": "local-sprite"
     },
     {
       "pageId": "3eed787636c681ac8fa5e2c5b7b3a17a",
@@ -437,6 +515,8 @@
       "name": "Buzzopterix",
       "role": "Flying",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -447,10 +527,12 @@
       "actorCodeSource": null,
       "name": "Quadclaw",
       "role": "Beast",
-      "sprite": null,
+      "sprite": "/assets/sprites/minions/generated_quadclaw_v1.png",
+      "sourceKind": "generated-fanart",
+      "animated": false,
       "notionImage": null,
       "hasIdlePose": false,
-      "status": "missing-art"
+      "status": "local-sprite"
     },
     {
       "pageId": "3eed787636c681eeb016c03cb4b54466",
@@ -459,6 +541,8 @@
       "name": "Arthrosian",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -470,6 +554,8 @@
       "name": "Bulwarx",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Bulwarx.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Bulwarx.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -481,6 +567,8 @@
       "name": "Arthrosian (Ranged)",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Arthrosian_Ranged.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Arthrosian_Ranged.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -492,6 +580,8 @@
       "name": "Cosmic Drone",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Cosmic_Drone.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Cosmic_Drone.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -503,6 +593,8 @@
       "name": "S.H.I.E.L.D. Soldier",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/SHIELD_Soldier.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Arthrosian_Ranged.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -514,6 +606,8 @@
       "name": "Sentinel MK2",
       "role": "Tank",
       "sprite": "/assets/sprites/minions/Sentinel_MK2.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sentinel_MK2.png",
       "hasIdlePose": true,
       "status": "local-sprite"
@@ -525,6 +619,8 @@
       "name": "Sentinel (Cannon)",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Sentinel_Cannon.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sentinel_Cannon.png",
       "hasIdlePose": true,
       "status": "local-sprite"
@@ -536,6 +632,8 @@
       "name": "Symbiote Goon",
       "role": "Swarm",
       "sprite": "/assets/sprites/minions/Symbiote_Goon.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Goon.png",
       "hasIdlePose": true,
       "status": "local-sprite"
@@ -547,6 +645,8 @@
       "name": "Symbiote Crawler",
       "role": "Beast",
       "sprite": "/assets/sprites/minions/Symbiote_Crawler.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Crawler.png",
       "hasIdlePose": true,
       "status": "local-sprite"
@@ -558,6 +658,8 @@
       "name": "Symbiote Bat",
       "role": "Flying",
       "sprite": "/assets/sprites/minions/Symbiote_Bat.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Bat.png",
       "hasIdlePose": true,
       "status": "local-sprite"
@@ -569,6 +671,8 @@
       "name": "Black Swan",
       "role": "Ranged",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/BlackSwan.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -580,6 +684,8 @@
       "name": "Orka",
       "role": "Brute",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Orka.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -591,6 +697,8 @@
       "name": "Morgan Le Fay",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/MorganLeFay.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -602,6 +710,8 @@
       "name": "Mojo",
       "role": "Support",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Mojo.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -613,6 +723,8 @@
       "name": "Maximus the Mad",
       "role": "Support",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Maximus.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -624,6 +736,8 @@
       "name": "Leech",
       "role": "Support",
       "sprite": "/assets/sprites/minions/Leech.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Leech.webp",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -635,6 +749,8 @@
       "name": "Fin Fang Foom",
       "role": "Brute",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/FinFangFoom.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -646,6 +762,8 @@
       "name": "Destroyer",
       "role": "Tank",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Destroyer.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -657,6 +775,8 @@
       "name": "Batroc the Leaper",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Batroc.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -668,6 +788,8 @@
       "name": "Attuma",
       "role": "Brute",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Attuma.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -679,6 +801,8 @@
       "name": "Terrax the Tamer",
       "role": "Brute",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Terrax.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -690,6 +814,8 @@
       "name": "Supergiant",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Supergiant.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -701,6 +827,8 @@
       "name": "Stryfe",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Stryfe.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -712,6 +840,8 @@
       "name": "Ozymandias",
       "role": "Support",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Ozymandias.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -723,6 +853,8 @@
       "name": "Dragon Lord",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/DragonLord.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -734,6 +866,8 @@
       "name": "Dragon of the Moon",
       "role": "Beast",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/DragonOfTheMoon.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -745,6 +879,8 @@
       "name": "Quicksand",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Quicksand.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -756,6 +892,8 @@
       "name": "Ikari",
       "role": "Assassin",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Ikari.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -767,6 +905,8 @@
       "name": "Caliban",
       "role": "Brute",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/CalibanHorseman.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -778,6 +918,8 @@
       "name": "Monstro",
       "role": "Beast",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/MonstroOctopus.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -789,6 +931,8 @@
       "name": "Hellcow",
       "role": "Beast",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Hellcow.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -800,6 +944,8 @@
       "name": "The Burglar - Dennis Carradine",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": null,
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -811,6 +957,8 @@
       "name": "The Living Tribunal",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/LivingTribunal.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -822,6 +970,8 @@
       "name": "Lady Bullseye",
       "role": "Sniper",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/LadyBullseye.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -833,6 +983,8 @@
       "name": "Mad Thinker",
       "role": "Summoner",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/MadThinker.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -844,6 +996,8 @@
       "name": "Verna — Inheritor",
       "role": "Summoner",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/verna.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -855,6 +1009,8 @@
       "name": "Daemos — Inheritor",
       "role": "Brute",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/daemos.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -866,6 +1022,8 @@
       "name": "Bora — Inheritor",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/bora.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -877,6 +1035,8 @@
       "name": "Brix — Inheritor",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/brix.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -888,6 +1048,8 @@
       "name": "Solus — Patriarch of the Inheritors",
       "role": "Brute",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/solus.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -899,6 +1061,8 @@
       "name": "The Inheritors — Spider-Totem Hunters",
       "role": "Summoner",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/the_inheritors_group.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -910,6 +1074,8 @@
       "name": "Jennix — Inheritor",
       "role": "Summoner",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/jennix.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -921,6 +1087,8 @@
       "name": "Titania — Mary MacPherran",
       "role": "Brute",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Titania.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -932,6 +1100,8 @@
       "name": "Arnim Zola",
       "role": "Summoner",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/ArnimZola.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -943,6 +1113,8 @@
       "name": "Ajax — Francis Freeman",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Ajax.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -954,6 +1126,8 @@
       "name": "Selene Gallio",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Selene.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -965,6 +1139,8 @@
       "name": "Klaw — Ulysses Klaue",
       "role": "Ranged",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Klaw.webp",
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -976,6 +1152,8 @@
       "name": "Typhoid Mary",
       "role": "Assassin",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/TyphoidMary.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -987,6 +1165,8 @@
       "name": "Magus",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Magus.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -998,6 +1178,8 @@
       "name": "Alioth",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Alioth.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1009,6 +1191,8 @@
       "name": "Death",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Death.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1020,6 +1204,8 @@
       "name": "Ravonna Renslayer",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/RavonnaRenslayer.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1031,6 +1217,8 @@
       "name": "The Fallen One",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/FallenOne.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1042,6 +1230,8 @@
       "name": "Muse",
       "role": "Assassin",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Muse.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1053,6 +1243,8 @@
       "name": "Symbiote Organism",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Symbiote_Organism.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Symbiote.webp",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1064,6 +1256,8 @@
       "name": "Mysterio Illusion",
       "role": "Summoner",
       "sprite": "/assets/sprites/minions/Mysterio_Illusion.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/MysterioIllusion.webp",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1075,6 +1269,8 @@
       "name": "Broodling",
       "role": "Beast",
       "sprite": "/assets/sprites/minions/Broodling.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Broodling.webp",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1086,6 +1282,8 @@
       "name": "Demon - Netherworld Minion",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Demon_Netherworld_Minion.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Demon.webp",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1097,6 +1295,8 @@
       "name": "Sinister Clone",
       "role": "Summoner",
       "sprite": "/assets/sprites/minions/Sinister_Clone.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/SinisterClone.webp",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1108,6 +1308,8 @@
       "name": "Doombot",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Doombot.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/DoomBot.webp",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1119,6 +1321,8 @@
       "name": "Zabu",
       "role": "Beast",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Zabu.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1130,6 +1334,8 @@
       "name": "Viper - Madame Hydra",
       "role": "Assassin",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Viper.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1141,6 +1347,8 @@
       "name": "Sebastian Shaw",
       "role": "Tank",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/SebastianShaw.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1152,6 +1360,8 @@
       "name": "Sauron - Karl Lykos",
       "role": "Flying",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Sauron.webp",
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -1163,6 +1373,8 @@
       "name": "Dracula - Vlad Dracula",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Dracula.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1174,6 +1386,8 @@
       "name": "Crossbones - Brock Rumlow",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Crossbones.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1185,6 +1399,8 @@
       "name": "Blob - Fred Dukes",
       "role": "Tank",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Blob.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1196,6 +1412,8 @@
       "name": "Baron Mordo - Karl Mordo",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/BaronMordo.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1207,6 +1425,8 @@
       "name": "Absorbing Man - Crusher Creel",
       "role": "Brute",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/AbsorbingMan.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1218,6 +1438,8 @@
       "name": "Baron Zemo - Helmut Zemo",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/BaronZemo.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1229,6 +1451,8 @@
       "name": "Chitauri Leviathan",
       "role": "Flying",
       "sprite": "/assets/sprites/minions/Chitauri_Leviathan.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Chitauri_Leviathan.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1240,6 +1464,8 @@
       "name": "Mysterio Hologram Clone",
       "role": "Summoner",
       "sprite": "/assets/sprites/minions/Mysterio_Hologram_Clone.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Mysterio_Hologram_Clone.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1251,6 +1477,8 @@
       "name": "Hammer Drone",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Hammer_Drone.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hammer_Drone.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1262,6 +1490,8 @@
       "name": "TVA Minuteman",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/TVA_Minuteman.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/TVA_Minuteman.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1273,6 +1503,8 @@
       "name": "Zealot — Kamar-Taj",
       "role": "Caster",
       "sprite": "/assets/sprites/minions/Zealot_Kamar_Taj.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Zealot_Kamar_Taj.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1284,6 +1516,8 @@
       "name": "Vulture Crew Salvager",
       "role": "Flying",
       "sprite": "/assets/sprites/minions/Vulture_Crew_Salvager.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Vulture_Crew_Salvager.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1295,6 +1529,8 @@
       "name": "Deviant Creature",
       "role": "Beast",
       "sprite": "/assets/sprites/minions/Deviant_Creature.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Deviant_Creature.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1306,6 +1542,8 @@
       "name": "DODC Tactical Agent",
       "role": "Tank",
       "sprite": "/assets/sprites/minions/DODC_Tactical_Agent.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/DODC_Tactical_Agent.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1317,6 +1555,8 @@
       "name": "Mysterio EDITH Drone",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Mysterio_EDITH_Drone.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Mysterio_EDITH_Drone.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1328,6 +1568,8 @@
       "name": "Extremis Soldier",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Extremis_Soldier.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Extremis_Soldier.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1339,6 +1581,8 @@
       "name": "Screwball",
       "role": "Summoner",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/screwball.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1350,6 +1594,8 @@
       "name": "Carrion — Malcolm McBride",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/carrion___malcolm_mcbride.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1361,6 +1607,8 @@
       "name": "Simon Krieger",
       "role": "Support",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/simon_krieger.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1372,6 +1620,8 @@
       "name": "Doppelganger",
       "role": "Beast",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/doppelganger.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1383,6 +1633,8 @@
       "name": "White Rabbit — Lorina Dodson",
       "role": "Ranged",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/white_rabbit___lorina_dodson.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1394,6 +1646,8 @@
       "name": "Alistair Smythe — Spider-Slayer",
       "role": "Drone",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/alistair_smythe___spider_slayer.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1405,6 +1659,8 @@
       "name": "Tarantula — Anton Miguel Rodriguez",
       "role": "Assassin",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Tarantula.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1416,6 +1672,8 @@
       "name": "Overdrive",
       "role": "Support",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/overdrive.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1427,6 +1685,8 @@
       "name": "Stegron",
       "role": "Beast",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Stegron.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1438,6 +1698,8 @@
       "name": "Beetle — Abner Jenkins",
       "role": "Flying",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/beetle___abner_jenkins.jpg",
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -1449,6 +1711,8 @@
       "name": "Tinkerer — Phin Mason (Insomniac)",
       "role": "Support",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/tinkerer___phin_mason__insomniac.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1460,6 +1724,8 @@
       "name": "Sin-Eater — Stanley Carter",
       "role": "Ranged",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/sin_eater___stanley_carter.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1471,6 +1737,8 @@
       "name": "Man-Wolf — John Jameson",
       "role": "Beast",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/man_wolf___john_jameson.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1482,6 +1750,8 @@
       "name": "Scream — Symbiote",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Scream.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1493,6 +1763,8 @@
       "name": "Spencer Smythe",
       "role": "Summoner",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/spencer_smythe.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1504,6 +1776,8 @@
       "name": "Grizzly — Maxwell Markham",
       "role": "Brute",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/grizzly___maxwell_markham.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1515,6 +1789,8 @@
       "name": "Demogoblin",
       "role": "Flying",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/demogoblin.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1526,6 +1802,8 @@
       "name": "The Rose — Richard Fisk",
       "role": "Support",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/the_rose___richard_fisk.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1537,6 +1815,8 @@
       "name": "Silvermane — Silvio Manfredi",
       "role": "Tank",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/silvermane___silvio_manfredi.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1548,6 +1828,8 @@
       "name": "Calypso Ezili",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/calypso_ezili.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1559,6 +1841,8 @@
       "name": "Boomerang — Fred Myers",
       "role": "Ranged",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Boomerang.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1570,6 +1854,8 @@
       "name": "Speed Demon — James Sanders",
       "role": "Assassin",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Speed.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1581,6 +1867,8 @@
       "name": "Vermin — Edward Whelan",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/vermin___edward_whelan.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1592,6 +1880,8 @@
       "name": "Swarm — Fritz von Meyer",
       "role": "Swarm",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Swarm.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1603,6 +1893,8 @@
       "name": "Aldrich Killian",
       "role": "Ranged",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/aldrich_killian.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1614,6 +1906,8 @@
       "name": "Iron Monger — Obadiah Stane",
       "role": "Ranged",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/iron_monger___obadiah_stane.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1625,6 +1919,8 @@
       "name": "Kaecilius",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/kaecilius.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1636,6 +1932,8 @@
       "name": "Yellowjacket — Darren Cross",
       "role": "Flying",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Yellowjacket.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1647,6 +1945,8 @@
       "name": "Cull Obsidian",
       "role": "Brute",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/CullObsidian.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1658,6 +1958,8 @@
       "name": "Whiplash — Ivan Vanko",
       "role": "Ranged",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/whiplash___ivan_vanko.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1669,6 +1971,8 @@
       "name": "Shuma-Gorath",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/shuma_gorath.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1680,6 +1984,8 @@
       "name": "Blackheart",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/blackheart.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1691,6 +1997,8 @@
       "name": "Chthon",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/chthon.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1702,6 +2010,8 @@
       "name": "Cassandra Nova",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/CassandraNova.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1713,6 +2023,8 @@
       "name": "Bastion",
       "role": "Drone",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Bastion.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1724,6 +2036,8 @@
       "name": "Nightmare",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Nightmare.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -1735,6 +2049,8 @@
       "name": "Roxxon Shield Guard",
       "role": "Shield",
       "sprite": "/assets/sprites/minions/Roxxon_Shield_Guard.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Roxxon_Shield_Guard.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1746,6 +2062,8 @@
       "name": "Underground Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Underground_Brute.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Underground_Brute.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1757,6 +2075,8 @@
       "name": "Inner Demon — Rifleman",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Inner_Demon_Rifleman.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Inner_Demon_Rifleman.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1768,6 +2088,8 @@
       "name": "Kree Accuser Trooper",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Kree_Accuser_Trooper.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Kree_Accuser_Trooper.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1779,6 +2101,8 @@
       "name": "Street Thug — Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Street_Thug_Brute.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Street_Thug_Brute.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1790,6 +2114,8 @@
       "name": "Dark Elf Berserker",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Dark_Elf_Berserker.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Dark_Elf_Berserker.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1801,6 +2127,8 @@
       "name": "HYDRA Heavy Trooper",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/HYDRA_Heavy_Trooper.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/HYDRA_Heavy_Trooper.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1812,6 +2140,8 @@
       "name": "Ten Rings Warrior",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Ten_Rings_Warrior.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Ten_Rings_Warrior.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1823,6 +2153,8 @@
       "name": "Reaver Cyborg",
       "role": "Assassin",
       "sprite": "/assets/sprites/minions/Reaver_Cyborg.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Reaver_Cyborg.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1834,6 +2166,8 @@
       "name": "Inner Demon — Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Inner_Demon_Brute.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Inner_Demon_Brute.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1845,6 +2179,8 @@
       "name": "Hunter Beastmaster",
       "role": "Summoner",
       "sprite": "/assets/sprites/minions/Hunter_Beastmaster.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hunter_Beastmaster.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1856,6 +2192,8 @@
       "name": "Sable RPG Trooper",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Sable_RPG_Trooper.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sable_RPG_Trooper.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1867,6 +2205,8 @@
       "name": "Flame Cultist — Melee",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Flame_Cultist_Melee.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Flame_Cultist_Melee.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1878,6 +2218,8 @@
       "name": "Kree Soldier",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Kree_Soldier.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Kree_Soldier.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1889,6 +2231,8 @@
       "name": "Maggia Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Maggia_Brute.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Maggia_Brute.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1900,6 +2244,8 @@
       "name": "Hunter Swordsman",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Hunter_Swordsman.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hunter_Swordsman.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1911,6 +2257,8 @@
       "name": "Skrull Infiltrator",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Skrull_Infiltrator.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Skrull_Infiltrator.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1922,6 +2270,8 @@
       "name": "Flame Cultist — Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Flame_Cultist_Brute.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Flame_Cultist_Brute.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1933,6 +2283,8 @@
       "name": "Sable Riot Shield Trooper",
       "role": "Shield",
       "sprite": "/assets/sprites/minions/Sable_Riot_Shield_Trooper.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sable_Riot_Shield_Trooper.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1944,6 +2296,8 @@
       "name": "Dark Elf Soldier",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Dark_Elf_Soldier.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Dark_Elf_Soldier.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1955,6 +2309,8 @@
       "name": "Flame Cultist — Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Flame_Cultist_Gunner.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Flame_Cultist_Gunner.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1966,6 +2322,8 @@
       "name": "Maggia Jetpack Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Maggia_Jetpack_Gunner.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Maggia_Jetpack_Gunner.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1977,6 +2335,8 @@
       "name": "Chitauri Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Chitauri_Gunner.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Chitauri_Gunner.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1988,6 +2348,8 @@
       "name": "Underground Shield Fighter",
       "role": "Shield",
       "sprite": "/assets/sprites/minions/Underground_Shield_Fighter.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Underground_Shield_Fighter.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -1999,6 +2361,8 @@
       "name": "Underground Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Underground_Gunner.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Underground_Gunner.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2010,6 +2374,8 @@
       "name": "Tracksuit Mafia",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Tracksuit_Mafia.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Tracksuit_Mafia.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2021,6 +2387,8 @@
       "name": "Sable Minigun Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Sable_Minigun_Brute.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sable_Minigun_Brute.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2032,6 +2400,8 @@
       "name": "Sable Whip Soldier",
       "role": "Assassin",
       "sprite": "/assets/sprites/minions/Sable_Whip_Soldier.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sable_Whip_Soldier.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2043,6 +2413,8 @@
       "name": "Roxxon Camo Detector",
       "role": "Sniper",
       "sprite": "/assets/sprites/minions/Roxxon_Camo_Detector.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Roxxon_Camo_Detector.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2054,6 +2426,8 @@
       "name": "Purifier Soldier",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Purifier_Soldier.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Purifier_Soldier.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2065,6 +2439,8 @@
       "name": "Red Room Widow",
       "role": "Assassin",
       "sprite": "/assets/sprites/minions/Red_Room_Widow.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Red_Room_Widow.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2076,6 +2452,8 @@
       "name": "Sovereign Drone",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Sovereign_Drone.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sovereign_Drone.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2087,6 +2465,8 @@
       "name": "Phalanx Drone",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Phalanx_Drone.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Phalanx_Drone.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2098,6 +2478,8 @@
       "name": "Roxxon Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Roxxon_Gunner.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Roxxon_Gunner.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2109,6 +2491,8 @@
       "name": "Ultron Heavy Sentry",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Ultron_Heavy_Sentry.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Ultron_Heavy_Sentry.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2120,6 +2504,8 @@
       "name": "Outrider",
       "role": "Swarm",
       "sprite": "/assets/sprites/minions/Outrider.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Outrider.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2131,6 +2517,8 @@
       "name": "Street Thug — RPG Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Street_Thug_RPG_Gunner.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Street_Thug_RPG_Gunner.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2142,6 +2530,8 @@
       "name": "Frost Giant Warrior",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Frost_Giant_Warrior.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Frost_Giant_Warrior.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2153,6 +2543,8 @@
       "name": "Flag Smasher",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Flag_Smasher.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Flag_Smasher.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2164,6 +2556,8 @@
       "name": "Roxxon Heavy",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Roxxon_Heavy.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Roxxon_Heavy.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2175,6 +2569,8 @@
       "name": "Underground Sword Fighter",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Underground_Sword_Fighter.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Underground_Sword_Fighter.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2186,6 +2582,8 @@
       "name": "HYDRA Rifleman",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/HYDRA_Rifleman.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/HYDRA_Rifleman.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2197,6 +2595,8 @@
       "name": "Flame Cultist — Shield",
       "role": "Shield",
       "sprite": "/assets/sprites/minions/Flame_Cultist_Shield.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Flame_Cultist_Shield.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2208,6 +2608,8 @@
       "name": "Raft Prisoner — Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Raft_Prisoner_Brute.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Raft_Prisoner_Brute.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2219,6 +2621,8 @@
       "name": "TVA Hunter",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/TVA_Hunter.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/TVA_Hunter.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2230,6 +2634,8 @@
       "name": "Hunter Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Hunter_Gunner.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hunter_Gunner.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2241,6 +2647,8 @@
       "name": "Raft Prisoner — Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Raft_Prisoner_Gunner.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Raft_Prisoner_Gunner.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2252,6 +2660,8 @@
       "name": "Maggia Minigun Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Maggia_Minigun_Brute.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Maggia_Minigun_Brute.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2263,6 +2673,8 @@
       "name": "Hunter War Dog",
       "role": "Beast",
       "sprite": "/assets/sprites/minions/Hunter_War_Dog.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hunter_War_Dog.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2274,6 +2686,8 @@
       "name": "Inner Demon — Whip Fighter",
       "role": "Assassin",
       "sprite": "/assets/sprites/minions/Inner_Demon_Whip_Fighter.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Inner_Demon_Whip_Fighter.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2285,6 +2699,8 @@
       "name": "Sakaaran Guard",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Sakaaran_Guard.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sakaaran_Guard.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2296,6 +2712,8 @@
       "name": "Sable Rifleman",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Sable_Rifleman.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sable_Rifleman.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2307,6 +2725,8 @@
       "name": "Street Thug — Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Street_Thug_Gunner.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Street_Thug_Gunner.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2318,6 +2738,8 @@
       "name": "Sable Sniper",
       "role": "Sniper",
       "sprite": "/assets/sprites/minions/Sable_Sniper.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sable_Sniper.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2329,6 +2751,8 @@
       "name": "Raft Prisoner — Whip Fighter",
       "role": "Assassin",
       "sprite": "/assets/sprites/minions/Raft_Prisoner_Whip_Fighter.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Raft_Prisoner_Whip_Fighter.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2340,6 +2764,8 @@
       "name": "Brood Drone",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Brood_Drone.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Brood_Drone.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2351,6 +2777,8 @@
       "name": "Sentinel Hunter Unit",
       "role": "Tank",
       "sprite": "/assets/sprites/minions/Sentinel_Hunter_Unit.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sentinel_Hunter_Unit.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2362,6 +2790,8 @@
       "name": "Maggia Gunner",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Maggia_Gunner.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Maggia_Gunner.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2373,6 +2803,8 @@
       "name": "Ego the Living Planet",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/ego_the_living_planet.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2384,6 +2816,8 @@
       "name": "Nimrod",
       "role": "Drone",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Nimrod.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2395,6 +2829,8 @@
       "name": "Beyonder",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/beyonder.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2406,6 +2842,8 @@
       "name": "Master Mold",
       "role": "Summoner",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/MasterMold.webp",
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -2417,6 +2855,8 @@
       "name": "Wenwu — The Mandarin",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/wenwu___the_mandarin.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2428,6 +2868,8 @@
       "name": "Korvac — Michael Korvac",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/korvac___michael_korvac.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2439,6 +2881,8 @@
       "name": "Hunter Shieldbearer",
       "role": "Shield",
       "sprite": "/assets/sprites/minions/Hunter_Shieldbearer.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hunter_Shieldbearer.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2450,6 +2894,8 @@
       "name": "Hunter Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Hunter_Brute.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hunter_Brute.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2461,6 +2907,8 @@
       "name": "Symbiote — Ranged",
       "role": "Ranged",
       "sprite": "/assets/sprites/minions/Symbiote_Ranged.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Ranged.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2472,6 +2920,8 @@
       "name": "Sable Jetpack Agent",
       "role": "Flying",
       "sprite": "/assets/sprites/minions/Sable_Jetpack_Agent.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sable_Jetpack_Agent.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2483,6 +2933,8 @@
       "name": "Sable Heavy",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Sable_Heavy.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sable_Heavy.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2494,6 +2946,8 @@
       "name": "Demon Swordsman",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Demon_Swordsman.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Demon_Swordsman.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2505,6 +2959,8 @@
       "name": "Symbiote — Grabber",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Symbiote_Grabber.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Grabber.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2516,6 +2972,8 @@
       "name": "Maggia Thug",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Maggia_Thug.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Maggia_Thug.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2527,6 +2985,8 @@
       "name": "Hunter Drone",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Hunter_Drone.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hunter_Drone.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2538,6 +2998,8 @@
       "name": "Symbiote — Rusher",
       "role": "Beast",
       "sprite": "/assets/sprites/minions/Symbiote_Rusher.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Rusher.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2549,6 +3011,8 @@
       "name": "Hunter Archer",
       "role": "Sniper",
       "sprite": "/assets/sprites/minions/Hunter_Archer.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hunter_Archer.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2560,6 +3024,8 @@
       "name": "Corvus Glaive",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/CorvusGlaive.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2571,6 +3037,8 @@
       "name": "Proxima Midnight",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/ProximaMidnight.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2582,6 +3050,8 @@
       "name": "Prowler — Aaron Davis",
       "role": "Assassin",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Prowler.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2593,6 +3063,8 @@
       "name": "Red Hulk — Thaddeus Ross",
       "role": "Brute",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/RedHulk.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2604,6 +3076,8 @@
       "name": "Lady Deathstrike — Yuriko Oyama",
       "role": "Assassin",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/LadyDeathstrike.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2615,6 +3089,8 @@
       "name": "Mystique — Raven Darkhölme",
       "role": "Assassin",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Mystique.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2626,6 +3102,8 @@
       "name": "Tinkerer — Phineas Mason",
       "role": "Support",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/tinkerer___phineas_mason.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2637,6 +3115,8 @@
       "name": "Wraith — Yuri Watanabe",
       "role": "Assassin",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/wraith___yuri_watanabe.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2648,6 +3128,8 @@
       "name": "Taskmaster — Tony Masters",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Taskmaster.webp",
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -2659,6 +3141,8 @@
       "name": "Enchantress — Amora",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Enchantress.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2670,6 +3154,8 @@
       "name": "Omega Red — Arkady Rossovich",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/OmegaRed.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2681,6 +3167,8 @@
       "name": "Symbiote — Brute",
       "role": "Brute",
       "sprite": "/assets/sprites/minions/Symbiote_Brute.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Brute.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2692,6 +3180,8 @@
       "name": "Symbiote — Grunt",
       "role": "Swarm",
       "sprite": "/assets/sprites/minions/Symbiote_Grunt.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Grunt.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2703,6 +3193,8 @@
       "name": "Sable Agent",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Sable_Agent.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sable_Agent.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2714,6 +3206,8 @@
       "name": "HYDRA Agent",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/HYDRA_Agent.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/HYDRA_Agent.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2725,6 +3219,8 @@
       "name": "Inner Demon",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/InnerDemon.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Inner_Demon.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2736,6 +3232,8 @@
       "name": "Hand Ninja",
       "role": "Assassin",
       "sprite": "/assets/sprites/minions/HandNinja.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hand_Ninja.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2747,6 +3245,8 @@
       "name": "Raft Prisoner",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Raft_Prisoner.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Raft_Prisoner.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2758,6 +3258,8 @@
       "name": "Underground Fighter",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Underground_Fighter.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Underground_Fighter.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2769,6 +3271,8 @@
       "name": "Roxxon Trooper",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Roxxon_Trooper.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Roxxon_Trooper.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2780,6 +3284,8 @@
       "name": "Sentinel Drone",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Sentinel_Drone.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sentinel_Drone.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2791,6 +3297,8 @@
       "name": "Fisk Enforcer",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Fisk_Enforcer.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Fisk_Enforcer.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2802,6 +3310,8 @@
       "name": "Chitauri Soldier",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Chitauri_Soldier.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Chitauri_Soldier.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2813,6 +3323,8 @@
       "name": "A.I.M. Trooper",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/AIM_Trooper.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/A_I_M_Trooper.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2824,6 +3336,8 @@
       "name": "Symbiote — Behemoth",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Symbiote_Behemoth.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Behemoth.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2835,6 +3349,8 @@
       "name": "Ultron Sentry",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Ultron_Sentry.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Drone.webp",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2846,6 +3362,8 @@
       "name": "Skrull Soldier",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Skrull_Soldier.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Skrull_Soldier.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2857,6 +3375,8 @@
       "name": "Kraven Hunter",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/KravenHunter.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Kraven_Hunter.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2868,6 +3388,8 @@
       "name": "Flame Cultist",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/FlameCultist.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Flame_Cultist.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2879,6 +3401,8 @@
       "name": "Street Thug",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/StreetThug.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Street_Thug.png",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -2890,6 +3414,8 @@
       "name": "Hammerhead",
       "role": "Brute",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/hammerhead.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2901,6 +3427,8 @@
       "name": "Scorpion — Mac Gargan",
       "role": "Beast",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Scorpion.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2912,6 +3440,8 @@
       "name": "Doctor Doom — Victor von Doom",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/DrDoom.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2923,6 +3453,8 @@
       "name": "Red Skull — Johann Schmidt",
       "role": "Support",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/RedSkull.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2934,6 +3466,8 @@
       "name": "Purple Man — Zebediah Killgrave",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/purple_man___zebediah_killgrave.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2945,6 +3479,8 @@
       "name": "Shocker — Herman Schultz",
       "role": "Ranged",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Shocker.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2956,6 +3492,8 @@
       "name": "Malekith the Accursed",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Malekith.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2967,6 +3505,8 @@
       "name": "Hela",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Hela.webp",
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -2978,6 +3518,8 @@
       "name": "Shadow King",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/ShadowKing.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -2989,6 +3531,8 @@
       "name": "Lizard — Curt Connors",
       "role": "Beast",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Lizard.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3000,6 +3544,8 @@
       "name": "Chameleon — Dmitri Smerdyakov",
       "role": "Assassin",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Chameleon.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3011,6 +3557,8 @@
       "name": "Morlun",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/morlun.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3022,6 +3570,8 @@
       "name": "Hydro-Man — Morris Bench",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/HydroMan.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3033,6 +3583,8 @@
       "name": "M.O.D.O.K.",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Modok.webp",
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -3044,6 +3596,8 @@
       "name": "Mister Negative — Martin Li",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/MrNegative.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3055,6 +3609,8 @@
       "name": "Molten Man — Mark Raxton",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/molten_man___mark_raxton.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3066,6 +3622,8 @@
       "name": "Annihilus",
       "role": "Summoner",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Annihilus.webp",
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -3077,6 +3635,8 @@
       "name": "Loki Laufeyson",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Loki.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3088,6 +3648,8 @@
       "name": "Morbius — Michael Morbius",
       "role": "Beast",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Morbius.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3099,6 +3661,8 @@
       "name": "Shriek — Frances Barrison",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/shriek___frances_barrison.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3110,6 +3674,8 @@
       "name": "Doctor Octopus — Otto Octavius",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/DoctorOctopus.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3121,6 +3687,8 @@
       "name": "Gorr the God Butcher",
       "role": "Assassin",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Gorr.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3132,6 +3700,8 @@
       "name": "Green Goblin — Norman Osborn",
       "role": "Flying",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/GreenGoblin.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3143,6 +3713,8 @@
       "name": "Hobgoblin",
       "role": "Flying",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Hobgoblin.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3154,6 +3726,8 @@
       "name": "Leader — Samuel Sterns",
       "role": "Support",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Leader.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3165,6 +3739,8 @@
       "name": "Ebony Maw",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/EbonyMaw.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3176,6 +3752,8 @@
       "name": "Abomination — Emil Blonsky",
       "role": "Brute",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Abomination.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3187,6 +3765,8 @@
       "name": "Rhino — Aleksei Sytsevich",
       "role": "Brute",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Rhino.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3198,6 +3778,8 @@
       "name": "Surtur",
       "role": "Brute",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Surtur.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3209,6 +3791,8 @@
       "name": "Knull",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Knull.webp",
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -3220,6 +3804,8 @@
       "name": "Tombstone — Lonnie Lincoln",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Tombstone.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3231,6 +3817,8 @@
       "name": "Mandarin",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/mandarin.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3242,6 +3830,8 @@
       "name": "Killmonger — Erik Killmonger",
       "role": "Assassin",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Killmonger.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3253,6 +3843,8 @@
       "name": "Kingpin — Wilson Fisk",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Kingpin.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3264,6 +3856,8 @@
       "name": "Ronan the Accuser",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Ronan.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3275,6 +3869,8 @@
       "name": "Carnage — Cletus Kasady",
       "role": "Beast",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Carnage.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3286,6 +3882,8 @@
       "name": "The Spot — Jonathan Ohnn",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/the_spot___jonathan_ohnn.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3297,6 +3895,8 @@
       "name": "Vulture — Adrian Toomes",
       "role": "Flying",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Vulture.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3308,6 +3908,8 @@
       "name": "Sabretooth — Victor Creed",
       "role": "Beast",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Sabretooth.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3319,6 +3921,8 @@
       "name": "Dormammu",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Dormammu.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3330,6 +3934,8 @@
       "name": "Mysterio — Quentin Beck",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Mysterio.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3341,6 +3947,8 @@
       "name": "Sandman — Flint Marko",
       "role": "Tank",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Sandman.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3352,6 +3960,8 @@
       "name": "Dark Phoenix",
       "role": "Flying",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/ThePhoenixForce.webp",
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -3363,6 +3973,8 @@
       "name": "Juggernaut — Cain Marko",
       "role": "Tank",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Juggernaut.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3374,6 +3986,8 @@
       "name": "Ultron",
       "role": "Summoner",
       "sprite": "/assets/sprites/minions/Ultron.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Ultron.webp",
       "hasIdlePose": false,
       "status": "local-sprite"
@@ -3385,6 +3999,8 @@
       "name": "Mister Sinister — Nathaniel Essex",
       "role": "Summoner",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/MrSinister.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3396,6 +4012,8 @@
       "name": "Electro — Max Dillon",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Electro.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3407,6 +4025,8 @@
       "name": "Jackal — Miles Warren",
       "role": "Summoner",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/jackal___miles_warren.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3418,6 +4038,8 @@
       "name": "Mephisto",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Mephisto.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3429,6 +4051,8 @@
       "name": "High Evolutionary",
       "role": "Support",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/HighEvolutionary.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3440,6 +4064,8 @@
       "name": "Galactus",
       "role": "Tank",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Galactus.webp",
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -3451,6 +4077,8 @@
       "name": "Kang the Conqueror",
       "role": "Melee",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Kang.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3462,6 +4090,8 @@
       "name": "Bullseye",
       "role": "Sniper",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Bullseye.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3473,6 +4103,8 @@
       "name": "Kraven the Hunter — Sergei Kravinoff",
       "role": "Assassin",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Kraven.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3484,6 +4116,8 @@
       "name": "Apocalypse — En Sabah Nur",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Apocalypse.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3495,6 +4129,8 @@
       "name": "Magneto — Erik Lehnsherr",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Magneto.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3506,6 +4142,8 @@
       "name": "Thanos",
       "role": "Caster",
       "sprite": "/assets/notion-actors/thanos.png",
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Thanos.webp",
       "hasIdlePose": true,
       "status": "local-sprite"
@@ -3517,6 +4155,8 @@
       "name": "Venom — Eddie Brock",
       "role": "Beast",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Venom.webp",
       "hasIdlePose": true,
       "status": "portrait-only"
@@ -3528,6 +4168,8 @@
       "name": "Maestro",
       "role": "Brute",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/maestro.jpg",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3539,6 +4181,8 @@
       "name": "Super-Skrull — Kl’rt",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/SuperSkrull.webp",
       "hasIdlePose": false,
       "status": "portrait-only"
@@ -3550,6 +4194,8 @@
       "name": "Onslaught",
       "role": "Caster",
       "sprite": null,
+      "sourceKind": "existing-asset",
+      "animated": null,
       "notionImage": "https://static.marvelsnap.pro/art/Onslaught.webp",
       "hasIdlePose": false,
       "status": "portrait-only"

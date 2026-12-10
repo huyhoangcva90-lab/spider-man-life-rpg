@@ -1,3 +1,4 @@
+import { enemyHp } from '../game/NotionEnemyVitals.mjs';
 import {missionBrief,combatLogView} from '../game/GamePresentation.mjs';
 import { paintHeroPortrait } from './HeroPortrait.mjs';
 import {skillGroup} from '../game/SkillPresentation.mjs';
@@ -119,7 +120,7 @@ export class NotionGamePresenter {
     this.renderSkillBar(view.skills);
     const footer = root.querySelector('.ultimate-meter');
     if (footer) footer.innerHTML = `<span class="notion-status-dot ${this.mode === 'live' ? 'is-live' : ''}"></span><span>${e(this.sourceNote())}</span><button type="button" data-notion-refresh>LÀM MỚI</button>${link(HERO_URL, 'HERO NOTION')}`;
-    root.querySelector('[data-notion-refresh]')?.addEventListener('click', () => void this.refresh());
+    root.querySelector('[data-notion-refresh]')?.addEventListener('click', () => void this.refresh({force:true}));
     this.renderSelectedEnemy();
     this.showSkillDetail();
     const actor = document.getElementById('arena-hero-sprite');
@@ -147,7 +148,7 @@ export class NotionGamePresenter {
     team.dataset.count = String(enemies.length);
     team.innerHTML = enemies.map((enemy) => {
       const art = ENEMY_ART[enemy.id.replace(/-/g, '')];
-      const hp = enemy['HP - (1)'];
+      const hp = enemyHp(enemy);
       const selected = sameId(enemy.id, this.selectedEnemyId);
       const image = art?.image || enemy['Idle Pose'] || enemy.Image;
       const visual = art
@@ -167,8 +168,8 @@ export class NotionGamePresenter {
     this.ui.text('enemy-name', enemy?.Boss || 'CHƯA CHỌN MỤC TIÊU');
     this.ui.text('enemy-tier', 'ĐỐI THỦ ĐANG XEM');
     this.ui.text('arena-turn-value',n(enemy?.['Combat Turn']));
-    this.ui.text('enemy-hp-text', `${n(enemy?.['HP - (1)'])} / ${n(enemy?.['Max HP'])}`);
-    this.ui.width('enemy-hp-fill', enemy?.['Max HP'] > 0 ? enemy['HP - (1)'] / enemy['Max HP'] * 100 : 0);
+    this.ui.text('enemy-hp-text', `${n(enemyHp(enemy))} / ${n(enemy?.['Max HP'])}`);
+    this.ui.width('enemy-hp-fill', enemy?.['Max HP'] > 0 ? enemyHp(enemy) / enemy['Max HP'] * 100 : 0);
     const log = this.data?.logs?.[0];
     const result=combatLogView(log,this.view().enemies);
     this.ui.text('combat-log-line',log?(result.pending?'NOTION ĐANG XỬ LÝ':result.outcome+(result.damage!==null?' · '+result.damage+' DMG':'')+(result.targets.length?' · '+result.targets.map(target=>target.Boss).join(', '):'')):'Chưa có kết quả đòn đánh từ Notion.');
@@ -281,7 +282,7 @@ export class NotionGamePresenter {
 
   renderEnemyRecords() {
     const view = this.view();
-    return `<div class="notion-view-banner"><div><strong>BOSS / MINION ĐƯỢC LIÊN KẾT TRONG NOTION</strong><p>Giữ nguyên tên, ảnh và HP của từng bản ghi.</p></div>${link(HERO_URL, 'CHỌN MỤC TIÊU')}</div><div class="notion-record-grid">${(this.data?.enemies || []).map((enemy) => this.recordCard(enemy, enemy.Boss, view.enemies.some((record) => sameId(record.id, enemy.id)) ? 'MỤC TIÊU HERO' : 'ĐỊCH LIÊN KẾT MISSION', ENEMY_ART[enemy.id.replace(/-/g, '')]?.image || enemy['Idle Pose'] || enemy.Image, `HP ${n(enemy['HP - (1)'])} / ${n(enemy['Max HP'])}`)).join('')}</div>`;
+    return `<div class="notion-view-banner"><div><strong>BOSS / MINION ĐƯỢC LIÊN KẾT TRONG NOTION</strong><p>Giữ nguyên tên, ảnh và HP của từng bản ghi.</p></div>${link(HERO_URL, 'CHỌN MỤC TIÊU')}</div><div class="notion-record-grid">${(this.data?.enemies || []).map((enemy) => this.recordCard(enemy, enemy.Boss, view.enemies.some((record) => sameId(record.id, enemy.id)) ? 'MỤC TIÊU HERO' : 'ĐỊCH LIÊN KẾT MISSION', ENEMY_ART[enemy.id.replace(/-/g, '')]?.image || enemy['Idle Pose'] || enemy.Image, `HP ${n(enemyHp(enemy))} / ${n(enemy['Max HP'])}`)).join('')}</div>`;
   }
 
   renderPresentationSettings() {

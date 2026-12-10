@@ -5,6 +5,7 @@ const rows=JSON.parse(fs.readFileSync('output/enemy-live-audit.json','utf8'));
 const key=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const bosses=JSON.parse(fs.readFileSync('data/bosses.json','utf8').replace(/^\uFEFF/,''));
 const reviewedSources=JSON.parse(fs.readFileSync('data/minion-art-provenance.json','utf8')).records;
+const generatedSources=JSON.parse(fs.readFileSync('data/generated-minion-art.json','utf8')).records;
 const files=['assets/sprites/minions','assets/notion-actors'].flatMap(dir=>fs.readdirSync(dir).filter(f=>/\.(png|webp|svg)$/i.test(f)).map(f=>({key:key(path.parse(f).name),url:dir+'/'+f})));
 const records=rows.map(page=>{
  const p=page.properties,name=value(p.Boss);
@@ -14,11 +15,12 @@ const records=rows.map(page=>{
  const candidates=[code,name,definition?.defid,definition?.slug].filter(Boolean).map(key);
  const exact=files.filter(f=>candidates.includes(f.key));
  // Never select a similar enemy, faction, or portrait for another character.
- const asset=exact.find(f=>!f.url.includes('-idle.'))||exact[0];
+ const generated=generatedSources.find(r=>r.pageId===page.id.replaceAll('-',''));
+ const asset=exact.find(f=>!f.url.includes('-idle.'))||exact[0]||(generated?{url:generated.sprite.slice(1)}:null);
  const reviewed=reviewedSources.find(r=>r.pageId===page.id.replaceAll('-',''));
  const notionImage=reviewed?`https://static.marvelsnap.pro/art/${reviewed.defId}.webp`:value(p.Image)||value(p['Marvel Snap'])||null;
  const publicImage=notionImage&&!new URL(notionImage).search?notionImage:null;
- return {pageId:page.id.replaceAll('-',''),actorCode:code,actorCodeSource:sourceCode?'Notion Notes':definition?.defid?'local catalog':null,name,role:value(p['Enemy Role']),sprite:asset?'/'+asset.url:null,notionImage:publicImage,hasIdlePose:!!value(p['Idle Pose']),status:asset?'local-sprite':notionImage?'portrait-only':'missing-art'};
+ return {pageId:page.id.replaceAll('-',''),actorCode:code,actorCodeSource:sourceCode?'Notion Notes':definition?.defid?'local catalog':null,name,role:value(p['Enemy Role']),sprite:asset?'/'+asset.url:null,sourceKind:generated&&asset?.url===generated.sprite.slice(1)?'generated-fanart':'existing-asset',animated:generated&&asset?.url===generated.sprite.slice(1)?false:null,notionImage:publicImage,hasIdlePose:!!value(p['Idle Pose']),status:asset?'local-sprite':notionImage?'portrait-only':'missing-art'};
 });
 fs.writeFileSync('data/enemy-assets.json',JSON.stringify({generatedAt:new Date().toISOString(),records},null,2)+'\n');
 const counts=Object.fromEntries(['local-sprite','portrait-only','missing-art'].map(s=>[s,records.filter(r=>r.status===s).length]));

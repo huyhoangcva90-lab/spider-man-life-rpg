@@ -1,4 +1,9 @@
-/* Battle Lab owns the main Battle screen while legacy nodes stay available to existing controllers. */
+/* The main Battle screen displays the selected Notion encounter. */
+html[data-notion-authority]:not([data-pk-embed]) .notion-battle-home{visibility:visible;display:grid;grid-template-rows:auto minmax(200px,1fr) auto auto;gap:8px;overflow:auto;min-height:0;padding:12px 14px 78px;background:#081929;border:2px solid #397c9b}
+html:not([data-pk-embed]) .notion-battle-home .action-combat-stage{min-height:240px}
+html:not([data-pk-embed]) .notion-battle-home .combat-info-panel{max-width:210px}
+@media(max-width:600px){html:not([data-pk-embed]) .notion-battle-home{padding:8px 6px 72px;grid-template-rows:auto minmax(260px,1fr) auto auto}.notion-battle-home .combat-location span{font-size:8px}.notion-battle-home .combat-info-panel{max-width:145px}}
+body[data-game-mode="MAP"] .notion-battle-home,body[data-game-section] .notion-battle-home{display:none!important}
 html[data-notion-authority]:not([data-pk-embed]) .action-rpg-screen.battle-lab-home {
   visibility: visible;
 }

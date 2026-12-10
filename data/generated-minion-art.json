@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-10",
+  "records": [
+    {
+      "pageId": "3f5d787636c68161b2abdf41e8d4c825",
+      "name": "Swarmer Biter (Cosmic Invasion)",
+      "key": "swarmer-biter",
+      "sprite": "/assets/sprites/minions/generated_swarmer-biter_v1.png",
+      "card": "/cards_custom_snap/minions/generated_swarmer-biter_v1.svg",
+      "sourceKind": "generated-fanart",
+      "animated": false,
+      "likenessVerified": false,
+      "notes": "AI-generated comic concept interpretation. Not an official Marvel Snap card or a verified game sprite. Gameplay values are unchanged."
+    },
+    {
+      "pageId": "3f5d787636c68176b480e8a41854193b",
+      "name": "Swarmer Spiker (Cosmic Invasion)",
+      "key": "swarmer-spiker",
+      "sprite": "/assets/sprites/minions/generated_swarmer-spiker_v1.png",
+      "card": "/cards_custom_snap/minions/generated_swarmer-spiker_v1.svg",
+      "sourceKind": "generated-fanart",
+      "animated": false,
+      "likenessVerified": false,
+      "notes": "AI-generated comic concept interpretation. Not an official Marvel Snap card or a verified game sprite. Gameplay values are unchanged."
+    },
+    {
+      "pageId": "3f5d787636c681d191f2f8f8fa4da2e8",
+      "name": "Bug Skiff Reinforced (Cosmic Invasion)",
+      "key": "bug-skiff-reinforced",
+      "sprite": "/assets/sprites/minions/generated_bug-skiff-reinforced_v1.png",
+      "card": "/cards_custom_snap/minions/generated_bug-skiff-reinforced_v1.svg",
+      "sourceKind": "generated-fanart",
+      "animated": false,
+      "likenessVerified": false,
+      "notes": "AI-generated comic concept interpretation. Not an official Marvel Snap card or a verified game sprite. Gameplay values are unchanged."
+    },
+    {
+      "pageId": "3eed787636c68110865fcccaf657c9bc",
+      "name": "Hoppsak",
+      "key": "hoppsak",
+      "sprite": "/assets/sprites/minions/generated_hoppsak_v1.png",
+      "card": "/cards_custom_snap/minions/generated_hoppsak_v1.svg",
+      "sourceKind": "generated-fanart",
+      "animated": false,
+      "likenessVerified": false,
+      "notes": "AI-generated comic concept interpretation. Not an official Marvel Snap card or a verified game sprite. Gameplay values are unchanged."
+    },
+    {
+      "pageId": "3eed787636c6812ca589fb24b5689245",
+      "name": "Slysax",
+      "key": "slysax",
+      "sprite": "/assets/sprites/minions/generated_slysax_v1.png",
+      "card": "/cards_custom_snap/minions/generated_slysax_v1.svg",
+      "sourceKind": "generated-fanart",
+      "animated": false,
+      "likenessVerified": false,
+      "notes": "AI-generated comic concept interpretation. Not an official Marvel Snap card or a verified game sprite. Gameplay values are unchanged."
+    },
+    {
+      "pageId": "3eed787636c68161b22effe1e6ae03a6",
+      "name": "Rolodox",
+      "key": "rolodox",
+      "sprite": "/assets/sprites/minions/generated_rolodox_v1.png",
+      "card": "/cards_custom_snap/minions/generated_rolodox_v1.svg",
+      "sourceKind": "generated-fanart",
+      "animated": false,
+      "likenessVerified": false,
+      "notes": "AI-generated comic concept interpretation. Not an official Marvel Snap card or a verified game sprite. Gameplay values are unchanged."
+    },
+    {
+      "pageId": "3eed787636c681678ec5d535cc80fcd9",
+      "name": "Mastopod",
+      "key": "mastopod",
+      "sprite": "/assets/sprites/minions/generated_mastopod_v1.png",
+      "card": "/cards_custom_snap/minions/generated_mastopod_v1.svg",
+      "sourceKind": "generated-fanart",
+      "animated": false,
+      "likenessVerified": false,
+      "notes": "AI-generated comic concept interpretation. Not an official Marvel Snap card or a verified game sprite. Gameplay values are unchanged."
+    },
+    {
+      "pageId": "3eed787636c6816d95c8fee67537c1ae",
+      "name": "Wormos",
+      "key": "wormos",
+      "sprite": "/assets/sprites/minions/generated_wormos_v1.png",
+      "card": "/cards_custom_snap/minions/generated_wormos_v1.svg",
+      "sourceKind": "generated-fanart",
+      "animated": false,
+      "likenessVerified": false,
+      "notes": "AI-generated comic concept interpretation. Not an official Marvel Snap card or a verified game sprite. Gameplay values are unchanged."
+    },
+    {
+      "pageId": "3eed787636c681868b8ec4189e975e81",
+      "name": "Swarmers",
+      "key": "swarmers",
+      "sprite": "/assets/sprites/minions/generated_swarmers_v1.png",
+      "card": "/cards_custom_snap/minions/generated_swarmers_v1.svg",
+      "sourceKind": "generated-fanart",
+      "animated": false,
+      "likenessVerified": false,
+      "notes": "AI-generated comic concept interpretation. Not an official Marvel Snap card or a verified game sprite. Gameplay values are unchanged."
+    },
+    {
+      "pageId": "3eed787636c681aa9d8ae9c3cdaf073a",
+      "name": "Buzzopterix (Ranged)",
+      "key": "buzzopterix-ranged",
+      "sprite": "/assets/sprites/minions/generated_buzzopterix-ranged_v1.png",
+      "card": "/cards_custom_snap/minions/generated_buzzopterix-ranged_v1.svg",
+      "sourceKind": "generated-fanart",
+      "animated": false,
+      "likenessVerified": false,
+      "notes": "AI-generated comic concept interpretation. Not an official Marvel Snap card or a verified game sprite. Gameplay values are unchanged."
+    },
+    {
+      "pageId": "3eed787636c681ae8e61dbe19aa8cc31",
+      "name": "Quadclaw",
+      "key": "quadclaw",
+      "sprite": "/assets/sprites/minions/generated_quadclaw_v1.png",
+      "card": "/cards_custom_snap/minions/generated_quadclaw_v1.svg",
+      "sourceKind": "generated-fanart",
+      "animated": false,
+      "likenessVerified": false,
+      "notes": "AI-generated comic concept interpretation. Not an official Marvel Snap card or a verified game sprite. Gameplay values are unchanged."
+    }
+  ]
+}

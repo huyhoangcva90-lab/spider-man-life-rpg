@@ -2,7 +2,7 @@
 
 Generated from a captured live Notion snapshot and the reviewed Snap source manifest; no gameplay values were changed.
 
-323 records. Actor codes from Notion Notes: 31; local catalog aliases: 20. Local sprite: 117; portrait only: 190; missing art: 16.
+323 records. Actor codes from Notion Notes: 31; local catalog aliases: 20. Local sprite: 128; portrait only: 190; missing art: 5.
 
 Battle ID is runtime state, never an artwork identity. Match page ID first, then a source actor code. Local catalog aliases are not fields written into Notion. An image/portrait does not prove an animated combat rig exists.
 
@@ -19,10 +19,10 @@ Battle ID is runtime state, never an artwork identity. Match page ID first, then
 | 3f5d787636c6814695f0f83f3c4b7968 | BugRanged | Notion Notes | Bug Ranged (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c6814dbae5d2dcc4395346 | AIMShock | Notion Notes | A.I.M. Shock (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c68160b6bdc0510ced919f | Egg | Notion Notes | Egg (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c68161b2abdf41e8d4c825 | SwarmerBiter | Notion Notes | Swarmer Biter (Cosmic Invasion) | missing-art | — |
+| 3f5d787636c68161b2abdf41e8d4c825 | SwarmerBiter | Notion Notes | Swarmer Biter (Cosmic Invasion) | local-sprite | /assets/sprites/minions/generated_swarmer-biter_v1.png |
 | 3f5d787636c681629d65ddd4ce7a0347 | AIMRifle | Notion Notes | A.I.M. Rifle (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c6816e9335f9b7f9f6e096 | BugCarrierFat | Notion Notes | Bug Carrier Fat (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c68176b480e8a41854193b | SwarmerSpiker | Notion Notes | Swarmer Spiker (Cosmic Invasion) | missing-art | — |
+| 3f5d787636c68176b480e8a41854193b | SwarmerSpiker | Notion Notes | Swarmer Spiker (Cosmic Invasion) | local-sprite | /assets/sprites/minions/generated_swarmer-spiker_v1.png |
 | 3f5d787636c6817bad03dc6b77191008 | BugTank | Notion Notes | Bug Tank (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c68181bceee006ba180b2d | Bug | Notion Notes | Bug (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c68191bc2eefa43ad60aad | BugSpikedShield | Notion Notes | Bug Spiked Shield (Cosmic Invasion) | local-sprite | /assets/notion-actors/bug-spiked-shield.png |
@@ -31,7 +31,7 @@ Battle ID is runtime state, never an artwork identity. Match page ID first, then
 | 3f5d787636c681bd9dc9feec861ade11 | BugShield | Notion Notes | Bug Shield (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c681c6898fe34c97aa22ef | BugBrawler | Notion Notes | Bug Brawler (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c681ca87dbc9e7f86ce528 | BugSkiffDropper | Notion Notes | Bug Skiff Dropper (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c681d191f2f8f8fa4da2e8 | BugSkiffReinforced | Notion Notes | Bug Skiff Reinforced (Cosmic Invasion) | missing-art | — |
+| 3f5d787636c681d191f2f8f8fa4da2e8 | BugSkiffReinforced | Notion Notes | Bug Skiff Reinforced (Cosmic Invasion) | local-sprite | /assets/sprites/minions/generated_bug-skiff-reinforced_v1.png |
 | 3f5d787636c681d68336fe945cabfef5 | QueenExtermina | Notion Notes | Queen Extermina (Cosmic Invasion) | missing-art | — |
 | 3f5d787636c681d9b468c535d100abe9 | SwarmerGluer | Notion Notes | Swarmer Gluer (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c681dba4e6e837e98e12c3 | BugFlying | Notion Notes | Bug Flying (Cosmic Invasion) | portrait-only | — |
@@ -40,15 +40,15 @@ Battle ID is runtime state, never an artwork identity. Match page ID first, then
 | 3f5d787636c681fa8cd1db69d1b56bfa | BugFlyingRanged | Notion Notes | Bug Flying Ranged (Cosmic Invasion) | portrait-only | — |
 | 3f5d787636c681ff8e52dd2ab3889c73 | AIMFlamer | Notion Notes | A.I.M. Flamer (Cosmic Invasion) | portrait-only | — |
 | 3eed787636c681039242f7151a958fda | — | — | Sentinel | portrait-only | — |
-| 3eed787636c68110865fcccaf657c9bc | — | — | Hoppsak | missing-art | — |
-| 3eed787636c6812ca589fb24b5689245 | — | — | Slysax | missing-art | — |
-| 3eed787636c68161b22effe1e6ae03a6 | — | — | Rolodox | missing-art | — |
-| 3eed787636c681678ec5d535cc80fcd9 | — | — | Mastopod | missing-art | — |
-| 3eed787636c6816d95c8fee67537c1ae | — | — | Wormos | missing-art | — |
-| 3eed787636c681868b8ec4189e975e81 | — | — | Swarmers | missing-art | — |
-| 3eed787636c681aa9d8ae9c3cdaf073a | — | — | Buzzopterix (Ranged) | missing-art | — |
+| 3eed787636c68110865fcccaf657c9bc | — | — | Hoppsak | local-sprite | /assets/sprites/minions/generated_hoppsak_v1.png |
+| 3eed787636c6812ca589fb24b5689245 | — | — | Slysax | local-sprite | /assets/sprites/minions/generated_slysax_v1.png |
+| 3eed787636c68161b22effe1e6ae03a6 | — | — | Rolodox | local-sprite | /assets/sprites/minions/generated_rolodox_v1.png |
+| 3eed787636c681678ec5d535cc80fcd9 | — | — | Mastopod | local-sprite | /assets/sprites/minions/generated_mastopod_v1.png |
+| 3eed787636c6816d95c8fee67537c1ae | — | — | Wormos | local-sprite | /assets/sprites/minions/generated_wormos_v1.png |
+| 3eed787636c681868b8ec4189e975e81 | — | — | Swarmers | local-sprite | /assets/sprites/minions/generated_swarmers_v1.png |
+| 3eed787636c681aa9d8ae9c3cdaf073a | — | — | Buzzopterix (Ranged) | local-sprite | /assets/sprites/minions/generated_buzzopterix-ranged_v1.png |
 | 3eed787636c681ac8fa5e2c5b7b3a17a | — | — | Buzzopterix | portrait-only | — |
-| 3eed787636c681ae8e61dbe19aa8cc31 | — | — | Quadclaw | missing-art | — |
+| 3eed787636c681ae8e61dbe19aa8cc31 | — | — | Quadclaw | local-sprite | /assets/sprites/minions/generated_quadclaw_v1.png |
 | 3eed787636c681eeb016c03cb4b54466 | — | — | Arthrosian | portrait-only | — |
 | 3e8d787636c681789956d133a10dedeb | — | — | Bulwarx | local-sprite | /assets/sprites/minions/Bulwarx.png |
 | 3e8d787636c68153b7e4ea20e0009c4c | — | — | Arthrosian (Ranged) | local-sprite | /assets/sprites/minions/Arthrosian_Ranged.png |
