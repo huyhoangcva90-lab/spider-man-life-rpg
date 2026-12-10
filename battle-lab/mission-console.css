@@ -1,0 +1,42 @@
+@font-face{font-family:'Spider Battle';src:url('../assets/fonts/spider-vietnam-400.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Spider Battle';src:url('../assets/fonts/spider-vietnam-600.ttf') format('truetype');font-weight:600 900;font-display:swap}
+body[data-mode=native]{font-family:'Spider Battle',system-ui,sans-serif;background:#0d1925;color:#f1ebdf}
+body[data-mode=native] .hud{background:#101e2a;border-color:#405563}
+body[data-mode=native] .hud>div>strong{font-family:'Spider Battle',system-ui,sans-serif;letter-spacing:0}
+body[data-mode=native] .round{border:1px solid #526773;border-radius:3px;background:#1a2c3a}
+body[data-mode=native] .round b{color:#ead4a2}
+body[data-mode=native] .hero-resources label{font-family:'Spider Battle',system-ui,sans-serif}
+body[data-mode=native] .battle-console{background:#142432;border-color:#405563}
+body[data-mode=native] .battle-prompt{background:#142432;border-color:#405563;padding:16px}
+body[data-mode=native] .battle-prompt>strong{font-family:'Spider Battle',system-ui,sans-serif;font-size:19px;color:#f1ebdf;letter-spacing:-.025em}
+body[data-mode=native] .battle-prompt p{font-family:'Spider Battle',system-ui,sans-serif;color:#b6c2c9;line-height:1.6}
+body[data-mode=native] .battle-prompt button{min-height:36px;padding:7px 10px;border:1px solid #5d7180;border-radius:3px;background:#1b303f;color:#f1ebdf;font:600 11px/1.5 'Spider Battle',system-ui,sans-serif;cursor:pointer}
+body[data-mode=native] .battle-prompt a{color:#bbced9;font:400 11px/1.5 'Spider Battle',system-ui,sans-serif;text-underline-offset:3px}
+body[data-mode=native] .battle-loadout{background:#101e2a;padding:14px}
+body[data-mode=native] .loadout-labels{color:#a9bdc9;letter-spacing:.08em}
+body[data-mode=native] #native-actions button{background:#203543;border:1px solid #4f6573;border-radius:4px;box-shadow:none;font-family:'Spider Battle',system-ui,sans-serif}
+body[data-mode=native] #native-actions button[data-slot=gadget]{background:#263c39;border-color:#557267}
+body[data-mode=native] #native-actions button[data-slot=ultimate],body[data-mode=native] #native-actions button:nth-child(7){background:#563638;border-color:#ab6a65}
+body[data-mode=native] #native-actions button[aria-pressed=true]{background:#344754;border-color:#e0c18a;box-shadow:inset 0 -3px #e0c18a}
+body[data-mode=native] #native-actions strong{font-family:'Spider Battle',system-ui,sans-serif;line-height:1.4}
+body[data-mode=native] #native-actions small{color:#c0cbd0;font-family:'Spider Battle',system-ui,sans-serif;line-height:1.4}
+body[data-mode=native] #native-actions .action-index{border-radius:3px;border-color:#69808e;color:#c6d4da}
+body[data-mode=native] :is(button,a):focus-visible{outline:3px solid #edca8b;outline-offset:-3px}
+@media(max-width:600px){
+ body[data-mode=native] .hud{padding:8px 10px}
+ body[data-mode=native] .battle-prompt{padding:10px;gap:5px}
+ body[data-mode=native] .battle-prompt>strong{font-size:16px}
+ body[data-mode=native] .battle-prompt p{font-size:11px}
+ body[data-mode=native] .battle-prompt button{min-height:36px}
+ body[data-mode=native] .battle-loadout{padding:8px}
+ body[data-mode=native] #native-actions{gap:6px}
+ body[data-mode=native] #native-actions{grid-template-rows:86px 60px}
+ body[data-mode=native] #native-actions button[data-slot=skill]{background:#203543}
+ body[data-mode=native] #native-actions button[data-slot=gadget],body[data-mode=native] #native-actions button:nth-child(7){height:60px;min-height:60px}
+ body[data-mode=native] #native-actions button[data-slot=ultimate]{padding:10px 8px 8px 40px;text-align:left;align-items:flex-start;justify-content:center}
+ body[data-mode=native] #native-actions button[data-slot=ultimate] .action-index{left:6px;top:12px;width:27px}
+ body[data-mode=native] #native-actions strong{font-size:11px;line-height:1.35}
+ body[data-mode=native] #native-actions small{font-size:9px;line-height:1.35}
+ body[data-mode=native] #native-actions button{min-height:58px;padding:8px 4px 6px}
+ body[data-mode=native] #native-actions .action-index{font-size:9px}
+}

@@ -1,9 +1,20 @@
 # Một chức năng, một màn chính
 
+## Quyết định giao diện ngày 10/12/2026
+
+Chủ dự án cho phép tự quyết bố cục riêng theo chức năng, nhưng các app cần cùng phong cách hoặc khung Spider. Quyết định hiện tại ưu tiên hơn các ghi chú lịch sử phía dưới:
+
+- Quest/Daily dùng thẻ có ảnh Spider; chi tiết lịch và biểu mẫu Habit giữ cấu trúc thao tác, dùng màu xanh đen/đỏ và font Spider.
+- Finance, Timetable, Journal, English giữ giao diện nội dung riêng để bảo toàn bảng số liệu, màu lịch và việc đọc. Khi nhúng, vẫn dùng toolbar và khung Spider ngoài cùng.
+- Launcher, Gym, Routine và các tiện ích còn lại yêu cầu theme Spider qua tham số `spiderTheme=spider`, dùng bộ theme được hỗ trợ ở nguồn Gambit. Không nhân bản database hoặc thay đổi nguồn dữ liệu chỉ để đổi theme.
+- App từ miền Gambit vẫn do repo Gambit quản lý. Repo này chỉ quyết định chế độ nhúng và khung ngoài; không ghi đè CSS vào iframe khác miền.
+
+
 Mục đích: tránh phát triển lại cùng tính năng trong Life Reset, RPG và Gambit.
 
 | Phần | Màn chính | Vai trò dữ liệu |
 | --- | --- | --- |
+| Home / Today | Mission Brief ở trang gốc | Chỉ đọc Active Quest và Habit; hoàn tất ở màn Quest/Habit chủ quản |
 | Habit | `life-reset/`, Check Habit và Báo cáo | Đọc/ghi Habit Notion; lịch sử thiết bị ghi rõ phạm vi |
 | Hành trình 66 ngày | Tab 66 ngày trong cùng app Habit | Hiển thị những ngày đã ghi nhận check-in; gợi ý mẫu ở dưới |
 | Quest / To-do | `life-reset/`, tab Quest | Master Calendar và Active Quests từ Notion |

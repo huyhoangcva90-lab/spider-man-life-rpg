@@ -9,7 +9,7 @@ if (path.dirname(path.resolve(output)) !== root || path.basename(output) !== '.p
 }
 const directories = ['assets', 'battle-lab', 'cards_custom_snap', 'css', 'data', 'js', 'life-os', 'life-reset', 'spider_gadgets_gallery_and_covers'];
 const files = ['index.html', 'spidey_contact.png'];
-const allowedExtensions = new Set(['.html', '.css', '.js', '.mjs', '.json', '.png', '.webp', '.jpg', '.jpeg', '.gif', '.svg', '.wav', '.mp3', '.ogg', '.xml', '.ico', '.woff', '.woff2']);
+const allowedExtensions = new Set(['.html', '.css', '.js', '.mjs', '.json', '.png', '.webp', '.jpg', '.jpeg', '.gif', '.svg', '.wav', '.mp3', '.ogg', '.xml', '.ico', '.woff', '.woff2', '.ttf']);
 const maxAssetBytes = 25 * 1024 * 1024;
 let copied = 0;
 
@@ -37,5 +37,9 @@ fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
 for (const directory of directories) copyDirectory(path.join(root, directory), path.join(output, directory));
 for (const file of files) copyFile(path.join(root, file), path.join(output, file));
-fs.copyFileSync(path.join(root, 'cloudflare', '_worker.js'), path.join(output, '_worker.js'));
+fs.mkdirSync(path.join(output, 'server'), { recursive: true });
+fs.copyFileSync(path.join(root, 'server', 'habit-editor.mjs'), path.join(output, 'server', 'habit-editor.mjs'));
+const worker = fs.readFileSync(path.join(root, 'cloudflare', '_worker.js'), 'utf8')
+  .replace("from '../server/habit-editor.mjs'", "from './server/habit-editor.mjs'");
+fs.writeFileSync(path.join(output, '_worker.js'), worker);
 console.log(`Prepared ${copied} static files and the private access Worker in ${output}`);

@@ -57,7 +57,7 @@ export function normalizeNotionPage(page, kind) {
     Object.values(properties).find((property) => property?.type === 'title');
   const title = text(titleProperty) || 'Chưa có tên';
   const status = named(properties.Status);
-  const base = { id: page.id, title, name: title, sourceUrl: page.url || '', editedAt: page.last_edited_time || null };
+  const base = { id: page.id, title, name: title, sourceUrl: page.url || '', editedAt: page.last_edited_time || null, imageUrl: notionValue(properties['Ảnh Quest']) || page.cover?.external?.url || page.cover?.file?.url || null };
   if (kind === 'activeQuests') return {
     ...base,
     done: Boolean(properties.Completed?.checkbox),

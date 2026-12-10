@@ -1,0 +1,35 @@
+.habit-editor { width: min(620px, calc(100vw - 28px)); max-width: none; max-height: calc(100dvh - 28px); padding: 0; border: 2px solid #152c40; border-radius: 12px; background: #f8f7f3; color: #152c40; box-shadow: 8px 8px 0 #07142655; overflow: auto; }
+.habit-editor::backdrop { background: #071426b8; backdrop-filter: blur(3px); }
+.habit-edit-form { display: flex; flex-direction: column; max-height: calc(100dvh - 32px); padding: clamp(20px, 4vw, 32px); font: 15px/1.5 'Be Vietnam Pro', system-ui, sans-serif; }
+.habit-edit-heading { position: relative; padding-right: 42px; }
+.habit-edit-eyebrow { margin: 0 0 8px; color: #963e39; font-size: 11px; font-weight: 800; letter-spacing: .14em; }
+.habit-edit-heading h2 { margin: 0 0 24px; max-width: 340px; font-size: clamp(23px, 5vw, 30px); line-height: 1.2; letter-spacing: -.03em; }
+.habit-edit-close { position: absolute; top: -8px; right: -8px; width: 44px; height: 44px; background: transparent; border: 0; color: inherit; font-size: 28px; }
+.habit-edit-preview { border: 1px solid #b9c9d2; border-left: 5px solid #ce534d; padding: 15px 18px; margin: 0 0 24px; background: #edf0ef; }
+.habit-edit-preview span { display: block; font-size: 10px; letter-spacing: .09em; color: #4d616e; }
+.habit-edit-preview strong { display: block; margin-top: 5px; font-size: 17px; overflow-wrap: anywhere; }
+.habit-edit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; min-height: 80px; overflow-y: auto; padding: 5px 6px; margin: -5px -6px; }
+.habit-edit-field { display: grid; min-width: 0; gap: 7px; font-size: 13px; font-weight: 650; }
+.habit-edit-wide { grid-column: 1 / -1; }
+.habit-edit-field :is(input, textarea, select) { width: 100%; min-width: 0; min-height: 46px; padding: 10px 12px; background: #fff; color: #152c40; border: 1px solid #9cabb5; border-radius: 6px; font: 400 16px/1.5 system-ui, sans-serif; }
+.habit-edit-field textarea { resize: vertical; }
+.habit-edit-form :is(input, textarea, select, button):focus-visible { outline: 3px solid #a54a42; outline-offset: 3px; }
+.habit-edit-message { font-size: 13px; color: #4b606d; margin: 22px 0 14px; }
+.habit-edit-message.has-error { color: #a12c2c; }
+.habit-edit-actions { display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid #c7d0d5; padding-top: 18px; }
+.habit-edit-actions button, .habit-edit-reload { min-height: 46px; padding: 10px 18px; border: 1px solid #687e8d; border-radius: 6px; background: transparent; color: #152c40; font: 700 14px/1.5 system-ui, sans-serif; }
+.habit-edit-actions .habit-edit-save { background: #18354b; border-color: #18354b; color: #fff; box-shadow: 0 3px 0 #071426; }
+.habit-edit-reload { margin-bottom: 16px; text-align: left; }
+.habit-edit-form > :not(.habit-edit-grid) { flex-shrink: 0; }
+.habit-editor[aria-busy=true] { cursor: progress; }
+@media(max-width: 430px) { .habit-editor { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); } .habit-edit-grid { gap: 16px 10px; } .habit-edit-form { padding: 20px 16px; } .habit-edit-actions button { flex: 1; padding: 10px; } }
+.habit-editor{background:#102437;color:#e7edf5;border-color:#4d687e;border-radius:5px;color-scheme:dark}
+.habit-edit-form{font-family:'Spider Personal',system-ui,sans-serif}
+.habit-edit-eyebrow{color:#ef8b82}
+.habit-edit-preview{background:#193448;border-color:#4d687e;border-left-color:#ef706b}
+.habit-edit-preview span,.habit-edit-message{color:#adc0d0}
+.habit-edit-field :is(input,textarea,select){background:#091a29;color:#e7edf5;border-color:#5b758a;border-radius:4px;font-family:'Spider Personal',system-ui,sans-serif}
+.habit-edit-actions{border-color:#3b5268}
+.habit-edit-actions button,.habit-edit-reload{color:#e7edf5;border-color:#5b758a;border-radius:4px}
+.habit-edit-actions .habit-edit-save{background:#a93f41;border-color:#ef706b}
+.habit-edit-message.has-error{color:#ffafa8}

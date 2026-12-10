@@ -1,9 +1,10 @@
+import { relayFieldRequest } from '../integrations/FieldDataBridge.mjs';
 import { NOTION_GAME_DATABASES, normalizeNotionPage, normalizeNotionCatalogPage, queryAllNotionPages, queueNotionWrite, flushPendingNotionWrites, readPendingNotionWrites } from '../integrations/notion/NotionGameData.js?build=arena-maps-1';
 import { vietnamDay } from '../core/GameDay.mjs';
 import { NotionGamePresenter } from './NotionGamePresenter.js?build=shared-notion-sync-1';
 import { personalAppRoute } from './PersonalAppRoutes.mjs?build=local-hello-1';
 import { SpiderPersonalStore } from '../../life-reset/js/spider-personal-store.mjs';
-import { homeNotionPreview } from './HomeNotionPreview.mjs';
+import { homeNotionPreview, homeTodayDashboard } from './HomeNotionPreview.mjs';
 import { linkGambitSession } from '../integrations/GambitSessionLink.mjs';
 
 export class ActionRpgController {
@@ -134,6 +135,7 @@ export class ActionRpgController {
       const frame = document.querySelector('[data-field-app-frame]');
       const fieldOrigin = frame ? new URL(frame.src, location.href).origin : null;
       if (![location.origin, 'https://gambit-d9b.pages.dev'].includes(event.origin) || event.origin !== fieldOrigin || event.source !== frame?.contentWindow) return;
+      if (event.data?.type === 'spider:field-request') { void relayFieldRequest(event, frame); return; }
       if (event.data?.type === 'spider:open-connection') { this.selectSection('SETTINGS'); return; }
       if(event.data?.type==='spider:notion-changed'){
         void this.homePersonalStore.refresh();
@@ -179,7 +181,7 @@ export class ActionRpgController {
     }
     document.querySelectorAll('[data-game-section]').forEach((button) => button.addEventListener('click', () => this.selectSection(button.dataset.gameSection)));
     document.querySelectorAll('[data-combat-action]').forEach((button) => button.addEventListener('click', () => this.runAction(button.dataset.combatAction)));
-    document.getElementById('game-panel-close')?.addEventListener('click', () => this.returnToHome());
+    document.getElementById('game-panel-close')?.addEventListener('click', () => this.selectSection(this.panelSection === 'HOME' ? 'ARENA' : 'HOME'));
     document.getElementById('game-panel-backdrop')?.addEventListener('click', (event) => { if (event.target.id === 'game-panel-backdrop') this.closePanel(); });
     document.getElementById('btn-next-patrol')?.addEventListener('click', () => this.engine.startNextPatrol());
     document.getElementById('arena-open-habits')?.addEventListener('click', () => this.selectSection('HABITS'));
@@ -226,7 +228,8 @@ export class ActionRpgController {
     }
 
     const initialRoute = new URL(location.href);
-    this.selectSection('ARENA', false, false);
+    const initialGame = initialRoute.searchParams.get('game');
+    this.selectSection(!initialGame && !document.documentElement.hasAttribute('data-pk-embed') ? 'HOME' : 'ARENA', false, false);
     this.restoreRoute(initialRoute);
     window.addEventListener('popstate', () => this.restoreRoute());
     this.render();
@@ -252,6 +255,7 @@ export class ActionRpgController {
       const element = document.getElementById(id);
       if (element) element.textContent = value;
     }
+    if (this.panelSection === 'HOME' && !document.getElementById('game-panel-backdrop')?.hasAttribute('hidden')) this.renderPanel();
   }
 
   async checkNotionSession() {
@@ -556,7 +560,7 @@ export class ActionRpgController {
     if (FIELD_APPS[appId]) { this.openEmbeddedFieldApp(appId); return; }
     const section = url.searchParams.get('game');
     const tab = url.searchParams.get('tab');
-    if (!['ARENA', 'QUESTS', 'HERO', 'HABITS', 'FIELD', 'ARCHIVE', 'CHRONICLE', 'SETTINGS', 'CITY'].includes(section)) return;
+    if (!['HOME', 'ARENA', 'QUESTS', 'HERO', 'HABITS', 'FIELD', 'ARCHIVE', 'CHRONICLE', 'SETTINGS', 'CITY'].includes(section)) return;
     this.selectSection(section, false);
     if (section !== 'CITY' && tab) {
       this.panelTab = tab;
@@ -775,6 +779,7 @@ export class ActionRpgController {
 
   defaultTab(section) {
     const map = {
+      HOME: 'TODAY',
       QUESTS: 'APP',
       HERO: 'PROFILE',
       HABITS: 'APP',
@@ -793,7 +798,14 @@ export class ActionRpgController {
     const content = document.getElementById('game-panel-content');
     if (!title || !tabs || !content) return;
 
-    const titles = { 
+    const panelClose = document.getElementById('game-panel-close');
+    if (panelClose) {
+      panelClose.textContent = this.panelSection === 'HOME' ? 'VÀO ARENA →' : '← HOME';
+      panelClose.setAttribute('aria-label', this.panelSection === 'HOME' ? 'Vào Arena' : 'Về Home');
+    }
+
+    const titles = {
+      HOME: 'HÔM NAY',
       QUESTS: 'QUESTS',
       HERO: 'HERO // LOADOUT',
       HABITS: 'SPIDER LIFE // HABITS',
@@ -807,6 +819,7 @@ export class ActionRpgController {
     title.textContent = titles[this.panelSection] || 'SPIDEY LIFE';
 
     const tabMap = {
+      HOME: [],
       QUESTS: ['APP'],
       HERO: this.notionPresenter ? ['PROFILE', 'SUITS', 'SKILLS', 'MAPS', 'BADGES'] : ['PROFILE', 'SUITS', 'ROSTER', 'SKILLS', 'GADGETS', 'MAPS', 'BADGES'],
       HABITS: ['APP'],
@@ -817,11 +830,13 @@ export class ActionRpgController {
     };
 
     const tabNames = tabMap[this.panelSection] || ['TODO'];
-    if (!tabNames.includes(this.panelTab)) this.panelTab = tabNames[0];
+    if (!tabNames.includes(this.panelTab)) this.panelTab = tabNames[0] || 'TODAY';
 
+    tabs.hidden = tabNames.length === 0;
     tabs.innerHTML = tabNames.map((tab) => `<button type="button" role="tab" id="game-tab-${tab.replaceAll(' ', '-')}" aria-controls="game-panel-content" tabindex="${tab === this.panelTab ? '0' : '-1'}" aria-selected="${tab === this.panelTab}" class="${tab === this.panelTab ? 'active' : ''}" data-game-panel-tab="${tab}">${tab === 'OVERDUE' ? 'QUÁ HẠN' : tab}</button>`).join('');
     content.setAttribute('role', 'tabpanel');
-    content.setAttribute('aria-labelledby', `game-tab-${this.panelTab.replaceAll(' ', '-')}`);
+    if (tabNames.length) content.setAttribute('aria-labelledby', `game-tab-${this.panelTab.replaceAll(' ', '-')}`);
+    else content.removeAttribute('aria-labelledby');
     tabs.querySelectorAll('button').forEach((button) => button.addEventListener('click', () => { 
       this.sound.playSelect(); 
       this.fieldAppId = null;
@@ -857,6 +872,8 @@ export class ActionRpgController {
     if (!keepCurrentApp && !keepPersonalApp) {
       content.innerHTML = this.renderSection();
       this.bindEvents(content);
+      content.querySelectorAll('[data-home-open]').forEach((button) => button.addEventListener('click', () => this.selectSection(button.dataset.homeOpen)));
+      content.querySelector('[data-home-arena]')?.addEventListener('click', () => this.selectSection('ARENA'));
       content.querySelector('[data-personal-back]')?.addEventListener('click', () => this.returnToHome());
     }
     if (resetScroll) content.scrollTop = 0;
@@ -873,6 +890,7 @@ export class ActionRpgController {
       return `<div class="spider-personal-app"><div class="spider-personal-toolbar" role="toolbar" aria-label="Điều hướng"><h2>${personal.section === 'QUESTS' ? 'Quest · Day' : 'Habit của tôi'}</h2><button type="button" data-personal-back aria-label="Về Spider Life" title="Về Spider Life">←</button></div>${frame}</div>`;
     }
     switch (this.panelSection) {
+      case 'HOME': return this.renderHomeSection();
       case 'QUESTS': return this.renderQuestsSection();
       case 'HERO': return this.renderHeroSection();
       case 'HABITS': return this.renderHabitSection();
@@ -882,6 +900,36 @@ export class ActionRpgController {
       case 'SETTINGS': return this.renderSettings();
       default: return this.renderQuestsSection();
     }
+  }
+
+  renderHomeSection() {
+    const view = homeTodayDashboard(this.homePersonalStore);
+    const day = new Date(`${view.day}T12:00:00+07:00`);
+    const dateLabel = new Intl.DateTimeFormat('vi-VN', {
+      weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Ho_Chi_Minh'
+    }).format(day);
+    const sourceLabel = view.source === 'live' ? 'Notion đã kết nối'
+      : view.source === 'cache' ? 'Đang xem bản lưu'
+      : this.homePersonalStore.loading ? 'Đang kết nối Notion…' : 'Chưa kết nối Notion';
+    const hasData = view.source === 'live' || view.source === 'cache';
+    const questHint = view.questCount ? view.questProgress : hasData ? 'Chưa có nhiệm vụ để hiển thị.' : 'Mở Quest để xem nhiệm vụ của bạn.';
+    const habitHint = view.habitCount ? view.habitProgress : hasData ? 'Chưa có thói quen để hiển thị.' : 'Mở Habit để xem thói quen của bạn.';
+    const questTitle = hasData ? view.questTitle : 'Kết nối để xem nhiệm vụ';
+    const habitTitle = hasData ? view.habitTitle : 'Kết nối để xem thói quen';
+    return `<section class="today-home" aria-label="Tổng quan hôm nay">
+      <div class="today-home__layout">
+        <section class="today-home__scene" aria-label="Manhattan Rooftop · Battle Lab">
+          <div class="today-home__scene-top"><span>MANHATTAN ROOFTOP</span></div>
+          <div class="today-home__spider" aria-hidden="true"></div>
+          <div class="today-home__scene-caption"><button type="button" data-home-arena>Vào trận <span aria-hidden="true">→</span></button><span>Battle Lab · Đấu thử theo lượt</span></div>
+        </section>
+        <div class="today-home__briefs">
+          <article class="today-home__card today-home__card--quest"><button type="button" data-home-open="QUESTS" aria-label="Mở Quest"><span><svg aria-hidden="true"><use href="#icon-missions"></use></svg> Quest</span><span aria-hidden="true">→</span></button><strong>${this.escapeHtml(questTitle)}</strong>${hasData ? `<small>${this.escapeHtml(questHint)}</small>` : ''}</article>
+          <article class="today-home__card today-home__card--habit"><button type="button" data-home-open="HABITS" aria-label="Mở Habit"><span><svg aria-hidden="true"><use href="#icon-bolt"></use></svg> Habit</span><span aria-hidden="true">→</span></button><strong>${this.escapeHtml(habitTitle)}</strong>${hasData ? `<small>${this.escapeHtml(habitHint)}</small>` : ''}</article>
+        </div>
+      </div>
+      <footer class="today-home__footer"><p role="status">${sourceLabel} · ${this.escapeHtml(dateLabel)}</p></footer>
+    </section>`;
   }
 
   renderHabitSection() {
@@ -933,9 +981,7 @@ export class ActionRpgController {
 
   returnToHome() {
     this.fieldAppId = null;
-    delete document.body.dataset.destinationOpen;
-    document.body.dataset.gameMode = 'ARENA';
-    this.closePanel();
+    this.selectSection('HOME', false);
   }
 
   closeEmbeddedFieldApp() {

@@ -17,3 +17,18 @@ export function homeNotionPreview(store, day = vietnamDay()) {
     habitProgress: habits.length ? `${habitDone}/${habits.length} Habit hôm nay` : 'Mở Habit từ Notion',
   };
 }
+
+export function homeTodayDashboard(store, day = vietnamDay()) {
+  const preview = homeNotionPreview(store, day);
+  const quests = store.data.activeQuests || [];
+  const habits = store.data.habits || [];
+  return {
+    ...preview,
+    day,
+    questCount: quests.length,
+    questDone: quests.filter(item => item.done).length,
+    habitCount: habits.length,
+    habitDone: habits.filter(item => store.checked(item, day)).length,
+    status: store.status,
+  };
+}

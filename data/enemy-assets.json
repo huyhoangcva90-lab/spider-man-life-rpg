@@ -1,0 +1,3235 @@
+{
+  "generatedAt": "2026-12-09T16:57:48.252Z",
+  "records": [
+    {
+      "pageId": "3f5d787636c68109a40ee6c3514c768f",
+      "battleId": null,
+      "name": "Bug Carrier (Cosmic Invasion)",
+      "role": "Summoner",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c6811eabcbf9c130a76c94",
+      "battleId": null,
+      "name": "Worm (Cosmic Invasion)",
+      "role": "Beast",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c68120aa91d8c671c49d81",
+      "battleId": null,
+      "name": "A.I.M. Grenade (Cosmic Invasion)",
+      "role": "Ranged",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c68128bb27e03857ff2e11",
+      "battleId": null,
+      "name": "Queen Eradica (Cosmic Invasion)",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "missing-art"
+    },
+    {
+      "pageId": "3f5d787636c6812ba348cf174cc6a9ac",
+      "battleId": null,
+      "name": "A.I.M. Jetpack (Cosmic Invasion)",
+      "role": "Flying",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c681319e14c5e4029f760a",
+      "battleId": null,
+      "name": "Drone (Cosmic Invasion)",
+      "role": "Drone",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c68138afeccc546cf9b540",
+      "battleId": null,
+      "name": "Bug Grabber (Cosmic Invasion)",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c681458b1afcd29f1711ce",
+      "battleId": null,
+      "name": "Phyla-Vell — Boss (Cosmic Invasion)",
+      "role": "Flying",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "missing-art"
+    },
+    {
+      "pageId": "3f5d787636c6814695f0f83f3c4b7968",
+      "battleId": null,
+      "name": "Bug Ranged (Cosmic Invasion)",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c6814dbae5d2dcc4395346",
+      "battleId": null,
+      "name": "A.I.M. Shock (Cosmic Invasion)",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c68160b6bdc0510ced919f",
+      "battleId": null,
+      "name": "Egg (Cosmic Invasion)",
+      "role": "Summoner",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c68161b2abdf41e8d4c825",
+      "battleId": null,
+      "name": "Swarmer Biter (Cosmic Invasion)",
+      "role": "Swarm",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "missing-art"
+    },
+    {
+      "pageId": "3f5d787636c681629d65ddd4ce7a0347",
+      "battleId": null,
+      "name": "A.I.M. Rifle (Cosmic Invasion)",
+      "role": "Ranged",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c6816e9335f9b7f9f6e096",
+      "battleId": null,
+      "name": "Bug Carrier Fat (Cosmic Invasion)",
+      "role": "Summoner",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c68176b480e8a41854193b",
+      "battleId": null,
+      "name": "Swarmer Spiker (Cosmic Invasion)",
+      "role": "Swarm",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "missing-art"
+    },
+    {
+      "pageId": "3f5d787636c6817bad03dc6b77191008",
+      "battleId": null,
+      "name": "Bug Tank (Cosmic Invasion)",
+      "role": "Tank",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c68181bceee006ba180b2d",
+      "battleId": null,
+      "name": "Bug (Cosmic Invasion)",
+      "role": "Beast",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c68191bc2eefa43ad60aad",
+      "battleId": null,
+      "name": "Bug Spiked Shield (Cosmic Invasion)",
+      "role": "Shield",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c68197b01ada5e61e6a95d",
+      "battleId": null,
+      "name": "Bug Armadillo (Cosmic Invasion)",
+      "role": "Tank",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c681bc8e8ede173f7cc3f0",
+      "battleId": null,
+      "name": "Bug Skiff Gunner (Cosmic Invasion)",
+      "role": "Ranged",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c681bd9dc9feec861ade11",
+      "battleId": null,
+      "name": "Bug Shield (Cosmic Invasion)",
+      "role": "Shield",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c681c6898fe34c97aa22ef",
+      "battleId": null,
+      "name": "Bug Brawler (Cosmic Invasion)",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c681ca87dbc9e7f86ce528",
+      "battleId": null,
+      "name": "Bug Skiff Dropper (Cosmic Invasion)",
+      "role": "Summoner",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c681d191f2f8f8fa4da2e8",
+      "battleId": null,
+      "name": "Bug Skiff Reinforced (Cosmic Invasion)",
+      "role": "Shield",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "missing-art"
+    },
+    {
+      "pageId": "3f5d787636c681d68336fe945cabfef5",
+      "battleId": null,
+      "name": "Queen Extermina (Cosmic Invasion)",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "missing-art"
+    },
+    {
+      "pageId": "3f5d787636c681d9b468c535d100abe9",
+      "battleId": null,
+      "name": "Swarmer Gluer (Cosmic Invasion)",
+      "role": "Swarm",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c681dba4e6e837e98e12c3",
+      "battleId": null,
+      "name": "Bug Flying (Cosmic Invasion)",
+      "role": "Flying",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c681e799a6cb6f595cef1c",
+      "battleId": null,
+      "name": "Possessed Silver Surfer (Cosmic Invasion)",
+      "role": "Flying",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "missing-art"
+    },
+    {
+      "pageId": "3f5d787636c681ec8a98e4d0c8395d14",
+      "battleId": null,
+      "name": "Queen Extirpia (Cosmic Invasion)",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "missing-art"
+    },
+    {
+      "pageId": "3f5d787636c681fa8cd1db69d1b56bfa",
+      "battleId": null,
+      "name": "Bug Flying Ranged (Cosmic Invasion)",
+      "role": "Flying",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3f5d787636c681ff8e52dd2ab3889c73",
+      "battleId": null,
+      "name": "A.I.M. Flamer (Cosmic Invasion)",
+      "role": "Ranged",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3eed787636c681039242f7151a958fda",
+      "battleId": null,
+      "name": "Sentinel",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3eed787636c68110865fcccaf657c9bc",
+      "battleId": null,
+      "name": "Hoppsak",
+      "role": "Beast",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": false,
+      "status": "missing-art"
+    },
+    {
+      "pageId": "3eed787636c6812ca589fb24b5689245",
+      "battleId": null,
+      "name": "Slysax",
+      "role": "Assassin",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": false,
+      "status": "missing-art"
+    },
+    {
+      "pageId": "3eed787636c68161b22effe1e6ae03a6",
+      "battleId": null,
+      "name": "Rolodox",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": false,
+      "status": "missing-art"
+    },
+    {
+      "pageId": "3eed787636c681678ec5d535cc80fcd9",
+      "battleId": null,
+      "name": "Mastopod",
+      "role": "Brute",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": false,
+      "status": "missing-art"
+    },
+    {
+      "pageId": "3eed787636c6816d95c8fee67537c1ae",
+      "battleId": null,
+      "name": "Wormos",
+      "role": "Beast",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": false,
+      "status": "missing-art"
+    },
+    {
+      "pageId": "3eed787636c681868b8ec4189e975e81",
+      "battleId": null,
+      "name": "Swarmers",
+      "role": "Swarm",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": false,
+      "status": "missing-art"
+    },
+    {
+      "pageId": "3eed787636c681aa9d8ae9c3cdaf073a",
+      "battleId": null,
+      "name": "Buzzopterix (Ranged)",
+      "role": "Ranged",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": false,
+      "status": "missing-art"
+    },
+    {
+      "pageId": "3eed787636c681ac8fa5e2c5b7b3a17a",
+      "battleId": null,
+      "name": "Buzzopterix",
+      "role": "Flying",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3eed787636c681ae8e61dbe19aa8cc31",
+      "battleId": null,
+      "name": "Quadclaw",
+      "role": "Beast",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": false,
+      "status": "missing-art"
+    },
+    {
+      "pageId": "3eed787636c681eeb016c03cb4b54466",
+      "battleId": null,
+      "name": "Arthrosian",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3e8d787636c681789956d133a10dedeb",
+      "battleId": null,
+      "name": "Bulwarx",
+      "role": "Brute",
+      "sprite": "/assets/sprites/minions/Bulwarx.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Bulwarx.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3e8d787636c68153b7e4ea20e0009c4c",
+      "battleId": null,
+      "name": "Arthrosian (Ranged)",
+      "role": "Ranged",
+      "sprite": "/assets/sprites/minions/Arthrosian_Ranged.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Arthrosian_Ranged.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3e8d787636c6819ab812dee2ade7c6ad",
+      "battleId": null,
+      "name": "Cosmic Drone",
+      "role": "Drone",
+      "sprite": "/assets/sprites/minions/Cosmic_Drone.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Cosmic_Drone.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3e8d787636c6813b8cf1f9ec1db46f2a",
+      "battleId": null,
+      "name": "S.H.I.E.L.D. Soldier",
+      "role": "Ranged",
+      "sprite": "/assets/sprites/minions/SHIELD_Soldier.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Arthrosian_Ranged.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3e8d787636c6812e829edf4b72c71ea2",
+      "battleId": null,
+      "name": "Sentinel MK2",
+      "role": "Tank",
+      "sprite": "/assets/sprites/minions/Sentinel_MK2.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sentinel_MK2.png",
+      "hasIdlePose": true,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3e8d787636c6819c9051c785c985594f",
+      "battleId": null,
+      "name": "Sentinel (Cannon)",
+      "role": "Ranged",
+      "sprite": "/assets/sprites/minions/Sentinel_Cannon.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sentinel_Cannon.png",
+      "hasIdlePose": true,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3e8d787636c681119ad2e82dc7028c42",
+      "battleId": null,
+      "name": "Symbiote Goon",
+      "role": "Swarm",
+      "sprite": "/assets/sprites/minions/Symbiote_Goon.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Goon.png",
+      "hasIdlePose": true,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3e8d787636c68131afc9c02dcbe02dfa",
+      "battleId": null,
+      "name": "Symbiote Crawler",
+      "role": "Beast",
+      "sprite": "/assets/sprites/minions/Symbiote_Crawler.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Crawler.png",
+      "hasIdlePose": true,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3e8d787636c681738011f68e738488a9",
+      "battleId": null,
+      "name": "Symbiote Bat",
+      "role": "Flying",
+      "sprite": "/assets/sprites/minions/Symbiote_Bat.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Bat.png",
+      "hasIdlePose": true,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3e0d787636c68112a13cd299a36057c0",
+      "battleId": null,
+      "name": "Black Swan",
+      "role": "Ranged",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/BlackSwan.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3e0d787636c68119bebcd8038dbf14d4",
+      "battleId": null,
+      "name": "Orka",
+      "role": "Brute",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Orka.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3e0d787636c681628199f848ee6ae148",
+      "battleId": null,
+      "name": "Morgan Le Fay",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/MorganLeFay.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3e0d787636c681d48deef59b9f32e19e",
+      "battleId": null,
+      "name": "Mojo",
+      "role": "Support",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Mojo.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3e0d787636c681e2ac7cf486beb21bd0",
+      "battleId": null,
+      "name": "Maximus the Mad",
+      "role": "Support",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Maximus.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3e0d787636c68172ba9ccc1a77db9528",
+      "battleId": null,
+      "name": "Leech",
+      "role": "Support",
+      "sprite": "/assets/sprites/minions/Leech.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Leech.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3e0d787636c681988e58cfed00e7d3e4",
+      "battleId": null,
+      "name": "Fin Fang Foom",
+      "role": "Brute",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/FinFangFoom.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3e0d787636c6810ba2e8c11b6fb9c782",
+      "battleId": null,
+      "name": "Destroyer",
+      "role": "Tank",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Destroyer.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3e0d787636c68112bfd9ce8e55cd0558",
+      "battleId": null,
+      "name": "Batroc the Leaper",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Batroc.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3e0d787636c681808a7bf8c39da7381f",
+      "battleId": null,
+      "name": "Attuma",
+      "role": "Brute",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Attuma.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3e0d787636c68199a19cd615b80a82a7",
+      "battleId": null,
+      "name": "Terrax the Tamer",
+      "role": "Brute",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Terrax.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3e0d787636c681419be7c4c1d6adc258",
+      "battleId": null,
+      "name": "Supergiant",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Supergiant.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3e0d787636c68181a14fd58bfa4c70c7",
+      "battleId": null,
+      "name": "Stryfe",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Stryfe.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dcd787636c68129b213f6b32145c73a",
+      "battleId": null,
+      "name": "Ozymandias",
+      "role": "Support",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Ozymandias.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dcd787636c68134b6e3cf361f45c753",
+      "battleId": null,
+      "name": "Dragon Lord",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/DragonLord.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dcd787636c68137aa79e5b0f7e8f18a",
+      "battleId": null,
+      "name": "Dragon of the Moon",
+      "role": "Beast",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/DragonOfTheMoon.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dcd787636c68162a90fdb28409252e2",
+      "battleId": null,
+      "name": "Quicksand",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Quicksand.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dcd787636c681758804e02e86223f63",
+      "battleId": null,
+      "name": "Ikari",
+      "role": "Assassin",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Ikari.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dcd787636c681b3b606d127d98345f7",
+      "battleId": null,
+      "name": "Caliban",
+      "role": "Brute",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/CalibanHorseman.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dcd787636c681c79621cb0aabbc7a6e",
+      "battleId": null,
+      "name": "Monstro",
+      "role": "Beast",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/MonstroOctopus.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dcd787636c681de93b8d223ad115b4d",
+      "battleId": null,
+      "name": "Hellcow",
+      "role": "Beast",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Hellcow.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dcd787636c6812ba348d6cff1d444ad",
+      "battleId": null,
+      "name": "The Burglar - Dennis Carradine",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": null,
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c68102a989c18eb01b9f45",
+      "battleId": null,
+      "name": "The Living Tribunal",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/LivingTribunal.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c681ddb169d0c5d9158f1a",
+      "battleId": null,
+      "name": "Lady Bullseye",
+      "role": "Sniper",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/LadyBullseye.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c681e697b1cbfd1368da0e",
+      "battleId": null,
+      "name": "Mad Thinker",
+      "role": "Summoner",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/MadThinker.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c6810f83a5f903505fcf1d",
+      "battleId": null,
+      "name": "Verna — Inheritor",
+      "role": "Summoner",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/verna.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c681229c39d41301105bfb",
+      "battleId": null,
+      "name": "Daemos — Inheritor",
+      "role": "Brute",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/daemos.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c681359e85e1380de5b62b",
+      "battleId": null,
+      "name": "Bora — Inheritor",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/bora.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c68149ae34c9d4ba511742",
+      "battleId": null,
+      "name": "Brix — Inheritor",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/brix.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c6817c9e1eedb6d6138e92",
+      "battleId": null,
+      "name": "Solus — Patriarch of the Inheritors",
+      "role": "Brute",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/solus.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c681a58592ec4b5fd10d5e",
+      "battleId": null,
+      "name": "The Inheritors — Spider-Totem Hunters",
+      "role": "Summoner",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/the_inheritors_group.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c681f98497d62367059610",
+      "battleId": null,
+      "name": "Jennix — Inheritor",
+      "role": "Summoner",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/jennix.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c6811fb005c7ef4c813787",
+      "battleId": null,
+      "name": "Titania — Mary MacPherran",
+      "role": "Brute",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Titania.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c681209751d854db7c19b4",
+      "battleId": null,
+      "name": "Arnim Zola",
+      "role": "Summoner",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/ArnimZola.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c681468c52f287b7cda7c7",
+      "battleId": null,
+      "name": "Ajax — Francis Freeman",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Ajax.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c681508007e8413beb3737",
+      "battleId": null,
+      "name": "Selene Gallio",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Selene.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c68155aa48c3d25b25e8bb",
+      "battleId": null,
+      "name": "Klaw — Ulysses Klaue",
+      "role": "Ranged",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Klaw.webp",
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c6816399afe2c0abd55d7b",
+      "battleId": null,
+      "name": "Typhoid Mary",
+      "role": "Assassin",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/TyphoidMary.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c6816782a3da71580ed605",
+      "battleId": null,
+      "name": "Magus",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Magus.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c6818987a5e854237086fa",
+      "battleId": null,
+      "name": "Alioth",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Alioth.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c681cd8eb1fb827dfda2e2",
+      "battleId": null,
+      "name": "Death",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Death.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c681dd86dee194ec300b19",
+      "battleId": null,
+      "name": "Ravonna Renslayer",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/RavonnaRenslayer.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c681e0a151f5cf06587de0",
+      "battleId": null,
+      "name": "The Fallen One",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/FallenOne.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3dbd787636c681fda041e88ae6ddf96c",
+      "battleId": null,
+      "name": "Muse",
+      "role": "Assassin",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Muse.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3d6d787636c68148a310f9df6e08cff6",
+      "battleId": null,
+      "name": "Symbiote Organism",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Symbiote_Organism.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Organism.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3d6d787636c6816fb40cc1df38729464",
+      "battleId": null,
+      "name": "Mysterio Illusion",
+      "role": "Summoner",
+      "sprite": "/assets/sprites/minions/Mysterio_Illusion.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Mysterio_Illusion.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3d6d787636c6812d9762f48ed48823a5",
+      "battleId": null,
+      "name": "Broodling",
+      "role": "Beast",
+      "sprite": "/assets/sprites/minions/Broodling.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Broodling.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3d6d787636c681d69d39e6871f6207fc",
+      "battleId": null,
+      "name": "Demon - Netherworld Minion",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Demon_Netherworld_Minion.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Demon_Netherworld_Minion.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3d6d787636c6817d81f4d7fe2d8704a2",
+      "battleId": null,
+      "name": "Sinister Clone",
+      "role": "Summoner",
+      "sprite": "/assets/sprites/minions/Sinister_Clone.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sinister_Clone.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3d6d787636c681659d2ef9eb22ae1a48",
+      "battleId": null,
+      "name": "Doombot",
+      "role": "Drone",
+      "sprite": "/assets/sprites/minions/Doombot.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Doombot.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3d6d787636c6817ab820d9c53c3c80a6",
+      "battleId": null,
+      "name": "Zabu",
+      "role": "Beast",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Zabu.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3d6d787636c6818a8ea9eafab649f087",
+      "battleId": null,
+      "name": "Viper - Madame Hydra",
+      "role": "Assassin",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Viper.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3d6d787636c6811b8e9bf3ee1aadc67e",
+      "battleId": null,
+      "name": "Sebastian Shaw",
+      "role": "Tank",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/SebastianShaw.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3d6d787636c68147b022da8ce252a691",
+      "battleId": null,
+      "name": "Sauron - Karl Lykos",
+      "role": "Flying",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Sauron.webp",
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3d6d787636c681db9e26cc1ef7b2f88d",
+      "battleId": null,
+      "name": "Dracula - Vlad Dracula",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Dracula.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3d6d787636c6813fae34dee28c3396a8",
+      "battleId": null,
+      "name": "Crossbones - Brock Rumlow",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Crossbones.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3d6d787636c681479fa0d194daf6858a",
+      "battleId": null,
+      "name": "Blob - Fred Dukes",
+      "role": "Tank",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Blob.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3d6d787636c681189236e04293813dca",
+      "battleId": null,
+      "name": "Baron Mordo - Karl Mordo",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/BaronMordo.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3d6d787636c6813fa496d93b35d272fc",
+      "battleId": null,
+      "name": "Absorbing Man - Crusher Creel",
+      "role": "Brute",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/AbsorbingMan.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3d6d787636c681af8495c0e6ed8a67e6",
+      "battleId": null,
+      "name": "Baron Zemo - Helmut Zemo",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/BaronZemo.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3d5d787636c6810b8027e202dc4da09d",
+      "battleId": null,
+      "name": "Chitauri Leviathan",
+      "role": "Flying",
+      "sprite": "/assets/sprites/minions/Chitauri_Leviathan.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Chitauri_Leviathan.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3d5d787636c68190aca8eb83c6cd8b60",
+      "battleId": null,
+      "name": "Mysterio Hologram Clone",
+      "role": "Summoner",
+      "sprite": "/assets/sprites/minions/Mysterio_Hologram_Clone.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Mysterio_Hologram_Clone.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cfd787636c681238843c9d909439561",
+      "battleId": null,
+      "name": "Hammer Drone",
+      "role": "Drone",
+      "sprite": "/assets/sprites/minions/Hammer_Drone.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hammer_Drone.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cfd787636c68150b4bec351ae2ed1e6",
+      "battleId": null,
+      "name": "TVA Minuteman",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/TVA_Minuteman.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/TVA_Minuteman.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cfd787636c6818196acf52157f68483",
+      "battleId": null,
+      "name": "Zealot — Kamar-Taj",
+      "role": "Caster",
+      "sprite": "/assets/sprites/minions/Zealot_Kamar_Taj.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Zealot_Kamar_Taj.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cfd787636c681969aa6c02ba04bd328",
+      "battleId": null,
+      "name": "Vulture Crew Salvager",
+      "role": "Flying",
+      "sprite": "/assets/sprites/minions/Vulture_Crew_Salvager.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Vulture_Crew_Salvager.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cfd787636c681bc9abed9d622b581c6",
+      "battleId": null,
+      "name": "Deviant Creature",
+      "role": "Beast",
+      "sprite": "/assets/sprites/minions/Deviant_Creature.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Deviant_Creature.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cfd787636c681f28f36d1abea4359a5",
+      "battleId": null,
+      "name": "DODC Tactical Agent",
+      "role": "Tank",
+      "sprite": "/assets/sprites/minions/DODC_Tactical_Agent.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/DODC_Tactical_Agent.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cfd787636c681fb8158c0a98474ab5a",
+      "battleId": null,
+      "name": "Mysterio EDITH Drone",
+      "role": "Drone",
+      "sprite": "/assets/sprites/minions/Mysterio_EDITH_Drone.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Mysterio_EDITH_Drone.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cfd787636c681fcaa13d6e7f115f238",
+      "battleId": null,
+      "name": "Extremis Soldier",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Extremis_Soldier.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Extremis_Soldier.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6810e8276dcfb99bbfec0",
+      "battleId": null,
+      "name": "Screwball",
+      "role": "Summoner",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/screwball.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c68114b0f3c457bae28ec3",
+      "battleId": null,
+      "name": "Carrion — Malcolm McBride",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/carrion___malcolm_mcbride.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c68132a98bf8f04526fa49",
+      "battleId": null,
+      "name": "Simon Krieger",
+      "role": "Support",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/simon_krieger.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c68146b319d6d14bed6963",
+      "battleId": null,
+      "name": "Doppelganger",
+      "role": "Beast",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/doppelganger.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c68146bedcd958b9fddc94",
+      "battleId": null,
+      "name": "White Rabbit — Lorina Dodson",
+      "role": "Ranged",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/white_rabbit___lorina_dodson.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681529c1dcc52eada9a9b",
+      "battleId": null,
+      "name": "Alistair Smythe — Spider-Slayer",
+      "role": "Drone",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/alistair_smythe___spider_slayer.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c68154aafed38fa0f5eb9d",
+      "battleId": null,
+      "name": "Tarantula — Anton Miguel Rodriguez",
+      "role": "Assassin",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Tarantula.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681579c91c8a04e2c007f",
+      "battleId": null,
+      "name": "Overdrive",
+      "role": "Support",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/overdrive.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c6815da4dce10914f5c032",
+      "battleId": null,
+      "name": "Stegron",
+      "role": "Beast",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Stegron.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c68164b9f2dea0d6fc772c",
+      "battleId": null,
+      "name": "Beetle — Abner Jenkins",
+      "role": "Flying",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/beetle___abner_jenkins.jpg",
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c68173a07dc6d1fbdd350d",
+      "battleId": null,
+      "name": "Tinkerer — Phin Mason (Insomniac)",
+      "role": "Support",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/tinkerer___phin_mason__insomniac.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681809aaef27fc89b20d3",
+      "battleId": null,
+      "name": "Sin-Eater — Stanley Carter",
+      "role": "Ranged",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/sin_eater___stanley_carter.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c68181bbf4c588a1ebd783",
+      "battleId": null,
+      "name": "Man-Wolf — John Jameson",
+      "role": "Beast",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/man_wolf___john_jameson.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681839191e452d0b8a9cd",
+      "battleId": null,
+      "name": "Scream — Symbiote",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Scream.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c6818cb05ce8c89c50cc3f",
+      "battleId": null,
+      "name": "Spencer Smythe",
+      "role": "Summoner",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/spencer_smythe.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c6819ab398ca061d478c32",
+      "battleId": null,
+      "name": "Grizzly — Maxwell Markham",
+      "role": "Brute",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/grizzly___maxwell_markham.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c6819b8207de7dfbbd94d5",
+      "battleId": null,
+      "name": "Demogoblin",
+      "role": "Flying",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/demogoblin.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681a08422d57066f213b6",
+      "battleId": null,
+      "name": "The Rose — Richard Fisk",
+      "role": "Support",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/the_rose___richard_fisk.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681d1aa9dd066b669c8ca",
+      "battleId": null,
+      "name": "Silvermane — Silvio Manfredi",
+      "role": "Tank",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/silvermane___silvio_manfredi.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681d5a523dd2f7093dac0",
+      "battleId": null,
+      "name": "Calypso Ezili",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/calypso_ezili.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681d6bf88e87a50cd3bd2",
+      "battleId": null,
+      "name": "Boomerang — Fred Myers",
+      "role": "Ranged",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Boomerang.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681eaa51fca798956b6a1",
+      "battleId": null,
+      "name": "Speed Demon — James Sanders",
+      "role": "Assassin",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Speed.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681eb838ae5ff831d524a",
+      "battleId": null,
+      "name": "Vermin — Edward Whelan",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/vermin___edward_whelan.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681ebb5c8e36b3acebd62",
+      "battleId": null,
+      "name": "Swarm — Fritz von Meyer",
+      "role": "Swarm",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Swarm.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c6812fa81cc8ef4925849c",
+      "battleId": null,
+      "name": "Aldrich Killian",
+      "role": "Ranged",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/aldrich_killian.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c6816fb7dcd7e093c9d3a3",
+      "battleId": null,
+      "name": "Iron Monger — Obadiah Stane",
+      "role": "Ranged",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/iron_monger___obadiah_stane.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c68189af1ae8afff118f3a",
+      "battleId": null,
+      "name": "Kaecilius",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/kaecilius.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c6819aa8b7c9c670ce9346",
+      "battleId": null,
+      "name": "Yellowjacket — Darren Cross",
+      "role": "Flying",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Yellowjacket.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681cb976ae35bb37a4953",
+      "battleId": null,
+      "name": "Cull Obsidian",
+      "role": "Brute",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/CullObsidian.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681fc9e46cd8c7c721a34",
+      "battleId": null,
+      "name": "Whiplash — Ivan Vanko",
+      "role": "Ranged",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/whiplash___ivan_vanko.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c6816fa17df47294cda184",
+      "battleId": null,
+      "name": "Shuma-Gorath",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/shuma_gorath.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c6817ab641ce3383a165d9",
+      "battleId": null,
+      "name": "Blackheart",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/blackheart.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681a08415e20c94be90b6",
+      "battleId": null,
+      "name": "Chthon",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/chthon.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681a48702c1498016298a",
+      "battleId": null,
+      "name": "Cassandra Nova",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/CassandraNova.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681bd9982ee6b833bf640",
+      "battleId": null,
+      "name": "Bastion",
+      "role": "Drone",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Bastion.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681c08002fb2781170ae8",
+      "battleId": null,
+      "name": "Nightmare",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Nightmare.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c68100b491ee590816dd51",
+      "battleId": null,
+      "name": "Roxxon Shield Guard",
+      "role": "Shield",
+      "sprite": "/assets/sprites/minions/Roxxon_Shield_Guard.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Roxxon_Shield_Guard.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c68102becfd83f7c5b0d3a",
+      "battleId": null,
+      "name": "Underground Brute",
+      "role": "Brute",
+      "sprite": "/assets/sprites/minions/Underground_Brute.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Underground_Brute.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c68108893bd324250d0c47",
+      "battleId": null,
+      "name": "Inner Demon — Rifleman",
+      "role": "Ranged",
+      "sprite": "/assets/sprites/minions/Inner_Demon_Rifleman.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Inner_Demon_Rifleman.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c68110bea6dab0e76d1cc7",
+      "battleId": null,
+      "name": "Kree Accuser Trooper",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Kree_Accuser_Trooper.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Kree_Accuser_Trooper.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6811f8ab1e87549d290b3",
+      "battleId": null,
+      "name": "Street Thug — Brute",
+      "role": "Brute",
+      "sprite": "/assets/sprites/minions/Street_Thug_Brute.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Street_Thug_Brute.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c68126aa1fefd2ea4545f8",
+      "battleId": null,
+      "name": "Dark Elf Berserker",
+      "role": "Brute",
+      "sprite": "/assets/sprites/minions/Dark_Elf_Berserker.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Dark_Elf_Berserker.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681299540cf7e61cc5178",
+      "battleId": null,
+      "name": "HYDRA Heavy Trooper",
+      "role": "Brute",
+      "sprite": "/assets/sprites/minions/HYDRA_Heavy_Trooper.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/HYDRA_Heavy_Trooper.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6812b87d4c55f4b8b6cf5",
+      "battleId": null,
+      "name": "Ten Rings Warrior",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Ten_Rings_Warrior.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Ten_Rings_Warrior.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6812cbb7be0194ae682c3",
+      "battleId": null,
+      "name": "Reaver Cyborg",
+      "role": "Assassin",
+      "sprite": "/assets/sprites/minions/Reaver_Cyborg.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Reaver_Cyborg.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6812eaa9cebd58f311100",
+      "battleId": null,
+      "name": "Inner Demon — Brute",
+      "role": "Brute",
+      "sprite": "/assets/sprites/minions/Inner_Demon_Brute.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Inner_Demon_Brute.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6812fbd62ee93b61c234b",
+      "battleId": null,
+      "name": "Hunter Beastmaster",
+      "role": "Summoner",
+      "sprite": "/assets/sprites/minions/Hunter_Beastmaster.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hunter_Beastmaster.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681309e8af11761fc4d58",
+      "battleId": null,
+      "name": "Sable RPG Trooper",
+      "role": "Ranged",
+      "sprite": "/assets/sprites/minions/Sable_RPG_Trooper.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sable_RPG_Trooper.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681338f50f6d796db5761",
+      "battleId": null,
+      "name": "Flame Cultist — Melee",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Flame_Cultist_Melee.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Flame_Cultist_Melee.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c68135acddd8de76aeb04c",
+      "battleId": null,
+      "name": "Kree Soldier",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Kree_Soldier.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Kree_Soldier.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681399bfaffbb29363b52",
+      "battleId": null,
+      "name": "Maggia Brute",
+      "role": "Brute",
+      "sprite": "/assets/sprites/minions/Maggia_Brute.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Maggia_Brute.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6813b8352e768d060a56c",
+      "battleId": null,
+      "name": "Hunter Swordsman",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Hunter_Swordsman.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hunter_Swordsman.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6813fb7e2c8d85ebe6fa5",
+      "battleId": null,
+      "name": "Skrull Infiltrator",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Skrull_Infiltrator.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Skrull_Infiltrator.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c68140a902dedc6d39a178",
+      "battleId": null,
+      "name": "Flame Cultist — Brute",
+      "role": "Brute",
+      "sprite": "/assets/sprites/minions/Flame_Cultist_Brute.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Flame_Cultist_Brute.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c68145bfa2cf739f3d3e8f",
+      "battleId": null,
+      "name": "Sable Riot Shield Trooper",
+      "role": "Shield",
+      "sprite": "/assets/sprites/minions/Sable_Riot_Shield_Trooper.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sable_Riot_Shield_Trooper.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681488687ce93358e11df",
+      "battleId": null,
+      "name": "Dark Elf Soldier",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Dark_Elf_Soldier.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Dark_Elf_Soldier.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681499619e29f46e169ae",
+      "battleId": null,
+      "name": "Flame Cultist — Gunner",
+      "role": "Ranged",
+      "sprite": "/assets/sprites/minions/Flame_Cultist_Gunner.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Flame_Cultist_Gunner.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681499abbd55bf4a45a26",
+      "battleId": null,
+      "name": "Maggia Jetpack Gunner",
+      "role": "Ranged",
+      "sprite": "/assets/sprites/minions/Maggia_Jetpack_Gunner.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Maggia_Jetpack_Gunner.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6814f9493cc31627d92f4",
+      "battleId": null,
+      "name": "Chitauri Gunner",
+      "role": "Ranged",
+      "sprite": "/assets/sprites/minions/Chitauri_Gunner.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Chitauri_Gunner.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681508d8fd2b36b20b989",
+      "battleId": null,
+      "name": "Underground Shield Fighter",
+      "role": "Shield",
+      "sprite": "/assets/sprites/minions/Underground_Shield_Fighter.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Underground_Shield_Fighter.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681608a07fd0d0e6b3944",
+      "battleId": null,
+      "name": "Underground Gunner",
+      "role": "Ranged",
+      "sprite": "/assets/sprites/minions/Underground_Gunner.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Underground_Gunner.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c68162938fcd73fa4b80c6",
+      "battleId": null,
+      "name": "Tracksuit Mafia",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Tracksuit_Mafia.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Tracksuit_Mafia.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c68165871bc656a4e64eb6",
+      "battleId": null,
+      "name": "Sable Minigun Brute",
+      "role": "Brute",
+      "sprite": "/assets/sprites/minions/Sable_Minigun_Brute.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sable_Minigun_Brute.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6816d91aef8707a2b72bd",
+      "battleId": null,
+      "name": "Sable Whip Soldier",
+      "role": "Assassin",
+      "sprite": "/assets/sprites/minions/Sable_Whip_Soldier.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sable_Whip_Soldier.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c68173ba57d7d6df1c2969",
+      "battleId": null,
+      "name": "Roxxon Camo Detector",
+      "role": "Sniper",
+      "sprite": "/assets/sprites/minions/Roxxon_Camo_Detector.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Roxxon_Camo_Detector.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c68177aab3c2ef099d8455",
+      "battleId": null,
+      "name": "Purifier Soldier",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Purifier_Soldier.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Purifier_Soldier.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6817c84a2ed85e1f556d7",
+      "battleId": null,
+      "name": "Red Room Widow",
+      "role": "Assassin",
+      "sprite": "/assets/sprites/minions/Red_Room_Widow.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Red_Room_Widow.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6817ea927d01694c9b549",
+      "battleId": null,
+      "name": "Sovereign Drone",
+      "role": "Drone",
+      "sprite": "/assets/sprites/minions/Sovereign_Drone.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sovereign_Drone.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6817f8458f57a111d3258",
+      "battleId": null,
+      "name": "Phalanx Drone",
+      "role": "Drone",
+      "sprite": "/assets/sprites/minions/Phalanx_Drone.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Phalanx_Drone.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6818a845bfbe9ef75d42f",
+      "battleId": null,
+      "name": "Roxxon Gunner",
+      "role": "Ranged",
+      "sprite": "/assets/sprites/minions/Roxxon_Gunner.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Roxxon_Gunner.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6818f98f0e58d3cf399d4",
+      "battleId": null,
+      "name": "Ultron Heavy Sentry",
+      "role": "Brute",
+      "sprite": "/assets/sprites/minions/Ultron_Heavy_Sentry.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Ultron_Heavy_Sentry.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681929758cc83e6af9ba1",
+      "battleId": null,
+      "name": "Outrider",
+      "role": "Swarm",
+      "sprite": "/assets/sprites/minions/Outrider.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Outrider.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c68192999cd1a07a145025",
+      "battleId": null,
+      "name": "Street Thug — RPG Gunner",
+      "role": "Ranged",
+      "sprite": "/assets/sprites/minions/Street_Thug_RPG_Gunner.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Street_Thug_RPG_Gunner.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6819b9818cbbbb240cd65",
+      "battleId": null,
+      "name": "Frost Giant Warrior",
+      "role": "Brute",
+      "sprite": "/assets/sprites/minions/Frost_Giant_Warrior.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Frost_Giant_Warrior.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681a3b49dda3e80f60e67",
+      "battleId": null,
+      "name": "Flag Smasher",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Flag_Smasher.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Flag_Smasher.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681a7862fffea9b63f323",
+      "battleId": null,
+      "name": "Roxxon Heavy",
+      "role": "Brute",
+      "sprite": "/assets/sprites/minions/Roxxon_Heavy.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Roxxon_Heavy.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681a99239c1e8bc571d89",
+      "battleId": null,
+      "name": "Underground Sword Fighter",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Underground_Sword_Fighter.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Underground_Sword_Fighter.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681a9a8a3f4b3e09e95ba",
+      "battleId": null,
+      "name": "HYDRA Rifleman",
+      "role": "Ranged",
+      "sprite": "/assets/sprites/minions/HYDRA_Rifleman.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/HYDRA_Rifleman.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681ad829cdfc9bd7f8343",
+      "battleId": null,
+      "name": "Flame Cultist — Shield",
+      "role": "Shield",
+      "sprite": "/assets/sprites/minions/Flame_Cultist_Shield.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Flame_Cultist_Shield.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681b28fe8f76bcaa7f893",
+      "battleId": null,
+      "name": "Raft Prisoner — Brute",
+      "role": "Brute",
+      "sprite": "/assets/sprites/minions/Raft_Prisoner_Brute.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Raft_Prisoner_Brute.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681bd8e19ccb8a3d16b57",
+      "battleId": null,
+      "name": "TVA Hunter",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/TVA_Hunter.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/TVA_Hunter.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681c289f8f0a0b24fdea7",
+      "battleId": null,
+      "name": "Hunter Gunner",
+      "role": "Ranged",
+      "sprite": "/assets/sprites/minions/Hunter_Gunner.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hunter_Gunner.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681c2b964cbb13eeee2ca",
+      "battleId": null,
+      "name": "Raft Prisoner — Gunner",
+      "role": "Ranged",
+      "sprite": "/assets/sprites/minions/Raft_Prisoner_Gunner.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Raft_Prisoner_Gunner.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681c5879acdf0d6e92ef5",
+      "battleId": null,
+      "name": "Maggia Minigun Brute",
+      "role": "Brute",
+      "sprite": "/assets/sprites/minions/Maggia_Minigun_Brute.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Maggia_Minigun_Brute.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681c7b384e33030de89c9",
+      "battleId": null,
+      "name": "Hunter War Dog",
+      "role": "Beast",
+      "sprite": "/assets/sprites/minions/Hunter_War_Dog.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hunter_War_Dog.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681c88aa4c5707db7d95e",
+      "battleId": null,
+      "name": "Inner Demon — Whip Fighter",
+      "role": "Assassin",
+      "sprite": "/assets/sprites/minions/Inner_Demon_Whip_Fighter.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Inner_Demon_Whip_Fighter.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681cd969ce6d9ecfceb70",
+      "battleId": null,
+      "name": "Sakaaran Guard",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Sakaaran_Guard.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sakaaran_Guard.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681d390c4e2c6d048c490",
+      "battleId": null,
+      "name": "Sable Rifleman",
+      "role": "Ranged",
+      "sprite": "/assets/sprites/minions/Sable_Rifleman.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sable_Rifleman.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681d48ef9e545a49ba5d5",
+      "battleId": null,
+      "name": "Street Thug — Gunner",
+      "role": "Ranged",
+      "sprite": "/assets/sprites/minions/Street_Thug_Gunner.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Street_Thug_Gunner.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681dbb5b8c63876d55b06",
+      "battleId": null,
+      "name": "Sable Sniper",
+      "role": "Sniper",
+      "sprite": "/assets/sprites/minions/Sable_Sniper.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sable_Sniper.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681dfbd84f0b8c9229a9c",
+      "battleId": null,
+      "name": "Raft Prisoner — Whip Fighter",
+      "role": "Assassin",
+      "sprite": "/assets/sprites/minions/Raft_Prisoner_Whip_Fighter.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Raft_Prisoner_Whip_Fighter.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681ecb039e13098e8cb30",
+      "battleId": null,
+      "name": "Brood Drone",
+      "role": "Drone",
+      "sprite": "/assets/sprites/minions/Brood_Drone.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Brood_Drone.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681f3b799c64e6508f8a9",
+      "battleId": null,
+      "name": "Sentinel Hunter Unit",
+      "role": "Tank",
+      "sprite": "/assets/sprites/minions/Sentinel_Hunter_Unit.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sentinel_Hunter_Unit.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681fab574d9f9194d921a",
+      "battleId": null,
+      "name": "Maggia Gunner",
+      "role": "Ranged",
+      "sprite": "/assets/sprites/minions/Maggia_Gunner.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Maggia_Gunner.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c68139bbeace5a2a606ad7",
+      "battleId": null,
+      "name": "Ego the Living Planet",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/ego_the_living_planet.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c68145bd06e28a214eda1d",
+      "battleId": null,
+      "name": "Nimrod",
+      "role": "Drone",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Nimrod.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c68150ad31ec1cc6d7f647",
+      "battleId": null,
+      "name": "Beyonder",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/beyonder.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681b9b54feeb2b56f87bf",
+      "battleId": null,
+      "name": "Master Mold",
+      "role": "Summoner",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/MasterMold.webp",
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681bd9f2fe2b20d9f5c9a",
+      "battleId": null,
+      "name": "Wenwu — The Mandarin",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/wenwu___the_mandarin.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681e3b51ceb6450c88e86",
+      "battleId": null,
+      "name": "Korvac — Michael Korvac",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/korvac___michael_korvac.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3ccd787636c681148311edb79123aafd",
+      "battleId": null,
+      "name": "Hunter Shieldbearer",
+      "role": "Shield",
+      "sprite": "/assets/sprites/minions/Hunter_Shieldbearer.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hunter_Shieldbearer.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6814eb9d3d824ee6c88e8",
+      "battleId": null,
+      "name": "Hunter Brute",
+      "role": "Brute",
+      "sprite": "/assets/sprites/minions/Hunter_Brute.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hunter_Brute.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6815b9946c7bc23bfd2fb",
+      "battleId": null,
+      "name": "Symbiote — Ranged",
+      "role": "Ranged",
+      "sprite": "/assets/sprites/minions/Symbiote_Ranged.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Ranged.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6815ba6d6cd58712ccb66",
+      "battleId": null,
+      "name": "Sable Jetpack Agent",
+      "role": "Flying",
+      "sprite": "/assets/sprites/minions/Sable_Jetpack_Agent.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sable_Jetpack_Agent.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6816c8355dfa599e38e16",
+      "battleId": null,
+      "name": "Sable Heavy",
+      "role": "Brute",
+      "sprite": "/assets/sprites/minions/Sable_Heavy.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sable_Heavy.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c68185ac02d6ecd6c31c49",
+      "battleId": null,
+      "name": "Demon Swordsman",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Demon_Swordsman.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Demon_Swordsman.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c6819c8569d60e8b56bd4f",
+      "battleId": null,
+      "name": "Symbiote — Grabber",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Symbiote_Grabber.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Grabber.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681b48ebdd5053ac7642e",
+      "battleId": null,
+      "name": "Maggia Thug",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Maggia_Thug.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Maggia_Thug.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681bbbaedef9efdf3c67b",
+      "battleId": null,
+      "name": "Hunter Drone",
+      "role": "Drone",
+      "sprite": "/assets/sprites/minions/Hunter_Drone.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hunter_Drone.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681d6b3d2d6b4fed11edc",
+      "battleId": null,
+      "name": "Symbiote — Rusher",
+      "role": "Beast",
+      "sprite": "/assets/sprites/minions/Symbiote_Rusher.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Rusher.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3ccd787636c681e2932dd285a61fcbf3",
+      "battleId": null,
+      "name": "Hunter Archer",
+      "role": "Sniper",
+      "sprite": "/assets/sprites/minions/Hunter_Archer.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hunter_Archer.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c6811387fcd0e52fcdd869",
+      "battleId": null,
+      "name": "Corvus Glaive",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/CorvusGlaive.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6819d911de62526327bd3",
+      "battleId": null,
+      "name": "Proxima Midnight",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/ProximaMidnight.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6819daf2cf02d9eb41cad",
+      "battleId": null,
+      "name": "Prowler — Aaron Davis",
+      "role": "Assassin",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Prowler.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681c1abf8e1607e8e8d52",
+      "battleId": null,
+      "name": "Red Hulk — Thaddeus Ross",
+      "role": "Brute",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/RedHulk.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681228114f90fb07fa707",
+      "battleId": null,
+      "name": "Lady Deathstrike — Yuriko Oyama",
+      "role": "Assassin",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/LadyDeathstrike.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6813e9fd0efc1d19e0d5b",
+      "battleId": null,
+      "name": "Mystique — Raven Darkhölme",
+      "role": "Assassin",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Mystique.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6816787aced3568639a5f",
+      "battleId": null,
+      "name": "Tinkerer — Phineas Mason",
+      "role": "Support",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/tinkerer___phineas_mason.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c68168b7e2e7aaf1b3e4fa",
+      "battleId": null,
+      "name": "Wraith — Yuri Watanabe",
+      "role": "Assassin",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/wraith___yuri_watanabe.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681e3b271df11fdd4dacb",
+      "battleId": null,
+      "name": "Taskmaster — Tony Masters",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Taskmaster.webp",
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681e49226de8b2617f93d",
+      "battleId": null,
+      "name": "Enchantress — Amora",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Enchantress.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681e9bd77db179b8fbc97",
+      "battleId": null,
+      "name": "Omega Red — Arkady Rossovich",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/OmegaRed.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681138aaed1666c4d5df9",
+      "battleId": null,
+      "name": "Symbiote — Brute",
+      "role": "Brute",
+      "sprite": "/assets/sprites/minions/Symbiote_Brute.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Brute.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c6812391e6c11d06953c85",
+      "battleId": null,
+      "name": "Symbiote — Grunt",
+      "role": "Swarm",
+      "sprite": "/assets/sprites/minions/Symbiote_Grunt.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Grunt.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c68124a82af028c98d25c4",
+      "battleId": null,
+      "name": "Sable Agent",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Sable_Agent.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sable_Agent.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c681308be8f4dc924d8237",
+      "battleId": null,
+      "name": "HYDRA Agent",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/HYDRA_Agent.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/HYDRA_Agent.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c68131826be1a6d62d20fd",
+      "battleId": null,
+      "name": "Inner Demon",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/InnerDemon.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Inner_Demon.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c68141a189fa06db9ae0c2",
+      "battleId": null,
+      "name": "Hand Ninja",
+      "role": "Assassin",
+      "sprite": "/assets/sprites/minions/HandNinja.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Hand_Ninja.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c68150a1ded1a921b869a2",
+      "battleId": null,
+      "name": "Raft Prisoner",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Raft_Prisoner.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Raft_Prisoner.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c6815da124f0a5c61dbd61",
+      "battleId": null,
+      "name": "Underground Fighter",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Underground_Fighter.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Underground_Fighter.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c681618c3ec9a52e72ceae",
+      "battleId": null,
+      "name": "Roxxon Trooper",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Roxxon_Trooper.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Roxxon_Trooper.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c68162a5e3c713afea13c5",
+      "battleId": null,
+      "name": "Sentinel Drone",
+      "role": "Drone",
+      "sprite": "/assets/sprites/minions/Sentinel_Drone.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sentinel_Drone.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c6816eaedeeaa34ee9034d",
+      "battleId": null,
+      "name": "Fisk Enforcer",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Fisk_Enforcer.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Fisk_Enforcer.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c6817f8ea2f2526f5759ca",
+      "battleId": null,
+      "name": "Chitauri Soldier",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Chitauri_Soldier.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Chitauri_Soldier.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c6818383aafa47f1eec013",
+      "battleId": null,
+      "name": "A.I.M. Trooper",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/AIM_Trooper.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/A_I_M_Trooper.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c681979ed7f29be5b2454b",
+      "battleId": null,
+      "name": "Symbiote — Behemoth",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Symbiote_Behemoth.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Behemoth.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c681b0a607fc8a6f066f53",
+      "battleId": null,
+      "name": "Ultron Sentry",
+      "role": "Drone",
+      "sprite": "/assets/sprites/minions/Ultron_Sentry.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Ultron_Sentry.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c681b78721edad16d53d75",
+      "battleId": null,
+      "name": "Skrull Soldier",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/Skrull_Soldier.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Skrull_Soldier.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c681eb9c84c13336f4bd55",
+      "battleId": null,
+      "name": "Kraven Hunter",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/KravenHunter.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Kraven_Hunter.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c681efa9f4ddf90559eaf1",
+      "battleId": null,
+      "name": "Flame Cultist",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/FlameCultist.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Flame_Cultist.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c681f29f26c2562631e453",
+      "battleId": null,
+      "name": "Street Thug",
+      "role": "Melee",
+      "sprite": "/assets/sprites/minions/StreetThug.png",
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Street_Thug.png",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c6810bbe61e4a30f22c11c",
+      "battleId": null,
+      "name": "Hammerhead",
+      "role": "Brute",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/hammerhead.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6810e99ced2ecbf2d0e53",
+      "battleId": null,
+      "name": "Scorpion — Mac Gargan",
+      "role": "Beast",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Scorpion.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681139f8aff98e4289b99",
+      "battleId": null,
+      "name": "Doctor Doom — Victor von Doom",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/DrDoom.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c68116b2a8d3b76ca9a729",
+      "battleId": null,
+      "name": "Red Skull — Johann Schmidt",
+      "role": "Support",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/RedSkull.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6811ab7c9fc551022379f",
+      "battleId": null,
+      "name": "Purple Man — Zebediah Killgrave",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/purple_man___zebediah_killgrave.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c68126ab76ccd05f1504f0",
+      "battleId": null,
+      "name": "Shocker — Herman Schultz",
+      "role": "Ranged",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Shocker.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6812dafd8dfc13681d282",
+      "battleId": null,
+      "name": "Malekith the Accursed",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Malekith.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6812e8769e127e25f22b1",
+      "battleId": null,
+      "name": "Hela",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Hela.webp",
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c68134a5a2dc472692db26",
+      "battleId": null,
+      "name": "Shadow King",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/ShadowKing.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6813893befa08d672d225",
+      "battleId": null,
+      "name": "Lizard — Curt Connors",
+      "role": "Beast",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Lizard.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6813a8a6cfac2702e06da",
+      "battleId": null,
+      "name": "Chameleon — Dmitri Smerdyakov",
+      "role": "Assassin",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Chameleon.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6813b80a8d9f9bad10d0a",
+      "battleId": null,
+      "name": "Morlun",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/morlun.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c68146844ecdd7eaf5c53a",
+      "battleId": null,
+      "name": "Hydro-Man — Morris Bench",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/HydroMan.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c68146bacbe1613983cfb3",
+      "battleId": null,
+      "name": "M.O.D.O.K.",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Modok.webp",
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6814987ddfe9fa9c4d540",
+      "battleId": null,
+      "name": "Mister Negative — Martin Li",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/MrNegative.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681549f76e9b8493235f4",
+      "battleId": null,
+      "name": "Molten Man — Mark Raxton",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/molten_man___mark_raxton.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c68160a7baf87fd5b8ff02",
+      "battleId": null,
+      "name": "Annihilus",
+      "role": "Summoner",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Annihilus.webp",
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c68162862cfb2f4b7c503f",
+      "battleId": null,
+      "name": "Loki Laufeyson",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Loki.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c68171875ee593229154e7",
+      "battleId": null,
+      "name": "Morbius — Michael Morbius",
+      "role": "Beast",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Morbius.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681739108eea00b8156fd",
+      "battleId": null,
+      "name": "Shriek — Frances Barrison",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/shriek___frances_barrison.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c68174a514e739ca2cd9ff",
+      "battleId": null,
+      "name": "Doctor Octopus — Otto Octavius",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/DoctorOctopus.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6817ba5efc13d573d9426",
+      "battleId": null,
+      "name": "Gorr the God Butcher",
+      "role": "Assassin",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Gorr.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6817ebf31ca157d9a2b39",
+      "battleId": null,
+      "name": "Green Goblin — Norman Osborn",
+      "role": "Flying",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/GreenGoblin.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6817fa3c9c2ca4b129f6a",
+      "battleId": null,
+      "name": "Hobgoblin",
+      "role": "Flying",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Hobgoblin.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681819372e7f3783f6b5f",
+      "battleId": null,
+      "name": "Leader — Samuel Sterns",
+      "role": "Support",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Leader.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c68182807cfc4841e73712",
+      "battleId": null,
+      "name": "Ebony Maw",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/EbonyMaw.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c68182a2f1cbe09a384e6e",
+      "battleId": null,
+      "name": "Abomination — Emil Blonsky",
+      "role": "Brute",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Abomination.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c68183afa9c5ef5ff6e04d",
+      "battleId": null,
+      "name": "Rhino — Aleksei Sytsevich",
+      "role": "Brute",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Rhino.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681869f0cc9446affc3cd",
+      "battleId": null,
+      "name": "Surtur",
+      "role": "Brute",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Surtur.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6818d833fdb2d7e8b9a40",
+      "battleId": null,
+      "name": "Knull",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Knull.webp",
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6818f8e78e56ec606e31a",
+      "battleId": null,
+      "name": "Tombstone — Lonnie Lincoln",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Tombstone.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c68198ac9acc4e930d9efc",
+      "battleId": null,
+      "name": "Mandarin",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/mandarin.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c68198bf19f0450095ebee",
+      "battleId": null,
+      "name": "Killmonger — Erik Killmonger",
+      "role": "Assassin",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Killmonger.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6819ea958cd8cb97447a6",
+      "battleId": null,
+      "name": "Kingpin — Wilson Fisk",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Kingpin.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c6819faa0ecb7d561dadd7",
+      "battleId": null,
+      "name": "Ronan the Accuser",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Ronan.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681a085b7f6aae9d5201e",
+      "battleId": null,
+      "name": "Carnage — Cletus Kasady",
+      "role": "Beast",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Carnage.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681aa81b6f4c3411ddb08",
+      "battleId": null,
+      "name": "The Spot — Jonathan Ohnn",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/the_spot___jonathan_ohnn.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681b48af2da997c4f4226",
+      "battleId": null,
+      "name": "Vulture — Adrian Toomes",
+      "role": "Flying",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Vulture.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681bca6b8c3e8a5d0cb14",
+      "battleId": null,
+      "name": "Sabretooth — Victor Creed",
+      "role": "Beast",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Sabretooth.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681c2a8ade4efd80d92b6",
+      "battleId": null,
+      "name": "Dormammu",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Dormammu.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681c38481fd68cb6f7140",
+      "battleId": null,
+      "name": "Mysterio — Quentin Beck",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Mysterio.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681c4ab08fa5d0a5a0f94",
+      "battleId": null,
+      "name": "Sandman — Flint Marko",
+      "role": "Tank",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Sandman.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681c5abd1d092a4ae39f1",
+      "battleId": null,
+      "name": "Dark Phoenix",
+      "role": "Flying",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/ThePhoenixForce.webp",
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681cab155d9f00409ad1b",
+      "battleId": null,
+      "name": "Juggernaut — Cain Marko",
+      "role": "Tank",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Juggernaut.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681cba86ec24e6016dd8c",
+      "battleId": null,
+      "name": "Ultron",
+      "role": "Summoner",
+      "sprite": "/assets/sprites/minions/Ultron.png",
+      "notionImage": "https://static.marvelsnap.pro/art/Ultron.webp",
+      "hasIdlePose": false,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c681d19e87ec5554216caa",
+      "battleId": null,
+      "name": "Mister Sinister — Nathaniel Essex",
+      "role": "Summoner",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/MrSinister.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681d5aba9cc9a5524dc43",
+      "battleId": null,
+      "name": "Electro — Max Dillon",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Electro.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681d7ad62ebf62697bae3",
+      "battleId": null,
+      "name": "Jackal — Miles Warren",
+      "role": "Summoner",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/jackal___miles_warren.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681d8883fe71889b3ae77",
+      "battleId": null,
+      "name": "Mephisto",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Mephisto.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681dfbf82f48425798f7f",
+      "battleId": null,
+      "name": "High Evolutionary",
+      "role": "Support",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/HighEvolutionary.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681e38973fbb300ea0d09",
+      "battleId": null,
+      "name": "Galactus",
+      "role": "Tank",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Galactus.webp",
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681e5ae96d1a863ebdbcd",
+      "battleId": null,
+      "name": "Kang the Conqueror",
+      "role": "Melee",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Kang.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681eb9494e0187a8d7b88",
+      "battleId": null,
+      "name": "Bullseye",
+      "role": "Sniper",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Bullseye.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681eebf20ef5f70f7a220",
+      "battleId": null,
+      "name": "Kraven the Hunter — Sergei Kravinoff",
+      "role": "Assassin",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Kraven.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681f5a863c96dd2f321fa",
+      "battleId": null,
+      "name": "Apocalypse — En Sabah Nur",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Apocalypse.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681f7a4a4e26235e149c5",
+      "battleId": null,
+      "name": "Magneto — Erik Lehnsherr",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Magneto.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681f7b11fc1fcc8f302b1",
+      "battleId": null,
+      "name": "Thanos",
+      "role": "Caster",
+      "sprite": "/assets/notion-actors/thanos.png",
+      "notionImage": "https://static.marvelsnap.pro/art/Thanos.webp",
+      "hasIdlePose": true,
+      "status": "local-sprite"
+    },
+    {
+      "pageId": "3cbd787636c681fb8da9ed452876d580",
+      "battleId": null,
+      "name": "Venom — Eddie Brock",
+      "role": "Beast",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Venom.webp",
+      "hasIdlePose": true,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681fca0cafc951ccd3868",
+      "battleId": null,
+      "name": "Maestro",
+      "role": "Brute",
+      "sprite": null,
+      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/maestro.jpg",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681fdbfecf83075f18e39",
+      "battleId": null,
+      "name": "Super-Skrull — Kl’rt",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/SuperSkrull.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    },
+    {
+      "pageId": "3cbd787636c681ffa87ccc6cd3794864",
+      "battleId": null,
+      "name": "Onslaught",
+      "role": "Caster",
+      "sprite": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Onslaught.webp",
+      "hasIdlePose": false,
+      "status": "portrait-only"
+    }
+  ]
+}

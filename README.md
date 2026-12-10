@@ -19,7 +19,8 @@
 
 ## Các mode có chức năng
 
-- **Arena:** màn hình mặc định, Spider đấu villain, boss HP và battle action.
+- **Home / Today:** màn hình mặc định, tóm tắt Active Quest, Habit hôm nay và lối vào Arena; chỉ đọc dữ liệu, không thay thế màn Quest/Habit.
+- **Arena:** Spider đấu villain, boss HP và battle action.
 - **Life Reset:** Habit hôm nay, lưới tiến độ và chiến dịch 66 ngày dùng Notion làm nguồn chuẩn.
 - **Quests:** Main/Side/Daily quest và cổng tạo nhiệm vụ đời thật.
 - **Spider-Verse:** Peter Classic, Miles assist và team synergy của vertical slice.

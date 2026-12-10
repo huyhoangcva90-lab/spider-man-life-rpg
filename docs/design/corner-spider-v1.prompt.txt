@@ -1,0 +1,7 @@
+Tool: built-in image_gen.imagegen
+Background: transparent
+Style reference: output/web-redesign/left-corner-reference.png
+Saved asset: assets/spideytracker/corner-spider-v1.png
+
+Final prompt:
+Create ONE game UI corner mascot: an actual cute eight-legged spider, NOT a humanoid Spider-Man character. The attached tiny image is a STYLE AND PALETTE REFERENCE ONLY: match its authentic chunky low-resolution pixel sprite, near-black outlines, saturated muted red, dark royal-blue body areas and big white angular mask eyes. Design a compact front-facing spider with an oversized round red head, two large white slanted eyes outlined black, a small dark-blue oval abdomen behind/below it, and EXACTLY eight short jointed legs, four on each side. Red upper legs and dark-blue tips, clean silhouette readable at 48 to 64 pixels wide. Friendly alert expression, slightly looking toward screen-left, suitable for sitting on the bottom-right corner of a retro game frame. Entire spider visible, all eight legs distinct, centered and occupying most of the square with narrow transparent margins. Draw as a strict 32x32 pixel sprite enlarged with nearest-neighbor block pixels: hard square steps, a very limited flat palette, tiny 1-pixel highlights like the reference. NO antialiasing, NO smooth vector curves, NO glossy shading, NO gradients, NO blur, NO glow, NO humanoid arms or feet, NO text, NO logo, NO floor, NO shadow outside the sprite. Genuinely transparent background. Single mascot only, not a sprite sheet.

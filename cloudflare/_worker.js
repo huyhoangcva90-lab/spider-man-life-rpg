@@ -1,3 +1,5 @@
+import { readHabitEditor, writeHabitDetails } from '../server/habit-editor.mjs';
+
 // Cloudflare Pages advanced mode: every asset and API request passes this gate.
 // Use either Cloudflare Access or the private password login configured in Pages secrets.
 const noStore = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' };
@@ -177,6 +179,22 @@ export default {
       if (url.pathname.startsWith('/api/')) return json(401, { ok: false, error: 'Login required' });
       return useAccess ? new Response('Cloudflare Access required', { status: 403, headers: noStore }) :
         new Response(null, { status: 303, headers: { Location: '/login', ...noStore } });
+    }
+    if (url.pathname === '/api/habit-editor') {
+      if (!['GET', 'POST'].includes(request.method)) return json(405, { ok: false, error: 'Method not allowed' });
+      if (request.method === 'POST' && request.headers.get('Origin') !== url.origin) return json(403, { ok: false, error: 'Same-origin action required' });
+      if (request.method === 'POST' && !request.headers.get('Content-Type')?.startsWith('application/json')) return json(415, { ok: false, error: 'JSON required' });
+      const token = env.NOTION_TOKEN || env.NOTION_API_KEY;
+      if (!token) return json(503, { ok: false, error: 'Notion is not configured' });
+      try {
+        const body = request.method === 'POST' ? await request.text() : '';
+        if (body.length > 18000) return json(413, { ok: false, error: 'Request too large' });
+        const transport = (path, options) => fetch('https://api.notion.com' + path, {
+          ...options, headers: { Authorization: `Bearer ${token}`, 'Notion-Version': '2022-06-28', 'Content-Type': 'application/json' }
+        });
+        const data = request.method === 'GET' ? await readHabitEditor(url.searchParams.get('habitId'), transport) : await writeHabitDetails(JSON.parse(body), transport);
+        return json(200, { ok: true, data });
+      } catch (error) { return json(error.status || 502, { ok: false, partial: !!error.partial, error: error.message }); }
     }
     if (url.pathname === '/api/notion') return notion(request, env);
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: noStore });

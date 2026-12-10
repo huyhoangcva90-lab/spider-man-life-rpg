@@ -9,6 +9,7 @@
 .pages-bootstrap.zip
 .private-pages-credentials.json
 .playwright-cli/
+_tools/
 tools/reference-apks/
 tools/apk_unpacked/
 tools/xapk_extracted/

@@ -34,13 +34,30 @@ export class RewardEngine {
   }
 
   gainXp(progression, amount) {
-    progression.xp += amount;
-    progression.totalXp = (Number(progression.totalXp) || 0) + amount;
-    while (progression.xp >= progression.xpToNext) {
-      progression.xp -= progression.xpToNext;
-      progression.level += 1;
-      progression.skillPoints += 1;
-      progression.xpToNext = Math.round(progression.xpToNext * 1.28);
+    // Imported saves must not turn a reward into an endless level-up loop.
+    const next = {
+      xp: progression.xp,
+      totalXp: progression.totalXp ?? 0,
+      level: progression.level,
+      skillPoints: progression.skillPoints,
+      xpToNext: progression.xpToNext
+    };
+    const validAmount = (value) => Number.isFinite(value) && value >= 0 && value <= Number.MAX_SAFE_INTEGER;
+    if (!validAmount(amount) || !Object.values(next).every(validAmount) ||
+        !Number.isSafeInteger(next.xpToNext) || next.xpToNext < 1 ||
+        !Number.isSafeInteger(next.level) || next.level < 1 ||
+        !Number.isSafeInteger(next.skillPoints)) {
+      throw new Error('Invalid XP progression');
     }
+    next.xp += amount;
+    next.totalXp += amount;
+    while (next.xp >= next.xpToNext) {
+      next.xp -= next.xpToNext;
+      next.level += 1;
+      next.skillPoints += 1;
+      next.xpToNext = Math.round(next.xpToNext * 1.28);
+    }
+    if (!Object.values(next).every(validAmount)) throw new Error('XP progression exceeds supported range');
+    Object.assign(progression, next);
   }
 }

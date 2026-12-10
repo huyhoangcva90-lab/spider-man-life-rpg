@@ -45,6 +45,28 @@ const server = http.createServer((req, res) => {
   const staticPath = /^\/pk\/?$/.test(rawUrl) ? '/index.html' : rawUrl;
 
   // API Proxy for Notion
+  if (rawUrl === '/api/habit-editor') {
+    res.removeHeader('Access-Control-Allow-Origin');
+    res.removeHeader('Access-Control-Allow-Methods');
+    const token = process.env.NOTION_API_KEY || process.env.NOTION_TOKEN;
+    if (!token) { res.writeHead(401); res.end(JSON.stringify({ ok: false, error: 'Mở kết nối Notion trước khi sửa Habit.' })); return; }
+    if (!['GET', 'POST'].includes(req.method)) { res.writeHead(405); res.end('{}'); return; }
+    if (req.method === 'POST' && (req.headers.origin !== `http://${req.headers.host}` || !req.headers['content-type']?.startsWith('application/json'))) { res.writeHead(403); res.end('{}'); return; }
+    let body = '';
+    req.on('data', chunk => { if (body.length <= 18000) body += chunk; });
+    req.on('end', async () => {
+      try {
+        if (body.length > 18000) throw Object.assign(new Error('Request too large'), { status: 413 });
+        const { readHabitEditor, writeHabitDetails } = await import('../server/habit-editor.mjs');
+        const transport = (notionPath, options) => fetch('https://api.notion.com' + notionPath, {
+          ...options, headers: { Authorization: `Bearer ${token}`, 'Notion-Version': '2022-06-28', 'Content-Type': 'application/json' }
+        });
+        const data = req.method === 'GET' ? await readHabitEditor(new URL(req.url, 'http://localhost').searchParams.get('habitId'), transport)
+          : await writeHabitDetails(JSON.parse(body), transport);
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'private, no-store' }); res.end(JSON.stringify({ ok: true, data }));
+      } catch (error) { res.writeHead(error.status || 502, { 'Content-Type': 'application/json', 'Cache-Control': 'private, no-store' }); res.end(JSON.stringify({ ok: false, partial: !!error.partial, error: error.message })); }
+    }); return;
+  }
   if (rawUrl === '/api/habit-check') {
     res.removeHeader('Access-Control-Allow-Origin');
     const token = process.env.NOTION_API_KEY || process.env.NOTION_TOKEN;

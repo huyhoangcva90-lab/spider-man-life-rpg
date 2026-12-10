@@ -20,10 +20,12 @@ html:not([data-pk-embed]) body[data-game-section]:has(.habit-app-frame) .game-pa
  html:not([data-pk-embed]) body .tracker-viewport{padding:3px!important}
  .brand-plaque{width:calc(100% - 104px)!important;max-width:230px!important;top:12px!important}
  .tracker-logo-image{width:100%!important}
- .game-panel>header{min-height:40px!important;padding:5px 9px!important}
+ .game-panel>header{min-height:52px!important;padding:6px 9px!important}
  .game-panel>header h2{font-size:12px!important}
- .game-panel>header button{min-height:36px}
+ .game-panel>header button{min-width:44px!important;min-height:44px!important;font-size:10px;line-height:1.2}
+ .game-primary-nav button{font-size:10px!important;line-height:1.2}
 }
+.game-panel>header button:focus-visible{outline:3px solid #f2c06b;outline-offset:2px}
 html:not([data-pk-embed]) body[data-game-section] #game-panel-backdrop,
 html:not([data-pk-embed]) body[data-game-section]:has(.habit-app-frame) #game-panel-backdrop,
 html:not([data-pk-embed]) body[data-field-immersive="true"] #game-panel-backdrop{bottom:calc(var(--mission-dock-height) + 4px)!important}

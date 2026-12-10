@@ -1,0 +1,76 @@
+@font-face{font-family:'Spider Personal';src:url('../../assets/fonts/spider-vietnam-400.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Spider Personal';src:url('../../assets/fonts/spider-vietnam-600.ttf') format('truetype');font-weight:600 900;font-display:swap}
+body{font-family:'Spider Personal',system-ui,sans-serif}
+body:not(.quest){--surface:#102437;--ink:#e7edf5;--muted:#adc0d0;--line:#3b5268;--soft:#1a3348;--accent:#ef706b;background:var(--surface);color:var(--ink);color-scheme:dark}
+body.dark:not(.quest){--surface:#122332;--ink:#f0ece3;--muted:#b5c2cb;--line:#425662;--soft:#203744;--accent:#ed8177;background:var(--surface)}
+body[data-spider-frame=true] .app{padding-left:0;min-height:100dvh}
+body[data-spider-frame=true] .rail{display:none}
+body[data-spider-frame=true] .app-header{padding:18px 26px;min-height:78px}
+body[data-spider-frame=true] .app-header h1{font:700 24px/1.4 'Spider Personal',system-ui,sans-serif;letter-spacing:-.03em}
+.app-header{border-bottom:1px solid var(--line);background:var(--surface)}
+.app-header .icon-button{min-width:44px;min-height:44px;color:var(--ink)}
+.strip{padding-block:14px;border-bottom:1px solid var(--line);background:var(--surface)}
+.date-chip{border-radius:3px;min-height:64px;border-color:transparent;background:transparent;color:var(--muted)}
+.date-chip.selected{background:#a94740;color:#fff;border-color:#a94740;box-shadow:none}
+.date-chip.selected :is(small,strong){color:#fff}
+.date-chip strong{font-family:'Spider Personal',system-ui,sans-serif}
+.group-title{font:600 15px/1.5 'Spider Personal',system-ui,sans-serif;color:var(--ink);margin:18px 0 14px}
+.habit-row{border:1px solid var(--line);border-radius:5px;background:var(--surface);box-shadow:none;min-height:88px;padding:10px;gap:12px}
+.habit-row .tag{font:700 14px/1.5 'Spider Personal',system-ui,sans-serif;border-radius:3px;color:#183345;padding:14px;min-height:64px}
+.habit-row .value{font:400 11px/1.5 'Spider Personal',system-ui,sans-serif;color:var(--muted)}
+.habit-row .complete{min-width:44px;min-height:44px;border-radius:4px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.habit-row .complete.done{background:#396b54;color:#fff;border-color:#396b54}
+.detail-tabs{background:var(--surface);border-bottom:1px solid var(--line)}
+.detail-tabs button{min-height:48px;font:600 13px/1.5 'Spider Personal',system-ui,sans-serif;border-radius:0}
+.panel,.content{font-family:'Spider Personal',system-ui,sans-serif;background:var(--surface)}
+.status{font:400 11px/1.8 'Spider Personal',system-ui,sans-serif;color:var(--muted);padding-block:18px}
+.status button{min-height:36px;padding:5px 4px}
+.fab{border-radius:6px;background:#a94740;color:#fff;box-shadow:2px 3px #14243233}
+.quest{--surface:#142432;--ink:#f1ebdf;--line:#405563;--muted:#b6c2c9;background:#0d1925;color:#f1ebdf}
+.quest .reset-app.quest-layout{min-height:100dvh;background:#0d1925;padding:26px 32px}
+.quest-layout>main{max-width:1120px;margin:auto}
+.quest-page-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 0 22px;border-bottom:1px solid #344653;margin-bottom:20px}
+.quest-page-heading h1{font:700 30px/1.3 'Spider Personal',system-ui,sans-serif;letter-spacing:-.04em;margin:0 0 5px;color:#f1ebdf}
+.quest-page-heading p{font:400 12px/1.5 'Spider Personal',system-ui,sans-serif;margin:0;color:#b6c2c9}
+.quest-page-heading button{background:#192e3d;color:#dbe3e6;border:1px solid #4c6473;min-height:44px;padding:10px 16px;border-radius:3px;font:600 12px/1.5 'Spider Personal',system-ui,sans-serif}
+.quest-layout .quest-category-tabs{gap:0;padding:0;margin-bottom:20px;border-bottom:1px solid #344653}
+.quest-layout .quest-category-tabs button{border:0;border-radius:0;border-bottom:3px solid transparent;background:transparent;box-shadow:none;color:#acbdc8;padding:12px 16px;min-height:48px;font:600 13px/1.5 'Spider Personal',system-ui,sans-serif}
+.quest-layout .quest-category-tabs button[aria-pressed=true]{border-bottom-color:#e45b52;background:#182a38;color:#f1ebdf}
+.quest-layout .quest-category-tabs small{font-size:10px;color:#b5c8d2;margin-left:6px}
+.quest-layout .quest-grid{gap:16px}
+.quest-layout .quest-card-wide{min-height:158px;border:1px solid #415867;border-left:3px solid #e45b52;border-radius:4px;box-shadow:none}
+.quest-layout .quest-info{padding:20px;max-width:80%}
+.quest-layout .quest-name{font:700 19px/1.45 'Spider Personal',system-ui,sans-serif;color:#fff;text-align:left}
+.quest-layout .quest-kind{font:600 10px/1.5 'Spider Personal',system-ui,sans-serif;color:#c6d3db;letter-spacing:.03em}
+.quest-layout .quest-meta{font:400 11px/1.5 'Spider Personal',system-ui,sans-serif;color:#d0d9de}
+.quest-layout .quest-check{width:44px;height:44px;right:16px;border-radius:4px;box-shadow:none;border-color:#8399a7;background:#183546}
+.quest-layout .empty-state{grid-column:1/-1;display:grid;justify-items:start;align-content:center;gap:12px;min-height:220px;padding:30px;border:1px dashed #4a606f;background:#132431;color:#b5c4ce;font:400 13px/1.8 'Spider Personal',system-ui,sans-serif}
+.quest-layout .empty-state>svg{width:30px;height:30px;color:#e68a7c}
+.quest-layout .empty-state strong{color:#f1ebdf;font-size:20px;font-weight:600}
+.quest-layout .empty-state p{margin:0;max-width:540px}
+.quest-layout .empty-state button{min-height:44px;border:1px solid #637c8b;background:#203b4b;color:#fff;border-radius:3px;padding:10px 16px;font:600 12px/1.5 'Spider Personal',system-ui,sans-serif}
+.quest-layout .quest-footer{border-top:1px solid #344653;padding-top:12px;margin-top:20px}
+.quest-layout .quest-footer button{font-family:'Spider Personal',system-ui,sans-serif}
+body :is(button,input,select,a):focus-visible{outline:3px solid #b97a29;outline-offset:2px}
+@media(max-width:600px){
+ body[data-spider-frame=true] .app-header{padding:12px 14px;min-height:66px}body[data-spider-frame=true] .app-header h1{font-size:21px}
+ .content{padding:12px 14px 80px}.habit-row{min-height:82px;gap:8px}.habit-row .tag{font-size:13px;padding:10px}.group-title{font-size:14px}
+ .quest .reset-app.quest-layout{padding:20px 14px}.quest-page-heading{padding-bottom:16px;margin-bottom:14px}.quest-page-heading h1{font-size:25px}.quest-page-heading p{font-size:11px}.quest-page-heading button{padding:8px 11px}
+ .quest-layout .quest-category-tabs button{padding:10px 8px;font-size:11px}.quest-layout .quest-card-wide{min-height:150px}.quest-layout .quest-info{padding:16px;max-width:85%}.quest-layout .quest-name{font-size:17px}.quest-layout .quest-check{right:12px}
+ .quest-layout .empty-state{padding:22px;min-height:230px}.quest-layout .empty-state strong{font-size:19px}.quest-layout .quest-grid{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){body *{scroll-behavior:auto!important}}
+.quest-layout .quest-footer>span{font:400 11px/1.6 'Spider Personal',sans-serif;color:#9cb2c1;max-width:240px}
+/* Keep the calendar geometry, with the same materials as Spider's quest board. */
+body:not(.quest) .app-header{background:#102437!important;border-top:3px solid #df5b58;color:#e7edf5}
+body:not(.quest) .app-header h1{color:#e7edf5}
+body:not(.quest) .app :is(.icon-button,.month button,.activity-entry,.stat){background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+body:not(.quest) .month button{min-height:44px}
+body:not(.quest) .month button.selected{border-color:#65c2d0;box-shadow:inset 0 -2px #65c2d0}
+body:not(.quest) .month button.done{background:#24543f;color:#dff5e4;border-color:#7cb894}
+body:not(.quest) .quantity>button{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:5px}
+body:not(.quest) .quantity>button:last-child{background:#204960;border-color:#5499b7}
+body:not(.quest) .detail-tabs button.active{border-bottom:3px solid #ef706b;color:#fff}
+body:not(.quest) .streak{box-shadow:none;border:1px solid var(--line)}
+body:not(.quest) .activity-controls input{color-scheme:dark}
+body:not(.quest) .app .primary{background:#a93f41;border:1px solid #ef706b;color:#fff;border-radius:4px}

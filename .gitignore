@@ -34,6 +34,11 @@ npm-debug.log*
 .private-backups/
 
 # Extracted APK assets
+_tools/
 tools/apk_unpacked/
 tools/xapk_extracted/
 tools/reference-apks/
+
+# Independent app-study deployment archives and browser captures
+sites/*.tar.gz
+output/app-studies/

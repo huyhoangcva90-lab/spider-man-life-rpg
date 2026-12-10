@@ -76,6 +76,11 @@ export class SpiderPersonalStore {
       const property=quest.kind==='activeQuests'?'Completed':'Done';
       const r=await this.fetcher('/api/notion?path='+encodeURIComponent('/v1/pages/'+cleanId(quest.rawId||quest.id)),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({properties:{[property]:{checkbox:checked}}})});
       const p=await r.json();if(!r.ok||!p.ok)throw Error(p.error||'Chưa xác nhận lưu Quest.');
+      const confirmation=await this.fetcher('/api/notion?path='+encodeURIComponent('/v1/pages/'+cleanId(quest.rawId||quest.id)),{cache:'no-store'});
+      const confirmed=await confirmation.json();
+      if(!confirmation.ok||!confirmed.ok||cleanId(confirmed.data?.id)!==cleanId(quest.rawId||quest.id)||confirmed.data?.properties?.[property]?.type!=='checkbox'||confirmed.data.properties[property].checkbox!==checked){
+        throw Error('Đã gửi yêu cầu nhưng chưa xác nhận được Quest từ Notion. Làm mới để kiểm tra trước khi thao tác tiếp.');
+      }
       const original=(quest.kind==='activeQuests'?this.data.activeQuests:this.data.tasks).find(q=>q.id===quest.id);if(original)original.done=checked;
       this.persist();this.onSaved({kind:quest.kind,id:quest.id,checked});saved=true;
     }catch(e){this.status=e.message;this.notify();}finally{this.busy.delete(key);if(saved)await this.refresh();else this.notify();}return saved;

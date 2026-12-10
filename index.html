@@ -44,7 +44,9 @@
   <link rel="stylesheet" href="./css/hero-loadout.css?build=hero-stage-8" />
   <link rel="stylesheet" href="./css/battle-lab-home.css?build=battle-lab-home-1" />
   <link rel="stylesheet" href="./css/notion-home-preview.css?build=notion-home-preview-1" />
+  <link rel="stylesheet" href="./css/today-home.css?build=today-home-1" />
   <link rel="stylesheet" href="./css/shell-fit.css?build=4" />
+  <link rel="stylesheet" href="./css/mission-console.css?build=mission-console-1" />
 </head>
 <body data-game-mode="ARENA">
   <a class="skip-link" href="#tracker-main">Bỏ qua điều hướng</a>
@@ -129,7 +131,7 @@
         </section>
 
         <section class="action-rpg-screen battle-lab-home" id="action-rpg-screen" aria-label="Battle Lab · Đấu thử theo lượt">
-          <iframe class="battle-lab-home__frame" src="./battle-lab/?mode=native&amp;embed=1&amp;build=scene-alignment-1" title="Battle Lab · Đấu thử theo lượt" loading="eager"></iframe>
+          <iframe class="battle-lab-home__frame" src="./battle-lab/?mode=native&amp;embed=1&amp;build=scene-alignment-1" title="Battle Lab · Đấu thử theo lượt" loading="lazy"></iframe>
           <div class="quest-directive"><span>MAIN QUEST</span><strong id="hud-main-quest">THE SYMBIOTE SIGNAL</strong><em id="hud-quest-progress">WAVE 1 / 5</em><div class="arena-turn-banner" aria-live="polite"><small>YOUR TURN</small><strong id="arena-turn-value">01</strong><span id="arena-turn-tip">Hoàn thành Habit để nạp Energy</span><button type="button" id="arena-open-habits" hidden>MỞ LIFE 66</button></div></div>
           <nav class="arena-reference-links" aria-label="Khám phá Battle Lab">
             <a class="arena-reference-links__trial" href="./battle-lab/?mode=native" aria-label="Mở Battle Lab, đấu thử theo lượt"><span>BATTLE LAB <strong>ĐẤU THỬ THEO LƯỢT ↗</strong></span><small>Chọn mục tiêu · dùng chiêu · đấu lại</small></a>
@@ -231,7 +233,7 @@
           <button data-game-section="HERO"><svg><use href="#icon-mask"></use></svg><span>HERO</span></button>
           <button class="game-primary-nav__arena active" data-game-section="ARENA" aria-current="page"><svg><use href="#icon-arena"></use></svg><span>BATTLE</span></button>
           <button data-game-section="HABITS" aria-label="Mở Habits" title="Habits"><svg><use href="#icon-bolt"></use></svg><span>HABITS</span></button>
-          <button data-game-section="FIELD"><svg><use href="#icon-clock"></use></svg><span>GAMBIT</span></button>
+          <button data-game-section="FIELD"><svg><use href="#icon-clock"></use></svg><span>APPS</span></button>
         </nav>
         <div class="game-panel-backdrop" id="game-panel-backdrop" hidden inert><section class="game-panel" aria-labelledby="game-panel-title"><header><div><small id="game-panel-kicker">SPIDEY LIFE</small><h2 id="game-panel-title">MISSIONS</h2></div><button id="game-panel-close" aria-label="Về Home">← HOME</button></header><nav id="game-panel-tabs" role="tablist" aria-label="Các mục của màn hình"></nav><div class="game-panel-content" id="game-panel-content"></div></section></div>
 
@@ -276,11 +278,11 @@
         <div class="spidey-head-turn-sprite" aria-hidden="true"></div>
         <a class="ticker-wrap" id="btn-chat-list" href="https://t.me/Huykl_KarenBot" target="_blank" rel="noopener noreferrer" aria-label="Mở Karen trên Telegram" title="Karen · Telegram / Hermes" style="text-decoration:none">
           <div class="ticker-content">
-            <span class="ticker-status-tag">KAREN / TELEGRAM</span>
-            MỞ CHAT VỚI KAREN ↗ <span id="ticker-gps-readout">• GPS: STANDBY</span>
+            <span class="ticker-status-tag">KAREN</span>
+            Mở chat ↗ <span id="ticker-gps-readout">• GPS: STANDBY</span>
           </div>
         </a>
-        <div class="footer-spidey-counterpart" aria-hidden="true"></div>
+        <div class="footer-spidey-counterpart footer-spider-mascot" aria-hidden="true"></div>
       </footer>
 
     </div>
@@ -484,6 +486,6 @@
   </div>
 
   <!-- Entry Script -->
-  <script type="module" src="./js/main.js?build=remote-field-1"></script>
+  <script type="module" src="./js/main.js?build=remote-field-2"></script>
 </body>
 </html>

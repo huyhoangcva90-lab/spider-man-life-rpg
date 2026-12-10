@@ -48,6 +48,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/habit-editor",
+      "destination": "/api/habit-editor.mjs"
+    },
+    {
       "source": "/api/habit-check",
       "destination": "/api/habit-check.mjs"
     },
