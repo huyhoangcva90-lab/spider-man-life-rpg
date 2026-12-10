@@ -223,7 +223,7 @@ export class NotionGamePresenter {
   }
 
   async playSkill(skill, preview = false, targetId=this.selectedEnemyId, impact=true) {
-    if(this.nativeArena&&notionCombatVisual(skill)){await this.nativeArena.play(skill,targetId);return;}
+    if(this.nativeArena&&notionCombatVisual(skill)){await this.nativeArena.play(skill,targetId,{impact});return;}
     const visual = notionSkillAnimation(skill);
     if (!visual || !this.ui.heroAnimation) return;
     const token = ++this.previewToken;

@@ -1,4 +1,13 @@
 /* The main Battle screen displays the selected Notion encounter. */
+.comic-combat-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:8;contain:layout paint}
+.comic-combat-burst{position:absolute;width:154px;height:88px;transform:translate(-50%,-50%) rotate(var(--comic-tilt));filter:drop-shadow(2px 3px 0 #061321);--comic-paper:#ffe18c;--comic-ink:#a7293b}
+.comic-combat-burst svg{display:block;width:100%;height:100%;overflow:visible}
+.comic-combat-burst polygon{fill:var(--comic-paper);stroke:#101b2a;stroke-width:4;stroke-linejoin:round}
+.comic-combat-burst text{fill:var(--comic-ink);stroke:#101b2a;stroke-width:1;paint-order:stroke fill;font:italic 900 28px Arial,Helvetica,sans-serif;letter-spacing:1px}
+.comic-combat-burst[data-category=web],.comic-combat-burst[data-category=pull]{--comic-paper:#e3f9ff;--comic-ink:#1d6682}
+.comic-combat-burst[data-category=dodge],.comic-combat-burst[data-category=dash],.comic-combat-burst[data-category=swing]{--comic-paper:#9cddf0;--comic-ink:#12324c}
+.comic-combat-burst[data-category=barrage]{--comic-paper:#f88e71;--comic-ink:#4f192b}
+@media(max-width:600px){.comic-combat-burst{width:126px;height:73px}}
 .notion-native-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;image-rendering:pixelated}
 .has-native-arena .action-fighter--hero{visibility:hidden}
 .has-native-arena .action-fighter--enemy,.has-native-arena .combat-info-panel{z-index:4}
