@@ -317,7 +317,7 @@
       "name": "Sentinel",
       "role": "Melee",
       "sprite": null,
-      "notionImage": null,
+      "notionImage": "https://static.marvelsnap.pro/art/Sentinel.webp",
       "hasIdlePose": true,
       "status": "portrait-only"
     },
@@ -567,7 +567,7 @@
       "name": "Leech",
       "role": "Support",
       "sprite": "/assets/sprites/minions/Leech.png",
-      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Leech.png",
+      "notionImage": "https://static.marvelsnap.pro/art/Leech.webp",
       "hasIdlePose": false,
       "status": "local-sprite"
     },
@@ -957,7 +957,7 @@
       "name": "Symbiote Organism",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Symbiote_Organism.png",
-      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Organism.png",
+      "notionImage": "https://static.marvelsnap.pro/art/Symbiote.webp",
       "hasIdlePose": false,
       "status": "local-sprite"
     },
@@ -967,7 +967,7 @@
       "name": "Mysterio Illusion",
       "role": "Summoner",
       "sprite": "/assets/sprites/minions/Mysterio_Illusion.png",
-      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Mysterio_Illusion.png",
+      "notionImage": "https://static.marvelsnap.pro/art/MysterioIllusion.webp",
       "hasIdlePose": false,
       "status": "local-sprite"
     },
@@ -977,7 +977,7 @@
       "name": "Broodling",
       "role": "Beast",
       "sprite": "/assets/sprites/minions/Broodling.png",
-      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Broodling.png",
+      "notionImage": "https://static.marvelsnap.pro/art/Broodling.webp",
       "hasIdlePose": false,
       "status": "local-sprite"
     },
@@ -987,7 +987,7 @@
       "name": "Demon - Netherworld Minion",
       "role": "Melee",
       "sprite": "/assets/sprites/minions/Demon_Netherworld_Minion.png",
-      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Demon_Netherworld_Minion.png",
+      "notionImage": "https://static.marvelsnap.pro/art/Demon.webp",
       "hasIdlePose": false,
       "status": "local-sprite"
     },
@@ -997,7 +997,7 @@
       "name": "Sinister Clone",
       "role": "Summoner",
       "sprite": "/assets/sprites/minions/Sinister_Clone.png",
-      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Sinister_Clone.png",
+      "notionImage": "https://static.marvelsnap.pro/art/SinisterClone.webp",
       "hasIdlePose": false,
       "status": "local-sprite"
     },
@@ -1007,7 +1007,7 @@
       "name": "Doombot",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Doombot.png",
-      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Doombot.png",
+      "notionImage": "https://static.marvelsnap.pro/art/DoomBot.webp",
       "hasIdlePose": false,
       "status": "local-sprite"
     },
@@ -2577,7 +2577,7 @@
       "name": "Ultron Sentry",
       "role": "Drone",
       "sprite": "/assets/sprites/minions/Ultron_Sentry.png",
-      "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Ultron_Sentry.png",
+      "notionImage": "https://static.marvelsnap.pro/art/Drone.webp",
       "hasIdlePose": false,
       "status": "local-sprite"
     },

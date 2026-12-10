@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-12-10",
+  "scope": "Notion Enemy Class = Minion only; art is not combat balance",
+  "records": [
+    {"pageId":"3eed787636c681039242f7151a958fda","name":"Sentinel","defId":"Sentinel","source":"https://snap.fan/cards/Sentinel/"},
+    {"pageId":"3e0d787636c68172ba9ccc1a77db9528","name":"Leech","defId":"Leech","source":"https://snap.fan/cards/Leech/"},
+    {"pageId":"3d6d787636c6812d9762f48ed48823a5","name":"Broodling","defId":"Broodling","source":"https://snap.fan/cards/Broodling/"},
+    {"pageId":"3d6d787636c6817d81f4d7fe2d8704a2","name":"Sinister Clone","defId":"SinisterClone","source":"https://snap.fan/cards/SinisterClone/"},
+    {"pageId":"3d6d787636c681659d2ef9eb22ae1a48","name":"Doombot","defId":"DoomBot","source":"https://snap.fan/cards/DoomBot/"},
+    {"pageId":"3d6d787636c68148a310f9df6e08cff6","name":"Symbiote Organism","defId":"Symbiote","source":"https://snap.fan/cards/Symbiote/"},
+    {"pageId":"3d6d787636c6816fb40cc1df38729464","name":"Mysterio Illusion","defId":"MysterioIllusion","source":"https://snap.fan/cards/MysterioIllusion/"},
+    {"pageId":"3d6d787636c681d69d39e6871f6207fc","name":"Demon - Netherworld Minion","defId":"Demon","source":"https://snap.fan/cards/Demon/"},
+    {"pageId":"3cbd787636c681b0a607fc8a6f066f53","name":"Ultron Sentry","defId":"Drone","source":"https://snap.fan/cards/Ultron/"}
+  ]
+}
