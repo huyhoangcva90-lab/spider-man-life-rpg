@@ -7,16 +7,7 @@ export function shouldPlayOpening({ search = '', embedded = false, reducedMotion
     !query.has('game') && !query.has('spiderApp') && (query.get('intro') === '1' || !seen);
 }
 
-function frameAt(clips, names, time) {
-  const frames = names.flatMap(name => clips[name]?.frames || []);
-  for (const frame of frames) {
-    time -= Math.max(.02, frame.duration || .1);
-    if (time <= 0) return frame;
-  }
-  return frames.at(-1);
-}
-
-export async function playOpening({ document: doc = document, window: win = window, fetcher = fetch } = {}) {
+export async function playOpening({ document: doc = document, window: win = window } = {}) {
   let seen = false;
   try { seen = win.sessionStorage.getItem(SEEN_KEY) === '1'; } catch { /* Private browsing can deny storage. */ }
   if (!shouldPlayOpening({ search: win.location.search, embedded: !!doc.documentElement.dataset.pkEmbed || win.parent !== win,
@@ -52,15 +43,11 @@ export async function playOpening({ document: doc = document, window: win = wind
     dialog.showModal();
     try { win.sessionStorage.setItem(SEEN_KEY, '1'); } catch { /* Playback remains optional. */ }
     const actor = new win.Image();
-    actor.src = new URL('../../assets/spideytracker/cosmic-original-spiderman.png', import.meta.url).href;
-    const [response] = await Promise.all([
-      fetcher(new URL('../../data/cosmic-original-spiderman.json', import.meta.url), { signal: controller.signal }), actor.decode()
-    ]);
-    if (!response.ok) throw Error('Opening sprite data unavailable');
-    const { hero } = await response.json();
+    actor.src = new URL('../../assets/spideytracker/SpiderMan_web.png', import.meta.url).href;
+    await actor.decode();
     if (stopped) return;
     const canvas = dialog.querySelector('canvas'), ctx = canvas.getContext('2d');
-    if (!ctx || !hero?.clips?.Webswing || !hero.clips.Power1) throw Error('Opening sprite unavailable');
+    if (!ctx || actor.width % 77 !== 0) throw Error('Tracker sprite unavailable');
     const start = win.performance.now();
     function paint(now) {
       if (stopped) return;
@@ -72,16 +59,13 @@ export async function playOpening({ document: doc = document, window: win = wind
       }
       ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h); ctx.imageSmoothingEnabled = false;
       const landing = Math.min(t / .95, 1), ease = 1 - (1-landing)**3;
-      const x = w * (.2 + .3 * ease), y = -180 + (h*.48 + 180) * ease;
-      const scale = Math.min(3.4, Math.max(2.2, w/300));
-      const frame = t < 1 ? frameAt(hero.clips,['Webswing'],0) : frameAt(hero.clips,['Power1start','Power1','Power1end'],t-1);
+      const x = w*.5, scale = w<600?1.5:2, sw=actor.width/77, sh=actor.height;
+      const y = -sh*scale + (h*.38+sh*scale)*ease;
       if (t < 1.45) {
         ctx.strokeStyle = '#dceef4'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(w*.18,-20); ctx.lineTo(x-18*scale,y-20*scale); ctx.stroke();
-        const [sx,sy,sw,sh] = frame.rect;
-        ctx.save(); ctx.translate(x,y);
-        if (t < .95) ctx.rotate((1-landing)*-.55);
-        ctx.drawImage(actor,sx,sy,sw,sh,-sw*scale/2,-sh*scale/2,sw*scale,sh*scale); ctx.restore();
+        ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,y-sh*scale/2+4);ctx.stroke();
+        const frame=Math.min(76,Math.floor(t*12));
+        ctx.drawImage(actor,frame*sw,0,sw,sh,x-sw*scale/2,y-sh*scale/2,sw*scale,sh*scale);
       }
       if (t > 1.22) {
         const shot = Math.min((t-1.22)/.32,1), cx=w*.5, cy=h*.47;

@@ -179,7 +179,7 @@ export class ActionRpgController {
       this.engine.commit({ ownerCleanStart: true });
       localStorage.setItem('spidey_owner_clean_start_v2', new Date().toISOString());
     }
-    document.querySelectorAll('[data-game-section]').forEach((button) => button.addEventListener('click', () => this.selectSection(button.dataset.gameSection)));
+    document.querySelectorAll('[data-game-section]').forEach((button) => button.addEventListener('click', () => button.dataset.primaryApp ? this.openEmbeddedFieldApp(button.dataset.primaryApp) : this.selectSection(button.dataset.gameSection)));
     document.querySelectorAll('[data-combat-action]').forEach((button) => button.addEventListener('click', () => this.runAction(button.dataset.combatAction)));
     document.getElementById('game-panel-close')?.addEventListener('click', () => this.selectSection(this.panelSection === 'HOME' ? 'ARENA' : 'HOME'));
     document.getElementById('game-panel-backdrop')?.addEventListener('click', (event) => { if (event.target.id === 'game-panel-backdrop') this.closePanel(); });
@@ -571,7 +571,7 @@ export class ActionRpgController {
 
   setActiveNav(section) {
     document.querySelectorAll('[data-game-section]').forEach((button) => {
-      const active = button.dataset.gameSection === section;
+      const active = button.dataset.gameSection === section && (!button.dataset.primaryApp || this.fieldAppId === button.dataset.primaryApp);
       button.classList.toggle('active', active);
       if (active) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
     });

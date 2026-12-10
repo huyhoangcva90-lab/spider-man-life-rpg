@@ -1,7 +1,6 @@
 // One presentation, original Notion write semantics for each source.
-export function questBoardItems(store, { habitsOnly = false } = {}) {
-  const habits = (store.data.habits || []).map(h => ({ ...h, kind: 'habits', type: 'daily', done: store.checked(h) }));
-  return habitsOnly ? habits : [...(store.data.activeQuests || []).map(q => ({ ...q, kind: 'activeQuests' })), ...habits];
+export function questBoardItems(store) {
+  return (store.data.activeQuests || []).map(q => ({ ...q, kind: 'activeQuests' }));
 }
 
 export function safeQuestArt(url, fallback) {

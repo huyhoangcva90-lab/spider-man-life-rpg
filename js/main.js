@@ -1,4 +1,4 @@
-import { playOpening } from './ui/OpeningSequence.mjs';
+import { playOpening } from './ui/OpeningSequence.mjs?build=tracker-original-1';
 /* WEB OPS TRACKER V6 - MAIN APPLICATION BOOTSTRAPPER */
 
 import { EventBus } from './core/EventBus.js';
@@ -21,7 +21,7 @@ import { HubOverlayPanels } from './ui/HubOverlayPanels.js?build=unified-persona
 import { MapGuideModal } from './ui/MapGuideModal.js';
 import { HeroAnimationController } from './game/HeroAnimationController.js?build=game-loadout-7';
 import { PhaseOneGameEngine } from './game/PhaseOneGameEngine.js?build=notion-authority-1';
-import { ActionRpgController } from './ui/ActionRpgController.js?build=remote-field-2';
+import { ActionRpgController } from './ui/ActionRpgController.js?build=tracker-personal-fix-1';
 import { ChatCenter } from './ui/ChatCenter.js?build=karen-clean-1';
 import { TrackerMapChrome } from './ui/TrackerMapChrome.js?build=field-tools-fullscreen-4';
 import { NearbyPlaces } from './ui/NearbyPlaces.js';

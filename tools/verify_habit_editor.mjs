@@ -75,7 +75,7 @@ try {
   });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`http://127.0.0.1:${server.address().port}/life-reset/personal/index.html?tab=reports`);
-  await page.getByRole('button', { name: 'Chi tiết Đọc sách mỗi tối', exact: true }).click();
+  await page.getByRole('button', { name: 'Đọc sách mỗi tối', exact: true }).click();
   await page.getByRole('button', { name: 'Chỉnh sửa Habit', exact: true }).click();
   const dialog = page.locator('#detail');
   await page.getByLabel('Tên thói quen', { exact: true }).fill('Đọc 20 trang mỗi tối');
@@ -116,6 +116,6 @@ try {
   assert.equal(patches, 2);
   assert.deepEqual(errors, []);
   await page.reload();
-  await page.getByRole('button', { name: 'Chi tiết Đọc 20 trang mỗi tối', exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Đọc 20 trang mỗi tối', exact: true }).waitFor();
   console.log(JSON.stringify({ passed: true, patches, desktop: '1280x900', mobile: '390x844', errors, screenshots: output }));
 } finally { await browser?.close(); await new Promise(resolve => server.close(resolve)); }

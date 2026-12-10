@@ -1,4 +1,4 @@
-import { dayView, helloRail, helloList, helloDetails } from './reference-views.mjs?build=quest-landscape-1';
+import { dayView, helloRail, helloList, helloDetails } from './reference-views.mjs?build=quest-only-2';
 import { SpiderPersonalStore, cleanId } from '../js/spider-personal-store.mjs';
 import { vietnamDay } from '../js/personal-progress.mjs';
 import { HabitEditor } from './habit-editor.mjs';
@@ -25,17 +25,18 @@ function navigate(id){if(id==='pomodoro')id='someday';if(parent!==window)parent.
 function route(tab){if(parent!==window)parent.postMessage({type:'spider:personal-open',section:tab==='quests'?'QUESTS':'HABITS'},location.origin);else location.href='./index.html?tab='+tab;}
 function status(){const pending=store.pending();return `${pending.length?`<div class="notice">${pending.length} thao tác Habit chưa hoàn tất. <button data-retry>Thử gửi lại</button> ${pending.some(a=>a.status==='review')?'<button data-review>Bỏ thao tác cần xem lại</button>':''}</div>`:''}<div class="status" role="status"><span>${esc(store.status)}</span><button data-refresh ${store.loading?'disabled':''}>${store.loading?'Đang tải…':'Làm mới'}</button>${!store.connected?'<button data-connect>Mở kết nối Gambit / Notion</button>':''}</div>`;}
 const colors=['#c4c6e9','#ac95ce','#80beb9','#ed8e95','#fdb44e','#9ba9c4','#a9c794','#b99d89'];
-function habits(){return dayView({store,state,esc,icon,flavor,status,habitsOnly:true});}
+function habits(){return helloList({store,state,esc,icon,shift,pretty,cleanId,status,colors});}
 function flavor(q){const t=(q.title||q.name||'')+' '+(q.description||'');return /học|đọc|study|read|work|viết|code|làm việc/i.test(t)?'study':/ngủ|nghỉ|sleep|recover|thiền|meditat|uống|water/i.test(t)?'recover':'patrol';}
 function quests(){return dayView({store,state,esc,icon,flavor,status,safeLink});}
 function safeLink(url,label){try{const u=new URL(url);return u.protocol==='https:'?`<a href="${esc(u.href)}" target="_blank" rel="noopener">${label}</a>`:'';}catch{return '';}}
 function render(){
  if(state.selected&&!store.data.habits.some(h=>h.id===state.selected))state.selected=null;
- document.body.classList.toggle('quest',!state.selected);
- document.getElementById('quest-styles').disabled=!!state.selected;
- document.getElementById('habit-styles').disabled=!state.selected;
+ const questBoard=quest&&!state.selected;
+ document.body.classList.toggle('quest',questBoard);
+ document.getElementById('quest-styles').disabled=!questBoard;
+ document.getElementById('habit-styles').disabled=questBoard;
  document.body.classList.toggle('dark',!quest&&read('spider_hello_theme_v1','light')==='dark');
- const body=state.selected?`<div class="app">${helloRail(icon)}${helloDetails({store,state,esc,icon,colors,cleanId,safeLink,shift})}</div>`:quest?quests():habits();
+ const body=state.selected?`<div class="app">${helloRail(icon)}${helloDetails({store,state,esc,icon,colors,cleanId,safeLink,shift})}</div>`:quest?quests():`<div class="app">${helloRail(icon)}${habits()}</div>`;
  $('#app').innerHTML=body;bind();
  const strip=$('#date-strip');if(strip){strip.scrollLeft=17*57-(strip.clientWidth-52)/2;}
 }

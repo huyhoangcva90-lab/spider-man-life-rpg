@@ -4,7 +4,10 @@
 
 Chủ dự án cho phép tự quyết bố cục riêng theo chức năng, nhưng các app cần cùng phong cách hoặc khung Spider. Quyết định hiện tại ưu tiên hơn các ghi chú lịch sử phía dưới:
 
-- Quest/Daily dùng thẻ có ảnh Spider; chi tiết lịch và biểu mẫu Habit giữ cấu trúc thao tác, dùng màu xanh đen/đỏ và font Spider.
+- Quest chỉ đọc Active Quests, dùng thẻ có ảnh Spider. Không đưa Habit hoặc Calendar tasks vào bảng Quest.
+- Habit giữ bố cục HelloHabit: danh sách, lịch ngày, chi tiết, báo cáo và lịch sử. Giữ tông sáng/pastel mặc định và chế độ tối riêng; khung Spider là lớp ngoài.
+- Nút cuối thanh điều hướng là Time và mở timetable trực tiếp, không mở launcher Apps.
+- Intro dùng sprite treo ngược SpiderMan_web.png từ bộ asset SpideyTracker đã nhập, không dùng sprite Cosmic để thay thế nhân vật tracker.
 - Finance, Timetable, Journal, English giữ giao diện nội dung riêng để bảo toàn bảng số liệu, màu lịch và việc đọc. Khi nhúng, vẫn dùng toolbar và khung Spider ngoài cùng.
 - Launcher, Gym, Routine và các tiện ích còn lại yêu cầu theme Spider qua tham số `spiderTheme=spider`, dùng bộ theme được hỗ trợ ở nguồn Gambit. Không nhân bản database hoặc thay đổi nguồn dữ liệu chỉ để đổi theme.
 - App từ miền Gambit vẫn do repo Gambit quản lý. Repo này chỉ quyết định chế độ nhúng và khung ngoài; không ghi đè CSS vào iframe khác miền.

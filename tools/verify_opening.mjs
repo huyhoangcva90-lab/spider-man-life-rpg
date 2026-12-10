@@ -42,7 +42,7 @@ try{
  }
  for(const reducedMotion of ['reduce','no-preference']){
   const {context,page,errors}=await setup({reducedMotion});
-  if(reducedMotion==='no-preference')await context.route('**/data/cosmic-original-spiderman.json',r=>r.fulfill({status:503,body:'unavailable'}));
+  if(reducedMotion==='no-preference')await context.route('**/assets/spideytracker/SpiderMan_web.png',r=>r.fulfill({status:503,body:'unavailable'}));
   await page.goto(base+'/?intro=1',{waitUntil:'domcontentloaded'});
   await page.locator('.game-primary-nav').waitFor();
   await page.waitForFunction(()=>!document.querySelector('.spider-opening'));

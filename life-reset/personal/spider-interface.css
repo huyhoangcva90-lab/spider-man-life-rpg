@@ -1,7 +1,7 @@
 @font-face{font-family:'Spider Personal';src:url('../../assets/fonts/spider-vietnam-400.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:'Spider Personal';src:url('../../assets/fonts/spider-vietnam-600.ttf') format('truetype');font-weight:600 900;font-display:swap}
 body{font-family:'Spider Personal',system-ui,sans-serif}
-body:not(.quest){--surface:#102437;--ink:#e7edf5;--muted:#adc0d0;--line:#3b5268;--soft:#1a3348;--accent:#ef706b;background:var(--surface);color:var(--ink);color-scheme:dark}
+body:not(.quest){--surface:#f5f2eb;--ink:#192d3c;--muted:#596b77;--line:#c9cfc9;--soft:#e9e8e0;--accent:#b34a43;background:var(--surface);color:var(--ink);color-scheme:light}
 body.dark:not(.quest){--surface:#122332;--ink:#f0ece3;--muted:#b5c2cb;--line:#425662;--soft:#203744;--accent:#ed8177;background:var(--surface)}
 body[data-spider-frame=true] .app{padding-left:0;min-height:100dvh}
 body[data-spider-frame=true] .rail{display:none}
@@ -62,15 +62,15 @@ body :is(button,input,select,a):focus-visible{outline:3px solid #b97a29;outline-
 @media(prefers-reduced-motion:reduce){body *{scroll-behavior:auto!important}}
 .quest-layout .quest-footer>span{font:400 11px/1.6 'Spider Personal',sans-serif;color:#9cb2c1;max-width:240px}
 /* Keep the calendar geometry, with the same materials as Spider's quest board. */
-body:not(.quest) .app-header{background:#102437!important;border-top:3px solid #df5b58;color:#e7edf5}
-body:not(.quest) .app-header h1{color:#e7edf5}
-body:not(.quest) .app :is(.icon-button,.month button,.activity-entry,.stat){background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:4px}
-body:not(.quest) .month button{min-height:44px}
-body:not(.quest) .month button.selected{border-color:#65c2d0;box-shadow:inset 0 -2px #65c2d0}
-body:not(.quest) .month button.done{background:#24543f;color:#dff5e4;border-color:#7cb894}
-body:not(.quest) .quantity>button{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:5px}
-body:not(.quest) .quantity>button:last-child{background:#204960;border-color:#5499b7}
-body:not(.quest) .detail-tabs button.active{border-bottom:3px solid #ef706b;color:#fff}
-body:not(.quest) .streak{box-shadow:none;border:1px solid var(--line)}
-body:not(.quest) .activity-controls input{color-scheme:dark}
-body:not(.quest) .app .primary{background:#a93f41;border:1px solid #ef706b;color:#fff;border-radius:4px}
+body.dark:not(.quest) .app-header{background:#102437!important;border-top:3px solid #df5b58;color:#e7edf5}
+body.dark:not(.quest) .app-header h1{color:#e7edf5}
+body.dark:not(.quest) .app :is(.icon-button,.month button,.activity-entry,.stat){background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+body.dark:not(.quest) .month button{min-height:44px}
+body.dark:not(.quest) .month button.selected{border-color:#65c2d0;box-shadow:inset 0 -2px #65c2d0}
+body.dark:not(.quest) .month button.done{background:#24543f;color:#dff5e4;border-color:#7cb894}
+body.dark:not(.quest) .quantity>button{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:5px}
+body.dark:not(.quest) .quantity>button:last-child{background:#204960;border-color:#5499b7}
+body.dark:not(.quest) .detail-tabs button.active{border-bottom:3px solid #ef706b;color:#fff}
+body.dark:not(.quest) .streak{box-shadow:none;border:1px solid var(--line)}
+body.dark:not(.quest) .activity-controls input{color-scheme:dark}
+body.dark:not(.quest) .app .primary{background:#a93f41;border:1px solid #ef706b;color:#fff;border-radius:4px}
