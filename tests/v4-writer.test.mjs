@@ -50,6 +50,8 @@ function backend(){
  const state=fixture(),hero={id:HERO_PAGE_ID,parent:{database_id:'hero-db'},properties:Object.fromEntries(Object.entries(stateProperties(state)).map(([k,v])=>[k,typed(v)]))};hero.properties['Skill Slot 1']={type:'relation',relation:[{id:skillId}]};
  const skill={id:skillId,parent:{database_id:DB.combatSkills},properties:Object.fromEntries(Object.entries({Skill:{title:[{text:{content:'Shock'}}]},'Skill Type':{select:{name:'Active'}},Target:{select:{name:'Single Enemy'}},'Damage Class':{select:{name:'Magical'}},Power:{number:50},'Scaling Stat':{select:{name:'INT'}},'V4 Scaling Rate':{number:1},'BP Cost':{number:3},'Focus Cost':{number:2},Cooldown:{number:3},'V4 Cost Ready':{checkbox:true},'Combat Effects':{relation:[]}}).map(([k,v])=>[k,typed(v)]))};
  const logs=[],pages=new Map([[HERO_PAGE_ID,hero],[skillId,skill]]),io={heroWrites:0,logCreates:0,loseHeroResponse:false,loseLogResponse:false,failApplied:false};
+ pages.set(enemyId,{id:enemyId,parent:{database_id:DB.enemies},properties:{Skills:{type:'relation',relation:[{id:'enemy-skill'}]}}});
+ const enemySkill=structuredClone(skill);enemySkill.id='enemy-skill';enemySkill.properties.Power.number=45;enemySkill.properties['Damage Class'].select.name='Physical';enemySkill.properties.Cooldown.number=1;pages.set('enemy-skill',enemySkill);
  const request=async(path,options={})=>{
   const body=options.body?JSON.parse(options.body):{},method=options.method||'GET';let data;
   if(path.endsWith('/query'))data={results:logs.filter(p=>p.properties['Source Event Key'].rich_text[0].text.content===body.filter.rich_text.equals),has_more:false};

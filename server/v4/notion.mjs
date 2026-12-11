@@ -11,9 +11,24 @@ async function skills(call,ids,{enemy=false}={}){
  const result=[];
  for(const id of [...new Set(ids)]){
   const p=await page(call,id);if(!sameId(p.parent?.database_id,DB.combatSkills))throw fail('Chiêu không thuộc Combat Skills.');const s=fields(p),effects=[];
-  if(s['Effect Parameters']?.trim())throw fail('Effect Parameters riêng cần được ánh xạ trước: '+s.Skill);
-  for(const effectId of s['Combat Effects']||[]){const e=fields(await page(call,effectId));effects.push({id:effectId,name:e.Effect,duration:e['Default Duration'],potency:e['Default Potency'],buildup:e['Default Buildup'],stunId:e['Threshold Effect 2']?.[0]});}
-  result.push({id:p.id,name:s.Skill,type:s['Skill Type'],target:s.Target,cls:s['Damage Class'],power:s.Power,scaling:s['Scaling Stat']||'None',scalingRate:s['V4 Scaling Rate'],bp:s['BP Cost'],focus:s['Focus Cost'],cooldown:s.Cooldown,trigger:s.Trigger,ready:enemy||s['V4 Cost Ready']===true,effects});
+  let parameters={};
+  if(s['Effect Parameters']?.trim()){
+   let parsed;try{parsed=JSON.parse(s['Effect Parameters']);}catch{throw fail('Effect Parameters sai JSON: '+s.Skill);}
+   if(parsed.version!==1||!parsed.effects||Array.isArray(parsed.effects)||Object.keys(parsed).some(k=>!['version','effects'].includes(k)))throw fail('Effect Parameters cần version 1 và effects: '+s.Skill);
+   parameters=parsed.effects;
+   for(const [key,overrides]of Object.entries(parameters)){
+    if(!(s['Combat Effects']||[]).some(id=>sameId(id,key))||!overrides||Array.isArray(overrides)||Object.keys(overrides).some(k=>!['potency','duration','buildup','applyStacks'].includes(k)))throw fail('Effect override không hợp lệ: '+s.Skill);
+    for(const [name,value]of Object.entries(overrides)){number(value,'effect '+name);if(['duration','applyStacks'].includes(name)&&!Number.isSafeInteger(value))throw fail('Effect '+name+' phải nguyên.');}
+   }
+  }
+  for(const effectId of s['Combat Effects']||[]){
+   const e=fields(await page(call,effectId)),override=Object.entries(parameters).find(([key])=>sameId(key,effectId))?.[1]||{};
+   const definition={id:effectId,name:e.Effect==='☠️ Poison'?'Poison':e.Effect,duration:e['Default Duration'],potency:e['Default Potency'],secondary:e['Secondary Potency'],buildup:e['Default Buildup'],maxStacks:e['Max Stacks'],stunId:e['Threshold Effect 2']?.[0],...override};
+   const thresholdId=e['Threshold Effect 2']?.[0]||e['Threshold Effect 1']?.[0];
+   if(['Shock','Web Buildup'].includes(definition.name)&&thresholdId){const threshold=fields(await page(call,thresholdId));definition.thresholdEffect={id:thresholdId,name:threshold.Effect,duration:threshold['Default Duration'],potency:threshold['Default Potency']};}
+   effects.push(definition);
+  }
+  result.push({id:p.id,name:s.Skill,type:s['Skill Type'],target:s.Target==='All Enemies'?'Area':s.Target,cls:s['Damage Class'],power:s.Power,scaling:s['Scaling Stat']||'None',scalingRate:s['V4 Scaling Rate'],bp:s['BP Cost'],focus:s['Focus Cost'],cooldown:s.Cooldown,trigger:s.Trigger,ready:enemy||s['V4 Cost Ready']===true,effects});
  }
  return result;
 }
@@ -27,7 +42,9 @@ export async function loadState(call,heroPage,{fresh=false}={}){
   for(const [key,value]of Object.entries({HP:saved.hero.hp,Energy:saved.hero.energy,'Battle Point':saved.hero.bp,Focus:saved.hero.focus,Barrier:saved.hero.barrier,'Combat Turn':saved.turn}))if(p[key]!==value)throw fail('Notion đã thay đổi '+key+' ngoài writer; cần đối chiếu.');
   if(p['Battle Status']!==saved.status||p[INSTANCE]!==saved.battleId)throw fail('Trạng thái trận ngoài writer đã thay đổi.');
   // Recheck equipped skills and current definitions on every action.
-  saved.skills=await skills(call,skillIds(p));return saved;
+  saved.skills=await skills(call,skillIds(p));
+  for(const enemy of saved.enemies){const template=await page(call,enemy.id);if(!sameId(template.parent?.database_id,DB.enemies))throw fail('Mục tiêu không còn thuộc kho quái.');enemy.skills=await skills(call,fields(template).Skills||[],{enemy:true});}
+  return saved;
  }
  if(fresh&&saved?.status==='Ongoing')throw fail('Hãy kết thúc trận hiện tại trước khi chuẩn bị trận mới.');
  if(!saved&&p['Battle Status']==='Ongoing'&&(p['Combat Turn']||0)>0)throw fail('Trận cũ đã có lượt, cần kết thúc trước khi chuyển writer.');
@@ -109,3 +126,4 @@ export async function setupSchema(call){
  return {formulaSource:source,version:VERSION};
 }
 export const publicLog=page=>publicGameRecord(page,'logs');
+export {skills as loadCombatSkills};
