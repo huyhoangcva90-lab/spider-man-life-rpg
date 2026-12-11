@@ -22,7 +22,7 @@ Setup copies missing BP costs from the existing Suggested BP Cost V4 formula and
 
 1. `node --test --test-reporter=dot tests/*.test.mjs tests/battle-lab/*.test.mjs`
 2. `node tools/v4-live-check.mjs` reads real Notion and simulates the equipped skills with QA-only BP; it does not write HP/resources. `--configure` backs up schema in ignored `.private-backups` and repairs metadata only.
-3. `wrangler whoami`: requires Workers scripts and Durable Objects deployment permissions. The currently cached OAuth token only has Pages write permission; refresh with `wrangler login` before deploying.
+3. `wrangler whoami`: requires Workers scripts and Durable Objects deployment permissions. The owner authorized Workers Write / Workers Scripts Write; verify the current token with `wrangler whoami` before a future deployment.
 4. `wrangler deploy --config wrangler.battle.jsonc --dry-run`
 5. `wrangler secret put NOTION_API_KEY --config wrangler.battle.jsonc` using the existing owner integration, through stdin; never print or commit it. Deploy `wrangler deploy --config wrangler.battle.jsonc`.
 6. Set the returned HTTPS workers.dev origin in `data/battle-writer.json.endpoint` (or server BATTLE_WRITER_URL). Verify `/health` reports ready. No secret is stored in this public JSON.
@@ -35,3 +35,11 @@ Worker authorization validates the existing private Gambit session on every requ
 Unit/fault-injection tests cover resource limits, stale turns, cooldowns, AoE/independent targets, controlled wait, DoT, unsupported rules, duplicate UUIDs, competing operations, process restart after lost HP response, lost creation response, lost receipt write and external edits during reconciliation. Real-data QA covers the equipped Spider Shock and Web Trap against Maggia Thug without changing their live HP/resources.
 
 Cloudflare references: [transactional storage](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) and [persistent alarms](https://developers.cloudflare.com/durable-objects/api/alarms/).
+
+## Confirmed production turn — 2026-12-11
+
+Worker deployed at `https://spider-battle-v4.huyhoangcva90.workers.dev`; `/health` ready and anonymous `/command` rejected with 401. The web configuration points at this origin; Notion credentials remain server-side.
+
+Used the owner’s authenticated web UI to initialize, convert 2 EN into 4 BP, start, and press Spider Shock against Maggia Thug. Read back the real Notion Hero/runtime and [Applied Live Game Log](https://www.notion.so/433d787636c68107b2dbe3f12f857f3d): Hero 100→96 HP, enemy instance 60→4 HP (48 direct + 8 Shock), BP 4→1, EN 10→8 from conversion, Turn 0→1. No balance restoration or artificial rollback was performed. Enemy catalog template Current HP is unchanged; the battle-specific HP is stored in V4 Battle State and projected into the web.
+
+Spider Shock was missing animation metadata; linked it to `native-special` (reused area special animation). Visual metadata changes no Power/cost/effect configuration. A workerd/SQLite smoke test also verified persistent alarm execution and caught/fixed unsupported `redirect: error`; Worker Notion requests now use `manual` and reject non-success responses.
