@@ -6,7 +6,7 @@
 | Habit | DB Habits, Daily và Habit Planner | Check/bỏ check ghi lịch sử Daily và Today; streak đọc lịch sử/công thức. | Hồi quy 13 Habit; lịch sử, lỗi ghi dở, retry và chỉnh sửa được kiểm thử. |
 | Hero | Hero Profile, các catalog Notion | Trang bị đọc/ghi relation Hero; không dùng lựa chọn trên thiết bị làm xác nhận trang bị. | Bộ kiểm thử loadout và đọc dữ liệu hiện có. Không thay trang bị thật trong lượt rà này. |
 | Battle | Hero, Combat Skills, enemy catalog, Game Log | Writer V4 tính và ghi HP/BP/Focus/trạng thái trận, hiệu ứng, counter và kết quả Applied. Enemy HP riêng từng trận. | Lõi/fault injection và QA dữ liệu thật đã qua; CHƯA kích hoạt live vì Cloudflare OAuth hiện chỉ có Pages, thiếu Workers. Nút đánh bị khóa, không phát đòn giả. |
-| Time | Google Calendar qua grant Gambit hiện có | Đọc ngày/tháng thật; dấu + mở Google event editor; sửa mở htmlLink của sự kiện. Lưu tại Google rồi trở lại đồng bộ. | Kiểm thử nguồn, chuyển config cũ, tháng đủ ngày, lỗi API và responsive. Chưa xác nhận sự kiện trong tài khoản Google thật vì cần phiên chủ tài khoản. |
+| Time | Google Calendar qua grant Gambit hiện có | Đọc ngày/tháng thật; dấu + mở Google event editor; sửa mở htmlLink của sự kiện. Lưu tại Google rồi trở lại đồng bộ. | Kiểm thử nguồn, chuyển config cũ, tháng đủ ngày, lỗi API và responsive. Đã xác nhận trực tiếp trên web bằng phiên chủ tài khoản: 12 lịch Google từ Gambit, 9 sự kiện trong phạm vi ba ngày, với sự kiện thật hiện trên mặt đồng hồ và danh sách. |
 | Nguồn dữ liệu cũ/tham khảo | Local cache, APK, Battle Lab thử, clone | Chỉ phục vụ tham khảo, xem trước hoặc khôi phục dữ liệu cũ. | Không coi mẫu/cache là dữ liệu vừa lưu thành công. Không dùng damage Lab thử làm damage Notion. |
 
 ## Lỗi đã sửa trong lượt này

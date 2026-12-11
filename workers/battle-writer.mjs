@@ -3,7 +3,7 @@ import {HERO_PAGE_ID} from '../js/integrations/notion/NotionGameAuthority.mjs';
 import {FIELD_BACKEND,fieldRequest} from '../server/field-backend.mjs';
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 export class HeroBattleWriter{
- constructor(ctx,env){this.ctx=ctx;this.writer=new V4Writer(ctx.storage,(path,options={})=>fetch('https://api.notion.com'+path,{...options,redirect:'error',signal:AbortSignal.timeout(25000),headers:{Authorization:'Bearer '+env.NOTION_API_KEY,'Notion-Version':'2022-06-28','Content-Type':'application/json'}}));}
+ constructor(ctx,env){this.ctx=ctx;this.writer=new V4Writer(ctx.storage,(path,options={})=>fetch('https://api.notion.com'+path,{...options,redirect:'manual',signal:AbortSignal.timeout(25000),headers:{Authorization:'Bearer '+env.NOTION_API_KEY,'Notion-Version':'2022-06-28','Content-Type':'application/json'}}));}
  async fetch(request){try{const url=new URL(request.url);if(request.method==='GET')return json({ok:true,...await this.writer.receipt(url.searchParams.get('operation'))});const result=await this.writer.accept(await request.json());return json({ok:true,...result},202);}catch(error){return json({ok:false,error:error.message,...(error.status===409?{accepted:false}:{})},error.status||502);}}
  async alarm(){await this.writer.run();}
 }
