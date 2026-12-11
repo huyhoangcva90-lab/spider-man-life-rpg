@@ -16,8 +16,8 @@ test('Habit legacy links share the one Notion-backed Habit screen', () => {
   }
   assert.equal(personalAppRoute('QUESTS', 'OVERDUE').filter, 'overdue');
   assert.equal(personalAppRoute('QUESTS', 'APP').filter, null);
-  assert.equal(personalAppRoute('QUESTS', 'MISSIONS'), null);
-  assert.equal(personalAppRoute('QUESTS', 'GOALS'), null);
+  assert.equal(personalAppRoute('QUESTS', 'MISSIONS').view, 'quests');
+  assert.equal(personalAppRoute('QUESTS', 'GOALS').view, 'quests');
   assert.equal(personalAppRoute('HERO', 'PROFILE'), null);
 });
 
@@ -37,8 +37,8 @@ test('Field apps stay embedded and Habit opens the HelloHabit section', () => {
     const controller = {selectSection(section){opened.push(section);},renderPanel(){},updateRoute(){}};
     for (const app of ['habits', 'todo', 'finance', 'timetable', 'gym', 'journal', 'routine']) {
       ActionRpgController.prototype.openEmbeddedFieldApp.call(controller, app);
-      assert.equal(opened.at(-1), app === 'habits' ? 'HABITS' : 'FIELD');
-      assert.equal(controller.fieldAppId, app === 'habits' ? null : app);
+      assert.equal(opened.at(-1), app === 'habits' ? 'HABITS' : app==='todo'?'QUESTS':'FIELD');
+      assert.equal(controller.fieldAppId, ['habits','todo'].includes(app) ? null : app);
     }
     assert.equal(fieldAppUrl('launcher'), 'https://gambit-d9b.pages.dev/field/index.html');
     assert.equal(fieldAppUrl('unknown'), null);

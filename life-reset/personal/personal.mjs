@@ -1,9 +1,10 @@
-import { helloRail, helloList, helloDetails } from './reference-views.mjs?build=habit-time-native-1';
-import { SpiderPersonalStore, cleanId } from '../js/spider-personal-store.mjs?build=quest-direction-2';
+import { helloRail, helloList, helloDetails } from './reference-views.mjs?build=real-quest-google-1';
+import { SpiderPersonalStore, cleanId } from '../js/spider-personal-store.mjs?build=real-quest-google-1';
 import { vietnamDay } from '../js/personal-progress.mjs';
 import { HabitEditor } from './habit-editor.mjs';
-import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs?build=quest-direction-2';
+import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs?build=real-quest-google-1';
 import {dailyQuestPanel} from './quest-daily-view.mjs';
+import {linkGambitSession} from '../../js/integrations/GambitSessionLink.mjs';
 
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icons={check:'m5 12 4 4L19 6',habit:'M5 3h14v18H5z M8 8h8 M8 12h5 M8 16h6',quest:'M8 3h8v3H8z M5 5H3v16h18V5h-2 M7 11h10 M7 16h7',calendar:'M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16',timer:'M9 2h6 M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16 M12 9v4l3 2',refresh:'M3 10a9 9 0 1 1 0 5 M3 4v6h6',plus:'M12 5v14 M5 12h14',left:'m14 6-6 6 6 6',right:'m10 6 6 6-6 6',close:'m6 6 12 12 M6 18 18 6',settings:'M4 7h16 M4 17h16 M8 4v6 M16 14v6',book:'M12 5C8 2 4 3 2 4v15c4-2 7-2 10 1 3-3 6-3 10-1V4c-2-1-6-2-10 1Zm0 0v15'};
@@ -11,6 +12,7 @@ Object.assign(icons,{tasks:'M9 5h11 M9 12h11 M9 19h11 M3 5h.01 M3 12h.01 M3 19h.
 const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[n]||icons.habit}"/></svg>`;
 document.body.dataset.spiderFrame = parent !== window ? 'true' : 'false';
 const params=new URLSearchParams(location.search), quest=params.get('tab')==='quests';
+document.title=quest?'Spider · Quest':'Spider · Habit';
 const state={date:vietnamDay(),filter:params.get('filter')==='overdue'?'overdue':'all',bucket:'todo',questGroup:null,search:'',group:'all',detailTab:'track',month:vietnamDay().slice(0,7),selected:null};
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))||fallback;}catch{return fallback;}};
 const store=new SpiderPersonalStore({onChange:render,onSaved:detail=>{parent.postMessage({type:'SPIDEY_NOTION_CHECKIN',...detail},location.origin);}});
@@ -23,7 +25,8 @@ function openQuestDetail(id,error=''){
  const status=q.done?'Đã hoàn thành':q.status==='Active'?'Đang làm':q.status==='Available'?'Sẵn sàng nhận':q.status==='Locked'?'Chưa mở':q.status==='Failed'?'Cần xem lại':q.status||'';
  dialog.setAttribute('aria-label','Chi tiết '+(q.title||q.name));
  const daily=q.type==='Daily';dialog.classList.toggle('is-daily-quest',daily);
- const actions=`<p class="error" role="alert"></p><div class="quest-66-detail-actions">${q.status==='Available'?`<button data-detail-accept ${!store.writable.has('quests')?'disabled':''}>Nhận nhiệm vụ</button>`:''}${safeLink(q.sourceUrl,'Mở bản gốc ↗')}</div>`;
+ const linked=[['habitIds','Habit'],['taskIds','Công việc'],['plannerIds','Habit Planner'],['missionIds','Mission']].flatMap(([key,label])=>(q[key]||[]).map((id,i)=>/^[a-f0-9-]{32,36}$/i.test(id)?safeLink('https://www.notion.so/'+id.replaceAll('-',''),label+' '+(i+1)+' ↗'):'')).join('');
+ const actions=`${linked?`<div class="quest-linked-objectives"><p>Mở mục tiêu liên kết để thực hiện. Tiến độ và hoàn thành do Notion xác nhận.</p>${linked}</div>`:''}<p class="error" role="alert"></p><div class="quest-66-detail-actions">${q.status==='Available'?`<button data-detail-accept ${!store.writable.has('quests')?'disabled':''}>Nhận nhiệm vụ</button>`:''}${safeLink(q.sourceUrl,'Mở Quest trong Notion ↗')}</div>`;
  dialog.innerHTML=daily?`<div class="quest-daily-card quest-daily-detail"><button class="quest-66-detail-close" aria-label="Đóng chi tiết">×</button>${dailyQuestPanel({q,esc,icon,art:quest66Art(q),fallback:quest66Art({...q,imageUrl:null}),detail:true})}${questBrief(q)?`<div class="quest-66-detail-body"><p>${esc(questBrief(q))}</p></div>`:''}<div class="quest-66-detail-body">${actions}</div></div>`:`<div class="quest-66-detail-art"><img data-quest-fallback="${esc(quest66Art({...q,imageUrl:null}))}" src="${esc(quest66Art(q))}" alt=""><button class="quest-66-detail-close" aria-label="Đóng chi tiết">×</button></div><div class="quest-66-detail-body"><p>${esc(status)}${isSampleQuest(q)?' · Nhiệm vụ mẫu':''}</p><h2>${esc(q.title||q.name)}</h2>${questBrief(q)?`<p>${esc(questBrief(q))}</p>`:''}<div class="quest-66-objectives">${objectives.map(o=>`<span>${icon(o.icon)}${esc(o.label)}</span>`).join('')}</div>${actions}</div>`;
  dialog.querySelector('.quest-66-detail-close').onclick=()=>dialog.close();
  dialog.querySelector('.error').textContent=error;
@@ -61,8 +64,11 @@ function views(){const d=$('#views');d.innerHTML=`<h3>${quest?'Quest · Notion':
  d.querySelector('[data-go-habit]').onclick=()=>route('reports');d.querySelector('[data-go-quest]').onclick=()=>route('quests');d.querySelector('[data-close]').onclick=()=>d.close();d.querySelector('[data-today]').onclick=()=>{state.date=vietnamDay();d.close();render();};d.querySelector('#search').oninput=e=>{state.search=e.target.value;render();};const select=d.querySelector('select');select.value=quest?state.filter:state.group;select.onchange=e=>{state[quest?'filter':'group']=e.target.value;render();};d.showModal();}
 function connection(){
  if(store.connected){void store.refresh();return;}
+ void linkGambitSession({interactive:true}).then(async linked=>{if(linked){await store.refresh();if(parent!==window)parent.postMessage({type:'SPIDEY_NOTION_CONNECTED'},location.origin);}else manualConnection();});
+}
+function manualConnection(){
  const dialog=document.getElementById('connection');
- dialog.innerHTML='<h3>Mở thói quen của bạn</h3><form><label class="form-row">Mật khẩu Gambit<input name="accessCode" type="password" autocomplete="current-password" required></label><p class="error" role="alert"></p><button class="primary" type="submit">Kết nối</button><button class="secondary" type="button" data-cancel>Để sau</button></form>';
+ dialog.innerHTML='<h3>Mở '+(quest?'nhiệm vụ':'thói quen')+' của bạn</h3><form><label class="form-row">Mật khẩu Gambit<input name="accessCode" type="password" autocomplete="current-password" required></label><p class="error" role="alert"></p><button class="primary" type="submit">Kết nối</button><button class="secondary" type="button" data-cancel>Để sau</button></form>';
  dialog.querySelector('[data-cancel]').onclick=()=>dialog.close();
  dialog.querySelector('form').onsubmit=async event=>{event.preventDefault();const button=dialog.querySelector('[type=submit]');button.disabled=true;try{await store.connect(new FormData(event.target).get('accessCode'));if(!store.connected)throw Error(store.status);dialog.close();parent.postMessage({type:'SPIDEY_NOTION_CONNECTED'},location.origin);}catch(error){dialog.querySelector('.error').textContent=error.message;}finally{button.disabled=false;}};
  dialog.showModal();

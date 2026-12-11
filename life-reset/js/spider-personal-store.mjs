@@ -1,8 +1,9 @@
-import { queryAllNotionPages, normalizeNotionPage, normalizeNotionCatalogPage, NOTION_GAME_DATABASES } from '../../js/integrations/notion/NotionGameData.js?build=quest-direction-2';
+import { queryAllNotionPages, normalizeNotionPage, normalizeNotionCatalogPage, NOTION_GAME_DATABASES } from '../../js/integrations/notion/NotionGameData.js?build=real-quest-google-1';
 import { readDailyHabitHistory, recordedHabitDays, HABIT_PLANNER_DATABASE_ID, normalizeHabitPlan } from '../../js/integrations/notion/NotionHabitHistory.mjs';
 import { createSessionReader } from './session-reader.mjs';
 import { pendingHabitActions, saveHabitAction, settleHabitAction } from './habit-actions.mjs';
 import { vietnamDay } from './personal-progress.mjs';
+import {linkGambitSession} from '../../js/integrations/GambitSessionLink.mjs';
 
 export const PERSONAL_CACHE_KEY = 'life_reset_notion_cache_v1';
 export const LEGACY_STATE_KEY = 'life_reset_screenshot_v5';
@@ -11,9 +12,10 @@ export const cleanId = value => String(value||'').replace(/^notion_/,'').replace
 
 // Shared with the previous Life 66 screen: caches are observations, never write authority.
 export class SpiderPersonalStore {
-  constructor({fetcher=globalThis.fetch.bind(globalThis),storage=globalThis.localStorage,onChange=()=>{},onSaved=()=>{},sessionReader}={}) {
+  constructor({fetcher=globalThis.fetch.bind(globalThis),storage=globalThis.localStorage,onChange=()=>{},onSaved=()=>{},sessionReader,linkSession=()=>typeof window!=='undefined'?linkGambitSession():Promise.resolve(false)}={}) {
     this.fetcher=fetcher; this.storage=storage; this.onChange=onChange; this.onSaved=onSaved;
     this.sessionReader=sessionReader||createSessionReader(fetcher);
+    this.linkSession=linkSession;
     this.busy=new Set(); this.writable=new Set(); this.connected=false; this.loading=false;
     this.revision=0; this.request=0; this.status='Đang kiểm tra kết nối Notion…'; this.data=read(storage,PERSONAL_CACHE_KEY);
     for(const kind of ['habits','tasks','activeQuests','habitPlans','quests'])this.data[kind]=Array.isArray(this.data[kind])?this.data[kind].filter(item=>item&&typeof item==='object'&&!Array.isArray(item)):[];
@@ -33,7 +35,9 @@ export class SpiderPersonalStore {
   async readCycle(){
     const request=++this.request, revision=this.revision; this.loading=true; this.writable.clear();this.notify();
     try {
-      const session=await this.sessionReader({force:true}); if(request!==this.request)return;
+      let session=await this.sessionReader({force:true});
+      if(!session?.connected&&await this.linkSession())session=await this.sessionReader({force:true});
+      if(request!==this.request)return;
       this.configured=session?.configured;this.connected=!!session?.connected;
       if(!this.connected)throw Error('Dùng kết nối Gambit / Notion hiện có để tải dữ liệu.');
       const specs=[['habits',NOTION_GAME_DATABASES.habits],['tasks',NOTION_GAME_DATABASES.masterCalendar],['activeQuests',NOTION_GAME_DATABASES.activeQuests],['profile',NOTION_GAME_DATABASES.heroProfile],['habitPlans',HABIT_PLANNER_DATABASE_ID],['quests',NOTION_GAME_DATABASES.quests]];

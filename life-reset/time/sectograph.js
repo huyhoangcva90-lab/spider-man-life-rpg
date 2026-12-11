@@ -11,10 +11,9 @@ import {
   validEvent,
 } from "./calendar-model.mjs";
 import ICAL from "./vendor/ical.js";
-import {googleStatus} from './google-session.mjs';
-import { googleEvents, notionEvents, notionRoutineEvents, mergeEvents, resetDatedSources } from './spider-calendar-sources.mjs';
-import { ROUTINE_DATABASE } from '../../js/integrations/notion/RoutineData.mjs';
-import { queryAllNotionPages, NOTION_GAME_DATABASES } from '../../js/integrations/notion/NotionGameData.js?build=habit-time-1';
+import {googleEvents,mergeEvents} from './spider-calendar-sources.mjs';
+import {readGoogleCalendar,selectedCalendarIds,googleCreateUrl} from './google-calendar.mjs';
+import {linkGambitSession} from '../../js/integrations/GambitSessionLink.mjs';
 const storage = "spider_sectograph_v1",
   now = new Date(),
   palette = ["#009a3d", "#f45a47", "#a159d5", "#54a9f1", "#f3b82b", "#ef7b30"];
@@ -24,6 +23,7 @@ const s = read(storage, {
   date: key(now),
   events: [],
 });
+s.date=key(now);
 s.settings ??= {
   minuteHand: true,
   scales: true,
@@ -60,7 +60,7 @@ let sources={google:[],notion:[],routine:[],calendars:[],googleConnected:false,s
 let calendarConfig;try{calendarConfig=JSON.parse(localStorage.getItem('notionKingGoogleCalendar')||'{}');}catch{calendarConfig={};}
 const save = () => write(storage, s),
   all = () =>
-    mergeEvents(s.events,sources.google,sources.notion,sources.routine).filter((e) => !s.settings.hiddenCalendars.includes(e.category));
+    mergeEvents(sources.google);
 const fmt = (n) => {
   const m = Math.round(n / 60000);
   return (
@@ -192,7 +192,7 @@ function dayRange() {
 function agenda() {
   const [a, b] = dayRange(),
     events = expand(all(), a, b).filter((e) => e.a < b && e.b >= a);
-  return `<div class="sg-date-bar"><button class="round-button" data-action="prev-date" aria-label="Previous day">${icon("left")}</button><div class="sg-date-center"><input id="selected-date" aria-label="Selected date" type="date" value="${s.date}"><small>${new Date(s.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "long" })}</small></div><button class="round-button" data-action="next-date" aria-label="Next day">${icon("right")}</button></div><div class="sg-list">${events.map((e) => `<article class="sg-event ${e.b < Date.now() ? "past" : ""}" style="--color:${/^#[\da-f]{6}$/i.test(e.color) ? e.color : palette[0]}"><button class="initial" data-event="${e.id}" aria-label="Edit ${esc(e.name)}">${esc(e.name[0]?.toUpperCase() || "E")}</button><button class="event-copy" data-event="${e.id}"><strong>${esc(e.name)}</strong><small>${e.allDay ? "All day" : new Date(e.a).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + " – " + new Date(e.b).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}${e.repeat !== "None" ? " · ↻" : ""}</small></button><button class="event-more" data-event="${e.id}" aria-label="Edit event options">⋮</button><span class="duration-label">${e.allDay ? "" : fmt(e.b - e.a)}</span></article>`).join("") || '<p class="sg-empty">No events.<br>Tap + to create one.</p>'}<p class="sg-info">${esc(sources.status)}<br>Notion · Google Calendar · Lịch riêng trên thiết bị</p></div>`;
+  return `<div class="sg-date-bar"><button class="round-button" data-action="prev-date" aria-label="Previous day">${icon("left")}</button><div class="sg-date-center"><input id="selected-date" aria-label="Selected date" type="date" value="${s.date}"><small>${new Date(s.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "long" })}</small></div><button class="round-button" data-action="next-date" aria-label="Next day">${icon("right")}</button></div><div class="sg-list">${events.map((e) => `<article class="sg-event ${e.b < Date.now() ? "past" : ""}" style="--color:${/^#[\da-f]{6}$/i.test(e.color) ? e.color : palette[0]}"><button class="initial" data-event="${e.id}" aria-label="Edit ${esc(e.name)}">${esc(e.name[0]?.toUpperCase() || "E")}</button><button class="event-copy" data-event="${e.id}"><strong>${esc(e.name)}</strong><small>${e.allDay ? "All day" : new Date(e.a).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + " – " + new Date(e.b).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}${e.repeat !== "None" ? " · ↻" : ""}</small></button><button class="event-more" data-event="${e.id}" aria-label="Edit event options">⋮</button><span class="duration-label">${e.allDay ? "" : fmt(e.b - e.a)}</span></article>`).join("") || '<p class="sg-empty">'+(sources.loading?'Đang đọc Google Calendar…':!sources.googleConnected?'Chưa đọc được lịch Google Calendar.':!selectedGoogleIds().length?'Bạn đang tắt tất cả lịch Google.':'Không có sự kiện Google trong ngày này.')+'</p>'}<p class="sg-info">${esc(sources.status)}<br>Google Calendar</p>${sources.sessionRequired?'<button class="primary" data-action="session-connect">Dùng phiên Gambit hiện có</button>':sources.grantMissing?'<button class="primary" data-action="google-connect">Kết nối Google Calendar</button>':''}</div>`;
 }
 function main() {
   const d = new Date(s.date + "T12:00:00");
@@ -217,6 +217,7 @@ function editor() {
     )}</select></div><p class="editor-error" id="editor-error" role="alert"></p><p class="editor-note">${editing ? "Edits apply to this series. " : ""}Live preview is shown on the clock when it lies in the displayed range. Reminder selection is saved locally; notification delivery is not connected.</p></form></section>`;
 }
 function begin(e) {
+ if(!e?.readOnly){window.open(googleCreateUrl(anchor()),'_blank','noopener');return;}
   if(e?.readOnly){
     dialog(esc(e.name),`<p class="note">Nguồn: ${esc(e.source)}. Sự kiện này được đọc từ lịch gốc. Sửa tại nguồn rồi làm mới để đồng bộ.</p>${sourceLink(e.sourceUrl,'Mở sự kiện gốc ↗')}`,()=>{});
     $('#editor [type="submit"]').textContent='Đóng';return;
@@ -325,15 +326,15 @@ function drawer() {
     ["spider-home", "Spider Apps", "left"],
     ["calendars", "My calendars", "calendar"],
     ["settings", "Settings", "settings"],
-    ["widgets", "Widget themes", "grid"],
+
     ["about", "FAQ", "info"],
-    ["about", "Support the app", "star"],
+
     ["about", "About the app", "info"],
   ]
     .map(([a, l, i]) => `<button data-action="${a}">${icon(i)}${l}</button>`)
     .join(
       "",
-    )}<div class="sg-drawer-footer">Spider Time<br><small>Notion · Google Calendar</small></div>`;
+    )}<div class="sg-drawer-footer">Spider Time<br><small>Google Calendar</small></div>`;
   d.querySelectorAll("[data-action]").forEach(
     (b) =>
       (b.onclick = () => {
@@ -407,16 +408,13 @@ function timeline() {
   );
 }
 function calendars() {
-  return (
-    toolbar("My calendars") +
-    `<main class="sg-settings">${sourceControls()}<div class="sg-setting-title">LOCAL CALENDARS</div>${["Personal", "Work", "Study", "Imported"].map((c) => `<label class="sg-setting"><span>${c}<small>${s.events.filter((e) => e.category === c).length} records</small></span><input type="checkbox" data-calendar="${c}" ${!s.settings.hiddenCalendars.includes(c) ? "checked" : ""}></label>`).join("")}<div class="sg-setting-title">IMPORT / EXPORT</div><label class="sg-setting"><span>Import iCalendar (.ics)<small>Parsed with ical.js. UTC, floating times and embedded VTIMEZONE supported. Unsupported cases are reported.</small></span><input type="file" id="ics-file" accept=".ics,text/calendar" style="max-width:150px"></label><div class="sg-actions"><button class="primary" data-action="export-ics">Export ICS</button><button class="secondary" data-action="export-json">Export backup</button></div>${importWarning ? `<p class="sg-info">${esc(importWarning)}</p>` : ""}<div class="sg-setting-title">ACCOUNT CALENDARS</div><p class="sg-info">Tệp ICS được nhập vào lịch riêng trên thiết bị. Dùng các nguồn phía trên để đọc dữ liệu Notion và Google trực tiếp.</p></main>`
-  );
+ return toolbar('Google Calendar')+`<main class="sg-settings">${sourceControls()}${s.events.length?`<div class="sg-setting-title">DỮ LIỆU CŨ TRÊN THIẾT BỊ</div><p class="sg-info">${s.events.length} sự kiện cũ chỉ nằm trên thiết bị, không được trộn vào lịch Google.</p><button data-action="export-json">Xuất bản lưu cũ</button>`:''}</main>`;
 }
 function about() {
- return toolbar("Spider Time") + `<main class="sg-settings"><div class="sg-setting-title">MỘT NGÀY TRÊN MẶT ĐỒNG HỒ</div><p class="sg-info">Timetable theo phong cách Sectograph. Đọc lịch từ Google Calendar, nhiệm vụ và Routine trong Notion của bạn. Dùng My calendars để kết nối và làm mới.</p><p class="sg-info">Dấu + tạo sự kiện riêng trên thiết bị. Sự kiện có nguồn được sửa tại Google hoặc Notion. Chưa gửi thông báo nền hay đồng bộ sự kiện riêng lên Notion.</p><div class="sg-actions"><button class="primary" data-action="calendars">Lịch của tôi</button><a class="secondary" href="./vendor/THIRD_PARTY.md" target="_blank">Thư viện và giấy phép</a></div></main>`;
+ return toolbar("Spider Time") + `<main class="sg-settings"><div class="sg-setting-title">MỘT NGÀY TRÊN MẶT ĐỒNG HỒ</div><p class="sg-info">Timetable theo phong cách Sectograph. Chỉ đọc sự kiện Google Calendar đã kết nối trong Gambit. Lịch ngày và tháng dùng dữ liệu Google thật.</p><p class="sg-info">Dấu + mở trang thêm sự kiện Google với giờ đã chọn. Lưu hoặc sửa trong Google Calendar, rồi quay lại để Spider đồng bộ. Thông báo do Google Calendar quản lý.</p><div class="sg-actions"><button class="primary" data-action="calendars">Lịch của tôi</button><a class="secondary" href="./vendor/THIRD_PARTY.md" target="_blank">Thư viện và giấy phép</a></div></main>`;
 }
 function render() {
-  if(sources.date!==s.date)void loadSources();
+  if(sources.date!==sourceKey())void loadSources();
   document.body.classList.toggle("sg-dark", s.theme === "dark");
   document.body.innerHTML =
     {
@@ -432,27 +430,25 @@ function render() {
   bind();
 }
 function sourceLink(url,label){try{const u=new URL(url);return u.protocol==='https:'?`<a class="primary" href="${esc(u.href)}" target="_blank" rel="noopener">${label}</a>`:'';}catch{return '';}}
-function sourceControls(){return `<div class="sg-setting-title">SPIDER · LỊCH ĐANG KẾT NỐI</div><p class="sg-info" role="status">${esc(sources.status)}</p><div class="sg-actions"><button class="primary" data-action="source-refresh" ${sources.loading?'disabled':''}>${sources.loading?'Đang tải…':'Đồng bộ lịch'}</button>${sources.googleConnected?'<span class="sg-info">Google · dùng kết nối Gambit hiện có</span>':'<button class="secondary" data-action="google-connect">Khôi phục kết nối Google</button>'}<button class="secondary" data-action="notion-connect">Kết nối Notion hiện có</button></div>${sources.calendars.map(c=>`<label class="sg-setting"><span>${esc(c.summaryOverride||c.summary||c.id)}</span><input type="checkbox" data-google-calendar="${esc(c.id)}" ${selectedGoogleIds().includes(c.id)?'checked':''}></label>`).join('')}<p class="sg-info">Notion: Master Calendar, Quest và Routine. Google: ngày đang chọn và hai ngày liền kề. Lịch tháng chỉ phản ánh những sự kiện Google đã tải. Các sự kiện có nguồn được sửa tại nguồn; dấu + tạo sự kiện riêng trên thiết bị.</p>`;}
-function selectedGoogleIds(){return Array.isArray(calendarConfig.calendarIds)?calendarConfig.calendarIds:sources.calendars.map(c=>c.id);}
-async function jsonGet(url){const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(25000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
-async function loadSources(){
-  const request=++sources.request,day=s.date;sources=resetDatedSources(sources,day);sources.loading=true;sources.status='Đang đọc Notion và Google Calendar…';
-  const offset=n=>{const d=new Date(day+'T12:00:00');d.setDate(d.getDate()+n);return key(d);};
-  const jobs=await Promise.allSettled([
-    (async()=>{const status=await googleStatus();if(!status.connected)return {connected:false,calendars:[],events:[]};const calendars=(await jsonGet('/api/google/calendars')).items||[];const available=new Set(calendars.map(c=>c.id));const saved=Array.isArray(calendarConfig.calendarIds)?calendarConfig.calendarIds:null;const ids=saved?saved.filter(id=>available.has(id)):calendars.map(c=>c.id);const use=saved?.length&&!ids.length?calendars.map(c=>c.id):ids;const days=await Promise.all([-1,0,1].map(async n=>use.length?jsonGet('/api/google/events?'+new URLSearchParams({date:offset(n),calendarIds:use.join(',')})):{calendars:[]}));return {connected:true,calendars,events:mergeEvents(...days.map(d=>googleEvents(d.calendars||[])))};})(),
-    (async()=>{const status=await jsonGet('/api/notion-session');if(!status.connected)throw Error('Notion chưa mở phiên');const data=await Promise.all([queryAllNotionPages(NOTION_GAME_DATABASES.masterCalendar),queryAllNotionPages(NOTION_GAME_DATABASES.quests)]);return notionEvents(data.flat());})(),
-    (async()=>{const status=await jsonGet('/api/notion-session');if(!status.connected)throw Error('Notion chưa mở phiên');return notionRoutineEvents(await queryAllNotionPages(ROUTINE_DATABASE),day);})()
-  ]);
+function sourceControls(){return `<div class="sg-setting-title">GOOGLE CALENDAR</div><p class="sg-info" role="status">${esc(sources.status)}</p><div class="sg-actions"><button class="primary" data-action="source-refresh" ${sources.loading?'disabled':''}>${sources.loading?'Đang tải…':'Đồng bộ Google'}</button>${sources.sessionRequired?'<button class="secondary" data-action="session-connect">Dùng phiên Gambit hiện có</button>':sources.grantMissing?'<button class="secondary" data-action="google-connect">Kết nối Google Calendar</button>':''}</div>${sources.calendars.map(c=>`<label class="sg-setting"><span>${esc(c.summaryOverride||c.summary||c.id)}</span><input type="checkbox" data-google-calendar="${esc(c.id)}" ${selectedGoogleIds().includes(c.id)?'checked':''}></label>`).join('')}<p class="sg-info">Chỉ hiện sự kiện Google. Bấm sự kiện để mở bản gốc; dấu + thêm lịch trên Google Calendar.</p>`;}
+function selectedGoogleIds(){return selectedCalendarIds(calendarConfig,sources.calendars);}
+function sourceKey(){return screen==='month'?'month:'+key(month).slice(0,7):'day:'+s.date;}
+const monthCache=new Map();
+async function loadSources({force=false}={}){
+ const request=++sources.request,scope=sourceKey(),day=screen==='month'?key(month):s.date,monthMode=screen==='month';
+ if(sources.date!==scope)sources.google=[];
+ sources.date=scope;sources.loading=true;sources.sessionRequired=false;sources.grantMissing=false;sources.status='Đang đọc Google Calendar…';
+ try{
+  const cacheKey=scope+JSON.stringify(calendarConfig),cached=monthMode&&!force?monthCache.get(cacheKey):null;
+  const result=cached&&Date.now()-cached.at<300000?cached.value:await readGoogleCalendar({day,month:monthMode,config:calendarConfig});
   if(request!==sources.request)return;
-  let messages=[];jobs.forEach((r,i)=>{if(r.status==='rejected'){messages.push(['Google chưa tải được','Notion chưa tải được','Routine chưa tải được'][i]);return;}if(i===0){sources.googleConnected=r.value.connected;sources.calendars=r.value.calendars;sources.google=r.value.events;messages.push(r.value.connected?`Google: ${sources.google.length} sự kiện`:'Google chưa kết nối');}else {sources[i===1?'notion':'routine']=r.value;messages.push(`${i===1?'Notion':'Routine'}: ${r.value.length}`);}});
-  sources.status=messages.join(' · ');sources.loading=false;render();
-  parent.postMessage({type:'spider:notion-status',state:jobs[1].status==='fulfilled'?'connected':'locked'},location.origin);
+  sources.googleConnected=result.connected;sources.grantMissing=!result.connected;sources.calendars=result.calendars;sources.google=result.events;
+  if(result.connected){calendarConfig={...calendarConfig,calendarIds:result.ids,selectionVersion:2};localStorage.setItem('notionKingGoogleCalendar',JSON.stringify(calendarConfig));if(monthMode&&!result.failed)monthCache.set(scope+JSON.stringify(calendarConfig),{at:Date.now(),value:result});}
+  sources.status=result.connected?`Google Calendar · ${result.events.length} sự kiện · ${result.ids.length}/${result.calendars.length} lịch bật${result.failed?' · Một số ngày chưa tải được, bấm Đồng bộ để thử lại':''}`:'Google Calendar chưa kết nối trong Gambit.';
+ }catch(error){if(request!==sources.request)return;sources.googleConnected=false;sources.sessionRequired=error.code==='SESSION_REQUIRED';sources.status=error.message;}
+ sources.loading=false;render();
 }
-async function connectNotion(){
-  try{const status=await jsonGet('/api/notion-session');if(status.connected){toast('Đang dùng kết nối Notion hiện có.');return loadSources();}}catch{}
-  dialog('Kết nối Notion hiện có','<p class="note">Dùng mật khẩu Gambit để mở phiên Notion chung của Spider.</p><label>Mật khẩu Gambit<input name="accessCode" type="password" autocomplete="current-password" required></label>',(form,d)=>{const b=d.querySelector('[type="submit"]');b.disabled=true;fetch('/api/notion-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accessCode:form.get('accessCode')})}).then(async r=>{if(!r.ok)throw Error('Chưa mở được phiên. Kiểm tra mật khẩu Gambit.');d.close();await loadSources();}).catch(e=>{d.querySelector('.error').textContent=e.message;}).finally(()=>{b.disabled=false;});return false;});
-}
-window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent)return;if(e.data?.type==='spider:open-app-settings')action('settings');if(e.data?.type==='spider:notion-connect')connectNotion();if(e.data?.type==='spider:session-changed')loadSources();});
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent)return;if(e.data?.type==='spider:open-app-settings')action('settings');if(e.data?.type==='spider:session-changed')loadSources();});
 let lastSourceRead=Date.now();
 function refreshVisibleSources(){if(document.visibilityState==='visible'&&!sources.loading&&!draft&&!$('#editor')?.open&&Date.now()-lastSourceRead>30000){lastSourceRead=Date.now();loadSources();}}
 let sourceFocusTimer;
@@ -460,7 +456,7 @@ function queueSourceRead(){clearTimeout(sourceFocusTimer);sourceFocusTimer=setTi
 window.addEventListener('focus',queueSourceRead);document.addEventListener('visibilitychange',queueSourceRead);
 const each = (q, fn) => document.querySelectorAll(q).forEach(fn);
 function bind() {
-  each('[data-google-calendar]',b=>b.onchange=()=>{calendarConfig.calendarIds=[...document.querySelectorAll('[data-google-calendar]:checked')].map(c=>c.dataset.googleCalendar);localStorage.setItem('notionKingGoogleCalendar',JSON.stringify(calendarConfig));loadSources();});
+  each('[data-google-calendar]',b=>b.onchange=()=>{calendarConfig.selectionVersion=2;calendarConfig.calendarIds=[...document.querySelectorAll('[data-google-calendar]:checked')].map(c=>c.dataset.googleCalendar);localStorage.setItem('notionKingGoogleCalendar',JSON.stringify(calendarConfig));loadSources();});
   each("[data-action]", (b) => (b.onclick = () => action(b.dataset.action)));
   each("[data-event]", (b) => {
     if (!b.closest("svg"))
@@ -699,9 +695,10 @@ function exportIcs() {
 }
 function action(a) {
   if(a==='spider-home'){parent.postMessage({type:'spider:gambit-home'},location.origin);return;}
-  if(a==='source-refresh')return loadSources();
+  if(a==='source-refresh')return loadSources({force:true});
+  if(a==='session-connect'){void linkGambitSession({interactive:true}).then(ok=>{if(ok)loadSources({force:true});else toast('Mở Gambit bằng phiên đang dùng rồi thử lại.');});return;}
   if(a==='google-connect'){window.open('/api/google/start','_blank','noopener');return;}
-  if(a==='notion-connect')return connectNotion();
+
   if (a === "drawer") return drawer();
   if (a === "back" || a === "main") {
     screen = "main";
@@ -717,7 +714,7 @@ function action(a) {
     draft = null;
     return render();
   }
-  if (a === "add") return begin();
+  if (a === 'add') {window.open(googleCreateUrl(anchor()),'_blank','noopener');return;}
   if (a === "close-editor") {
     draft = null;
     editing = null;

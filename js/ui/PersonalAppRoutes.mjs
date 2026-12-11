@@ -4,7 +4,7 @@ export function personalAppRoute(section, tab = 'APP') {
     const tabs = ['APP', 'GAMBIT', 'TODAY', 'PROGRESS', '66 DAYS'];
     return tabs.includes(tab) ? { section, view: 'reports', src: './life-reset/personal/index.html' } : null;
   }
-  if (section === 'QUESTS' && ['APP', 'GAMBIT', 'TODAY', 'OVERDUE'].includes(tab)) {
+  if (section === 'QUESTS') {
     return { section, view: 'quests', src: './life-reset/personal/index.html', filter: tab === 'OVERDUE' ? 'overdue' : null };
   }
   return null;

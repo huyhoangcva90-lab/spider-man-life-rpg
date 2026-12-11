@@ -1,8 +1,8 @@
 import { relayFieldRequest } from '../integrations/FieldDataBridge.mjs';
 import { NOTION_GAME_DATABASES, normalizeNotionPage, normalizeNotionCatalogPage, queryAllNotionPages, queueNotionWrite, flushPendingNotionWrites, readPendingNotionWrites } from '../integrations/notion/NotionGameData.js?build=arena-maps-1';
 import { vietnamDay } from '../core/GameDay.mjs';
-import { NotionGamePresenter } from './NotionGamePresenter.js?build=lab-notion-2';
-import { personalAppRoute } from './PersonalAppRoutes.mjs?build=local-hello-1';
+import { NotionGamePresenter } from './NotionGamePresenter.js?build=real-quest-google-1';
+import { personalAppRoute } from './PersonalAppRoutes.mjs?build=real-quest-google-1';
 import { SpiderPersonalStore } from '../../life-reset/js/spider-personal-store.mjs';
 import { homeNotionPreview, homeTodayDashboard } from './HomeNotionPreview.mjs?build=canonical-quests-2';
 import { linkGambitSession } from '../integrations/GambitSessionLink.mjs';
@@ -895,7 +895,7 @@ export class ActionRpgController {
       if (personal.filter) query.set('filter', personal.filter);
       const key = `${personal.section}:${personal.view}:${personal.filter || ''}`;
       const frame = `<iframe class="habit-app-frame" data-personal-app="${personal.section}" data-personal-route="${key}" src="${personal.src}?${query}" title="${personal.section === 'QUESTS' ? 'Quest' : 'Habit'} của tôi" loading="lazy"></iframe>`;
-      return `<div class="spider-personal-app"><div class="spider-personal-toolbar" role="toolbar" aria-label="Điều hướng"><h2>${personal.section === 'QUESTS' ? 'Quest · Day' : 'Habit của tôi'}</h2><button type="button" data-personal-back aria-label="Về Spider Life" title="Về Spider Life">←</button></div>${frame}</div>`;
+      return `<div class="spider-personal-app"><div class="spider-personal-toolbar" role="toolbar" aria-label="Điều hướng"><h2>${personal.section === 'QUESTS' ? 'Quest · Notion' : 'Habit của tôi'}</h2><button type="button" data-personal-back aria-label="Về Spider Life" title="Về Spider Life">←</button></div>${frame}</div>`;
     }
     switch (this.panelSection) {
       case 'HOME': return this.renderHomeSection();
@@ -979,7 +979,8 @@ export class ActionRpgController {
 
   openEmbeddedFieldApp(id) {
     if (!FIELD_APPS[id]) return;
-    if (id === 'habits') { this.fieldAppId = null; this.selectSection('HABITS'); return; }
+    if (id === 'habits'||id==='todo') { this.fieldAppId = null; this.selectSection(id==='habits'?'HABITS':'QUESTS'); return; }
+    if(id==='timetable'&&this.notionConnection==='locked'&&typeof window!=='undefined')void linkGambitSession({interactive:true});
     this.fieldAppId = id;
     this.selectSection('FIELD');
     this.panelTab = 'SYSTEMS';
@@ -2597,4 +2598,4 @@ export class ActionRpgController {
   text(id, value) { const el = document.getElementById(id); if (el) el.textContent = String(value); }
   width(id, value) { const el = document.getElementById(id); if (el) el.style.width = `${Math.max(0,Math.min(100,value))}%`; }
 }
-import { FIELD_APPS, fieldAppUrl, renderFieldApp, bindFieldApps } from './FieldApps.js?v=sectograph-native-1';
+import { FIELD_APPS, fieldAppUrl, renderFieldApp, bindFieldApps } from './FieldApps.js?v=real-quest-google-1';
