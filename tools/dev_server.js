@@ -72,15 +72,17 @@ const server = http.createServer((req, res) => {
     if (!['GET','POST'].includes(req.method) || req.method==='POST' && req.headers.origin!==`http://${req.headers.host}`) {res.writeHead(403);res.end('{}');return;}
     let body='';req.on('data',chunk=>{body+=chunk;});req.on('end',async()=>{try{
       if(body.length>8192)throw Object.assign(Error('Request too large'),{status:413});
-      const {readBattle,prepareBattleSkills,submitBattleCommand,readBattleReceipt}=await import('../server/battle-commands.mjs');
+      const {readBattle,prepareBattleSkills,readBattleReceipt}=await import('../server/battle-commands.mjs');
+      const {remoteBattle}=await import('../server/v4/remote.mjs');
       const token=process.env.NOTION_API_KEY||process.env.NOTION_TOKEN;
       if(!token)throw Object.assign(Error('Notion chưa kết nối.'),{status:401});
       const request=(path,options={})=>fetch('https://api.notion.com'+path,{...options,headers:{Authorization:'Bearer '+token,'Notion-Version':'2022-06-28','Content-Type':'application/json'}});
       const input=body?JSON.parse(body):{};
       const query=Object.fromEntries(new URL(req.url,'http://localhost').searchParams);
       let result;
-      if(req.method==='GET'&&query.receipt)result={log:await readBattleReceipt(query.receipt,request)};
-      else result=req.method==='GET'?await readBattle(request):input.action==='prepare'?await prepareBattleSkills(request):await submitBattleCommand(input,request);
+      if(req.method==='GET'&&query.operation)result=await remoteBattle(req,null,{operation:query.operation});
+      else if(req.method==='GET'&&query.receipt)result={log:await readBattleReceipt(query.receipt,request)};
+      else result=req.method==='GET'?await readBattle(request):input.action==='prepare'?await prepareBattleSkills(request):await remoteBattle(req,input);
       res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({ok:true,...result}));
     }catch(error){res.writeHead(error.status||502,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false,error:error.message}));}});return;
   }

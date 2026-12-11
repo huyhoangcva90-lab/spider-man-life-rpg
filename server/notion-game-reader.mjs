@@ -13,7 +13,10 @@ export async function readNotionGameState(token, { fetcher = fetch } = {}) {
     return response.json();
   }
   const data = { metadata: { source: 'Notion', syncedAt: new Date().toISOString() } };
-  data.profile = publicGameRecord(await request(`pages/${HERO_PAGE_ID}`), 'profile');
+  const heroPage=await request(`pages/${HERO_PAGE_ID}`);
+  data.profile = publicGameRecord(heroPage, 'profile');
+  let runtime;
+  if(data.profile['V4 Writer Owner']==='spider-v4.1')try{runtime=JSON.parse((heroPage.properties['V4 Battle State']?.rich_text||[]).map(t=>t.plain_text||t.text?.content||'').join(''));}catch{}
   const seen = new Map();
   async function records(kind, ids) {
     const unique = [...new Set(ids.map(cleanId))].filter(Boolean);
@@ -25,11 +28,12 @@ export async function readNotionGameState(token, { fetcher = fetch } = {}) {
   const p = data.profile;
   await records('missions', relationIds(p['🚨 Missions']));
   await records('enemies', [...relationIds(p['👹 Bosses & Minion']), ...data.missions.flatMap((mission) => relationIds(mission['Bosses & Minions']))]);
+  if(runtime?.version==='spider-v4.1'&&runtime.battleId===p['Battle ID'])for(const enemy of data.enemies){const instance=runtime.enemies?.find(e=>cleanId(e.id)===cleanId(enemy.id));if(instance)enemy['Current HP']=instance.hp;}
   await records('skills', skillIds(p));
   await records('suits', relationIds(p['Equipped Suit']));
   await records('maps', relationIds(p['Current Map']));
   await records('badges', relationIds(p['🎖️ Badges & Medals']));
-  const logFilters=[{ property: 'Hero', relation: { contains: HERO_PAGE_ID } },{ or: [{ property: 'Combat Skill', relation: { is_not_empty: true } }, { property: 'Boss Skill', relation: { is_not_empty: true } }] }];
+  const logFilters=[{ property: 'Hero', relation: { contains: HERO_PAGE_ID } },{ or: [{ property: 'Combat Skill', relation: { is_not_empty: true } }, { property: 'Boss Skill', relation: { is_not_empty: true } },{property:'Source Event Key',rich_text:{starts_with:'combat-v4:'}}] }];
   if(typeof p['Battle ID']==='string'&&p['Battle ID'].trim())logFilters.push({property:'Battle ID',rich_text:{equals:p['Battle ID']}});
   const logs = await request(`databases/${GAME_LOG_DATABASE_ID}/query`, { page_size: 30, filter: { and: logFilters }, sorts: [{ timestamp: 'created_time', direction: 'descending' }] });
   data.logs = logs.results.map((page) => publicGameRecord(page, 'logs'));

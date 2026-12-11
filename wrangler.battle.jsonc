@@ -1,0 +1,9 @@
+{
+  "name": "spider-battle-v4",
+  "main": "workers/battle-writer.mjs",
+  "compatibility_date": "2026-12-01",
+  "account_id": "7e53c98ac7da24ed942b32a57367afda",
+  "durable_objects": {"bindings": [{"name": "HERO_WRITER", "class_name": "HeroBattleWriter"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["HeroBattleWriter"]}],
+  "observability": {"enabled": true}
+}

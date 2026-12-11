@@ -105,6 +105,9 @@
     }
   ],
   "functions": {
+    "api/battle.mjs": {
+      "maxDuration": 60
+    },
     "api/game-state.mjs": {
       "maxDuration": 60
     },
