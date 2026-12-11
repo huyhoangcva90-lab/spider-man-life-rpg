@@ -10,7 +10,7 @@ export const logFingerprint = (log) => log ? JSON.stringify([log.id, log['Resolu
 
 // Public scope explicitly approved by the owner: selected game state only.
 export const GAME_FIELDS = {
-  profile: ['Hero', 'Level', 'Exp', 'HP', 'Max HP', 'Energy', 'Max Energy', 'Equipped Suit', 'Current Map', '🎖️ Badges & Medals', '👹 Bosses & Minion', '🚨 Missions'],
+  profile: ['Hero', 'Level', 'Exp', 'HP', 'Max HP', 'Energy', 'Max Energy', 'Battle Status', 'Battle ID', 'Battle Point', 'Combat Turn', 'Current Wave', 'V4 Engine Enabled', 'Equipped Suit', 'Current Map', '🎖️ Badges & Medals', '👹 Bosses & Minion', '🚨 Missions'],
   skills: ['Skill', 'Description', 'Skill Type', 'Energy Cost', 'Cooldown', 'image', 'Animation Key', 'Animation Effect', 'Animation Source'],
   suits: ['Suit', 'Image', 'Suit Preview'],
   // The owner separately requested the selected Notion map to drive the public app.
@@ -18,7 +18,7 @@ export const GAME_FIELDS = {
   badges: ['Medal', 'Image', 'Requirement', 'Unlocked', 'Equipped'],
   missions: ['Encounter', 'Status', 'Arena Map', 'Bosses & Minions', 'Turn 1 (Wave 1)', 'Turn 2 (Wave 2)', 'Turn 3 (Boss / Climax)', 'Turn 4 (Bonus / Phase 2)'],
   enemies: ['Boss', 'Image', 'Idle Pose', 'Max HP', 'Current HP', 'HP - (1)', 'ATK', 'DEF', 'Enemy Role', 'Enemy Class', 'Combat Turn'],
-  logs: ['Turn', 'Combat Skill', 'Boss Skill', '👹 Bosses & Minion', 'Outcome', 'Boss Outcome', 'Resolution Status', 'Direct Damage', 'Boss Direct Damage', 'HP Δ', 'Energy Δ', 'Enemy HP Δ']
+  logs: ['Turn', 'Battle ID', 'V4 Mode', 'Combat Skill', 'Boss Skill', '👹 Bosses & Minion', 'Outcome', 'Boss Outcome', 'Resolution Status', 'Direct Damage', 'Boss Direct Damage', 'HP Δ', 'Energy Δ', 'Enemy HP Δ']
 };
 
 export function propertyValue(property) {
@@ -42,7 +42,7 @@ export function propertyValue(property) {
 export function publicGameRecord(page, kind) {
   const allowed = new Set(GAME_FIELDS[kind] || []);
   const entries = Object.entries(page.properties || {}).filter(([key]) => allowed.has(key) || (kind === 'profile' && /^Skill Slot \d+$/.test(key)));
-  return { id: page.id, sourceUrl: `https://www.notion.so/${cleanId(page.id)}`, ...Object.fromEntries(entries.map(([key, value]) => [key, propertyValue(value)])) };
+  return { id: page.id, sourceUrl: `https://www.notion.so/${cleanId(page.id)}`, ...(kind==='logs'&&page.created_time?{createdAt:page.created_time}:{}), ...Object.fromEntries(entries.map(([key, value]) => [key, propertyValue(value)])) };
 }
 
 export function selectedGameView(data) {

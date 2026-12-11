@@ -3,9 +3,9 @@ import {fieldSession,fieldRequest,fieldStatus} from '../server/field-backend.mjs
 import {GAME_FIELDS} from '../js/integrations/notion/NotionGameAuthority.mjs';
 
 export function projectFieldGame(data){
-  const record=(value,kind)=>Object.fromEntries(Object.entries(value||{}).filter(([key])=>key==='id'||key==='sourceUrl'||GAME_FIELDS[kind].includes(key)||(kind==='profile'&&/^Skill Slot \d+$/.test(key))));
+  const record=(value,kind)=>Object.fromEntries(Object.entries(value||{}).filter(([key])=>key==='id'||key==='sourceUrl'||(kind==='logs'&&key==='createdAt')||GAME_FIELDS[kind].includes(key)||(kind==='profile'&&/^Skill Slot \d+$/.test(key))));
   if(!data?.profile?.id)throw Error('No game profile');
-  const result={metadata:{source:'Notion',syncedAt:data.metadata?.syncedAt},profile:record(data.profile,'profile')};
+  const result={metadata:{source:'Notion',syncedAt:data.metadata?.syncedAt,logsWindowTruncated:!!data.metadata?.logsWindowTruncated},profile:record(data.profile,'profile')};
   for(const kind of Object.keys(GAME_FIELDS).filter(key=>key!=='profile'))result[kind]=(Array.isArray(data[kind])?data[kind]:[]).map(value=>record(value,kind));
   return result;
 }

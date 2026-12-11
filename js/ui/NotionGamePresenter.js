@@ -1,12 +1,13 @@
 import { enemyHp } from '../game/NotionEnemyVitals.mjs';
-import { NotionArenaCanvas } from './NotionArenaCanvas.mjs';
+import { NotionArenaCanvas } from './NotionArenaCanvas.mjs?build=battle-flow-2';
 import { notionCombatVisual } from '../game/NotionCombatVisuals.mjs';
-import {missionBrief,combatLogView} from '../game/GamePresentation.mjs';
+import {missionBrief,combatLogView} from '../game/GamePresentation.mjs?build=battle-flow-2';
 import { paintHeroPortrait } from './HeroPortrait.mjs';
 import {skillGroup} from '../game/SkillPresentation.mjs';
 import {heroVitals,newerGameSnapshot} from '../game/HeroVitals.mjs';
+import {CombatLogTracker,battleLogs} from '../game/CombatLogPlayback.mjs';
 import { HeroLoadout } from './HeroLoadout.js?v=shared-notion-sync-1';
-import { selectedGameView, linkedRecords, sameId, logFingerprint } from '../integrations/notion/NotionGameAuthority.mjs';
+import { selectedGameView, linkedRecords, sameId } from '../integrations/notion/NotionGameAuthority.mjs?build=battle-flow-2';
 import { notionSkillAnimation } from '../game/NotionSkillAnimation.js';
 
 const HERO_URL = 'https://www.notion.so/3d2d787636c68160915ecd84c823577f';
@@ -30,6 +31,7 @@ export class NotionGamePresenter {
     this.refreshAfterFlight = false;
     this.previewToken = 0;
     this.vitalsConfirmed=false;
+    this.logTracker=new CombatLogTracker();this.playbackQueue=[];this.playingLogs=false;
     this.loadout = new HeroLoadout(this);
   }
 
@@ -38,7 +40,7 @@ export class NotionGamePresenter {
     void this.loadout.init();
     let saved=null;
     try{saved=newerGameSnapshot(JSON.parse(localStorage.getItem('spidey_public_game_cache_v1')||'null'));}catch{}
-    try{const response=await fetch('./data/notion-game-state.json',{cache:'no-store'});if(response.ok)saved=newerGameSnapshot(saved,await response.json());}catch{}
+    try{const response=await fetch('./data/notion-game-state.json',{cache:'no-store',signal:AbortSignal.timeout(25000)});if(response.ok)saved=newerGameSnapshot(saved,await response.json());}catch{}
     if(saved)this.apply(saved,'snapshot');else this.renderBattle();
     void this.refresh();
     this.timer = window.setInterval(() => { if (!document.hidden) void this.refresh(); }, 20000);
@@ -53,7 +55,7 @@ export class NotionGamePresenter {
         const fresh=this.refreshAfterFlight;
         this.refreshAfterFlight=false;
         try {
-          const response = await fetch('/api/game-state'+(fresh?'?fresh=1':''), { cache: 'no-store' });
+          const response = await fetch('/api/game-state'+(fresh?'?fresh=1':''), { cache: 'no-store',signal:AbortSignal.timeout(30000) });
           if (!response.ok) throw new Error('Notion refresh unavailable');
           const payload = await response.json();
           if (!payload.ok || !payload.data?.profile) throw new Error('Invalid game display');
@@ -64,11 +66,13 @@ export class NotionGamePresenter {
         }
       } while(this.refreshAfterFlight);
     })();
-    try { await this.inFlight; } finally { this.inFlight = null; }
+    try { await this.inFlight; } finally { this.inFlight = null;const button=globalThis.document?.querySelector('[data-notion-refresh]');if(button){button.disabled=false;button.textContent='ĐỒNG BỘ';} }
   }
 
   apply(data, mode) {
     const previous = this.data,previousMode=this.mode;
+    if(mode==='live'&&previousMode==='live'&&Date.parse(data.metadata?.syncedAt)<Date.parse(previous?.metadata?.syncedAt))return;
+    if(previous?.profile?.['Battle ID']!==data.profile?.['Battle ID']){this.playbackQueue=[];this.nativeArena?.finishAction();}
     this.data = data;
     this.mode = mode;
     if(mode==='live'){this.vitalsConfirmed=true;try{localStorage.setItem('spidey_public_game_cache_v1',JSON.stringify(data));}catch{}}
@@ -79,11 +83,9 @@ export class NotionGamePresenter {
     this.ui.selectedArenaMapId = data.profile['Current Map']?.[0] || null;
     this.renderBattle();
     if (!document.getElementById('game-panel-backdrop')?.hasAttribute('hidden') && !document.getElementById('game-panel-content')?.contains(document.activeElement)) this.ui.renderPanel();
-    const log = data.logs?.[0];
-    const previousLog = previous?.logs?.[0];
-    // Initial loads and repeated polls never replay old attacks.
-    if (previous && previousMode==='live' && mode==='live' && log && logFingerprint(log) !== logFingerprint(previousLog)) void this.playLog(log);
-    else if (previous && previousMode==='live' && mode==='live' && Number(data.profile.HP) < Number(previous.profile.HP)) void this.ui.heroAnimation?.play('hurt');
+    const fresh=mode==='live'?this.logTracker.update(data.logs||[],data.profile['Battle ID']):[];
+    this.playbackQueue.push(...fresh);void this.drainCombatLogs();
+    if(!fresh.length&&previous&&previousMode==='live'&&mode==='live'&&Number(data.profile.HP)<Number(previous.profile.HP))void this.ui.heroAnimation?.play('hurt');
   }
 
   view() { return selectedGameView(this.data || {}); }
@@ -115,16 +117,20 @@ export class NotionGamePresenter {
     this.ui.text('hud-main-quest', view.missions[0]?.Encounter || 'CHƯA CHỌN MISSION TRONG HERO');
     this.ui.text('hud-quest-progress', view.missions[0]?.Status || 'NOTION');
     const quest=document.getElementById('hud-main-quest');if(quest){quest.setAttribute('role','button');quest.tabIndex=0;quest.title='Xem nhiệm vụ và các đợt trong Notion';quest.setAttribute('aria-label','Xem nhiệm vụ: '+(view.missions[0]?.Encounter||'chưa chọn'));quest.onclick=()=>this.showMissionDetail();quest.onkeydown=event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();this.showMissionDetail();}};}
-    document.querySelector('.arena-turn-banner small').textContent = 'NOTION CONTROL';
-    this.ui.text('arena-turn-tip', !this.vitalsConfirmed?'Đang đọc HP từ Notion; chưa xác nhận trạng thái KO.':vitals.ko?'HP = 0 được Notion xác nhận. Hồi phục trong Notion.':'Chọn chiêu và dùng nút Attack trong Notion.');
+    const phase=({'Ready':'SẴN SÀNG','Ongoing':'ĐANG GIAO CHIẾN','Victory':'CHIẾN THẮNG','Defeat':'THẤT BẠI'})[p['Battle Status']]||'TRẬN ĐẤU NOTION';
+    document.querySelector('.arena-turn-banner small').textContent=phase;
+    const tip=this.mode!=='live'?'Đang xem bản lưu. Kết quả mới sẽ hiện khi kết nối lại.':!this.vitalsConfirmed?'Đang xác nhận trạng thái Hero.':vitals.ko?'Hero đã hết HP. Hồi phục theo hệ thống Notion.':p['Battle Status']==='Victory'?'Notion đã xác nhận chiến thắng.':p['Battle Status']==='Defeat'?'Notion đã xác nhận thất bại.':'Chạm chiêu để xem thử. Kết quả thật cập nhật từ Notion.';
+    this.ui.text('arena-turn-tip',tip);
     this.ui.text('combat-district', view.map?.District || view.map?.Map || 'CHƯA CHỌN CURRENT MAP');
     this.ui.text('combat-weather', view.map?.Weather || 'KẾT QUẢ TRẬN ĐẤU DO NOTION QUYẾT ĐỊNH');
     if(this.ui.panelSection==='HERO')this.loadout.updateLiveNote(document.getElementById('game-panel-content'));
     this.renderEnemies(view.enemies);
     this.renderSkillBar(view.skills);
     const footer = root.querySelector('.ultimate-meter');
-    if (footer) footer.innerHTML = `<span class="notion-status-dot ${this.mode === 'live' ? 'is-live' : ''}"></span><span>${e(this.sourceNote())}</span><button type="button" data-notion-refresh>LÀM MỚI</button>${link(HERO_URL, 'HERO NOTION')}`;
+    if (footer) footer.innerHTML = `<span class="notion-status-dot ${this.mode === 'live' ? 'is-live' : ''}"></span><span>${e(this.sourceNote())}</span><button type="button" data-notion-history>NHẬT KÝ</button><button type="button" data-notion-refresh ${this.inFlight?'disabled':''}>${this.inFlight?'ĐANG ĐỌC…':'ĐỒNG BỘ'}</button>${link(HERO_URL, 'HERO NOTION')}`;
     root.querySelector('[data-notion-refresh]')?.addEventListener('click', () => void this.refresh({force:true}));
+    root.querySelector('[data-notion-history]')?.addEventListener('click',()=>this.showCombatHistory());
+    if(document.getElementById('notion-combat-history')?.open)this.renderCombatHistory();
     this.renderSelectedEnemy();
     this.showSkillDetail();
     const actor = document.getElementById('arena-hero-sprite');
@@ -158,7 +164,7 @@ export class NotionGamePresenter {
       const visual = art
         ? `<span class="notion-enemy-idle" role="img" aria-label="${e(enemy.Boss)}" style="--notion-idle:url('${e(art.idle)}');--cell-w:${art.width}px;--cell-h:${art.height}px;--frame-end:-${art.width * (art.frames - 1)}px;--frame-steps:${art.frames - 1}"></span>`
         : image ? `<img class="notion-enemy-image" src="${e(image)}" alt="${e(enemy.Boss)}">` : '<span class="notion-unknown-art">CHƯA CÓ ẢNH</span>';
-      return `<button class="arena-foe ${selected ? 'arena-foe--selected' : ''}" data-notion-enemy="${e(enemy.id)}" aria-pressed="${selected}">${visual}<span class="arena-foe__name">${e(enemy.Boss)}</span><span class="arena-foe__health"><i style="width:${Number.isFinite(hp) && enemy['Max HP'] > 0 ? Math.max(0, Math.min(100, hp / enemy['Max HP'] * 100)) : 0}%"></i></span><span class="arena-foe__value">${n(hp)} / ${n(enemy['Max HP'])}</span></button>`;
+      return `<button class="arena-foe ${selected ? 'arena-foe--selected' : ''} ${hp===0?'is-defeated':''}" data-notion-enemy="${e(enemy.id)}" aria-pressed="${selected}" aria-label="Xem ${e(enemy.Boss)} · HP ${n(hp)} / ${n(enemy['Max HP'])}">${visual}<span class="arena-foe__name">${e(enemy.Boss)}${hp===0?' · Đã hạ':''}</span><span class="arena-foe__health"><i style="width:${Number.isFinite(hp) && enemy['Max HP'] > 0 ? Math.max(0, Math.min(100, hp / enemy['Max HP'] * 100)) : 0}%"></i></span><span class="arena-foe__value">${n(hp)} / ${n(enemy['Max HP'])}</span></button>`;
     }).join('') || '<p class="notion-empty-target">Chưa chọn Bosses & Minion trong Hero.</p>';
     team.querySelectorAll('[data-notion-enemy]').forEach((button) => button.addEventListener('click', () => {
       this.selectedEnemyId = button.dataset.notionEnemy;
@@ -170,13 +176,15 @@ export class NotionGamePresenter {
   renderSelectedEnemy() {
     const enemy = this.view().enemies.find((foe) => sameId(foe.id, this.selectedEnemyId));
     this.ui.text('enemy-name', enemy?.Boss || 'CHƯA CHỌN MỤC TIÊU');
-    this.ui.text('enemy-tier', 'ĐỐI THỦ ĐANG XEM');
-    this.ui.text('arena-turn-value',n(enemy?.['Combat Turn']));
+    this.ui.text('enemy-tier', enemyHp(enemy)===0?'ĐÃ HẠ GỤC · ĐANG XEM':'ĐỐI THỦ ĐANG XEM');
+    const p=this.view().profile;
+    this.ui.text('arena-turn-value',`${n(p['Combat Turn']??enemy?.['Combat Turn'])}${Number.isFinite(p['Current Wave'])?' · ĐỢT '+p['Current Wave']:''}`);
     this.ui.text('enemy-hp-text', `${n(enemyHp(enemy))} / ${n(enemy?.['Max HP'])}`);
     this.ui.width('enemy-hp-fill', enemy?.['Max HP'] > 0 ? enemyHp(enemy) / enemy['Max HP'] * 100 : 0);
-    const log = this.data?.logs?.[0];
+    const log = battleLogs(this.data?.logs||[],p['Battle ID']).find(log=>log['V4 Mode']!=='QA');
     const result=combatLogView(log,this.view().enemies);
-    this.ui.text('combat-log-line',log?(result.pending?'NOTION ĐANG XỬ LÝ':result.outcome+(result.damage!==null?' · '+result.damage+' DMG':'')+(result.targets.length?' · '+result.targets.map(target=>target.Boss).join(', '):'')):'Chưa có kết quả đòn đánh từ Notion.');
+    const pendingText=({rejected:'YÊU CẦU BỊ TỪ CHỐI',error:'KẾT QUẢ CẦN ĐỐI CHIẾU',waiting:'CHƯA XÁC NHẬN KẾT QUẢ'})[result.resolution];
+    this.ui.text('combat-log-line',log?(result.pending?pendingText:result.outcome+(result.damage!==null?' · '+result.damage+' DMG':'')+(result.targets.length?' · '+result.targets.map(target=>target.Boss).join(', '):'')):'Chưa có kết quả đòn đánh từ Notion.');
   }
 
   missionContent(){
@@ -195,13 +203,16 @@ export class NotionGamePresenter {
     bar.dataset.layout = 'grouped';
     bar.style.setProperty('--selected-skill-count', String(Math.max(1, skills.length)));
     const passive=skills.filter(skill=>skillGroup(skill)==='passive'),active=skills.filter(skill=>skillGroup(skill)!=='passive');
-    const action=skill=>'<button type="button" data-notion-skill="'+e(skill.id)+'" class="'+(skillGroup(skill)==='ultimate'?'combat-action--ultimate':'')+'" title="'+e(skill.Description)+'"><svg aria-hidden="true"><use href="#'+(/web/i.test(skill.Skill)?'icon-web-map':skillGroup(skill)==='ultimate'?'icon-bolt':'icon-arena')+'"></use></svg><strong>'+e(skill.Skill)+'</strong><small>'+e(Number.isFinite(skill['Energy Cost'])?skill['Energy Cost']+' ENERGY':skill['Skill Type'])+'</small></button>';
-    bar.innerHTML='<div class="notion-active-skills" aria-label="Chiêu chủ động và Ultimate">'+(active.map(action).join('')||'<p>Chưa chọn chiêu chủ động trong Notion.</p>')+'</div>'+(passive.length?'<div class="notion-passive-skills"><span>NỘI TẠI / BỔ TRỢ</span>'+passive.map(skill=>'<button type="button" data-notion-skill="'+e(skill.id)+'">'+e(skill.Skill)+'</button>').join('')+'</div>':'');
+    const focused=document.activeElement?.dataset?.notionSkill;
+    const action=skill=>'<button type="button" data-notion-skill="'+e(skill.id)+'" class="'+(skillGroup(skill)==='ultimate'?'combat-action--ultimate':'')+'" aria-label="Xem thử '+e(skill.Skill)+'" title="Xem hoạt ảnh · không thay đổi HP hoặc tài nguyên"><svg aria-hidden="true"><use href="#'+(/web/i.test(skill.Skill)?'icon-web-map':skillGroup(skill)==='ultimate'?'icon-bolt':'icon-arena')+'"></use></svg><strong>'+e(skill.Skill)+'</strong><small>XEM THỬ</small></button>';
+    bar.innerHTML='<p class="notion-playback-note"><strong>THỬ CHIÊU</strong><span data-combat-playback-status role="status">Xem hoạt ảnh · không đổi HP/BP</span></p><div class="notion-active-skills" aria-label="Xem thử chiêu chủ động và Ultimate">'+(active.map(action).join('')||'<p>Chưa chọn chiêu chủ động trong Notion.</p>')+'</div>'+(passive.length?'<div class="notion-passive-skills"><span>NỘI TẠI / BỔ TRỢ</span>'+passive.map(skill=>'<button type="button" data-notion-skill="'+e(skill.id)+'">'+e(skill.Skill)+'</button>').join('')+'</div>':'');
     bar.querySelectorAll('[data-notion-skill]').forEach((button) => button.addEventListener('click', () => {
       const skill=skills.find(s=>sameId(s.id,button.dataset.notionSkill));
-      if(notionCombatVisual(skill)){void this.playSkill(skill,true);return;}
+      if(notionCombatVisual(skill)){void this.previewSkill(skill);return;}
       this.detailSkillId=button.dataset.notionSkill;this.showSkillDetail();document.querySelector('#notion-skill-detail .notion-detail-close')?.focus({preventScroll:true});
     }));
+    this.updatePlaybackControls();
+    if(focused)[...bar.querySelectorAll('[data-notion-skill]')].find(button=>sameId(button.dataset.notionSkill,focused))?.focus({preventScroll:true});
   }
 
   showSkillDetail() {
@@ -219,7 +230,39 @@ export class NotionGamePresenter {
     detail.setAttribute('role','dialog');detail.setAttribute('aria-label','Chiêu '+skill.Skill);
     detail.innerHTML = `<button class="notion-detail-close" aria-label="Đóng mô tả chiêu">×</button><small>${e(skill['Skill Type'])} · CD CƠ BẢN ${n(skill.Cooldown)} · ENERGY ${n(skill['Energy Cost'])}</small><strong>${e(skill.Skill)}</strong><p>${e(skill.Description || 'Chưa có mô tả trong Notion.')}</p><div>${animation ? '<button type="button" data-notion-preview>XEM HOẠT ẢNH</button>' : '<span>Nội tại hoặc chưa có hoạt ảnh phù hợp.</span>'}${link(skill.sourceUrl, animation ? 'MỞ CHIÊU TRONG NOTION' : 'XEM TRONG NOTION')}</div><em>Xem hoạt ảnh không đổi HP, Energy hay kết quả trận.</em>`;
     const close=()=>{this.detailSkillId=null;detail.hidden=true;document.querySelector('[data-notion-skill="'+skill.id+'"]')?.focus({preventScroll:true});};detail.querySelector('.notion-detail-close').addEventListener('click',close);detail.onkeydown=event=>{if(event.key==='Escape')close();};
-    detail.querySelector('[data-notion-preview]')?.addEventListener('click', () => { detail.hidden = true; void this.playSkill(skill, true); });
+    detail.querySelector('[data-notion-preview]')?.addEventListener('click', () => { detail.hidden = true; void this.previewSkill(skill); });
+  }
+
+  updatePlaybackControls(){
+    const busy=this.playingLogs||this.previewing;
+    document.querySelectorAll('.notion-active-skills [data-notion-skill]').forEach(button=>button.disabled=!!busy||heroVitals(this.data?.profile,this.vitalsConfirmed).ko);
+    const status=document.querySelector('[data-combat-playback-status]');if(status)status.textContent=this.playingLogs?'Đang phát kết quả đã xác nhận':this.previewing?'Đang xem thử · không đổi HP/BP':'Xem hoạt ảnh · không đổi HP/BP';
+  }
+  async previewSkill(skill){
+    if(this.playingLogs||this.previewing)return;
+    this.previewing=true;this.updatePlaybackControls();
+    try{await this.playSkill(skill,true);}finally{this.previewing=false;this.updatePlaybackControls();void this.drainCombatLogs();}
+  }
+  async drainCombatLogs(){
+    if(this.playingLogs||this.previewing||!this.playbackQueue.length)return;
+    this.playingLogs=true;this.updatePlaybackControls();
+    try{while(this.playbackQueue.length){const log=this.playbackQueue.shift();try{await this.playLog(log);}catch{/* A failed visual must never block later confirmed results. */}}}
+    finally{this.playingLogs=false;this.updatePlaybackControls();}
+  }
+  showCombatHistory(){
+    let dialog=document.getElementById('notion-combat-history');
+    if(!dialog){dialog=document.createElement('dialog');dialog.id='notion-combat-history';dialog.setAttribute('aria-labelledby','combat-history-title');dialog.innerHTML='<header><h2 id="combat-history-title">Nhật ký trận đấu</h2><button type="button" aria-label="Đóng nhật ký">×</button></header><div data-combat-history-body></div>';document.body.appendChild(dialog);dialog.querySelector('header button').onclick=()=>dialog.close();}
+    this.renderCombatHistory();if(!dialog.open)dialog.showModal();
+  }
+  renderCombatHistory(){
+    const dialog=document.getElementById('notion-combat-history');if(!dialog)return;
+    const rows=battleLogs(this.data?.logs||[],this.data?.profile?.['Battle ID']);
+    const labels={applied:'Đã xác nhận',waiting:'Chưa xác nhận',rejected:'Bị từ chối',error:'Cần đối chiếu',qa:'QA · không áp dụng'};
+    dialog.querySelector('[data-combat-history-body]').innerHTML=`<p class="combat-history-source">${e(this.sourceNote())}</p>${rows.length?'<ol>'+rows.map(log=>{
+      const result=combatLogView(log,this.data?.enemies||[]),skill=linkedRecords(this.data?.skills,log['Combat Skill'])[0];
+      const time=Number.isFinite(Date.parse(log.createdAt))?new Date(log.createdAt).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}):'';
+      return `<li data-resolution="${result.resolution}"><div><strong>${e(skill?.Skill||((log['Boss Skill']||[]).length?'Đòn của đối thủ':'Chiêu chưa tải'))}</strong><span>${e(labels[result.resolution])}</span></div><p>${e(result.targets.map(target=>target.Boss).join(', ')||'Mục tiêu chưa tải')}${result.resolution==='applied'?' · '+e(result.outcome)+(result.damage!==null?' · '+result.damage+' DMG':''):''}</p><small>${e(time)}${Number.isFinite(log.Turn)?' · Lượt '+log.Turn:''}</small>${link(log.sourceUrl||'https://www.notion.so/'+log.id,'Xem bản ghi')}</li>`;
+    }).join('')+'</ol>':'<p>Chưa có nhật ký cho trận này.</p>'}<p class="combat-history-footnote">${this.data?.metadata?.logsWindowTruncated?'Đang xem 30 bản ghi gần nhất. Xem bản gốc để đọc đầy đủ.':'Nhật ký phản ánh dữ liệu Notion đã tải.'} Log chưa xác nhận hoặc QA không tạo hiệu ứng trúng đòn.</p>`;
   }
 
   async playSkill(skill, preview = false, targetId=this.selectedEnemyId, impact=true) {

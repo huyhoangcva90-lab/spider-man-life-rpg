@@ -1,4 +1,5 @@
 import {sameId} from '../integrations/notion/NotionGameAuthority.mjs';
+import {combatResolution} from './CombatLogPlayback.mjs';
 
 // Presentation only: every slot, wave and outcome must already exist in Notion.
 export function skillLoadout(profile={},catalog=[]){
@@ -11,6 +12,7 @@ export function missionBrief(mission,enemies=[]){
  return {waves:MISSION_WAVES.map(([field,label])=>({label,text:waveText(mission?.[field])})).filter(wave=>wave.text),mismatch:planned.length>0&&enemies.some(enemy=>!planned.some(id=>sameId(id,enemy.id)))};
 }
 export function combatLogView(log={},enemies=[]){
- const pending=/pending|queued|processing/i.test(log['Resolution Status']||'');
- return {pending,targets:(log['👹 Bosses & Minion']||[]).map(id=>enemies.find(enemy=>sameId(id,enemy.id))).filter(Boolean),outcome:log.Outcome||log['Boss Outcome']||log['Resolution Status']||'Đã ghi nhận',damage:Number.isFinite(log['Direct Damage'])?log['Direct Damage']:null};
+ const resolution=combatResolution(log),boss=!(log['Combat Skill']||[]).length&&(log['Boss Skill']||[]).length>0;
+ const damage=boss?log['Boss Direct Damage']:log['Direct Damage'];
+ return {pending:resolution!=='applied',resolution,targets:(log['👹 Bosses & Minion']||[]).map(id=>enemies.find(enemy=>sameId(id,enemy.id))).filter(Boolean),outcome:log.Outcome||log['Boss Outcome']||log['Resolution Status']||'Chưa xác nhận',damage:Number.isFinite(damage)?damage:null};
 }

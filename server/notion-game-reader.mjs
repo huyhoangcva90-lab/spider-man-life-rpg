@@ -8,7 +8,7 @@ export async function readNotionGameState(token, { fetcher = fetch } = {}) {
     const startAt = Math.max(Date.now(), nextRequestAt);
     nextRequestAt = startAt + 350;
     if (startAt > Date.now()) await new Promise((resolve) => setTimeout(resolve, startAt - Date.now()));
-    const response = await fetcher(`https://api.notion.com/v1/${path}`, { method: body ? 'POST' : 'GET', headers, ...(body ? { body: JSON.stringify(body) } : {}) });
+    const response = await fetcher(`https://api.notion.com/v1/${path}`, { method: body ? 'POST' : 'GET', headers, signal:AbortSignal.timeout(25000), ...(body ? { body: JSON.stringify(body) } : {}) });
     if (!response.ok) throw new Error(`Notion game display HTTP ${response.status}`);
     return response.json();
   }
@@ -29,7 +29,10 @@ export async function readNotionGameState(token, { fetcher = fetch } = {}) {
   await records('suits', relationIds(p['Equipped Suit']));
   await records('maps', relationIds(p['Current Map']));
   await records('badges', relationIds(p['🎖️ Badges & Medals']));
-  const logs = await request(`databases/${GAME_LOG_DATABASE_ID}/query`, { page_size: 1, filter: { and: [{ property: 'Hero', relation: { contains: HERO_PAGE_ID } }, { or: [{ property: 'Combat Skill', relation: { is_not_empty: true } }, { property: 'Boss Skill', relation: { is_not_empty: true } }] }] }, sorts: [{ timestamp: 'created_time', direction: 'descending' }] });
+  const logFilters=[{ property: 'Hero', relation: { contains: HERO_PAGE_ID } },{ or: [{ property: 'Combat Skill', relation: { is_not_empty: true } }, { property: 'Boss Skill', relation: { is_not_empty: true } }] }];
+  if(typeof p['Battle ID']==='string'&&p['Battle ID'].trim())logFilters.push({property:'Battle ID',rich_text:{equals:p['Battle ID']}});
+  const logs = await request(`databases/${GAME_LOG_DATABASE_ID}/query`, { page_size: 30, filter: { and: logFilters }, sorts: [{ timestamp: 'created_time', direction: 'descending' }] });
   data.logs = logs.results.map((page) => publicGameRecord(page, 'logs'));
+  data.metadata.logsWindowTruncated=!!logs.has_more;
   return data;
 }
