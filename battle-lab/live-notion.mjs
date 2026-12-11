@@ -12,11 +12,12 @@ export function liveBattleView(data,registry){
   skills:view.skills.filter(skill=>!['Passive','Modifier','Formula','Keystone'].includes(skill['Skill Type'])).map(skill=>({...skill,visual:notionCombatVisual(skill)})),
   enemies:view.enemies.map(enemy=>{const asset=resolveEnemyAsset(registry.records,{pageId:enemy.id,actorCode:enemy.actorCode,name:enemy.Boss});const code=asset?.actorCode||'';return {id:/AIMRifle|Gunner/i.test(code)?'aim':/Venom/i.test(code)?'venom':'bug',rawId:enemy.id,name:enemy.Boss,maxHp:enemy['Max HP'],hp:enemyHp(enemy),bound:0,airborne:0,live:true,sprite:asset?.sprite||enemy['Idle Pose']||enemy.Image||'missing'};}),
   map:view.map,result:p['Battle Status']==='Victory'?'victory':p['Battle Status']==='Defeat'?'defeat':null,
-  writerEnabled:p['V4 Engine Enabled']===true};
+  writerKnown:typeof p['V4 Engine Enabled']==='boolean',writerEnabled:p['V4 Engine Enabled']===true};
 }
 export class LiveNotionBattle{
  constructor({onState,onMessage,onApplied,fetcher=globalThis.fetch.bind(globalThis),storage=localStorage}={}){this.onState=onState;this.onMessage=onMessage;this.onApplied=onApplied;this.fetcher=fetcher;this.storage=storage;this.pending=null;try{const value=JSON.parse(storage.getItem(KEY)||'null');if(/^[a-f0-9-]{36}$/i.test(value?.input?.actionId||''))this.pending=value;}catch{}this.loading=null;}
  async json(url,options){const response=await this.fetcher(url,{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(30000),...options});const body=await response.json();if(!response.ok||!body.ok)throw Object.assign(Error(body.error||'Chưa xác nhận được Notion.'),{status:response.status});return body;}
+ async connect(){if(!await linkGambitSession({interactive:true}))throw Error('Chưa nối được phiên. Mở Gambit bằng tài khoản đang dùng rồi thử lại.');await this.refresh({fresh:true});if(parent!==window)parent.postMessage({type:'spider:battle-connected'},location.origin);}
  async init(){
   try{const session=await this.json('/api/notion-session');if(!session.connected)await linkGambitSession();}catch{await linkGambitSession();}
   await this.refresh();

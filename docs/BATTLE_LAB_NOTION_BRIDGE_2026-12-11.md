@@ -38,3 +38,5 @@ Việc này không thể tự khôi phục refresh token bị thu hồi, phiên 
 ## Bước còn cần hoàn thành
 
 Kiểm tra writer/automation đang có; nối hoặc triển khai một writer duy nhất thực hiện V4: validate chi phí/điều kiện, RNG một lần, effect theo instance, boss response, cooldown, before/after, commit/readback và reconcile. Chỉ khi bộ xử lý đó được QA và bật có kiểm soát, mới nghiệm thu bấm chiêu đổi HP/BP thật. Không thay thế bước này bằng việc bật cờ hoặc copy luật thử.
+
+Bản đọc công khai Gambit cũ có thể không có cờ V4. UI phân biệt trường hợp chưa biết quyền ghi với giá trị false thật; không tự kết luận engine tắt từ một trường bị thiếu. Có lối dùng phiên Gambit hiện có để khôi phục quyền riêng, không tạo kết nối Google/Notion mới.
