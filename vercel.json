@@ -48,6 +48,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/battle",
+      "destination": "/api/battle.mjs"
+    },
+    {
       "source": "/api/habit-editor",
       "destination": "/api/habit-editor.mjs"
     },
