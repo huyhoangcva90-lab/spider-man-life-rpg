@@ -71,6 +71,8 @@ export function normalizeNotionPage(page, kind) {
     playMode: named(properties['Play Mode']),
     gold: properties['Reward Gold']?.number ?? 0,
     gems: properties['Reward Gem']?.number ?? 0,
+    objectiveChecks: Object.fromEntries([['focus','Focus Done'],['habit','Habit Done'],['task','Task Done'],['planner','Planner Done'],['mission','Mission Done']].map(([key,name])=>[key,properties[name]?.formula?.boolean??null])),
+    plannerIds: notionValue(properties['Habit Planner']) || [], missionIds: notionValue(properties.Mission) || [],
     taskIds: notionValue(properties.Tasks) || [], habitIds: notionValue(properties.Habits) || []
   };
   if (kind === 'activeQuests') return {

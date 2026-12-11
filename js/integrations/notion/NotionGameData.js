@@ -1,4 +1,4 @@
-export * from './NotionRecords.mjs?build=quest66-1';
+export * from './NotionRecords.mjs?build=quest-direction-2';
 import { notionReadRequest } from './NotionReadRequest.mjs';
 
 export async function queryAllNotionPages(databaseId, fetcher = fetch) {

@@ -1,4 +1,4 @@
-import { queryAllNotionPages, normalizeNotionPage, normalizeNotionCatalogPage, NOTION_GAME_DATABASES } from '../../js/integrations/notion/NotionGameData.js?build=quest66-1';
+import { queryAllNotionPages, normalizeNotionPage, normalizeNotionCatalogPage, NOTION_GAME_DATABASES } from '../../js/integrations/notion/NotionGameData.js?build=quest-direction-2';
 import { readDailyHabitHistory, recordedHabitDays, HABIT_PLANNER_DATABASE_ID, normalizeHabitPlan } from '../../js/integrations/notion/NotionHabitHistory.mjs';
 import { createSessionReader } from './session-reader.mjs';
 import { pendingHabitActions, saveHabitAction, settleHabitAction } from './habit-actions.mjs';

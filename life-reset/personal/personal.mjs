@@ -1,8 +1,9 @@
 import { helloRail, helloList, helloDetails } from './reference-views.mjs?build=habit-time-native-1';
-import { SpiderPersonalStore, cleanId } from '../js/spider-personal-store.mjs?build=sync-resilience-1';
+import { SpiderPersonalStore, cleanId } from '../js/spider-personal-store.mjs?build=quest-direction-2';
 import { vietnamDay } from '../js/personal-progress.mjs';
 import { HabitEditor } from './habit-editor.mjs';
-import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs';
+import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs?build=quest-direction-2';
+import {dailyQuestPanel} from './quest-daily-view.mjs';
 
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icons={check:'m5 12 4 4L19 6',habit:'M5 3h14v18H5z M8 8h8 M8 12h5 M8 16h6',quest:'M8 3h8v3H8z M5 5H3v16h18V5h-2 M7 11h10 M7 16h7',calendar:'M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16',timer:'M9 2h6 M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16 M12 9v4l3 2',refresh:'M3 10a9 9 0 1 1 0 5 M3 4v6h6',plus:'M12 5v14 M5 12h14',left:'m14 6-6 6 6 6',right:'m10 6 6 6-6 6',close:'m6 6 12 12 M6 18 18 6',settings:'M4 7h16 M4 17h16 M8 4v6 M16 14v6',book:'M12 5C8 2 4 3 2 4v15c4-2 7-2 10 1 3-3 6-3 10-1V4c-2-1-6-2-10 1Zm0 0v15'};
@@ -21,7 +22,9 @@ function openQuestDetail(id,error=''){
  const dialog=document.getElementById('detail'),objectives=quest66Objectives(q);
  const status=q.done?'Đã hoàn thành':q.status==='Active'?'Đang làm':q.status==='Available'?'Sẵn sàng nhận':q.status==='Locked'?'Chưa mở':q.status==='Failed'?'Cần xem lại':q.status||'';
  dialog.setAttribute('aria-label','Chi tiết '+(q.title||q.name));
- dialog.innerHTML=`<div class="quest-66-detail-art"><img data-quest-fallback="${esc(quest66Art({...q,imageUrl:null}))}" src="${esc(quest66Art(q))}" alt=""><button class="quest-66-detail-close" aria-label="Đóng chi tiết">×</button></div><div class="quest-66-detail-body"><p>${esc(status)}${isSampleQuest(q)?' · Nhiệm vụ mẫu':''}</p><h2>${esc(q.title||q.name)}</h2>${questBrief(q)?`<p>${esc(questBrief(q))}</p>`:''}<div class="quest-66-objectives">${objectives.map(o=>`<span>${icon(o.icon)}${esc(o.label)}</span>`).join('')}</div><p class="error" role="alert"></p><div class="quest-66-detail-actions">${q.status==='Available'?`<button data-detail-accept ${!store.writable.has('quests')?'disabled':''}>Nhận nhiệm vụ</button>`:''}${safeLink(q.sourceUrl,'Mở bản gốc ↗')}</div></div>`;
+ const daily=q.type==='Daily';dialog.classList.toggle('is-daily-quest',daily);
+ const actions=`<p class="error" role="alert"></p><div class="quest-66-detail-actions">${q.status==='Available'?`<button data-detail-accept ${!store.writable.has('quests')?'disabled':''}>Nhận nhiệm vụ</button>`:''}${safeLink(q.sourceUrl,'Mở bản gốc ↗')}</div>`;
+ dialog.innerHTML=daily?`<div class="quest-daily-card quest-daily-detail"><button class="quest-66-detail-close" aria-label="Đóng chi tiết">×</button>${dailyQuestPanel({q,esc,icon,art:quest66Art(q),fallback:quest66Art({...q,imageUrl:null}),detail:true})}${questBrief(q)?`<div class="quest-66-detail-body"><p>${esc(questBrief(q))}</p></div>`:''}<div class="quest-66-detail-body">${actions}</div></div>`:`<div class="quest-66-detail-art"><img data-quest-fallback="${esc(quest66Art({...q,imageUrl:null}))}" src="${esc(quest66Art(q))}" alt=""><button class="quest-66-detail-close" aria-label="Đóng chi tiết">×</button></div><div class="quest-66-detail-body"><p>${esc(status)}${isSampleQuest(q)?' · Nhiệm vụ mẫu':''}</p><h2>${esc(q.title||q.name)}</h2>${questBrief(q)?`<p>${esc(questBrief(q))}</p>`:''}<div class="quest-66-objectives">${objectives.map(o=>`<span>${icon(o.icon)}${esc(o.label)}</span>`).join('')}</div>${actions}</div>`;
  dialog.querySelector('.quest-66-detail-close').onclick=()=>dialog.close();
  dialog.querySelector('.error').textContent=error;
  dialog.querySelector('[data-detail-accept]')?.addEventListener('click',async event=>{event.target.disabled=true;const saved=await store.acceptQuest(id);if(saved)openQuestDetail(id);else{dialog.querySelector('.error').textContent=store.status;event.target.disabled=!store.writable.has('quests');}});
