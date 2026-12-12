@@ -1,4 +1,4 @@
-import {selectedGameView} from '../js/integrations/notion/NotionGameAuthority.mjs';
+import {selectedGameView,linkedRecords} from '../js/integrations/notion/NotionGameAuthority.mjs';
 import {notionCombatVisual} from '../js/game/NotionCombatVisuals.mjs';
 import {enemyHp} from '../js/game/NotionEnemyVitals.mjs';
 import {combatResolution} from '../js/game/CombatLogPlayback.mjs';
@@ -11,9 +11,21 @@ export function liveBattleView(data,registry){
  const runtime=data.runtime?.battleId===p['Battle ID']?data.runtime:null;
  return {profile:p,runtime,hero:{hp:p.HP,maxHp:p['Max HP'],energy:p.Energy,maxEnergy:p['Max Energy'],bp:p['Battle Point'],focus:p.Focus,cooldowns:runtime?.hero?.cooldowns||{},effects:runtime?.hero?.effects||[]},round:p['Combat Turn']??0,
   skills:view.skills.filter(skill=>!['Passive','Modifier','Formula','Keystone'].includes(skill['Skill Type'])).map(skill=>({...skill,visual:notionCombatVisual(skill)})),
-  enemies:view.enemies.map(enemy=>{const asset=resolveEnemyAsset(registry.records,{pageId:enemy.id,actorCode:enemy.actorCode,name:enemy.Boss});const code=asset?.actorCode||'';return {id:/AIMRifle|Gunner/i.test(code)?'aim':/Venom/i.test(code)?'venom':'bug',rawId:enemy.id,name:enemy.Boss,maxHp:enemy['Max HP'],hp:enemyHp(enemy),effects:runtime?.enemies?.find(e=>e.id===enemy.id)?.effects||[],bound:0,airborne:0,live:true,sprite:asset?.sprite||enemy['Idle Pose']||enemy.Image||'missing'};}),
-  map:view.map,result:p['Battle Status']==='Victory'?'victory':p['Battle Status']==='Defeat'?'defeat':null,
+  enemies:view.enemies.map(enemy=>{const asset=resolveEnemyAsset(registry.records,{pageId:enemy.id,actorCode:enemy.actorCode,name:enemy.Boss});const code=asset?.actorCode||enemy.Boss||'';return {id:/AIMRifle|Gunner/i.test(code)?'aim':/Venom/i.test(code)?'venom':'bug',rawId:enemy.id,name:enemy.Boss,maxHp:enemy['Max HP'],hp:enemyHp(enemy),effects:runtime?.enemies?.find(e=>e.id===enemy.id)?.effects||[],bound:0,airborne:0,live:true,sprite:asset?.sprite||enemy['Idle Pose']||enemy.Image||'missing'};}),
+  gadgets:[1,2].map(slot=>linkedRecords(data.gadgets,p[`Gadgets Slot ${slot}`])[0]||null),
+  map:view.map,mission:view.missions.length===1?view.missions[0]:null,result:p['Battle Status']==='Victory'?'victory':p['Battle Status']==='Defeat'?'defeat':null,
   writerKnown:typeof p['V4 Engine Enabled']==='boolean',writerEnabled:p['V4 Engine Enabled']===true};
+}
+export function commandDeck(profile, skills, gadgets){
+ const ultimate=skills.find(skill=>skill['Skill Type']==='Ultimate')||null;
+ const regular=skills.filter(skill=>skill['Skill Type']!=='Ultimate');
+ const assigned=[1,2,3,4].map(slot=>linkedRecords(regular,profile[`Skill Slot ${slot}`])[0]||null);
+ const extras=regular.filter(skill=>!assigned.includes(skill));
+ return [
+  ...assigned.map((skill,index)=>({slot:'skill',index:index+1,skill:skill||extras.shift()||null})),
+  ...[0,1].map(index=>({slot:'gadget',index:index+1,gadget:gadgets[index]})),
+  {slot:'ultimate',index:1,skill:ultimate}
+ ];
 }
 export function liveSkillReason(profile,hero,skill){
  if(profile['V4 Engine Enabled']!==true)return 'Chuẩn bị V4 trước.';
@@ -56,7 +68,7 @@ export class LiveNotionBattle{
   const input={actionId:crypto.randomUUID(),skillId,targetId:skill?.Target==='Self'?p.id:targetId,battleId:p['Battle ID'],turn:p['Combat Turn']};
   return this.send(input);
  }
- async control(action,amount){return this.send({action,actionId:crypto.randomUUID(),...(action==='wait'?{battleId:this.data.profile['Battle ID'],turn:this.data.profile['Combat Turn']}:{}),...(amount!==undefined?{amount}:{})});}
+ async control(action,amount){return this.send({action,actionId:crypto.randomUUID(),...(['wait','next-wave'].includes(action)?{battleId:this.data.profile['Battle ID'],turn:this.data.profile['Combat Turn']}:{}),...(amount!==undefined?{amount}:{})});}
  async send(input){
   if(this.pending)throw Error('Còn một lệnh chưa được xác nhận.');
   this.remember({input,writer:'v4'});this.busy=true;

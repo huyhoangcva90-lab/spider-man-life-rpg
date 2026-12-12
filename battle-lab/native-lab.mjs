@@ -6,11 +6,11 @@ import {createBattle,SKILLS,skillReason,beginSkill,resolveSkill,beginEnemyPhase,
 import {enemyPlan} from './choreography.mjs';
 import {installNativeNotion} from './native-notion.mjs';
 import {loadLinkedEncounter,subwayMissionId} from './linked-encounter.mjs';
-import {LiveNotionBattle,liveBattleView,liveSkillReason,liveEffectLabel,needsPatrolSetup} from './live-notion.mjs';
+import {LiveNotionBattle,liveBattleView,liveSkillReason,liveEffectLabel,needsPatrolSetup,commandDeck} from './live-notion.mjs';
 const $=id=>document.getElementById(id),S=2.3;let GROUND=345;
 const put=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
 export async function installNativeLab({game,getEnemies,setTarget,onModeChange}){
- const liveMode=new URL(location.href).searchParams.get('notion')==='1';
+ const liveMode=new URLSearchParams(location.search).get('sandbox') !== '1';
  if(liveMode){document.body.dataset.liveNotion='loading';document.querySelector('.battle-eyebrow').textContent='BATTLE · NOTION';document.querySelector('.battle-prompt>strong').textContent='Bạn sẽ dùng chiêu nào?';document.querySelector('.hud-note').innerHTML='<b>TRẬN ĐẤU NOTION</b><span>Kết quả chỉ cập nhật sau khi xác nhận.</span>';document.querySelector('.loadout-heading').textContent='CHIÊU ĐANG GẮN TRONG HERO';}
  const canvas=$('stage'),ctx=canvas.getContext('2d'),moves=techniques(game),images={};
  function alignScene(){
@@ -58,15 +58,37 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  }
  if(v4Controls){
   v4Controls.className='v4-controls';
-  v4Controls.innerHTML='<span class="v4-balance" role="status"></span><div class="v4-hero-effects" aria-label="Hiệu ứng đang có trên Spider"></div><button type="button" data-v4="patrol">Bắt đầu tuần tra</button><button type="button" data-v4="wait">Chờ lượt</button><button type="button" data-v4="close">Rút khỏi trận</button>';
+  v4Controls.innerHTML='<div class="v4-hero-effects" aria-label="Hiệu ứng đang có trên Spider"></div><button type="button" data-v4="wait">Chờ lượt</button><button type="button" data-v4="close">Rút khỏi trận</button>';
   document.querySelector('.battle-prompt').append(v4Controls);
-  for(const button of v4Controls.querySelectorAll('button'))button.onclick=async()=>{if(liveBusy||playing||enemyAction)return;liveBusy=true;renderLiveBattle();try{const action=button.dataset.v4;
+  for(const button of v4Controls.querySelectorAll('button'))button.onclick=()=>sendBattleControl(button.dataset.v4);
+ }
+ async function sendBattleControl(action){
+  if(!liveData||liveBusy||playing||enemyAction||liveClient?.pending)return;
+  liveBusy=true;renderLiveBattle();
+  try{
    if(action==='patrol'&&needsPatrolSetup(liveData))await liveClient.control('initialize');
-   const receipt=await liveClient.control(action==='patrol'?'start':action);showLiveReceipt(receipt);showMessage('Đã lưu thay đổi vào Notion.');if(button.dataset.v4==='wait'){queueCounters(receipt);playNextCounter();}}catch(error){showMessage(error.message);}finally{liveBusy=false;renderLiveBattle();}};
+   const receipt=await liveClient.control(action==='patrol'?'start':action);showLiveReceipt(receipt);showMessage('Đã lưu thay đổi vào Notion.');
+   if(action==='wait'){queueCounters(receipt);playNextCounter();}
+  }catch(error){showMessage(error.message);}finally{liveBusy=false;renderLiveBattle();}
  }
  const getTarget=()=>battle.target;
  const arena=canvas.parentElement;
  const locationLabel=arena.querySelector('.location');
+ const mapBackdrop=document.createElement('img');
+ const commandInfo=document.createElement('p');
+ const progressBattle=document.createElement('button');
+ const questLink=document.createElement('a');
+ if(liveMode){
+  mapBackdrop.className='notion-arena-background';mapBackdrop.alt='';mapBackdrop.hidden=true;
+  arena.prepend(mapBackdrop);
+  mapBackdrop.onerror=()=>{mapBackdrop.hidden=true;arena.removeAttribute('data-notion-background');};
+  commandInfo.className='battle-command-info';commandInfo.setAttribute('role','status');
+  document.querySelector('.battle-loadout').append(commandInfo);
+  const actions=document.createElement('div');actions.className='scene-actions';actions.append(progressBattle,questLink);
+  progressBattle.type='button';progressBattle.onclick=()=>sendBattleControl(liveData?.runtime?.nextWave?'next-wave':'patrol');
+  questLink.href='/?game=QUESTS';questLink.target='_top';questLink.textContent='Về Quest';
+  $('result').append(actions);
+ }
  const defaultLocation=locationLabel.innerHTML;
  let linkedEncounter=null;
  const loadButton=document.createElement('button');
@@ -210,34 +232,104 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   }
   ctx.restore();
  }
+ function paintCounterTrace(active){
+  if(!liveMode||!active.plan.ranged||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const progress=(active.elapsed-active.plan.impactAt+.22)/.22;
+  if(progress<0||progress>1)return;
+  const origin=foeX(active.index)-45;
+  const end=active.result?.outcome==='Dodge'?180:282;
+  const x=origin+(end-origin)*progress,y=GROUND-92;
+  ctx.save();
+  ctx.fillStyle='#ffe8a3';ctx.fillRect(x,y,28,3);
+  ctx.fillStyle='#ff8c64';ctx.fillRect(x+17,y+3,18,2);
+  if(progress<.24){ctx.fillStyle='#fff3c4';ctx.fillRect(origin,y-4,13,11);}
+  ctx.restore();
+ }
  function renderBattle(){if(liveMode)return renderLiveBattle();if(!gameMode())return;const hero=battle.hero;put('hero-hp',hero.hp+' / '+hero.maxHp);put('hero-energy',hero.energy+' / '+hero.maxEnergy);$('hero-hp-bar').style.width=hero.hp/hero.maxHp*100+'%';$('hero-energy-bar').style.width=hero.energy/hero.maxEnergy*100+'%';put('round',String(battle.round).padStart(2,'0'));put('battle-message',battleMessage);
   for(const button of $('native-actions').children){const rule=ruleFor(button.dataset.native),reason=battle.phase==='player'&&!playing&&!enemyAction?skillReason(battle,rule):battle.result?'Trận đã kết thúc':'Đang diễn ra';button.disabled=!!reason;button.dataset.availability=!reason?'ready':reason.startsWith('Hồi')?'cooldown':reason.startsWith('Thiếu')?'energy':'busy';button.title=reason||'Dùng '+rule.name+' · luật thử '+rule.cost+' Energy';const cost=button.querySelector('small');if(cost)cost.textContent=reason&&battle.phase==='player'?reason:rule.cost+' Energy'+(rule.cd?' · CD '+rule.cd:'');}
   for(const control of $('native-controls').querySelectorAll('.native-player button,.native-player input'))control.disabled=battle.phase!=='player'||!!battle.result;
   $('targets').replaceChildren(...battle.enemies.map((enemy,i)=>{const button=document.createElement('button');button.dataset.target=i;button.style.left=foeX(i)/canvas.width*100+'%';button.setAttribute('aria-pressed',String(i===battle.target));button.setAttribute('aria-label','Chọn mục tiêu '+enemy.name+', HP '+enemy.hp+'/'+enemy.maxHp);button.disabled=playing||!!enemyAction||enemy.hp===0||!!battle.result;button.onclick=()=>{battle.target=i;setTarget(i);renderBattle();};return button;}));
   $('foe-plates').replaceChildren(...battle.enemies.map((enemy,i)=>{const plate=document.createElement('div');plate.style.left=foeX(i)/canvas.width*100+'%';plate.className=(enemy.hp===0?'is-dead ':'')+(i===battle.target?'is-target':'');const name=document.createElement('strong'),bar=document.createElement('i'),fill=document.createElement('em'),value=document.createElement('small');name.textContent=enemy.name;fill.style.width=enemy.hp/enemy.maxHp*100+'%';bar.append(fill);value.textContent=enemy.hp+' / '+enemy.maxHp;plate.append(name,bar,value);return plate;}));
  }
+ const glyphs={skill:['✸','⌁','✧','◇'],gadget:['⌾','⟐'],ultimate:['✺']};
  function renderLiveMoves(){
-  $('native-actions').replaceChildren(...loadout.map((entry,index)=>{const move=moves.find(m=>m.id===entry.id),button=document.createElement('button');button.type='button';button.dataset.skill=entry.skill.id;button.dataset.native=entry.id;button.dataset.slot=entry.slot;button.innerHTML='<span class="action-index"></span><strong></strong><small></small>';button.querySelector('.action-index').textContent=String(index+1).padStart(2,'0');button.querySelector('strong').textContent=entry.label;button.querySelector('small').textContent=move?'Dùng chiêu':'Chưa có hoạt ảnh tương ứng';button.onclick=()=>{if(move)useMove({...move,notionSkillId:entry.skill.id});};return button;}));
-  $('native-name').textContent='Chiêu từ Combat Skills';$('native-description').textContent='Chọn mục tiêu rồi dùng chiêu. HP, chi phí và kết quả lấy từ Notion.';renderLiveBattle();
+  $('native-actions').replaceChildren(...loadout.map(({skill,gadget,slot,index})=>{
+   const button=document.createElement('button');button.type='button';button.dataset.slot=slot;
+   if(skill)button.dataset.skill=skill.id;
+   if(gadget)button.dataset.gadget=gadget.id;
+   const icon=document.createElement('span'),name=document.createElement('strong'),note=document.createElement('small');
+   icon.className='action-index';icon.setAttribute('aria-hidden','true');icon.textContent=glyphs[slot][index-1];
+   const art=skill?.image||gadget?.Image;
+   if(typeof art==='string'&&art.startsWith('https://')){
+    const image=document.createElement('img');image.alt='';image.src=art;
+    image.onload=()=>icon.replaceChildren(image);
+   }
+   name.textContent=skill?.Skill||gadget?.Gadget||(slot==='ultimate'?'Ultimate':slot==='gadget'?'Gadget '+index:'Chiêu '+index);
+   button.append(icon,name,note);
+   if(slot==='ultimate'){
+    const focus=document.createElement('progress');focus.className='focus-gauge';focus.setAttribute('aria-label','Focus cho Ultimate');button.append(focus);
+   }
+   const description=skill?.Description?.split('[SPIDER_V4_LAB_V1]')[0]?.trim()||gadget?.['Gameplay Effect']||gadget?.Description;
+   const details=[name.textContent,Number.isFinite(skill?.['BP Cost'])?skill['BP Cost']+' BP':null,skill?.['Focus Cost']>0?skill['Focus Cost']+' Focus':null,skill?.Cooldown>0?'Hồi '+skill.Cooldown+' lượt':null,description].filter(Boolean).join(' · ');
+   button.title=details;
+   const showDetails=()=>{commandInfo.textContent=[details,button.dataset.reason].filter(Boolean).join(' · ');};
+   button.onpointerenter=button.onfocus=showDetails;
+   button.onclick=()=>{
+    showDetails();
+    if(button.getAttribute('aria-disabled')==='true')return;
+    const move=moves.find(candidate=>candidate.id===skill?.visual?.key);
+    if(move)useMove({...move,notionSkillId:skill.id});
+   };
+   return button;
+  }));
+  commandInfo.textContent='';renderLiveBattle();
  }
  function renderLiveBattle(){
   if(!liveData)return;
-  const hero=battle.hero,finite=value=>Number.isFinite(value)?value:'—';put('hero-hp',finite(hero.hp)+' / '+finite(hero.maxHp));put('hero-energy',finite(hero.energy)+' / '+finite(hero.maxEnergy));$('hero-hp-bar').style.width=(hero.maxHp>0?hero.hp/hero.maxHp*100:0)+'%';$('hero-energy-bar').style.width=(hero.maxEnergy>0?hero.energy/hero.maxEnergy*100:0)+'%';put('round',String(battle.round));
+  const hero=battle.hero,finite=value=>Number.isFinite(value)?value:'—';put('hero-hp',finite(hero.hp)+' / '+finite(hero.maxHp));put('hero-energy',finite(hero.energy)+' / '+finite(hero.maxEnergy));put('hero-bp',finite(hero.bp));$('hero-hp-bar').style.width=(hero.maxHp>0?hero.hp/hero.maxHp*100:0)+'%';put('round',String(battle.round));
   put('phase',battle.result==='victory'?'CHIẾN THẮNG':battle.result==='defeat'?'THẤT BẠI':liveBusy?'ĐANG GỬI CHIÊU':'CHỌN CHIÊU');
   put('turn-tip',!liveData.writerKnown?'Đang xem dữ liệu trận. Nối phiên Gambit để xác nhận quyền dùng chiêu.':liveData.writerEnabled?'Chiêu và kết quả được xác nhận trong Notion.':'Bộ xử lý V4 đang tắt trong Notion · chưa thể áp dụng chiêu.');
   if(liveConnect)liveConnect.hidden=liveData.writerKnown;
-  if(v4Controls){const p=liveData.profile;v4Controls.querySelector('.v4-balance').textContent='BP '+finite(hero.bp)+' · Focus '+finite(hero.focus);effectChips(v4Controls.querySelector('.v4-hero-effects'),hero.effects);for(const button of v4Controls.querySelectorAll('button')){const action=button.dataset.v4;button.hidden=action==='patrol'?p['Battle Status']==='Ongoing':p['Battle Status']!=='Ongoing'||p['V4 Writer Owner']!=='spider-v4.1';button.disabled=liveBusy||playing||!!enemyAction||!!liveClient?.pending;}}
-  for(const button of $('native-actions').children){const entry=loadout.find(e=>e.skill.id===button.dataset.skill),s=entry?.skill;const reason=liveSkillReason(liveData.profile,hero,s);button.disabled=liveBusy||playing||!!enemyAction||!!liveClient?.pending||!!battle.result||hero.hp<=0||!s?.visual||!!reason;button.title=reason||'Dùng '+entry.label;const label=button.querySelector('small');if(label)label.textContent=reason||(Number.isFinite(s?.['BP Cost'])?s['BP Cost']+' BP · CD '+s.Cooldown:'Dùng chiêu');}
+  const p=liveData.profile,locked=liveBusy||playing||!!enemyAction||!!liveClient?.pending;
+  effectChips(v4Controls.querySelector('.v4-hero-effects'),hero.effects);
+  for(const button of v4Controls.querySelectorAll('button')){button.hidden=p['Battle Status']!=='Ongoing'||!liveData.writerEnabled;button.disabled=locked;}
+  [...$('native-actions').children].forEach((button,index)=>{
+   const {skill,gadget,slot}=loadout[index],label=button.querySelector('small');
+   const reason=skill?liveSkillReason(p,hero,skill):gadget?gadget.Status==='Locked'?'Gadget đang khóa':'Chưa có lệnh gadget trên web':'Chưa trang bị';
+   button.dataset.reason=reason||'';
+   button.setAttribute('aria-disabled',String(locked||!!reason||!!battle.result||hero.hp<=0));
+   if(gadget){
+    const uses=Number.isFinite(gadget['V4 Uses Left'])?gadget['V4 Uses Left']:'—';
+    label.textContent=(gadget.Status==='Locked'?'Khóa · ':'')+uses+(Number.isFinite(gadget.Charges)?' / '+gadget.Charges:'');
+   }else if(slot==='ultimate'){
+    const focus=button.querySelector('progress'),threshold=skill?.['Focus Cost'];
+    focus.max=threshold>0?threshold:100;
+    focus.value=Number.isFinite(hero.focus)?hero.focus:0;
+    label.textContent=finite(hero.focus)+' Focus'+(threshold>0?' / '+threshold:reason?' · '+reason:'');
+   }else label.textContent=reason||[Number.isFinite(skill['BP Cost'])?skill['BP Cost']+' BP':null,skill.Cooldown>0?'CD '+skill.Cooldown:null].filter(Boolean).join(' · ');
+  });
   $('targets').replaceChildren(...battle.enemies.map((enemy,i)=>{const button=document.createElement('button');button.dataset.target=i;button.style.left=foeX(i)/canvas.width*100+'%';button.setAttribute('aria-label','Chọn '+enemy.name+', HP '+finite(enemy.hp)+'/'+finite(enemy.maxHp));button.setAttribute('aria-pressed',String(i===battle.target));button.disabled=liveBusy||playing||!!enemyAction||enemy.hp===0;button.onclick=()=>{battle.target=i;setTarget(i);renderLiveBattle();};return button;}));
   $('foe-plates').replaceChildren(...battle.enemies.map((enemy,i)=>{const plate=document.createElement('div');plate.style.left=foeX(i)/canvas.width*100+'%';plate.className=(enemy.hp===0?'is-dead ':'')+(i===battle.target?'is-target':'');const name=document.createElement('strong'),bar=document.createElement('i'),fill=document.createElement('em'),value=document.createElement('small');name.textContent=enemy.name;fill.style.width=(enemy.maxHp>0&&Number.isFinite(enemy.hp)?enemy.hp/enemy.maxHp*100:0)+'%';bar.append(fill);value.textContent=finite(enemy.hp)+' / '+finite(enemy.maxHp);plate.append(name,bar,value);const effect=document.createElement('div');effect.className='v4-enemy-effects';effectChips(effect,enemy.effects);plate.append(effect);return plate;}));
-  if(battle.result&&!playing&&!enemyAction){$('result').hidden=false;put('result-title',battle.result==='victory'?'CHIẾN THẮNG':'SPIDER BỊ HẠ');put('result-copy','Kết quả được Notion xác nhận.');}else $('result').hidden=true;
+  const finished=!!battle.result&&!playing&&!enemyAction;
+  const ready=!battle.result&&p['Battle Status']!=='Ongoing';
+  $('result').hidden=(!finished&&!ready)||liveBusy;
+  progressBattle.hidden=false;
+  progressBattle.disabled=locked||hero.hp<=0||!liveData.writerKnown;
+  progressBattle.textContent=liveData.runtime?.nextWave?'Tiếp wave '+liveData.runtime.nextWave:finished?'Tuần tra lại':'Tuần tra';
+  questLink.hidden=!finished;
+  put('result-title',finished?(battle.result==='victory'?'CHIẾN THẮNG':'SPIDER BỊ HẠ'):(liveData.mission?.Encounter||'TUẦN TRA'));
+  put('result-copy',finished?(liveData.runtime?.nextWave?'Đợt tiếp theo đã có trong Mission.':'Kết quả đã lưu vào Notion.'):(liveData.map?.Map||''));
  }
  async function applyLiveState(data){
   const registry=await registryReady;const next=liveBattleView(data,registry),oldId=battle.enemies[battle.target]?.rawId;
   await Promise.all(next.enemies.map(async enemy=>{if(!enemy.sprite||enemy.sprite==='missing'||images[enemy.sprite])return;try{const image=new Image();image.src=enemy.sprite;await image.decode();images[enemy.sprite]=image;}catch{enemy.sprite='missing';}}));
   liveData=next;battle={hero:next.hero,enemies:next.enemies,target:Math.max(0,next.enemies.findIndex(enemy=>enemy.rawId===oldId)),round:next.round,phase:'player',result:next.result};
-  loadout=next.skills.map(skill=>({id:skill.visual?.key||'unmapped',slot:skill['Skill Type']==='Ultimate'?'ultimate':'skill',label:skill.Skill,skill}));
-  const key=next.map?.['Map Key'];arena.dataset.linkedMap=['rooftop','subway','lab'].includes(key)?key:'rooftop';locationLabel.textContent=next.map?.District||next.map?.Map||'TRẬN ĐẤU NOTION';
+  loadout=commandDeck(next.profile,next.skills,next.gadgets);
+  const key=next.map?.['Map Key'];arena.dataset.linkedMap=['rooftop','subway','lab'].includes(key)?key:'rooftop';locationLabel.textContent=next.map?.Map||next.map?.District||'TRẬN ĐẤU NOTION';
+  const background=next.map?.['Battle Background'];
+  if(typeof background==='string'&&background.startsWith('https://')){
+   if(mapBackdrop.getAttribute('src')!==background){mapBackdrop.hidden=false;arena.setAttribute('data-notion-background','');mapBackdrop.src=background;}
+  }else{mapBackdrop.hidden=true;mapBackdrop.removeAttribute('src');arena.removeAttribute('data-notion-background');}
   document.body.dataset.liveNotion='ready';showMessage(liveClient.pending?'Có yêu cầu đang chờ xác nhận.':!next.writerKnown?'Dùng phiên Gambit hiện có để mở quyền dùng chiêu.':next.writerEnabled?'Chọn đối thủ rồi dùng chiêu.':'Đã đọc trận thật. V4 chưa bật nên chiêu chưa được áp dụng.');renderLiveMoves();
  }
  async function useLiveMove(move){
@@ -375,7 +467,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   for(const hit of hits){const age=elapsed-hit.time;if(age>=0&&age<.25&&hit.type==='melee')sprite(game.fx.hitspark,'Hitsparkparticles02',age,hit.x-45,GROUND-95,S*1.5);}
   $('native-frame').textContent=(elapsed<timeline.duration?pose.clip:'Kết thúc · đứng chờ')+' · '+elapsed.toFixed(2)+' / '+(totalTime()).toFixed(2)+' s';$('native-progress').value=String(elapsed/(totalTime()));
  }
- function drawEnemy(){const active=enemyAction,index=active.index,plan=active.plan,t=active.elapsed,enemy=battle.enemies[index];ctx.clearRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingEnabled=false;for(let i=0;i<battle.enemies.length;i++){const foe=battle.enemies[i],meta=game.enemies[foe.id],attacking=i===index&&!active.result?.bound&&!active.result?.launched;let x=foeX(i),clip=foe.hp===0?'Down':'Idle',age=clock,loop=foe.hp>0;if(attacking){const approach=Math.min(1,t/Math.max(.01,plan.approach)),back=Math.max(0,Math.min(1,(t-plan.duration+plan.returnTime)/plan.returnTime));x=foeX(i)+(plan.ranged?0:400-foeX(i))*approach*(1-back);const strike=t-plan.approach-plan.windup;if(strike>=0&&strike<plan.sourceDuration){clip=plan.clip;age=strike;loop=false;}else if(!plan.ranged&&approach<1){clip=meta.clips.Walk?'Walk':'Idle';age=clock;}}shadow(x,44);ctx.save();if(foe.hp===0)ctx.globalAlpha=.45;drawMinion(foe,meta,clip,age,x,GROUND,loop);ctx.restore();paintStatusAura(foe,x,GROUND);const plate=$('foe-plates').children[i];if(plate&&!liveMode)plate.style.left=x/canvas.width*100+'%';}shadow(245);const hit=active.resolved&&active.result?.damage>0;const age=t-plan.impactAt;const dodged=liveMode&&active.resolved&&active.result.outcome==='Dodge'&&age>=0&&age<sequenceDuration(game.hero,['Dodge']);const heroClip=dodged?'Dodge':hit&&age>=0&&age<sequenceDuration(game.hero,['Hitstun'])?'Hitstun':'Idle';sprite(game.hero,heroClip,heroClip==='Idle'?clock:age,245,GROUND,S,false,heroClip==='Idle');put('native-frame',enemy.name+' · '+(active.resolved?(active.result?.evaded?'Spider né được':active.result?.damage?'-'+active.result.damage+' HP':active.result?.outcome==='Miss'?'đánh hụt':active.result?.absorbed?'bị chặn':'không mất HP'):'đang tấn công'));}
+ function drawEnemy(){const active=enemyAction,index=active.index,plan=active.plan,t=active.elapsed,enemy=battle.enemies[index];ctx.clearRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingEnabled=false;for(let i=0;i<battle.enemies.length;i++){const foe=battle.enemies[i],meta=game.enemies[foe.id],attacking=i===index&&!active.result?.bound&&!active.result?.launched;let x=foeX(i),clip=foe.hp===0?'Down':'Idle',age=clock,loop=foe.hp>0;if(attacking){const approach=Math.min(1,t/Math.max(.01,plan.approach)),back=Math.max(0,Math.min(1,(t-plan.duration+plan.returnTime)/plan.returnTime));x=foeX(i)+(plan.ranged?0:400-foeX(i))*approach*(1-back);const strike=t-plan.approach-plan.windup;if(strike>=0&&strike<plan.sourceDuration){clip=plan.clip;age=strike;loop=false;}else if(!plan.ranged&&approach<1){clip=meta.clips.Walk?'Walk':'Idle';age=clock;}}shadow(x,44);ctx.save();if(foe.hp===0)ctx.globalAlpha=.45;drawMinion(foe,meta,clip,age,x,GROUND,loop);ctx.restore();paintStatusAura(foe,x,GROUND);const plate=$('foe-plates').children[i];if(plate&&!liveMode)plate.style.left=x/canvas.width*100+'%';}shadow(245);const hit=active.resolved&&active.result?.damage>0;const age=t-plan.impactAt;const dodged=liveMode&&active.resolved&&active.result.outcome==='Dodge'&&age>=0&&age<sequenceDuration(game.hero,['Dodge']);const heroClip=dodged?'Dodge':hit&&age>=0&&age<sequenceDuration(game.hero,['Hitstun'])?'Hitstun':'Idle';sprite(game.hero,heroClip,heroClip==='Idle'?clock:age,245,GROUND,S,false,heroClip==='Idle');paintCounterTrace(active);put('native-frame',enemy.name+' · '+(active.resolved?(active.result?.evaded?'Spider né được':active.result?.damage?'-'+active.result.damage+' HP':active.result?.outcome==='Miss'?'đánh hụt':active.result?.absorbed?'bị chặn':'không mất HP'):'đang tấn công'));}
  function tick(now){if(liveMode&&document.body.dataset.liveNotion!=='ready'){requestAnimationFrame(tick);return;}if(liveImpact&&!liveImpact.emitted&&elapsed>=impactAt){liveImpact.emitted=true;showConfirmedHits(liveImpact);}const dt=last?Math.min(.05,(now-last)/1000):0;last=now;clock+=dt;if(gameMode()){$('enemy-count').disabled=playing||!!enemyAction;$('targets').style.pointerEvents=playing||enemyAction?'none':'';if(enemyAction){enemyAction.elapsed+=dt*Number($('speed').value);if(!enemyAction.resolved&&enemyAction.elapsed>=enemyAction.plan.impactAt){if(liveMode)showConfirmedCounter();else resolveEnemy();}if(enemyAction.elapsed>=enemyAction.plan.duration){if(liveMode)playNextCounter();else nextEnemy();}if(enemyAction)drawEnemy();else draw();}else{if(playing){elapsed+=dt*Number($('speed').value);if(action&&elapsed>=impactAt)resolveAction();if(elapsed>=totalTime()){elapsed=totalTime();playing=false;$('native-play').textContent='Phát';if(liveMode||action)finishAction();else{renderMoves();renderBattle();}}}draw();if(!playing&&!action&&battle.phase==='player')put('native-frame','Lượt '+battle.round+' · chọn đòn');}}requestAnimationFrame(tick);}
  renderMoves();switchMode(!liveMode&&new URLSearchParams(location.search).get('mode')==='trial'?'trial':'native');if(liveMode){liveClient=new LiveNotionBattle({onState:applyLiveState,onMessage:showMessage});void liveClient.init().catch(error=>showMessage(error.message));}else installNativeNotion();requestAnimationFrame(tick);
 }

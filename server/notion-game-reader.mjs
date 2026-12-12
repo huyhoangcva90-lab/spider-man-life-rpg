@@ -1,4 +1,6 @@
-import { HERO_PAGE_ID, GAME_LOG_DATABASE_ID, publicGameRecord, relationIds, skillIds, cleanId } from '../js/integrations/notion/NotionGameAuthority.mjs';
+import { HERO_PAGE_ID, GAME_LOG_DATABASE_ID, publicGameRecord, relationIds, skillIds, gadgetIds, cleanId } from '../js/integrations/notion/NotionGameAuthority.mjs';
+import {nextEncounterWave} from './v4/encounter.mjs';
+import {localDay} from './v4/combat.mjs';
 
 // Server-side owner-approved display. No arbitrary IDs/paths, private tasks or writes.
 export async function readNotionGameState(token, { fetcher = fetch } = {}) {
@@ -26,17 +28,21 @@ export async function readNotionGameState(token, { fetcher = fetch } = {}) {
     }));
   }
   const p = data.profile;
-  if(runtime?.version==='spider-v4.1'&&runtime.battleId===p['Battle ID']){
+  const confirmedRuntime=runtime?.version==='spider-v4.1'&&runtime.battleId===p['Battle ID'];
+  if(confirmedRuntime){
     const actor=a=>({id:a.id,cooldowns:Object.fromEntries(Object.entries(a.cooldowns||{}).filter(([,v])=>Number.isSafeInteger(v)&&v>=0)),effects:(a.effects||[]).map(e=>Object.fromEntries(['id','name','remaining','meter','stacks','potency'].map(k=>[k,e[k]])))});
     data.runtime={battleId:runtime.battleId,day:runtime.day,closed:runtime.closed===true,hero:actor(runtime.hero),enemies:runtime.enemies.map(actor)};
   }
-  await records('missions', relationIds(p['🚨 Missions']));
-  await records('enemies', [...relationIds(p['👹 Bosses & Minion']), ...data.missions.flatMap((mission) => relationIds(mission['Bosses & Minions']))]);
+  await Promise.all([records('missions',relationIds(p['🚨 Missions'])),records('skills',skillIds(p)),records('gadgets',gadgetIds(p)),records('suits',relationIds(p['Equipped Suit'])),records('badges',relationIds(p['🎖️ Badges & Medals']))]);
+  const mission=data.missions.length===1?data.missions[0]:null;
+  if(confirmedRuntime&&mission&&runtime.day===localDay()&&runtime.status==='Victory'&&(!runtime.missionId||cleanId(runtime.missionId)===cleanId(mission.id))){
+    data.runtime.nextWave=nextEncounterWave(mission,runtime.wave??p['Current Wave'],runtime.enemies)?.number??null;
+  }
+  await Promise.all([
+    records('enemies',[...relationIds(p['👹 Bosses & Minion']),...data.missions.flatMap(m=>relationIds(m['Bosses & Minions'])),...(confirmedRuntime?runtime.enemies.map(enemy=>enemy.id):[])]),
+    records('maps',[...relationIds(p['Current Map']),...data.missions.flatMap(m=>relationIds(m['Arena Map']))])
+  ]);
   if(runtime?.version==='spider-v4.1'&&runtime.battleId===p['Battle ID'])for(const enemy of data.enemies){const instance=runtime.enemies?.find(e=>cleanId(e.id)===cleanId(enemy.id));if(instance)enemy['Current HP']=instance.hp;}
-  await records('skills', skillIds(p));
-  await records('suits', relationIds(p['Equipped Suit']));
-  await records('maps', relationIds(p['Current Map']));
-  await records('badges', relationIds(p['🎖️ Badges & Medals']));
   const logFilters=[{ property: 'Hero', relation: { contains: HERO_PAGE_ID } },{ or: [{ property: 'Combat Skill', relation: { is_not_empty: true } }, { property: 'Boss Skill', relation: { is_not_empty: true } },{property:'Source Event Key',rich_text:{starts_with:'combat-v4:'}}] }];
   if(typeof p['Battle ID']==='string'&&p['Battle ID'].trim())logFilters.push({property:'Battle ID',rich_text:{equals:p['Battle ID']}});
   const logs = await request(`databases/${GAME_LOG_DATABASE_ID}/query`, { page_size: 30, filter: { and: logFilters }, sorts: [{ timestamp: 'created_time', direction: 'descending' }] });

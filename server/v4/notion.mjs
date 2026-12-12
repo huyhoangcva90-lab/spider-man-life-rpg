@@ -1,6 +1,7 @@
 import {HERO_PAGE_ID,GAME_LOG_DATABASE_ID,propertyValue,skillIds,sameId,publicGameRecord} from '../../js/integrations/notion/NotionGameAuthority.mjs';
 import {NOTION_GAME_DATABASES as DB} from '../../js/integrations/notion/NotionRecords.mjs';
 import {VERSION,fail,number,localDay,resolveTurn,convertEnergy} from './combat.mjs';
+import {encounterWaves,nextEncounterWave} from './encounter.mjs';
 export const RUNTIME='V4 Battle State',INSTANCE='V4 Battle Instance ID',OWNER='V4 Writer Owner';
 export const rich=value=>({rich_text:String(value).match(/[\s\S]{1,1900}/g)?.map(content=>({text:{content}}))||[]});
 const n=value=>({number:value}),sel=name=>({select:{name}}),rel=ids=>({relation:ids.map(id=>({id}))});
@@ -35,12 +36,25 @@ async function skills(call,ids,{enemy=false}={}){
 const required=(p,key)=>number(p[key],key);
 function stats(p,{enemy=false}={}){return {def:required(p,enemy?'DEF':'Base Physical DEF'),mdef:required(p,enemy?'Magic DEF':'Base Magic DEF'),accuracy:required(p,'Base Accuracy %'),dodge:required(p,'Base Dodge %'),critChance:required(p,'Base Crit Chance %'),critDamage:required(p,'Base Crit Damage %')};}
 async function attributes(call,p){const out={};for(const id of p.Attributes||[]){const a=fields(await page(call,id)),match=String(a['Combat Stat Key']||'').match(/^(STR|AGI|VIT|INT|DISC|CHA):([0-9]+(?:\.[0-9]+)?)$/);if(match)out[match[1]]=Number(match[2]);}return out;}
+async function loadEnemies(call,ids){
+ const enemies=[];
+ for(const id of [...new Set(ids)]){
+  const raw=await page(call,id);
+  if(!sameId(raw.parent?.database_id,DB.enemies))throw fail('Mục tiêu không thuộc kho quái.');
+  const e=fields(raw),maxHp=required(e,'Max HP'),hp=required({...e,'Current HP':e['Current HP']??maxHp},'Current HP');
+  if(hp>maxHp)throw fail('HP quái vượt Max HP.');
+  enemies.push({id:raw.id,name:e.Boss,hp,maxHp,barrier:e.Barrier??0,atk:required(e,'ATK'),stats:stats(e,{enemy:true}),effects:[],cooldowns:{},immune:e['Immune Effects']||[],resist:e['Resist Effects']||[],weak:e['Weak Effects']||[],skills:await skills(call,e.Skills||[],{enemy:true})});
+ }
+ if(!enemies.some(enemy=>enemy.hp>0))throw fail('Không có mục tiêu còn HP.');
+ return enemies;
+}
 export async function loadState(call,heroPage,{fresh=false}={}){
  const p=fields(heroPage);let saved;try{saved=JSON.parse(p[RUNTIME]||'null');}catch{throw fail('V4 Battle State sai JSON, cần đối chiếu.');}
  if(saved&&!fresh){
   if(saved.version!==VERSION||p[OWNER]!==VERSION)throw fail('Trận thuộc writer khác.');
   for(const [key,value]of Object.entries({HP:saved.hero.hp,Focus:saved.hero.focus,Barrier:saved.hero.barrier,'Combat Turn':saved.turn}))if(p[key]!==value)throw fail('Notion đã thay đổi '+key+' ngoài writer; cần đối chiếu.');
   if(p['Battle Status']!==saved.status||p[INSTANCE]!==saved.battleId)throw fail('Trạng thái trận ngoài writer đã thay đổi.');
+  if(saved.wave&&p['Current Wave']!==saved.wave)throw fail('Wave trong Notion đã đổi ngoài writer; cần đối chiếu.');
   // Notion can exchange EN and BP between actions. Commit still checks for
   // competing changes against the exact properties read for this action.
   saved.hero.energy=required(p,'Energy');
@@ -53,15 +67,21 @@ export async function loadState(call,heroPage,{fresh=false}={}){
  if(fresh&&saved?.status==='Ongoing')throw fail('Hãy kết thúc trận hiện tại trước khi chuẩn bị trận mới.');
  if(!saved&&p['Battle Status']==='Ongoing'&&(p['Combat Turn']||0)>0)throw fail('Trận cũ đã có lượt, cần kết thúc trước khi chuyển writer.');
  if((p['Effect State']||'').trim()&&!saved)throw fail('Trận cũ còn Effect State; cần đối chiếu trước khi chuyển.');
- const attr=await attributes(call,p),enemies=[];let ids=p['👹 Bosses & Minion']||[];
- if(!ids.length)for(const id of p['🚨 Missions']||[]){const mission=fields(await page(call,id));ids.push(...mission['Bosses & Minions']||[]);}
- if(!ids.length)throw fail('Chọn quái hoặc Mission trong Hero trước.');
- for(const id of [...new Set(ids)]){const raw=await page(call,id);if(!sameId(raw.parent?.database_id,DB.enemies))throw fail('Mục tiêu không thuộc kho quái.');const e=fields(raw),hp=required(e,'Current HP');enemies.push({id:raw.id,name:e.Boss,hp,maxHp:required(e,'Max HP'),barrier:e.Barrier??0,atk:required(e,'ATK'),stats:stats(e,{enemy:true}),effects:[],cooldowns:{},immune:e['Immune Effects']||[],resist:e['Resist Effects']||[],weak:e['Weak Effects']||[],skills:await skills(call,e.Skills||[],{enemy:true})});}
- if(enemies.every(e=>e.hp<=0))throw fail('Không có mục tiêu còn HP.');
+ const attr=await attributes(call,p),missionIds=p['🚨 Missions']||[];
+ let ids=p['👹 Bosses & Minion']||[],missionId,wave;
+ if(missionIds.length===1){
+  const mission=fields(await page(call,missionIds[0]));
+  const first=encounterWaves(mission).find(entry=>entry.number===1);
+  if(first&&['Available','In Progress'].includes(mission.Status)){
+   ids=first.enemyIds;missionId=missionIds[0];wave=first.number;
+  }else if(!ids.length&&mission.Status!=='Locked')ids=mission['Bosses & Minions']||[];
+ }
+ if(!ids.length)throw fail('Chọn quái hoặc Mission có thể chơi trong Hero trước.');
+ const enemies=await loadEnemies(call,ids);
  // The source's existing formulas are used when present; repair happens in setup.
- return {version:VERSION,battleId:crypto.randomUUID(),day:localDay(),status:'Ready',turn:0,attributes:attr,bpRate:required(p,'BP Rate V4'),hero:{id:HERO_PAGE_ID,hp:required(p,'HP'),maxHp:required(p,'Max HP'),energy:required(p,'Energy'),bp:p['Battle Point']??0,focus:required(p,'Focus'),barrier:p.Barrier??0,stats:stats(p),effects:[],cooldowns:{}},enemies,skills:await skills(call,skillIds(p))};
+ return {version:VERSION,battleId:crypto.randomUUID(),day:localDay(),status:'Ready',turn:0,...(missionId?{missionId,wave}:{}),attributes:attr,bpRate:required(p,'BP Rate V4'),hero:{id:HERO_PAGE_ID,hp:required(p,'HP'),maxHp:required(p,'Max HP'),energy:required(p,'Energy'),bp:p['Battle Point']??0,focus:required(p,'Focus'),barrier:p.Barrier??0,stats:stats(p),effects:[],cooldowns:{}},enemies,skills:await skills(call,skillIds(p))};
 }
-export function stateProperties(state){return {[RUNTIME]:rich(JSON.stringify(state)),[INSTANCE]:rich(state.battleId),[OWNER]:rich(VERSION),'V4 Engine Enabled':{checkbox:true},HP:n(state.hero.hp),Energy:n(state.hero.energy),'Battle Point':n(state.hero.bp),Focus:n(state.hero.focus),Barrier:n(state.hero.barrier),'Battle Status':sel(state.status),'Combat Turn':n(state.turn),'Effect State':rich(JSON.stringify(state.hero.effects)),'Cooldown State':rich(JSON.stringify(state.hero.cooldowns))};}
+export function stateProperties(state){return {[RUNTIME]:rich(JSON.stringify(state)),[INSTANCE]:rich(state.battleId),[OWNER]:rich(VERSION),'V4 Engine Enabled':{checkbox:true},HP:n(state.hero.hp),Energy:n(state.hero.energy),'Battle Point':n(state.hero.bp),Focus:n(state.hero.focus),Barrier:n(state.hero.barrier),'Battle Status':sel(state.status),'Combat Turn':n(state.turn),...(state.wave?{'Current Wave':n(state.wave)}:{}),'Effect State':rich(JSON.stringify(state.hero.effects)),'Cooldown State':rich(JSON.stringify(state.hero.cooldowns))};}
 export async function makePlan(call,input,{rng=Math.random}={}){
  const heroPage=await page(call,HERO_PAGE_ID),p=fields(heroPage);
  if(input.action==='initialize'){
@@ -76,6 +96,16 @@ export async function makePlan(call,input,{rng=Math.random}={}){
  else if(input.action==='start'){if(before.status!=='Ready'||before.closed||before.hero.hp<=0||before.day!==localDay())throw fail('Trận chưa sẵn sàng.');resolved={state:{...before,status:'Ongoing'},result:{started:true}};}
  else if(input.action==='close'){if(before.status!=='Ongoing')throw fail('Không có trận đang diễn ra.');resolved={state:{...before,status:'Ready',closed:true},result:{closed:true}};}
  else if(input.action==='wait')resolved=resolveTurn(before,input,{rng,wait:true});
+ else if(input.action==='next-wave'){
+  if(before.status!=='Victory'||before.day!==localDay()||before.battleId!==input.battleId||before.turn!==input.turn||before.enemies.some(enemy=>enemy.hp>0))throw fail('Đợt hiện tại chưa hoàn tất hoặc đã đổi.');
+  const missionIds=p['🚨 Missions']||[];
+  if(missionIds.length!==1||(before.missionId&&!sameId(before.missionId,missionIds[0])))throw fail('Mission trong Hero đã thay đổi.');
+  const missionId=missionIds[0],mission=fields(await page(call,missionId));
+  const next=nextEncounterWave(mission,before.wave??p['Current Wave'],before.enemies);
+  if(!next)throw fail('Mission không có đợt tiếp theo.');
+  const enemies=await loadEnemies(call,next.enemyIds);
+  resolved={state:{...before,missionId,wave:next.number,enemies,status:'Ongoing'},result:{nextWave:next.number}};
+ }
  else{
   if(!skillIds(p).some(id=>sameId(id,input.skillId)))throw fail('Chiêu không còn được trang bị.');
   resolved=resolveTurn(before,input,{rng});

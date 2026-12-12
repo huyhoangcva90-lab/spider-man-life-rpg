@@ -6,6 +6,7 @@ export const sameId = (a, b) => Boolean(a && b && cleanId(a) === cleanId(b));
 export const relationIds = (value) => Array.isArray(value) ? value.filter((id) => typeof id === 'string') : [];
 export const linkedRecords = (records, ids) => relationIds(ids).map((id) => (records || []).find((record) => sameId(record.id, id))).filter(Boolean);
 export const skillIds = (profile) => [...new Set(Object.entries(profile || {}).filter(([key]) => /^Skill Slot \d+$/.test(key)).flatMap(([, ids]) => relationIds(ids)))];
+export const gadgetIds = profile => [1,2].flatMap(slot=>relationIds(profile?.[`Gadgets Slot ${slot}`]));
 export const logFingerprint = (log) => log ? JSON.stringify([log.id, log['Resolution Status'], log.Outcome, log['Boss Outcome'], log['Direct Damage'], log['Boss Direct Damage'], log['HP Δ'], log['Enemy HP Δ']]) : '';
 
 // Public scope explicitly approved by the owner: selected game state only.
@@ -14,9 +15,10 @@ export const GAME_FIELDS = {
   skills: ['Skill', 'Description', 'Skill Type', 'Target', 'Energy Cost', 'BP Cost', 'Focus Cost', 'V4 Cost Ready', 'Cooldown', 'image', 'Animation Key', 'Animation Effect', 'Animation Source'],
   suits: ['Suit', 'Image', 'Suit Preview'],
   // The owner separately requested the selected Notion map to drive the public app.
-  maps: ['Map', 'Map Key', 'District', 'Weather'],
+  maps: ['Map', 'Map Key', 'District', 'Weather', 'Battle Background'],
+  gadgets: ['Gadget', 'Description', 'Gameplay Effect', 'Image', 'Charges', 'Status', 'V4 Rules Ready', 'V4 Uses Left', 'V4 Stock', 'Combat Skill'],
   badges: ['Medal', 'Image', 'Requirement', 'Unlocked', 'Equipped'],
-  missions: ['Encounter', 'Status', 'Arena Map', 'Bosses & Minions', 'Turn 1 (Wave 1)', 'Turn 2 (Wave 2)', 'Turn 3 (Boss / Climax)', 'Turn 4 (Bonus / Phase 2)'],
+  missions: ['Encounter', 'Status', 'Arena Map', 'Bosses & Minions', 'Wave 1', 'Wave 2', 'Wave 3', 'Wave 4', 'Wave 5', 'Wave 6', 'V4 Reward Ready', 'Reward State', 'Turn 1 (Wave 1)', 'Turn 2 (Wave 2)', 'Turn 3 (Boss / Climax)', 'Turn 4 (Bonus / Phase 2)'],
   enemies: ['Boss', 'Image', 'Idle Pose', 'Max HP', 'Current HP', 'HP - (1)', 'ATK', 'DEF', 'Enemy Role', 'Enemy Class', 'Combat Turn'],
   logs: ['Turn', 'Battle ID', 'Source Event Key', 'V4 Mode', 'Combat Skill', 'Boss Skill', '👹 Bosses & Minion', 'Outcome', 'Boss Outcome', 'Resolution Status', 'Direct Damage', 'Boss Direct Damage', 'Effect Tick Damage', 'HP Δ', 'Energy Δ', 'Battle Point Δ', 'Focus Δ', 'Enemy HP Δ']
 };
@@ -34,6 +36,7 @@ export function propertyValue(property) {
     case 'status': return property.status?.name || '';
     case 'multi_select': return (property.multi_select || []).map((item) => item.name);
     case 'relation': return (property.relation || []).map((item) => item.id);
+    case 'rollup': return property.rollup?.type==='number'?property.rollup.number:null;
     case 'files': return property.files?.[0]?.external?.url || property.files?.[0]?.file?.url || '';
     default: return null;
   }
@@ -41,7 +44,7 @@ export function propertyValue(property) {
 
 export function publicGameRecord(page, kind) {
   const allowed = new Set(GAME_FIELDS[kind] || []);
-  const entries = Object.entries(page.properties || {}).filter(([key]) => allowed.has(key) || (kind === 'profile' && /^Skill Slot \d+$/.test(key)));
+  const entries = Object.entries(page.properties || {}).filter(([key]) => allowed.has(key) || (kind === 'profile' && /^(Skill|Gadgets) Slot \d+$/.test(key)));
   const actorCode=kind==='enemies'?String(propertyValue(page.properties?.Notes)||'').match(/mã nội bộ ([a-zA-Z0-9]+)/)?.[1]:null;
   let combat;
   if(kind==='logs'&&String(propertyValue(page.properties?.['Source Event Key'])||'').startsWith('combat-v4:'))try{
@@ -59,9 +62,9 @@ export function selectedGameView(data) {
     profile,
     skills: linkedRecords(data.skills, skillIds(profile)),
     suit: linkedRecords(data.suits, profile['Equipped Suit'])[0] || null,
-    map: linkedRecords(data.maps, profile['Current Map'])[0] || null,
+    map: linkedRecords(data.maps, missions.length===1&&missions[0]['Arena Map']?.length?missions[0]['Arena Map']:profile['Current Map'])[0] || null,
     badges: linkedRecords(data.badges, profile['🎖️ Badges & Medals']),
     missions,
-    enemies: linkedRecords(data.enemies, heroEnemyIds.length ? heroEnemyIds : [...new Set(missions.flatMap(mission => relationIds(mission['Bosses & Minions'])))])
+    enemies: linkedRecords(data.enemies, data.runtime?.battleId===profile['Battle ID']&&data.runtime?.enemies?.length?data.runtime.enemies.map(enemy=>enemy.id):heroEnemyIds.length ? heroEnemyIds : [...new Set(missions.flatMap(mission => relationIds(mission['Bosses & Minions'])))])
   };
 }

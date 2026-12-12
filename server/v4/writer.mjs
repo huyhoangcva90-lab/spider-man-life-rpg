@@ -2,11 +2,11 @@ import {notionClient,makePlan,commitPlan,findLog,createLog,logProperties,publicL
 import {VERSION,fail} from './combat.mjs';
 export function command(value){
  if(!/^[a-f0-9-]{36}$/i.test(value?.actionId||''))throw fail('Action ID không hợp lệ.');
- const action=value.action||'use';if(!['use','initialize','convert','start','close','wait'].includes(action))throw fail('Lệnh V4 không hợp lệ.');
+ const action=value.action||'use';if(!['use','initialize','convert','start','close','wait','next-wave'].includes(action))throw fail('Lệnh V4 không hợp lệ.');
  const input={action,actionId:value.actionId};
  if(action==='use'){for(const key of ['skillId','targetId','battleId']){if(!/^[a-f0-9-]{32,36}$/i.test(value[key]||''))throw fail('Mã '+key+' không hợp lệ.');input[key]=value[key];}if(!Number.isSafeInteger(value.turn)||value.turn<0)throw fail('Turn không hợp lệ.');input.turn=value.turn;}
  if(action==='convert'){if(!Number.isSafeInteger(value.amount)||value.amount<=0)throw fail('Số EN không hợp lệ.');input.amount=value.amount;}
- if(action==='wait'){if(!/^[a-f0-9-]{32,36}$/i.test(value.battleId||'')||!Number.isSafeInteger(value.turn)||value.turn<0)throw fail('Lượt chờ không hợp lệ.');input.battleId=value.battleId;input.turn=value.turn;}
+ if(['wait','next-wave'].includes(action)){if(!/^[a-f0-9-]{32,36}$/i.test(value.battleId||'')||!Number.isSafeInteger(value.turn)||value.turn<0)throw fail('Thông tin lượt không hợp lệ.');input.battleId=value.battleId;input.turn=value.turn;}
  return input;
 }
 // Durable storage, not process memory, owns both the lock and immutable write plan.

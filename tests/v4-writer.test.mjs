@@ -63,8 +63,32 @@ function backend(){
   }}
   return {ok:true,status:200,json:async()=>structuredClone(data)};
  };
- return {request,io,hero,logs};
+ return {request,io,hero,logs,pages};
 }
+test('next wave uses confirmed Notion roster, retains resources and rejects replay',async()=>{
+ const b=backend(),w=new V4Writer(new MemoryStorage(),b.request,{rng:()=>.5});
+ const state=fixture(),missionId=crypto.randomUUID(),nextId=crypto.randomUUID();
+ state.wave=1;state.missionId=missionId;state.status='Victory';state.enemies[0].hp=0;
+ for(const [key,value] of Object.entries(stateProperties(state)))b.hero.properties[key]=typed(value);
+ const relation=ids=>typed({relation:ids.map(id=>({id}))});
+ b.hero.properties['🚨 Missions']=relation([missionId]);
+ b.pages.set(missionId,{id:missionId,properties:{Status:typed({select:{name:'Available'}}),'Wave 1':relation([enemyId]),'Wave 2':relation([nextId])}});
+ const properties={Skills:relation(['enemy-skill']),Boss:typed({title:[{text:{content:'Gunner'}}]})};
+ for(const [key,value] of Object.entries({'Max HP':110,ATK:12,DEF:5,'Magic DEF':5,'Base Accuracy %':90,'Base Dodge %':5,'Base Crit Chance %':8,'Base Crit Damage %':150}))properties[key]=typed({number:value});
+ b.pages.set(nextId,{id:nextId,parent:{database_id:DB.enemies},properties});
+ const next={action:'next-wave',actionId:crypto.randomUUID(),battleId:state.battleId,turn:state.turn};
+ await w.accept(next);await w.run();
+ assert.equal((await w.receipt(next.actionId)).operation.status,'Applied');
+ const actual=JSON.parse(b.hero.properties['V4 Battle State'].rich_text.map(x=>x.text.content).join(''));
+ assert.equal(actual.enemies[0].id,nextId);
+ assert.equal(actual.enemies[0].hp,110);
+ assert.deepEqual(actual.hero,state.hero);
+ assert.equal(b.hero.properties['Current Wave'].number,2);
+ const replay={...next,actionId:crypto.randomUUID()};
+ await w.accept(replay);await w.run();
+ assert.equal((await w.receipt(replay.actionId)).operation.status,'Rejected');
+ assert.equal(b.io.heroWrites,1);
+});
 test('durable duplicate commands share one receipt; competing commands are rejected',async()=>{
  const b=backend(),store=new MemoryStorage(),w=new V4Writer(store,b.request,{rng:()=>.5});
  await w.accept(input);await w.accept(input);await assert.rejects(w.accept({...input,targetId:HERO_PAGE_ID}),/Action ID/);await assert.rejects(w.accept({...input,actionId:crypto.randomUUID()}),/đang xử lý/);

@@ -1,4 +1,4 @@
-import {installNativeLab} from './native-lab.mjs?build=arena-4';
+import {installNativeLab} from './native-lab.mjs?build=command-deck-1';
 import {GAME_MOVES,GAME_STATES} from './moveset.mjs';
 import {SKILLS,ENEMIES,createBattle,skillReason,beginSkill,resolveSkill,beginEnemyPhase,enemyTurn,nextPlayerTurn} from './combat.mjs';
 import {sequenceDuration,sampleSequence,heroPlan,enemyPlan,reactionPlan} from './choreography.mjs';
@@ -73,7 +73,7 @@ async function loadJson(path) {
 }
 
 try {
-  const live = new URLSearchParams(location.search).get('notion') === '1';
+  const live = new URLSearchParams(location.search).get('sandbox') !== '1';
   const nativeGame = loadJson('native-game.json');
   if (live) {
     await installNativeLab({game:await nativeGame,getEnemies:()=>state.enemies,setTarget:index=>{state.target=index;},onModeChange:()=>{}});

@@ -141,3 +141,109 @@ body[data-live-notion][data-mode=native] #native-impact [data-tone=enemy][data-i
 .v4-effect-chip[data-tone=electric] { --effect-tone: #b5caff; }
 .v4-effect-chip[data-tone=web] { --effect-tone: #9feaf3; }
 .v4-effect-chip[data-tone=damage] { --effect-tone: #ffad97; }
+/* The command deck sits inside the existing Tracker frame. */
+body[data-live-notion] .mode-switch,
+body[data-live-notion] .top,
+body:not([data-live-notion]) .battle-point-readout { display:none !important; }
+
+body[data-live-notion][data-mode=native] .hud .hero-resources {
+  display:grid;
+  grid-template-columns: auto minmax(100px,1fr) max-content;
+  align-items:center;
+  gap:clamp(5px,1.3vw,16px);
+}
+body[data-live-notion] .hero-resources .battle-point-readout {
+  display:flex; align-items:center; gap:8px; padding:4px 8px;
+  border:1px solid #8e7854; background:#342b32; color:#ffe2a3;
+}
+body[data-live-notion] .battle-point-readout b { font-size:clamp(13px,1.8vw,23px) !important; color:#ffe2a3; }
+body[data-live-notion] .hero-resources label:last-child { display:flex;gap:4px;opacity:.75;font-size:8px; }
+body[data-live-notion] .hero-resources label:last-child i { display:none; }
+
+.notion-arena-background {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 55%;
+  pointer-events:none;
+  z-index:-1;
+}
+body[data-live-notion][data-mode=native] .arena[data-notion-background] {
+  isolation:isolate;
+  background:#16283a;
+}
+body[data-live-notion] .arena[data-notion-background]::before { content:none; }
+body[data-live-notion] .arena[data-notion-background]::after { content:none; }
+
+body[data-live-notion][data-mode=native] .battle-console {
+  grid-template-columns:minmax(0,1fr);
+  min-height:0;
+}
+body[data-live-notion][data-mode=native] .battle-prompt {
+  display:grid; grid-template-columns:1fr auto; align-items:center;
+  gap:4px 12px; padding:5px 12px;
+}
+body[data-live-notion] .battle-prompt > strong,
+body[data-live-notion] .battle-prompt > #native-frame,
+body[data-live-notion] .loadout-heading { display:none !important; }
+body[data-live-notion] .v4-last-result { grid-column:1/-1; }
+body[data-live-notion] .v4-controls { grid-column:2;grid-row:1; justify-content:flex-end; margin:0; }
+body[data-live-notion] .v4-controls button { min-height:30px;padding:3px 8px;font-size:10px; }
+body[data-live-notion] .battle-loadout { padding:7px 12px 8px; }
+body[data-live-notion][data-mode=native] #native-actions {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr)) repeat(2,minmax(0,.85fr)) minmax(106px,1.15fr);
+  grid-template-rows:auto;
+  gap:5px;
+}
+body[data-live-notion][data-mode=native] #native-actions > button:nth-child(n) {
+  grid-column:auto; grid-row:auto; max-width:none; min-height:60px;
+  padding:7px 5px 6px; gap:3px; justify-content:flex-start;
+  border:1px solid #5d7891; border-radius:3px;
+  background:linear-gradient(145deg,#27445a,#152338);
+  box-shadow:none;
+}
+body[data-live-notion] #native-actions button .action-index {
+  position:static; font:700 14px/1 monospace; color:#abeef6;
+  width:auto;height:auto; padding:0; border:0;background:none;
+}
+body[data-live-notion][data-mode=native] #native-actions > button[data-slot=gadget] { border-color:#6e8f76;background:linear-gradient(145deg,#233e37,#182b2e); }
+body[data-live-notion][data-mode=native] #native-actions > button[data-slot=ultimate] { border-color:#ae7e50;background:linear-gradient(145deg,#60433f,#2b2238); }
+body[data-live-notion] #native-actions button[aria-disabled=true] { color:#d3d9e0; opacity:.75; cursor:default; }
+body[data-live-notion] #native-actions button[aria-disabled=false]:hover { border-color:#ffd88d; }
+body[data-live-notion] #native-actions button strong { font-size:clamp(9px,1.2vw,13px); margin:0; }
+body[data-live-notion] #native-actions button small { font-size:clamp(8px,1vw,10px); margin:0; }
+.focus-gauge { width:100%;height:6px;margin-top:auto;accent-color:#f5b16e; }
+.battle-command-info { margin:4px 0 0;color:#bed7e6;font-size:11px;line-height:1.35;max-height:43px;overflow:auto; }
+.battle-command-info:empty { display:none; }
+body[data-live-notion] #result { background:#0f182dc9; }
+body[data-live-notion] .scene-actions { display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px; }
+body[data-live-notion] .scene-actions [hidden] { display:none; }
+body[data-live-notion] .scene-actions :is(button,a) {
+  display:inline-flex;align-items:center;min-height:40px;padding:5px 14px;
+  color:#fff0cb;background:#283850;border:1px solid #eab87a;text-decoration:none;
+  font:700 13px/1.4 'Be Vietnam Pro',sans-serif;
+}
+body[data-live-notion] .scene-actions button:disabled { opacity:.45; }
+
+@media (max-width:650px) {
+  body[data-live-notion][data-mode=native] #native-actions { grid-template-columns:repeat(12,minmax(0,1fr)); }
+  body[data-live-notion][data-mode=native] #native-actions > button:nth-child(n) { grid-column:span 3;height:auto;min-height:59px; }
+  body[data-live-notion][data-mode=native] #native-actions > button:nth-child(7) { grid-column:span 6;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center; }
+  body[data-live-notion][data-mode=native] #native-actions > button:nth-child(7) small { grid-column:1/-1; }
+  body[data-live-notion] .focus-gauge { grid-column:1/-1; }
+  body[data-live-notion][data-mode=native] .battle-prompt { grid-template-columns:1fr; }
+  body[data-live-notion] .v4-controls { grid-column:1;grid-row:auto;justify-content:flex-start; }
+  body[data-live-notion][data-mode=native] .hud .hero-resources { grid-template-columns:auto minmax(74px,1fr) max-content; }
+  body[data-live-notion] .hero-resources .battle-point-readout { padding:2px 4px;gap:3px; }
+}
+body[data-live-notion][data-mode=native] #native-actions button[data-slot] .action-index { display:grid; }
+body[data-live-notion] #native-actions button .action-index img {
+  width:20px;height:20px;object-fit:contain;display:block;image-rendering:pixelated;
+}
+.v4-effect-chip::before { content:'◆';margin-right:3px;font-size:.8em; }
+.v4-effect-chip[data-tone=electric]::before { content:'ϟ'; }
+.v4-effect-chip[data-tone=web]::before { content:'⌘'; }
+.v4-effect-chip[data-tone=damage]::before { content:'✦'; }
