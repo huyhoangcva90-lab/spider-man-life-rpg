@@ -7,12 +7,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Bug Carrier (Cosmic Invasion)",
       "role": "Summoner",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-BugCarrier.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-BugCarrier-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c6811eabcbf9c130a76c94",
@@ -20,12 +25,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Worm (Cosmic Invasion)",
       "role": "Beast",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-Worm.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-Worm-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c68120aa91d8c671c49d81",
@@ -33,12 +43,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "A.I.M. Grenade (Cosmic Invasion)",
       "role": "Ranged",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-AIMGrenade.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-AIMGrenade-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c68128bb27e03857ff2e11",
@@ -46,12 +61,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Queen Eradica (Cosmic Invasion)",
       "role": "Melee",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-QueenEradica.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-QueenEradica-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c6812ba348cf174cc6a9ac",
@@ -59,12 +79,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "A.I.M. Jetpack (Cosmic Invasion)",
       "role": "Flying",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-AIMJetpack.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-AIMJetpack-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c681319e14c5e4029f760a",
@@ -72,12 +97,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Drone (Cosmic Invasion)",
       "role": "Drone",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-Drone.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-Drone-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c68138afeccc546cf9b540",
@@ -85,12 +115,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Bug Grabber (Cosmic Invasion)",
       "role": "Melee",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-BugGrabber.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-BugGrabber-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c681458b1afcd29f1711ce",
@@ -98,12 +133,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Phyla-Vell — Boss (Cosmic Invasion)",
       "role": "Flying",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-PhylaVell.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-PhylaVell-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c6814695f0f83f3c4b7968",
@@ -111,12 +151,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Bug Ranged (Cosmic Invasion)",
       "role": "Melee",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-BugRanged.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-BugRanged-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c6814dbae5d2dcc4395346",
@@ -124,12 +169,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "A.I.M. Shock (Cosmic Invasion)",
       "role": "Melee",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-AIMShock.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-AIMShock-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c68160b6bdc0510ced919f",
@@ -137,12 +187,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Egg (Cosmic Invasion)",
       "role": "Summoner",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-Egg.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-Egg-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c68161b2abdf41e8d4c825",
@@ -163,12 +218,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "A.I.M. Rifle (Cosmic Invasion)",
       "role": "Ranged",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-AIMRifle.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-AIMRifle-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c6816e9335f9b7f9f6e096",
@@ -176,12 +236,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Bug Carrier Fat (Cosmic Invasion)",
       "role": "Summoner",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-BugCarrierFat.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-BugCarrierFat-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c68176b480e8a41854193b",
@@ -202,12 +267,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Bug Tank (Cosmic Invasion)",
       "role": "Tank",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-BugTank.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-BugTank-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c68181bceee006ba180b2d",
@@ -215,12 +285,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Bug (Cosmic Invasion)",
       "role": "Beast",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-Bug.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-Bug-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c68191bc2eefa43ad60aad",
@@ -246,12 +321,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Bug Armadillo (Cosmic Invasion)",
       "role": "Tank",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-BugArmadillo.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-BugArmadillo-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c681bc8e8ede173f7cc3f0",
@@ -259,12 +339,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Bug Skiff Gunner (Cosmic Invasion)",
       "role": "Ranged",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-BugSkiffGunner.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-BugSkiffGunner-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c681bd9dc9feec861ade11",
@@ -272,12 +357,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Bug Shield (Cosmic Invasion)",
       "role": "Shield",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-BugShield.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-BugShield-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c681c6898fe34c97aa22ef",
@@ -285,12 +375,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Bug Brawler (Cosmic Invasion)",
       "role": "Melee",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-BugBrawler.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-BugBrawler-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c681ca87dbc9e7f86ce528",
@@ -298,12 +393,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Bug Skiff Dropper (Cosmic Invasion)",
       "role": "Summoner",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-BugSkiffDropper.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-BugSkiffDropper-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c681d191f2f8f8fa4da2e8",
@@ -324,12 +424,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Queen Extermina (Cosmic Invasion)",
       "role": "Melee",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-QueenExtermina.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-QueenExtermina-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c681d9b468c535d100abe9",
@@ -337,12 +442,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Swarmer Gluer (Cosmic Invasion)",
       "role": "Swarm",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-SwarmerGluer.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-SwarmerGluer-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c681dba4e6e837e98e12c3",
@@ -350,12 +460,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Bug Flying (Cosmic Invasion)",
       "role": "Flying",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-BugFlying.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-BugFlying-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c681e799a6cb6f595cef1c",
@@ -363,12 +478,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Possessed Silver Surfer (Cosmic Invasion)",
       "role": "Flying",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-PossessedSilverSurfer.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-PossessedSilverSurfer-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c681ec8a98e4d0c8395d14",
@@ -376,12 +496,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Queen Extirpia (Cosmic Invasion)",
       "role": "Melee",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-QueenExtirpia.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-QueenExtirpia-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c681fa8cd1db69d1b56bfa",
@@ -389,12 +514,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "Bug Flying Ranged (Cosmic Invasion)",
       "role": "Flying",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-BugFlyingRanged.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-BugFlyingRanged-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3f5d787636c681ff8e52dd2ab3889c73",
@@ -402,12 +532,17 @@
       "actorCodeSource": "Notion Notes",
       "name": "A.I.M. Flamer (Cosmic Invasion)",
       "role": "Ranged",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/notion-actors/spider-proxy-AIMFlamer.png",
+      "sourceKind": "spider-original-proxy",
+      "animated": {
+        "path": "/assets/notion-actors/spider-proxy-AIMFlamer-idle.png",
+        "width": 72,
+        "height": 76,
+        "frames": 5
+      },
       "notionImage": null,
       "hasIdlePose": true,
-      "status": "portrait-only"
+      "status": "local-sprite"
     },
     {
       "pageId": "3eed787636c681039242f7151a958fda",

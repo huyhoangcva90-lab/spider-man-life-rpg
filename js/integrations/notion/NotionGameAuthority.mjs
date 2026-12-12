@@ -19,7 +19,7 @@ export const GAME_FIELDS = {
   gadgets: ['Gadget', 'Description', 'Gameplay Effect', 'Image', 'Charges', 'Status', 'V4 Rules Ready', 'V4 Uses Left', 'V4 Stock', 'Combat Skill'],
   badges: ['Medal', 'Image', 'Requirement', 'Unlocked', 'Equipped'],
   missions: ['Encounter', 'Status', 'Arena Map', 'Bosses & Minions', 'Wave 1', 'Wave 2', 'Wave 3', 'Wave 4', 'Wave 5', 'Wave 6', 'V4 Reward Ready', 'Reward State', 'Turn 1 (Wave 1)', 'Turn 2 (Wave 2)', 'Turn 3 (Boss / Climax)', 'Turn 4 (Bonus / Phase 2)'],
-  enemies: ['Boss', 'Image', 'Idle Pose', 'Max HP', 'Current HP', 'HP - (1)', 'ATK', 'DEF', 'Enemy Role', 'Enemy Class', 'Combat Turn'],
+  enemies: ['Boss', 'Image', 'Idle Pose', 'Spider Battle Sprite', 'Spider Battle Idle', 'Max HP', 'Current HP', 'HP - (1)', 'ATK', 'DEF', 'Enemy Role', 'Enemy Class', 'Combat Turn'],
   logs: ['Turn', 'Battle ID', 'Source Event Key', 'V4 Mode', 'Combat Skill', 'Boss Skill', '👹 Bosses & Minion', 'Outcome', 'Boss Outcome', 'Resolution Status', 'Direct Damage', 'Boss Direct Damage', 'Effect Tick Damage', 'HP Δ', 'Energy Δ', 'Battle Point Δ', 'Focus Δ', 'Enemy HP Δ']
 };
 

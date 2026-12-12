@@ -6,7 +6,7 @@ import {createBattle,SKILLS,skillReason,beginSkill,resolveSkill,beginEnemyPhase,
 import {enemyPlan} from './choreography.mjs';
 import {installNativeNotion} from './native-notion.mjs';
 import {loadLinkedEncounter,subwayMissionId} from './linked-encounter.mjs';
-import {LiveNotionBattle,liveBattleView,liveSkillReason,liveEffectLabel,needsPatrolSetup,commandDeck} from './live-notion.mjs';
+import {LiveNotionBattle,liveBattleView,liveSkillReason,liveEffectLabel,needsPatrolSetup,commandDeck} from './live-notion.mjs?build=comic-proxies-1';
 import {cueIcon,impactKind,statusCap} from './battle-cues.mjs?build=status-cues-1';
 const $=id=>document.getElementById(id),S=2.3;let GROUND=345;
 const put=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
@@ -139,6 +139,28 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  const ruleFor=id=>SKILLS.find(skill=>skill.id===loadout.find(entry=>entry.id===id)?.rule);
  const gameMode=()=>document.body.dataset.mode==='native';
  const showMessage=message=>{battleMessage=message;put('battle-message',message);};
+ let healthBeforeTurn=new Map();
+ function rememberHealth(){
+  healthBeforeTurn=new Map(battle.enemies.map(enemy=>[enemy.rawId,enemy.hp]));
+  healthBeforeTurn.set(liveData?.profile.id,battle.hero.hp);
+ }
+ function showHealthLoss(targetId){
+  const hero=targetId===liveData?.profile.id;
+  const index=battle.enemies.findIndex(enemy=>enemy.rawId===targetId);
+  const actor=hero?battle.hero:battle.enemies[index];
+  const fill=hero?$('hero-hp-bar'):$('foe-plates').children[index]?.querySelector('em');
+  const previous=healthBeforeTurn.get(targetId);
+  if(!fill||!actor||!Number.isFinite(previous)||!Number.isFinite(actor.hp)||!Number.isFinite(actor.maxHp)||previous<=actor.hp||actor.maxHp<=0)return;
+  healthBeforeTurn.delete(targetId);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const trail=document.createElement('span');
+  trail.className='hp-hit-trail';
+  const start=Math.max(0,actor.hp/actor.maxHp)*100;
+  trail.style.left=start+'%';
+  trail.style.width=Math.max(0,Math.min(100,previous/actor.maxHp*100)-start)+'%';
+  fill.parentElement.append(trail);
+  trail.animate([{opacity:1,transform:'scaleX(1)'},{opacity:1,transform:'scaleX(1)',offset:.27},{opacity:.15,transform:'scaleX(0)'}],{duration:640,easing:'ease-out'}).onfinish=()=>trail.remove();
+ }
  function impact(labels,tone='hero'){
   const layer=$('native-impact');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -151,6 +173,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    marker.dataset.impact=text.startsWith('−')||text.startsWith('CHÍ MẠNG')?'hit':'status';
    if(kind)marker.dataset.kind=kind;
    if(effect)marker.dataset.effect=effect;
+   if(liveMode&&tone!=='tick'&&(kind==='hit'||kind==='crit'))marker.classList.add('comic-impact');
    marker.style.left=x/canvas.width*100+'%';
    const row=rows.get(x)||0;
    marker.style.setProperty('--impact-row',row);
@@ -171,19 +194,21 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  function hitCaption(hit){
   if(hit.outcome==='Dodge')return 'NÉ!';
   if(hit.outcome==='Miss')return 'HỤT!';
-  if(hit.damage>0)return (hit.outcome==='Crit'?'CHÍ MẠNG ':'')+'−'+hit.damage;
+  if(hit.damage>0)return (hit.outcome==='Crit'?'CHÍ MẠNG ':'')+'−'+hit.damage+' HP';
   return hit.absorbed>0?'CHẶN!':null;
  }
  function showConfirmedHits({log,target}){
   const hits=log.combat?.hits;
   if(!hits){
    const text=hitCaption({outcome:log.Outcome,damage:log['Direct Damage']});
-   if(text)impact([{text,x:foeX(target)}]);
+   if(log['Direct Damage']>0)showHealthLoss(battle.enemies[target]?.rawId);
+   if(text)impact([{text,x:foeX(target),kind:impactKind({outcome:log.Outcome,damage:log['Direct Damage']})}]);
    return;
   }
   const labels=hits.flatMap(hit=>{
    const index=battle.enemies.findIndex(enemy=>enemy.rawId===hit.targetId);
    const text=hitCaption(hit);
+   if(index>=0&&hit.damage>0)showHealthLoss(hit.targetId);
    return text&&index>=0?[{text,x:foeX(index),kind:impactKind(hit)}]:[];
   });
   for(const event of log.combat?.effectEvents||[]){
@@ -222,6 +247,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
     const index=battle.enemies.findIndex(enemy=>enemy.rawId===tick.targetId);
     const isHero=liveData.profile.id===tick.targetId;
     const value=tick.healing>0?'+'+tick.healing:tick.damage>0?'−'+tick.damage:null;
+    if(tick.damage>0)showHealthLoss(tick.targetId);
     return value&&(isHero||index>=0)?[{text:value,x:isHero?245:foeX(index),effect:tick.name}]:[];
    });
    for(const event of confirmedHeroEffects){
@@ -237,6 +263,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  function showConfirmedCounter(){
   enemyAction.resolved=true;
   const text=hitCaption(enemyAction.result);
+  if(enemyAction.result.damage>0)showHealthLoss(liveData?.profile.id);
   if(text)impact([{text,x:245,kind:impactKind(enemyAction.result)}],'enemy');
  }
  function effectChips(container, effects){
@@ -411,10 +438,11 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  }
  async function useLiveMove(move){
   if(liveBusy||playing||enemyAction)return;const target=battle.enemies[battle.target];if(!target)return;liveBusy=true;showMessage('Đang gửi '+move.name+' tới Notion…');renderLiveBattle();
+  rememberHealth();
   try{const log=await liveClient.use(move.notionSkillId,target.rawId);showLiveReceipt(log);queueCounters(log);start(move);defense=null;liveImpact={log,target:Math.max(0,battle.enemies.findIndex(enemy=>enemy.rawId===target.rawId)),emitted:false};impactAt=Math.max(.15,timeline.events.find(e=>e.type==='hit'||e.type==='shoot')?.time||timeline.duration*.5);showMessage('Notion đã xác nhận '+(log.Outcome||'chiêu')+(Number.isFinite(log['Direct Damage'])?' · '+log['Direct Damage']+' sát thương':''));}
   catch(error){showMessage(error.message);}finally{liveBusy=false;renderLiveBattle();}
  }
- const registryReady=liveMode?fetch('../data/enemy-assets.json').then(r=>{if(!r.ok)throw Error('Chưa tải được danh mục tài nguyên quái.');return r.json();}).catch(()=>({records:[]})):null;
+ const registryReady=liveMode?fetch('../data/enemy-assets.json?build=spider-proxies-1').then(r=>{if(!r.ok)throw Error('Chưa tải được danh mục tài nguyên quái.');return r.json();}).catch(()=>({records:[]})):null;
  function resetBattle(){if(liveMode){void liveClient?.refresh().catch(error=>showMessage(error.message));return;}
   battle=newNativeBattle(getEnemies().length);
   if(linkedEncounter){

@@ -5,13 +5,31 @@ import {combatResolution} from '../js/game/CombatLogPlayback.mjs';
 import {resolveEnemyAsset} from './enemy-asset-resolver.mjs';
 import {linkGambitSession} from '../js/integrations/GambitSessionLink.mjs';
 const KEY='spider_live_battle_request_v1';
+function publishedProxy(url, expected){
+ try{
+  const file=new URL(url);
+  return file.origin==='https://spider.huykl.id.vn'&&file.pathname===expected?file.pathname:null;
+ }catch{return null;}
+}
+function enemyArt(enemy,registry){
+ const asset=resolveEnemyAsset(registry.records,{pageId:enemy.id,actorCode:enemy.actorCode,name:enemy.Boss});
+ if(asset?.sourceKind==='spider-original-proxy'){
+  const strip=publishedProxy(enemy['Spider Battle Idle'],asset.animated.path);
+  return {
+   code:asset.actorCode,
+   sprite:publishedProxy(enemy['Spider Battle Sprite'],asset.sprite)||asset.sprite,
+   idle:{...asset.animated,path:strip||asset.animated.path}
+  };
+ }
+ return {code:asset?.actorCode,sprite:asset?.sprite||enemy['Idle Pose']||enemy.Image||'missing',idle:asset?.animated||null};
+}
 export function liveBattleView(data,registry){
  const view=selectedGameView(data),p=view.profile;
  if(!Number.isFinite(p.HP)||!Number.isFinite(p['Max HP']))throw Error('Chưa xác nhận được HP Hero trong Notion.');
  const runtime=data.runtime?.battleId===p['Battle ID']?data.runtime:null;
  return {profile:p,runtime,hero:{hp:p.HP,maxHp:p['Max HP'],energy:p.Energy,maxEnergy:p['Max Energy'],bp:p['Battle Point'],focus:p.Focus,cooldowns:runtime?.hero?.cooldowns||{},effects:runtime?.hero?.effects||[]},round:p['Combat Turn']??0,
   skills:view.skills.filter(skill=>!['Passive','Modifier','Formula','Keystone'].includes(skill['Skill Type'])).map(skill=>({...skill,visual:notionCombatVisual(skill)})),
-  enemies:view.enemies.map(enemy=>{const asset=resolveEnemyAsset(registry.records,{pageId:enemy.id,actorCode:enemy.actorCode,name:enemy.Boss});const code=asset?.actorCode||enemy.Boss||'';return {id:/AIMRifle|Gunner/i.test(code)?'aim':/Venom/i.test(code)?'venom':'bug',rawId:enemy.id,name:enemy.Boss,maxHp:enemy['Max HP'],hp:enemyHp(enemy),effects:runtime?.enemies?.find(e=>e.id===enemy.id)?.effects||[],bound:0,airborne:0,live:true,idle:asset?.animated||null,sprite:asset?.sprite||enemy['Idle Pose']||enemy.Image||'missing'};}),
+  enemies:view.enemies.map(enemy=>{const {sprite,idle,code=enemy.Boss||''}=enemyArt(enemy,registry);return {id:/AIMRifle|Gunner/i.test(code)?'aim':/Venom/i.test(code)?'venom':'bug',rawId:enemy.id,name:enemy.Boss,maxHp:enemy['Max HP'],hp:enemyHp(enemy),effects:runtime?.enemies?.find(e=>e.id===enemy.id)?.effects||[],bound:0,airborne:0,live:true,idle,sprite};}),
   gadgets:[1,2].map(slot=>linkedRecords(data.gadgets,p[`Gadgets Slot ${slot}`])[0]||null),
   map:view.map,mission:view.missions.length===1?view.missions[0]:null,result:p['Battle Status']==='Victory'?'victory':p['Battle Status']==='Defeat'?'defeat':null,
   writerKnown:typeof p['V4 Engine Enabled']==='boolean',writerEnabled:p['V4 Engine Enabled']===true};

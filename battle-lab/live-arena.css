@@ -307,3 +307,23 @@ body[data-live-notion][data-mode=native] #native-impact [data-effect="Stun"] {ba
 body[data-live-notion][data-mode=native] #native-impact [data-effect="Poison"] {background:#283e27;color:#d0eea2}
 body[data-live-notion][data-mode=native] #native-impact [data-effect="Burn"],
 body[data-live-notion][data-mode=native] #native-impact [data-effect="Bleed"] {background:#492536;color:#ffc0ae}
+
+body[data-live-notion] #foe-plates i,body[data-live-notion] .hero-resources label i{position:relative;isolation:isolate}
+body[data-live-notion] .hp-hit-trail{position:absolute;inset-block:0;z-index:1;background:#ffe187;transform-origin:left center;pointer-events:none}
+body[data-live-notion][data-mode=native] #native-impact .comic-impact{
+ --burst-ink:#1a1b24;--burst-paper:#ffd675;color:#fff6d1;background:transparent;
+ border:0;box-shadow:none;isolation:isolate;padding:.4em .6em;
+ font-weight:950;font-style:italic;text-shadow:-1px -1px var(--burst-ink),1px 1px var(--burst-ink),2px 2px var(--burst-ink)
+}
+body[data-live-notion][data-mode=native] #native-impact .comic-impact::before,
+body[data-live-notion][data-mode=native] #native-impact .comic-impact::after{
+ content:'';position:absolute;inset:-32% -23%;z-index:-2;pointer-events:none;
+ clip-path:polygon(0 50%,15% 43%,7% 23%,28% 28%,33% 7%,47% 22%,62% 0,67% 25%,90% 11%,87% 32%,100% 44%,88% 58%,98% 82%,77% 76%,74% 100%,59% 81%,44% 100%,38% 78%,16% 96%,19% 70%,4% 77%,12% 60%);
+ background:var(--burst-ink)
+}
+body[data-live-notion][data-mode=native] #native-impact .comic-impact::after{
+ inset:-22% -15%;z-index:-1;
+ background:radial-gradient(circle at center,#25202f 1px,transparent 1.5px) 0 0/5px 5px,var(--burst-paper)
+}
+body[data-live-notion][data-mode=native] #native-impact .comic-impact[data-kind=crit]{--burst-paper:#ffa35e;color:#fff1af}
+body[data-live-notion][data-mode=native] #native-impact .comic-impact[data-tone=enemy]{--burst-paper:#e85559}
