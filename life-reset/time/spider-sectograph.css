@@ -9,3 +9,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .sg-routine-strip .icon{width:17px;height:17px;stroke:var(--routine-color);flex:none}
 .sg-routine-strip strong,.sg-routine-strip small{display:block;white-space:nowrap}
 .sg-routine-strip small{font-size:clamp(11px,2.8vw,13px);font-variant-numeric:tabular-nums}
+.sg-event .initial .icon{width:18px;height:18px}
+@media(max-width:480px){
+ .sg-dial-pane{padding:35px 9px 8px}
+ .sg-clock-wrap{width:min(100%,clamp(200px,76vw,260px))}
+ .sg-month-button{top:8px;width:36px;height:36px}
+ .sg-date-bar{padding-block:5px}
+}

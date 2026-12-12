@@ -8,13 +8,30 @@ export function datedEvent({id,name,start,end,allDay=false,source,sourceUrl='',c
   if(!Number.isFinite(+a)||!Number.isFinite(+b)||b<a)return null;
   return {id,name:name||'Không tên',date:allDay?start:key(a),endDate:allDay?(end&&end>start?previous(end):start):key(b),start:allDay?'00:00':time(a),end:allDay?'00:00':time(b),allDay,repeat:'None',source,sourceUrl,readOnly:true,category,color:color(shade)};
 }
-export function googleEvents(calendars){return calendars.flatMap(({items=[],calendar={}})=>items.filter(e=>e.status!=='cancelled').map(e=>datedEvent({id:'google:'+calendar.id+':'+e.id,name:e.summary,start:e.start?.dateTime||e.start?.date,end:e.end?.dateTime||e.end?.date,allDay:!!e.start?.date,source:'Google Calendar',sourceUrl:e.htmlLink,category:'Google · '+(calendar.summary||calendar.id||'Lịch'),color:calendar.backgroundColor})).filter(Boolean));}
+export function googleEvents(calendars) {
+  return calendars.flatMap(({items=[],calendar={}})=>items.filter(event=>event.status!=='cancelled').flatMap(event=>{
+    const label=String(event.summary||'').replace(/^[^\p{L}]+/u,'').trim().toLowerCase();
+    const tone=googleRoutineTones.get(label);
+    const record=datedEvent({
+      id:'google:'+calendar.id+':'+event.id,name:event.summary,start:event.start?.dateTime||event.start?.date,
+      end:event.end?.dateTime||event.end?.date,allDay:!!event.start?.date,source:'Google Calendar',sourceUrl:event.htmlLink,
+      category:'Google · '+(calendar.summary||calendar.id||'Lịch'),color:tone?.color||calendar.backgroundColor,
+    });
+    return record?[{...record,...(tone?{eventIcon:tone.icon}:{})}]:[];
+  }));
+}
 export function notionEvents(pages){return pages.filter(p=>!p.archived&&!p.in_trash).map(p=>{const date=p.properties?.Date?.date||p.properties?.Start?.date||p.properties?.Deadline?.date||p.properties?.['Due Date']?.date;const allDay=!!date?.start&&!date.start.includes('T');let end=date?.end;if(allDay&&end){const d=new Date(end+'T12:00:00');d.setDate(d.getDate()+1);end=key(d);}return datedEvent({id:'notion:'+p.id,name:title(p),start:date?.start,end,allDay,source:'Notion',sourceUrl:p.url||'https://www.notion.so/'+p.id.replaceAll('-',''),category:'Notion',color:'#db806c'});}).filter(Boolean);}
 const routineStyles = {
   morning: { icon:'sunrise', label:'Sáng', color:'#d89323' },
   midday: { icon:'sun', label:'Trưa', color:'#079482' },
   evening: { icon:'moon', label:'Tối', color:'#7563cf' },
 };
+
+const googleRoutineTones=new Map([
+  ['morning routine',routineStyles.morning],['routine sáng',routineStyles.morning],
+  ['midday routine',routineStyles.midday],['lunch break',routineStyles.midday],['routine trưa',routineStyles.midday],
+  ['evening routine',routineStyles.evening],['night routine',routineStyles.evening],['routine tối',routineStyles.evening],
+]);
 function routineStyle(name, hour) {
   const label=String(name||'').toLowerCase().trim();
   if (/morning|sáng/.test(label)) return routineStyles.morning;

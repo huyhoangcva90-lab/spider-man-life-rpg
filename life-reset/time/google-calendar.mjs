@@ -1,5 +1,5 @@
 import {googleStatus} from './google-session.mjs';
-import {googleEvents,mergeEvents} from './spider-calendar-sources.mjs';
+import {googleEvents,mergeEvents} from './spider-calendar-sources.mjs?build=layout-1';
 export function selectedCalendarIds(config,calendars){
  const available=calendars.map(c=>c.id).filter(Boolean),stored=Array.isArray(config.calendarIds)?config.calendarIds:[],valid=stored.filter(id=>available.includes(id));
  if(config.selectionVersion===2&&stored.length===0)return [];

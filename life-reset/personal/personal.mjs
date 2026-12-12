@@ -1,9 +1,9 @@
-import { helloRail, helloList, helloDetails } from './reference-views.mjs?build=daily-3';
+import { helloRail, helloList, helloDetails } from './reference-views.mjs?build=layout-1';
 import { SpiderPersonalStore, cleanId } from '../js/spider-personal-store.mjs?build=daily-1';
 import { vietnamDay } from '../js/personal-progress.mjs';
 import { HabitEditor } from './habit-editor.mjs';
-import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs?build=daily-3';
-import {dailyQuestPanel} from './quest-daily-view.mjs';
+import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs?build=layout-1';
+import {dailyQuestPanel} from './quest-daily-view.mjs?build=layout-1';
 import {linkGambitSession} from '../../js/integrations/GambitSessionLink.mjs';
 
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -58,7 +58,12 @@ function render(){
  document.body.classList.toggle('dark',!quest&&read('spider_hello_theme_v1','light')==='dark');
  const body=state.selected?`<div class="app">${helloRail(icon)}${helloDetails({store,state,esc,icon,colors,cleanId,safeLink,shift})}</div>`:quest?quests():`<div class="app">${helloRail(icon)}${habits()}</div>`;
  $('#app').innerHTML=body;bind();
- const strip=$('#date-strip');if(strip){strip.scrollLeft=17*57-(strip.clientWidth-52)/2;}
+ const strip=$('#date-strip'),selected=strip?.querySelector('[aria-pressed=true]');
+ if(selected)requestAnimationFrame(()=>{
+  if(!strip.isConnected)return;
+  const container=strip.getBoundingClientRect(),chip=selected.getBoundingClientRect();
+  strip.scrollLeft+=chip.left-container.left+(chip.width-container.width)/2;
+ });
 }
 function views(){const d=$('#views');d.innerHTML=`<h3>${quest?'Quest · Notion':'Habit · Notion'}</h3><button data-go-habit>Habits</button><button data-go-quest>Tasks / Quest</button><label class="form-row">Search<input id="search" type="search" value="${esc(state.search)}"></label>${quest?`<label class="form-row">Filter<select id="filter"><option value="today">Today</option><option value="overdue">Overdue</option><option value="all">All Tasks</option></select></label>`:`<label class="form-row">Group<select id="group"><option value="all">Daily Habits</option><option value="time">By time</option><option value="category">By category</option></select></label>`}<button data-today>Today</button><button data-close>Close</button>`;
  d.querySelector('[data-go-habit]').onclick=()=>route('reports');d.querySelector('[data-go-quest]').onclick=()=>route('quests');d.querySelector('[data-close]').onclick=()=>d.close();d.querySelector('[data-today]').onclick=()=>{state.date=vietnamDay();d.close();render();};d.querySelector('#search').oninput=e=>{state.search=e.target.value;render();};const select=d.querySelector('select');select.value=quest?state.filter:state.group;select.onchange=e=>{state[quest?'filter':'group']=e.target.value;render();};d.showModal();}

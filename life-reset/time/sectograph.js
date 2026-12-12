@@ -11,8 +11,8 @@ import {
   validEvent,
 } from "./calendar-model.mjs";
 
-import {routineEvents,mergeEvents} from './spider-calendar-sources.mjs?build=routine-1';
-import {calendarDays,readGoogleCalendar,selectedCalendarIds,googleCreateUrl} from './google-calendar.mjs?build=routine-1';
+import {routineEvents,mergeEvents} from './spider-calendar-sources.mjs?build=layout-1';
+import {calendarDays,readGoogleCalendar,selectedCalendarIds,googleCreateUrl} from './google-calendar.mjs?build=layout-1';
 import {linkGambitSession} from '../../js/integrations/GambitSessionLink.mjs';
 const storage = "spider_sectograph_v1",
   now = new Date(),
@@ -178,11 +178,11 @@ function clock() {
   }
   const hand = point(a, 199),
     handInner = point(a, 61);
-  content += `<path class="hour-hand" d="M ${handInner} L ${hand}"/><path class="hand-hit" d="M ${handInner} L ${hand}" data-hand="true" role="slider" tabindex="0" aria-label="Drag hour hand to preview time" aria-valuemin="0" aria-valuemax="1440" aria-valuenow="${new Date(t).getHours() * 60 + new Date(t).getMinutes()}"/><circle cx="${hand[0]}" cy="${hand[1]}" r="4" fill="#fa4a59"/><circle cx="240" cy="240" r="54" fill="var(--accent)"/><text x="240" y="237" fill="white" text-anchor="middle" font-size="27" font-weight="300">${new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</text><text x="240" y="256" fill="white" text-anchor="middle" font-size="12">${new Date(t).toLocaleDateString("en-US", { weekday: "short", day: "numeric" })}</text>`;
+  content += `<path class="hour-hand" d="M ${handInner} L ${hand}"/><path class="hand-hit" d="M ${handInner} L ${hand}" data-hand="true" role="slider" tabindex="0" aria-label="Drag hour hand to preview time" aria-valuemin="0" aria-valuemax="1440" aria-valuenow="${new Date(t).getHours() * 60 + new Date(t).getMinutes()}"/><circle cx="${hand[0]}" cy="${hand[1]}" r="4" fill="#fa4a59"/><circle cx="240" cy="240" r="54" fill="var(--accent)"/><text x="240" y="237" fill="white" text-anchor="middle" font-size="27" font-weight="300">${new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</text><text x="240" y="256" fill="white" text-anchor="middle" font-size="12">${new Date(t).toLocaleDateString("vi-VN", { weekday: "short", day: "numeric" })}</text>`;
   return `<svg class="sg-clock" viewBox="0 0 480 480" aria-label="${s.mode} hour circular calendar">${content}</svg>`;
 }
 function toolbar(title = "Sectograph") {
-  return `<header class="sg-toolbar"><button data-action="${screen === "main" ? "drawer" : "back"}" aria-label="${screen === "main" ? "Open navigation menu" : "Back"}">${icon(screen === "main" ? "tasks" : "left")}</button><h1>${title}</h1><button data-action="calendars" aria-label="My calendars">${icon("calendar")}</button><button data-action="reset" aria-label="Return to current time">${icon("reset")}</button><button data-action="more" aria-label="More options">⋮</button></header>`;
+  return `<header class="sg-toolbar"><button data-action="${screen === "main" ? "drawer" : "back"}" aria-label="${screen === "main" ? "Open navigation menu" : "Back"}">${icon(screen === "main" ? "tasks" : "left")}</button><h1>${title}</h1><button data-action="calendars" aria-label="My calendars">${icon("calendar")}</button><button data-action="${screen==="main"?"add":"reset"}" aria-label="${screen==="main"?"Thêm sự kiện":"Về giờ hiện tại"}">${icon(screen==="main"?"plus":"reset")}</button><button data-action="more" aria-label="More options">⋮</button></header>`;
 }
 function dayRange() {
   const a = stamp(s.date),
@@ -195,16 +195,34 @@ function routineStrip(events) {
   if(!blocks.length)return '';
   return `<div class="sg-routine-strip" aria-label="Routine hằng ngày">${blocks.map(event=>`<button data-event="${esc(event.id)}" style="--routine-color:${event.routine.color}">${icon(event.routine.icon)}<span><strong>${event.routine.label}</strong><small>${event.start}–${event.end}</small></span></button>`).join('')}</div>`;
 }
+function agendaDate() {
+  const dayLabel=new Date(s.date+"T12:00:00").toLocaleDateString("vi-VN",{weekday:"long"});
+  return `<div class="sg-date-bar"><button class="round-button" data-action="prev-date" aria-label="Ngày trước">${icon("left")}</button><div class="sg-date-center"><input id="selected-date" aria-label="Ngày đang xem" type="date" value="${s.date}"><small>${dayLabel}</small></div><button class="round-button" data-action="next-date" aria-label="Ngày sau">${icon("right")}</button></div>`;
+}
+function agendaRow(event) {
+  const range=event.allDay?"Cả ngày":`${time(new Date(event.a))} – ${time(new Date(event.b))}`;
+  const eventId=esc(event.id);
+  const initial=event.eventIcon?icon(event.eventIcon):esc(event.name[0]?.toUpperCase()||"E");
+  return `<article class="sg-event ${event.b<Date.now()?"past":""}" style="--color:${event.color}"><button class="initial" data-event="${eventId}" aria-label="Xem ${esc(event.name)}">${initial}</button><button class="event-copy" data-event="${eventId}"><strong>${esc(event.name)}</strong><small>${range}</small></button><button class="event-more" data-event="${eventId}" aria-label="Tùy chọn ${esc(event.name)}">⋮</button><span class="duration-label">${event.allDay?"":fmt(event.b-event.a)}</span></article>`;
+}
 function agenda() {
-  const [a, b] = dayRange(),
-    events = expand(all(), a, b).filter((e) => e.a < b && e.b >= a);
-  return `<div class="sg-date-bar"><button class="round-button" data-action="prev-date" aria-label="Previous day">${icon("left")}</button><div class="sg-date-center"><input id="selected-date" aria-label="Selected date" type="date" value="${s.date}"><small>${new Date(s.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "long" })}</small></div><button class="round-button" data-action="next-date" aria-label="Next day">${icon("right")}</button></div><div class="sg-list">${routineStrip(events)}${events.filter(e=>!e.routine).map((e) => `<article class="sg-event ${e.b < Date.now() ? "past" : ""}" style="--color:${/^#[\da-f]{6}$/i.test(e.color) ? e.color : palette[0]}"><button class="initial" data-event="${e.id}" aria-label="Edit ${esc(e.name)}">${esc(e.name[0]?.toUpperCase() || "E")}</button><button class="event-copy" data-event="${e.id}"><strong>${esc(e.name)}</strong><small>${e.allDay ? "All day" : new Date(e.a).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + " – " + new Date(e.b).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}${e.repeat !== "None" ? " · ↻" : ""}</small></button><button class="event-more" data-event="${e.id}" aria-label="Edit event options">⋮</button><span class="duration-label">${e.allDay ? "" : fmt(e.b - e.a)}</span></article>`).join("") || '<p class="sg-empty">'+(sources.loading?'Đang đọc Google Calendar…':!sources.googleConnected?'Chưa đọc được lịch Google Calendar.':!selectedGoogleIds().length?'Bạn đang tắt tất cả lịch Google.':'Không có sự kiện Google trong ngày này.')+'</p>'}<p class="sg-info">${esc(sources.status)}${sources.routine.length?'<br>Routine · Notion':''}</p>${sources.sessionRequired?'<button class="primary" data-action="session-connect">Dùng phiên Gambit hiện có</button>':sources.grantMissing?'<button class="primary" data-action="google-connect">Kết nối Google Calendar</button>':''}</div>`;
+  const [a,b]=dayRange();
+  const events=expand(all(),a,b).filter(event=>event.a<b&&(event.b>a||(event.b===event.a&&event.a>=a)));
+  const calendarEvents=events.filter(event=>!event.routine);
+  const summary=sources.googleConnected&&!sources.loading
+    ? `${calendarEvents.length} sự kiện trong ngày · ${sources.status}`
+    : sources.status;
+  const empty=sources.loading?'Đang đọc Google Calendar…':!sources.googleConnected?'Chưa đọc được lịch Google Calendar.':
+    !selectedGoogleIds().length?'Bạn đang tắt tất cả lịch Google.':'Không có sự kiện Google trong ngày này.';
+  const connect=sources.sessionRequired?'<button class="primary" data-action="session-connect">Dùng phiên Gambit hiện có</button>':
+    sources.grantMissing?'<button class="primary" data-action="google-connect">Kết nối Google Calendar</button>':'';
+  return `${agendaDate()}<div class="sg-list">${routineStrip(events)}${calendarEvents.map(agendaRow).join('')||`<p class="sg-empty">${empty}</p>`}<p class="sg-info">${esc(summary)}${sources.routine.length?'<br>Routine · Notion':''}</p>${connect}</div>`;
 }
 function main() {
   const d = new Date(s.date + "T12:00:00");
   return (
     toolbar() +
-    `<main class="sg-main"><section class="sg-dial-pane"><div class="sg-caption">${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}<small>${d.toLocaleDateString("en-US", { weekday: "long" })}</small></div><button class="round-button sg-month-button" data-action="month" aria-label="Open month calendar">${icon("calendar")}</button><div class="sg-clock-wrap" id="clock-wrap">${clock()}<button class="sg-scrub-left" data-action="scrub-prev" aria-label="Earlier time">${icon("left")}</button><button class="sg-scrub-right" data-action="scrub-next" aria-label="Later time">${icon("right")}</button></div><div class="sg-dial-controls"><div class="sg-range"><button class="sg-hours" data-action="hours" aria-label="Choose hour range">${s.mode}</button>${s.mode === 24 ? `<button class="sg-hours" data-action="full-day" aria-label="Toggle full calendar day" style="background:${s.settings.fullDay ? "var(--accent)" : "#ddd"}">▣</button>` : ""}</div><span class="sg-preview-label" id="preview-label">${scrub !== null ? "Preview time · reset to return" : ""}</span><button class="round-button sg-reset" data-action="reset" aria-label="Return to now">${icon("reset")}</button></div></section><section class="sg-agenda-pane"><div class="sg-day-grip"></div>${agenda()}</section></main><button class="round-button sg-fab" data-action="add" aria-label="Add event">${icon("plus")}</button>${draft ? editor() : ""}`
+    `<main class="sg-main"><section class="sg-dial-pane"><div class="sg-caption">${d.toLocaleDateString("vi-VN", { month: "short", day: "numeric" })}<small>${d.toLocaleDateString("vi-VN", { weekday: "long" })}</small></div><button class="round-button sg-month-button" data-action="month" aria-label="Open month calendar">${icon("calendar")}</button><div class="sg-clock-wrap" id="clock-wrap">${clock()}<button class="sg-scrub-left" data-action="scrub-prev" aria-label="Earlier time">${icon("left")}</button><button class="sg-scrub-right" data-action="scrub-next" aria-label="Later time">${icon("right")}</button></div><div class="sg-dial-controls"><div class="sg-range"><button class="sg-hours" data-action="hours" aria-label="Choose hour range">${s.mode}</button>${s.mode === 24 ? `<button class="sg-hours" data-action="full-day" aria-label="Toggle full calendar day" style="background:${s.settings.fullDay ? "var(--accent)" : "#ddd"}">▣</button>` : ""}</div><span class="sg-preview-label" id="preview-label">${scrub !== null ? "Preview time · reset to return" : ""}</span><button class="round-button sg-reset" data-action="reset" aria-label="Return to now">${icon("reset")}</button></div></section><section class="sg-agenda-pane"><div class="sg-day-grip"></div>${agenda()}</section></main>${draft ? editor() : ""}`
   );
 }
 function editor() {
@@ -410,7 +428,7 @@ function timeline() {
     count = Math.max(1, ...events.map((e) => e.lane + 1));
   return (
     toolbar("Day timeline") +
-    `<main class="sg-settings">${agenda().split('<div class="sg-list">')[0]}<div class="sg-timeline">${Array.from({ length: 24 }, (_, h) => `<span class="sg-time-label" style="top:${h * 60}px">${String(h).padStart(2, "0")}:00</span>`).join("")}${events.map((e) => `<button class="sg-time-event" data-event="${e.id}" style="top:${Math.max(0, (e.a - a) / 60000)}px;height:${Math.max(15, (Math.min(b, e.b) - Math.max(a, e.a)) / 60000)}px;left:${(e.lane / count) * 100}%;width:${100 / count}%;background:${/^#[\da-f]{6}$/i.test(e.color) ? e.color : palette[0]}">${esc(e.name)}</button>`).join("")}</div></main>${draft ? editor() : ""}`
+    `<main class="sg-settings">${agendaDate()}<div class="sg-timeline">${Array.from({ length: 24 }, (_, h) => `<span class="sg-time-label" style="top:${h * 60}px">${String(h).padStart(2, "0")}:00</span>`).join("")}${events.map((e) => `<button class="sg-time-event" data-event="${e.id}" style="top:${Math.max(0, (e.a - a) / 60000)}px;height:${Math.max(15, (Math.min(b, e.b) - Math.max(a, e.a)) / 60000)}px;left:${(e.lane / count) * 100}%;width:${100 / count}%;background:${/^#[\da-f]{6}$/i.test(e.color) ? e.color : palette[0]}">${esc(e.name)}</button>`).join("")}</div></main>${draft ? editor() : ""}`
   );
 }
 function calendars() {
@@ -476,7 +494,7 @@ async function loadSources({force=false}={}){
   sources.googleConnected=result.connected;sources.grantMissing=!result.connected;sources.calendars=result.calendars;sources.google=result.events;
   if(result.connected&&!routineCache)void updateRoutine();
   if(result.connected){calendarConfig={...calendarConfig,calendarIds:result.ids,selectionVersion:2};localStorage.setItem('notionKingGoogleCalendar',JSON.stringify(calendarConfig));if(monthMode&&!result.failed)monthCache.set(scope+JSON.stringify(calendarConfig),{at:Date.now(),value:result});}
-  sources.status=result.connected?`Google Calendar · ${result.events.length} sự kiện · ${result.ids.length}/${result.calendars.length} lịch bật${result.failed?' · Một số ngày chưa tải được, bấm Đồng bộ để thử lại':''}`:'Google Calendar chưa kết nối trong Gambit.';
+  sources.status=result.connected?`${monthMode?result.events.length+' sự kiện trong tháng · ':''}Google Calendar · ${result.ids.length}/${result.calendars.length} lịch bật${result.failed?' · Một số ngày chưa tải được, bấm Đồng bộ để thử lại':''}`:'Google Calendar chưa kết nối trong Gambit.';
  }catch(error){if(request!==sources.request)return;sources.googleConnected=false;sources.sessionRequired=error.code==='SESSION_REQUIRED';sources.status=error.message;}
  sources.loading=false;render();
 }

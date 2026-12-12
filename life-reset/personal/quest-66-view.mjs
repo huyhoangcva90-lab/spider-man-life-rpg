@@ -1,5 +1,5 @@
 import {questBoardItems,safeQuestArt} from './quest-board.mjs';
-import {dailyQuestPanel} from './quest-daily-view.mjs';
+import {dailyQuestPanel} from './quest-daily-view.mjs?build=layout-1';
 const GROUPS=[['all','Tất cả'],['main','Main'],['side','Side'],['daily','Daily'],['npc','NPC'],['challenge','Thử thách']];
 const SAMPLE=/^\[SPIDER_QUEST_SAMPLE_V1:[A-Z]+\]\s*/;
 export const questBrief=q=>String(q.description||'').replace(SAMPLE,'');

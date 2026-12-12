@@ -10,3 +10,14 @@
 body.quest #detail.is-daily-quest{border-color:#72b9ce;border-radius:3px;background:#142b3f}.quest-daily-detail{border:0!important;box-shadow:none!important}.quest-daily-detail .quest-66-detail-close{top:12px;right:12px;width:30px;height:30px;font-size:23px;border:0;background:transparent}.quest-daily-detail .daily-panel-heading{margin-right:29px;margin-left:29px}.quest-daily-detail .quest-66-detail-body{padding:12px 5px 0}.quest-daily-detail .quest-66-detail-body p{font-size:13px;color:#c0d1da}.quest-daily-detail .daily-panel-footer{min-height:38px}.quest-daily-detail .quest-66-detail-actions{margin-top:0}.quest-daily-detail .quest-66-detail-actions button{background:#28475b;border-color:#91c7d4;color:#eaf6f5}
 .quest-66-layout button:focus-visible,#detail button:focus-visible{outline:2px solid #bce8f2;outline-offset:4px}
 @media(max-width:360px){.quest-66-layout .quest-66-card.quest-daily-card,.quest-daily-card.quest-daily-detail{padding-left:15px;padding-right:15px}.daily-panel-art{margin-left:-15px;margin-right:-15px}.daily-panel-body{padding-left:0;padding-right:0}.daily-goal-target{font-size:11px}.daily-panel-heading p{font-size:15px}.quest-daily-card .daily-quest-name,.quest-daily-card .daily-panel-body h2{font-size:19px}.daily-action{padding:9px;font-size:10px}}
+
+@media(max-width:480px){
+ .quest-66-layout .quest-66-card.quest-daily-card{min-height:0;padding-top:12px}
+ .daily-quest-section{margin-top:16px}
+ .daily-section-label{margin-bottom:8px}
+ .daily-panel-body{padding-top:14px}
+ .daily-panel-body h3{margin:16px 0 8px}
+ .daily-panel-heading{min-height:38px}
+ .daily-panel-art{min-height:94px;margin-top:9px}
+ .daily-action{min-height:44px}
+}

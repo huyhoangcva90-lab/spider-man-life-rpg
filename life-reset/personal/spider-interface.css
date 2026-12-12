@@ -93,3 +93,11 @@ body.dark:not(.quest) .app .primary{background:#a93f41;border:1px solid #ef706b;
 .habit-row .complete{grid-column:3}
 .habit-row .streak{display:inline-flex;align-items:center;justify-content:center;gap:3px;font-variant-numeric:tabular-nums}
 .habit-row .streak svg{width:14px;height:14px;flex:none}
+.habit-grid .habit-row .tag{width:100%;max-width:none;min-height:48px;border-inline-start:4px solid var(--habit);background:color-mix(in srgb,var(--habit) 22%,var(--surface));color:var(--ink)}
+@media(max-width:480px){
+ .habit-progress nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .habit-progress button{min-height:40px;padding:4px;line-height:1.2}
+ .habit-grid .habit-row{min-height:70px}
+}
+
+.app-header .habit-add{background:var(--accent);color:#fff;border-color:transparent;border-radius:5px}

@@ -59,7 +59,8 @@ export function helloList({store,state,esc,icon,shift,pretty,cleanId,status,colo
   const empty=`<div class="empty"><strong>${emptyText}</strong>${!store.loading&&!store.connected?'<button class="secondary" data-connect>Kết nối thói quen</button>':''}</div>`;
   const summary=verified&&habits.length?`<section class="habit-progress" aria-label="Lượt ghi nhận trong ngày"><div><strong>${done} / ${habits.length}</strong><span>đã ghi nhận</span></div><progress value="${done}" max="${habits.length}" aria-label="Thói quen đã ghi nhận"></progress><nav aria-label="Trạng thái thói quen">${[['all','Tất cả'],['open','Chưa ghi nhận'],['done','Đã ghi nhận']].map(([id,label])=>`<button data-habit-filter="${id}" aria-pressed="${filter===id}">${label}</button>`).join('')}</nav></section>`:'';
   const toolbar=`<button class="icon-button" data-views aria-label="Đổi cách xem">${icon('tasks')}</button><button class="icon-button" data-reports aria-label="Báo cáo thói quen">${icon('stats')}</button>`;
-  return helloHeader('Habits',toolbar,'')+`<div class="strip" id="date-strip">${dateStrip}</div><main class="content">${summary}${sections||empty}${status()}</main><button class="fab" data-add-habit aria-label="Thêm thói quen">${icon('plus')}</button>`;
+  const add=`<button class="icon-button habit-add" data-add-habit aria-label="Thêm thói quen">${icon('plus')}</button>`;
+  return helloHeader('Habits',toolbar,add)+`<div class="strip" id="date-strip">${dateStrip}</div><main class="content">${summary}${sections||empty}${status()}</main>`;
 }
 export function helloDetails({store,state,esc,icon,colors,cleanId,safeLink,shift}){
  const h=store.data.habits.find(h=>h.id===state.selected);if(!h)return '';
