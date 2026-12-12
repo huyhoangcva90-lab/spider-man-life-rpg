@@ -230,7 +230,12 @@
       "role": "Shield",
       "sprite": "/assets/notion-actors/bug-spiked-shield.png",
       "sourceKind": "existing-asset",
-      "animated": null,
+      "animated": {
+        "path": "/assets/notion-actors/bug-spiked-shield-idle.png",
+        "width": 89,
+        "height": 95,
+        "frames": 4
+      },
       "notionImage": null,
       "hasIdlePose": true,
       "status": "local-sprite"
@@ -4143,7 +4148,12 @@
       "role": "Caster",
       "sprite": "/assets/notion-actors/thanos.png",
       "sourceKind": "existing-asset",
-      "animated": null,
+      "animated": {
+        "path": "/assets/notion-actors/thanos-idle.png",
+        "width": 105,
+        "height": 114,
+        "frames": 5
+      },
       "notionImage": "https://static.marvelsnap.pro/art/Thanos.webp",
       "hasIdlePose": true,
       "status": "local-sprite"

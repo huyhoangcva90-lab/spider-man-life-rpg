@@ -247,3 +247,53 @@ body[data-live-notion] #native-actions button .action-index img {
 .v4-effect-chip[data-tone=electric]::before { content:'ϟ'; }
 .v4-effect-chip[data-tone=web]::before { content:'⌘'; }
 .v4-effect-chip[data-tone=damage]::before { content:'✦'; }
+/* Original combat cues: targeted impact icons and lasting status chips. */
+body[data-live-notion][data-mode=native] #native-impact {
+  z-index: 7;
+}
+body[data-live-notion][data-mode=native] #native-impact span {
+  display:inline-flex;
+  align-items:center;
+  gap:.24em;
+  letter-spacing:0;
+  background:#16263e;
+  color:#f5e6cc;
+  border:1px solid currentColor;
+  box-shadow:0 3px 0 #10142a,0 0 18px #081320a8;
+  border-radius:3px;
+}
+body[data-live-notion][data-mode=native] #native-impact svg {
+  width:1em;height:1em;flex:none;
+}
+body[data-live-notion][data-mode=native] #native-impact [data-kind=hit] {
+  background:#3f2332;color:#fff0d3;
+}
+body[data-live-notion][data-mode=native] #native-impact [data-kind=crit] {
+  background:#754329;color:#ffdea1;
+}
+body[data-live-notion][data-mode=native] #native-impact [data-kind=dodge] {
+  background:#163d4b;color:#adf3e8;
+}
+body[data-live-notion][data-mode=native] #native-impact [data-kind=miss] {
+  background:#222b44;color:#d0cde5;
+}
+body[data-live-notion][data-mode=native] #native-impact [data-kind=block] {
+  background:#243b43;color:#b6f3d8;
+}
+body[data-live-notion][data-mode=native] #native-impact [data-tone=tick] {
+  background:#272340;color:#d4bcff;font-size:clamp(12px,1.5vw,21px);
+}
+.v4-effect-chip {display:inline-flex;align-items:center;gap:3px;}
+.v4-effect-chip::before {content:none!important;}
+.v4-effect-chip svg {width:12px;height:12px;flex:none;}
+.v4-effect-chip svg[data-cue=poison]{color:#b3e078}
+.v4-effect-chip svg[data-cue=fire]{color:#ffab69}
+.v4-effect-chip svg[data-cue=blood]{color:#fc7181}
+.v4-effect-chip svg[data-cue=control]{color:#ffe391}
+body[data-live-notion] .arena[data-pixel-background] .notion-arena-background {
+  image-rendering:pixelated;
+  object-fit:fill;
+}
+@media(max-width:600px) {
+  body[data-live-notion] .arena[data-pixel-background] .notion-arena-background { object-fit:cover; }
+}

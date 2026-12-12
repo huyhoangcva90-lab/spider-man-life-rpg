@@ -15,5 +15,9 @@ export function resolveEnemyAsset(records, { pageId, actorCode, name }) {
   if (record?.sprite && !/^\/assets\/(?:sprites\/minions|notion-actors)\/[a-zA-Z0-9_.-]+\.(?:png|webp|svg)$/.test(record.sprite)) {
     throw Error(`${name}: đường dẫn sprite không hợp lệ.`);
   }
+  const idle=record?.animated;
+  if(idle&&(!/^\/assets\/notion-actors\/[a-zA-Z0-9_.-]+\.png$/.test(idle.path)||![idle.width,idle.height,idle.frames].every(value=>Number.isSafeInteger(value)&&value>0&&value<=2048))) {
+    throw Error(`${name}: strip idle không hợp lệ.`);
+  }
   return record || null;
 }

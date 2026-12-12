@@ -15,7 +15,7 @@ export const GAME_FIELDS = {
   skills: ['Skill', 'Description', 'Skill Type', 'Target', 'Energy Cost', 'BP Cost', 'Focus Cost', 'V4 Cost Ready', 'Cooldown', 'image', 'Animation Key', 'Animation Effect', 'Animation Source'],
   suits: ['Suit', 'Image', 'Suit Preview'],
   // The owner separately requested the selected Notion map to drive the public app.
-  maps: ['Map', 'Map Key', 'District', 'Weather', 'Battle Background'],
+  maps: ['Map', 'Map Key', 'District', 'Weather', 'Battle Background', 'Battle Pixel Background'],
   gadgets: ['Gadget', 'Description', 'Gameplay Effect', 'Image', 'Charges', 'Status', 'V4 Rules Ready', 'V4 Uses Left', 'V4 Stock', 'Combat Skill'],
   badges: ['Medal', 'Image', 'Requirement', 'Unlocked', 'Equipped'],
   missions: ['Encounter', 'Status', 'Arena Map', 'Bosses & Minions', 'Wave 1', 'Wave 2', 'Wave 3', 'Wave 4', 'Wave 5', 'Wave 6', 'V4 Reward Ready', 'Reward State', 'Turn 1 (Wave 1)', 'Turn 2 (Wave 2)', 'Turn 3 (Boss / Climax)', 'Turn 4 (Bonus / Phase 2)'],
