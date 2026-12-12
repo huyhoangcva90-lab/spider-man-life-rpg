@@ -70,6 +70,17 @@ test('durable duplicate commands share one receipt; competing commands are rejec
  await w.accept(input);await w.accept(input);await assert.rejects(w.accept({...input,targetId:HERO_PAGE_ID}),/Action ID/);await assert.rejects(w.accept({...input,actionId:crypto.randomUUID()}),/đang xử lý/);
  await w.run();assert.equal((await w.receipt(actionId)).operation.status,'Applied');assert.equal(b.io.heroWrites,1);assert.equal(b.io.logCreates,1);await w.accept(input);await w.run();assert.equal(b.io.heroWrites,1);
 });
+test('live turn uses EN and BP updated in Notion before the action',async()=>{
+ const b=backend(),w=new V4Writer(new MemoryStorage(),b.request,{rng:()=>.5});
+ b.hero.properties.Energy.number=8;
+ b.hero.properties['Battle Point'].number=14;
+ await w.accept(input);await w.run();
+ const receipt=await w.receipt(actionId);
+ assert.equal(receipt.operation.status,'Applied');
+ assert.equal(b.hero.properties.Energy.number,8);
+ assert.equal(b.hero.properties['Battle Point'].number,11);
+ assert.equal(receipt.log.combat.counters[0].attackerId,enemyId);
+});
 test('restart after lost HP response reconciles absolute values, never charges twice or rerolls',async()=>{
  const b=backend(),store=new MemoryStorage();let rolls=0,w=new V4Writer(store,b.request,{rng:()=>{rolls++;return .5;}});b.io.loseHeroResponse=true;await w.accept(input);await w.run();assert.equal((await w.receipt(actionId)).operation.status,'Error');assert.equal(b.io.heroWrites,1);assert.equal(rolls,6);
  w=new V4Writer(store,b.request,{rng:()=>{throw Error('rerolled');}});await w.run();assert.equal((await w.receipt(actionId)).operation.status,'Applied');assert.equal(b.io.heroWrites,1);assert.equal(b.hero.properties['Battle Point'].number,7);assert.equal(b.logs.length,1);

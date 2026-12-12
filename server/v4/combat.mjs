@@ -106,7 +106,7 @@ export function resolveTurn(snapshot,input,{rng=Math.random,now=Date.now(),wait=
   const move=enemy.skills.find(s=>(enemy.cooldowns[s.id]||0)===0);
   if(!move)continue;
   validateEffects([move]);
-  const hit=strike(enemy,hero,move,number(enemy.atk,'enemy ATK')*number(move.power,'enemy Power')/100,rng);applyEffects(hero,move,hit,state.turn,effectEvents);counters.push(hit);
+  const hit=strike(enemy,hero,move,number(enemy.atk,'enemy ATK')*number(move.power,'enemy Power')/100,rng);applyEffects(hero,move,hit,state.turn,effectEvents);counters.push({...hit,attackerId:enemy.id});
   enemy.cooldowns[move.id]=number(move.cooldown,'enemy Cooldown')+1;
  }
  let effectDamage=0;for(const actor of [hero,...state.enemies])effectDamage+=endStep(actor,state.turn,effectEvents,ticks);

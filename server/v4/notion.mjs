@@ -39,8 +39,12 @@ export async function loadState(call,heroPage,{fresh=false}={}){
  const p=fields(heroPage);let saved;try{saved=JSON.parse(p[RUNTIME]||'null');}catch{throw fail('V4 Battle State sai JSON, cần đối chiếu.');}
  if(saved&&!fresh){
   if(saved.version!==VERSION||p[OWNER]!==VERSION)throw fail('Trận thuộc writer khác.');
-  for(const [key,value]of Object.entries({HP:saved.hero.hp,Energy:saved.hero.energy,'Battle Point':saved.hero.bp,Focus:saved.hero.focus,Barrier:saved.hero.barrier,'Combat Turn':saved.turn}))if(p[key]!==value)throw fail('Notion đã thay đổi '+key+' ngoài writer; cần đối chiếu.');
+  for(const [key,value]of Object.entries({HP:saved.hero.hp,Focus:saved.hero.focus,Barrier:saved.hero.barrier,'Combat Turn':saved.turn}))if(p[key]!==value)throw fail('Notion đã thay đổi '+key+' ngoài writer; cần đối chiếu.');
   if(p['Battle Status']!==saved.status||p[INSTANCE]!==saved.battleId)throw fail('Trạng thái trận ngoài writer đã thay đổi.');
+  // Notion can exchange EN and BP between actions. Commit still checks for
+  // competing changes against the exact properties read for this action.
+  saved.hero.energy=required(p,'Energy');
+  saved.hero.bp=required(p,'Battle Point');
   // Recheck equipped skills and current definitions on every action.
   saved.skills=await skills(call,skillIds(p));
   for(const enemy of saved.enemies){const template=await page(call,enemy.id);if(!sameId(template.parent?.database_id,DB.enemies))throw fail('Mục tiêu không còn thuộc kho quái.');enemy.skills=await skills(call,fields(template).Skills||[],{enemy:true});}

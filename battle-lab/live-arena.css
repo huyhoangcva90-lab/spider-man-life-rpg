@@ -1,0 +1,106 @@
+/* Live arena: illuminated rooftop, cabinet-style meters and comic hit panels. */
+body[data-live-notion] {
+  --arena-ink: #10142a;
+  --arena-copper: #ff8c64;
+  --arena-ice: #74e4ec;
+  --arena-paper: #ffdb9b;
+}
+
+body[data-live-notion][data-mode=native] .hud {
+  position: relative;
+  z-index: 1;
+  padding: 10px clamp(10px,2.3vw,30px);
+  border-bottom: 2px solid #395878;
+  background: linear-gradient(105deg,#252d49,var(--arena-ink) 68%);
+}
+
+body[data-live-notion] .hud > div:first-child > strong {
+  color: var(--arena-paper);
+  font-family: 'Silkscreen',monospace;
+}
+
+body[data-live-notion] .hero-resources label i,
+body[data-live-notion] #foe-plates i {
+  height: 13px;
+  overflow: hidden;
+  border: 1px solid #54708d;
+  background: #080d1b;
+  box-shadow: inset 0 2px 3px #000;
+}
+
+body[data-live-notion] .hero-resources label em,
+body[data-live-notion] #foe-plates em {
+  transition: width .42s ease-out;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 14px,#10142a7a 14px 16px),
+    linear-gradient(#ffad86,#de434a);
+}
+
+body[data-live-notion] #hero-energy-bar {
+  background:
+    repeating-linear-gradient(90deg,transparent 0 14px,#10142a7a 14px 16px),
+    linear-gradient(var(--arena-ice),#3789c4);
+}
+
+body[data-live-notion][data-mode=native] .arena[data-linked-map=rooftop] {
+  isolation: isolate;
+  background:
+    linear-gradient(transparent 74%,#36516b 74% 75%,#111b31 76%,#10142a 100%),
+    radial-gradient(ellipse at 66% 61%,#985468 0%,#422d57 34%,#172440 73%);
+}
+
+body[data-live-notion] .arena[data-linked-map=rooftop]::before {
+  content: '';
+  position: absolute;
+  inset: 18% 0 25%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 5px,#172139 5px 12px),
+    repeating-linear-gradient(90deg,#272e49 0 7px,#d5a57a 7px 10px,#272e49 10px 16px);
+  clip-path: polygon(0 68%,5% 68%,5% 54%,12% 54%,12% 72%,17% 72%,17% 33%,25% 33%,25% 57%,31% 57%,31% 44%,40% 44%,40% 73%,49% 73%,49% 56%,56% 56%,56% 29%,62% 29%,62% 56%,69% 56%,69% 69%,76% 69%,76% 47%,85% 47%,85% 63%,91% 63%,91% 39%,100% 39%,100% 100%,0 100%);
+  opacity: .8;
+}
+
+body[data-live-notion] .arena .location {
+  color: var(--arena-paper);
+  padding: 5px 8px;
+  background: #10142ad9;
+  border-left: 3px solid var(--arena-copper);
+}
+
+body[data-live-notion][data-mode=native] #foe-plates strong {
+  border-radius: 0;
+  border-color: #65748e;
+  color: #fff2d6;
+  background: #10142aef;
+}
+
+body[data-live-notion][data-mode=native] #foe-plates i { height: 8px; }
+body[data-live-notion] #foe-plates .is-target strong { box-shadow: 0 2px var(--arena-paper); }
+
+body[data-live-notion][data-mode=native] #native-impact span {
+  top: calc(var(--scene-ground,76.67%) - clamp(64px,11vw,180px));
+  padding: .24em .42em;
+  color: #161527;
+  background: var(--arena-ice);
+  border: 2px solid #10142a;
+  box-shadow: 3px 4px #10142a;
+  text-shadow: none;
+  font: 900 clamp(14px,2.1vw,30px)/1.1 'Be Vietnam Pro',sans-serif;
+}
+
+body[data-live-notion][data-mode=native] #native-impact [data-impact=hit] { background: var(--arena-paper); }
+body[data-live-notion][data-mode=native] #native-impact [data-tone=enemy][data-impact=hit] { background: var(--arena-copper); }
+
+@media (max-width:600px) {
+  body[data-live-notion][data-mode=native] .hud { padding: 7px 9px; }
+  body[data-live-notion] .hero-resources label i { height: 9px; }
+  body[data-live-notion][data-mode=native] #foe-plates > div { width: clamp(55px,18%,110px); }
+  body[data-live-notion][data-mode=native] #foe-plates strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  body[data-live-notion] .hero-resources label em,
+  body[data-live-notion] #foe-plates em { transition: none; }
+}
