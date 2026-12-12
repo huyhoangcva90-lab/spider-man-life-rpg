@@ -297,3 +297,13 @@ body[data-live-notion] .arena[data-pixel-background] .notion-arena-background {
 @media(max-width:600px) {
   body[data-live-notion] .arena[data-pixel-background] .notion-arena-background { object-fit:cover; }
 }
+
+body[data-mode=native] #native-impact span {margin-top:calc(var(--impact-row,0) * 1.9em)}
+body[data-live-notion][data-mode=native] #native-impact [data-effect] {font-size:clamp(12px,1.5vw,19px)}
+body[data-live-notion][data-mode=native] #native-impact [data-effect="Shock"],
+body[data-live-notion][data-mode=native] #native-impact [data-effect="Webbed"],
+body[data-live-notion][data-mode=native] #native-impact [data-effect="Web Buildup"] {background:#123b52;color:#b4edff}
+body[data-live-notion][data-mode=native] #native-impact [data-effect="Stun"] {background:#4c3a25;color:#ffdf8c}
+body[data-live-notion][data-mode=native] #native-impact [data-effect="Poison"] {background:#283e27;color:#d0eea2}
+body[data-live-notion][data-mode=native] #native-impact [data-effect="Burn"],
+body[data-live-notion][data-mode=native] #native-impact [data-effect="Bleed"] {background:#492536;color:#ffc0ae}

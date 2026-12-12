@@ -24,6 +24,8 @@ export function dayView({store,state,esc,icon,flavor,status}) {
 
 export function helloRail(icon){return `<aside class="rail"><div class="logo" title="Spider Habit"><button data-home aria-label="Về Spider Life">${icon('spider')}</button></div><nav aria-label="Habit từ Notion"><button data-route="reports" class="active" aria-label="Habit">${icon('check')}</button><button data-connect aria-label="Kết nối Notion">${icon('settings')}</button></nav><button class="theme-button" data-theme aria-label="Đổi giao diện">◐</button></aside>`;}
 export function helloHeader(title,left,right,color='',esc=s=>s){return `<header class="app-header" ${color?`style="background:${color}"`:''}><div class="left">${left}</div><div><h1>${esc(title)}</h1></div><div class="right">${right}</div></header>`;}
+const habitBlocks=new Map([['Early morning','Sáng sớm'],['Before work','Trước giờ làm'],['Night','Buổi tối'],['Allday','Cả ngày']]);
+
 export function helloList({store,state,esc,icon,shift,pretty,cleanId,status,colors}){
   const habits=store.data.habits.map((habit,index)=>({habit,index,checked:store.checked(habit,state.date)}));
   const verified=Boolean(store.data.habitHistorySyncedAt);
@@ -36,8 +38,9 @@ export function helloList({store,state,esc,icon,shift,pretty,cleanId,status,colo
   for(const item of visible){
     const h=item.habit;
     const label=state.group==='time'?h.timeBlock||'Thói quen':state.group==='category'?h.category||'Thói quen':'Thói quen';
-    if(!groups.has(label))groups.set(label,[]);
-    groups.get(label).push(item);
+    const name=state.group==='time'?habitBlocks.get(label)||label:label;
+    if(!groups.has(name))groups.set(name,[]);
+    groups.get(name).push(item);
   }
   const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Ho_Chi_Minh'});
   const weekday=new Intl.DateTimeFormat('vi-VN',{weekday:'short'});
@@ -45,7 +48,9 @@ export function helloList({store,state,esc,icon,shift,pretty,cleanId,status,colo
     const date=shift(state.date,i-17);
     return `<button data-date="${date}" class="date-chip ${date===state.date?'selected':''}" aria-label="${esc(pretty(date))}" aria-pressed="${date===state.date}"><small>${weekday.format(new Date(date+'T12:00:00'))}</small><strong>${Number(date.slice(-2))}</strong></button>`;
   }).join('');
-  const sections=[...groups].map(([group,items])=>`<section><h2 class="group-title">${icon('habit')}${esc(group)}<small>${items.length}</small></h2><div class="habit-grid">${items.map(({habit:h,checked,index})=>{
+  const blockOrder=[...habitBlocks.values()];
+  const rank=label=>blockOrder.includes(label)?blockOrder.indexOf(label):blockOrder.length;
+  const sections=[...groups].sort(([a],[b])=>state.group==='time'?rank(a)-rank(b):0).map(([group,items])=>`<section><h2 class="group-title">${icon('habit')}${esc(group)}<small>${items.length}</small></h2><div class="habit-grid">${items.map(({habit:h,checked,index})=>{
     const title=esc(h.title||h.name);
     const busy=store.busy.has('habit:'+cleanId(h.rawId));
     return `<article class="habit habit-row ${checked?'done':''}" style="--habit:${habitColor(h,index,colors)}"><button class="tag ${checked?'finished':''}" data-habit="${esc(h.id)}">${title}</button>${h.streak==null?'':`<span class="streak" aria-label="Streak ${h.streak} ngày">${icon('fire')} ${h.streak}</span>`}<button class="complete ${checked?'done':''}" data-check="${esc(h.id)}" aria-label="${checked?'Bỏ ghi nhận':'Ghi nhận'} ${title}" aria-pressed="${checked}" aria-busy="${busy}" ${state.date!==today||!store.writable.has('habits')||busy?'disabled':''}>${icon(checked?'check':'plus')}</button></article>`;

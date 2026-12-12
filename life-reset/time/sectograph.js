@@ -422,7 +422,7 @@ function about() {
 function render() {
   if(sources.date!==sourceKey())void loadSources();
   document.body.classList.toggle("sg-dark", s.theme === "dark");
-  document.body.innerHTML =
+  $("#time-app").innerHTML =
     {
       main,
       settings,
@@ -441,6 +441,7 @@ function selectedGoogleIds(){return selectedCalendarIds(calendarConfig,sources.c
 function sourceKey(){return screen==='month'?'month:'+key(month).slice(0,7):'day:'+s.date;}
 const monthCache=new Map();
 let routineCache;
+window.addEventListener('spider:session-linked',()=>{routineCache=null;});
 function readRoutine(force) {
  if(force||!routineCache||Date.now()-routineCache.at>300000){
   const value=fetch('/api/routine?view=calendar',{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(15000)})
@@ -454,7 +455,7 @@ async function loadSources({force=false}={}){
  const request=++sources.request,scope=sourceKey(),day=screen==='month'?key(month):s.date,monthMode=screen==='month';
  if(sources.date!==scope){sources.google=[];sources.routine=[];}
  sources.date=scope;sources.loading=true;sources.sessionRequired=false;sources.grantMissing=false;sources.status='Đang đọc Google Calendar…';
- void readRoutine(force).then(({routines})=>{
+ const updateRoutine=()=>readRoutine(force).then(({routines})=>{
   if(request!==sources.request)return;
   sources.routine=calendarDays(day,monthMode).flatMap(date=>routineEvents(routines||[],date));
   if(!draft&&!document.querySelector('dialog[open]'))render();
@@ -463,6 +464,7 @@ async function loadSources({force=false}={}){
   sources.routine=[];
   if(!draft&&!document.querySelector('dialog[open]'))render();
  });
+ void updateRoutine();
  try{
   const cacheKey=scope+JSON.stringify(calendarConfig),cached=monthMode&&!force?monthCache.get(cacheKey):null;
   const result=cached&&Date.now()-cached.at<300000?cached.value:await readGoogleCalendar({day,month:monthMode,config:calendarConfig,onProgress:({events,calendars})=>{
@@ -472,6 +474,7 @@ async function loadSources({force=false}={}){
   }});
   if(request!==sources.request)return;
   sources.googleConnected=result.connected;sources.grantMissing=!result.connected;sources.calendars=result.calendars;sources.google=result.events;
+  if(result.connected&&!routineCache)void updateRoutine();
   if(result.connected){calendarConfig={...calendarConfig,calendarIds:result.ids,selectionVersion:2};localStorage.setItem('notionKingGoogleCalendar',JSON.stringify(calendarConfig));if(monthMode&&!result.failed)monthCache.set(scope+JSON.stringify(calendarConfig),{at:Date.now(),value:result});}
   sources.status=result.connected?`Google Calendar · ${result.events.length} sự kiện · ${result.ids.length}/${result.calendars.length} lịch bật${result.failed?' · Một số ngày chưa tải được, bấm Đồng bộ để thử lại':''}`:'Google Calendar chưa kết nối trong Gambit.';
  }catch(error){if(request!==sources.request)return;sources.googleConnected=false;sources.sessionRequired=error.code==='SESSION_REQUIRED';sources.status=error.message;}

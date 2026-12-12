@@ -31,3 +31,16 @@ export function impactKind(hit){
  if(hit.damage>0)return hit.outcome==='Crit'?'crit':'hit';
  return hit.absorbed>0?'block':null;
 }
+
+const statusNames={
+ 'Webbed':'DÍNH TƠ','Web Buildup':'TÍCH TƠ','Shock':'ĐIỆN GIẬT','Stun':'CHOÁNG',
+ 'Burn':'BỎNG','Bleed':'CHẢY MÁU','Poison':'TRÚNG ĐỘC','Regeneration':'HỒI PHỤC',
+ 'Barrier':'LÁ CHẮN','Guarded':'PHÒNG THỦ','Spider-Sense':'GIÁC QUAN NHỆN','Smoke':'MÀN KHÓI','Airborne':'HẤT TUNG'
+};
+
+export function statusCap(event){
+ const label=statusNames[event.name]||event.name;
+ if(!label||event.consumed)return null;
+ const detail=event.meter>0?` ${event.meter}/100`:event.stacks>1?` ×${event.stacks}`:'';
+ return {text:label+detail,effect:event.name};
+}

@@ -7,7 +7,7 @@ import {enemyPlan} from './choreography.mjs';
 import {installNativeNotion} from './native-notion.mjs';
 import {loadLinkedEncounter,subwayMissionId} from './linked-encounter.mjs';
 import {LiveNotionBattle,liveBattleView,liveSkillReason,liveEffectLabel,needsPatrolSetup,commandDeck} from './live-notion.mjs';
-import {cueIcon,impactKind} from './battle-cues.mjs';
+import {cueIcon,impactKind,statusCap} from './battle-cues.mjs?build=status-cues-1';
 const $=id=>document.getElementById(id),S=2.3;let GROUND=345;
 const put=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
 export async function installNativeLab({game,getEnemies,setTarget,onModeChange}){
@@ -142,6 +142,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  function impact(labels,tone='hero'){
   const layer=$('native-impact');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rows=new Map();
   const markers=labels.map(({text,x,kind,effect})=>{
    const marker=document.createElement('span');
    if(kind||effect)marker.append(cueIcon(document,{kind,effect}));
@@ -151,6 +152,9 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    if(kind)marker.dataset.kind=kind;
    if(effect)marker.dataset.effect=effect;
    marker.style.left=x/canvas.width*100+'%';
+   const row=rows.get(x)||0;
+   marker.style.setProperty('--impact-row',row);
+   rows.set(x,row+1);
    return marker;
   });
   layer.replaceChildren(...markers);
@@ -182,11 +186,25 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    const text=hitCaption(hit);
    return text&&index>=0?[{text,x:foeX(index),kind:impactKind(hit)}]:[];
   });
+  for(const event of log.combat?.effectEvents||[]){
+   const x=enemyCuePosition(event.targetId),cue=statusCap(event);
+   if(cue&&x!==null)labels.push({...cue,x});
+  }
+  for(const event of log.combat?.skipped||[]){
+   const x=enemyCuePosition(event.targetId);
+   if(x!==null)labels.push({text:'MẤT LƯỢT',effect:event.reason,x});
+  }
   if(labels.length)impact(labels);
  }
+ function enemyCuePosition(targetId){
+  const index=battle.enemies.findIndex(enemy=>enemy.rawId===targetId);
+  return index<0?null:foeX(index);
+ }
+ let confirmedHeroEffects=[];
  function queueCounters(log){
   confirmedCounters.splice(0,confirmedCounters.length,...(log?.combat?.counters||[]));
   confirmedTicks=log?.combat?.ticks||[];
+  confirmedHeroEffects=(log?.combat?.effectEvents||[]).filter(event=>event.targetId===liveData?.profile.id);
  }
  function playNextCounter(){
   enemyAction=null;
@@ -199,14 +217,19 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    enemyAction={index,plan,elapsed:0,resolved:false,result:{...result,evaded:result.outcome==='Dodge'}};
    break;
   }
-  if(!enemyAction&&confirmedTicks.length){
+  if(!enemyAction&&(confirmedTicks.length||confirmedHeroEffects.length)){
    const labels=confirmedTicks.flatMap(tick=>{
     const index=battle.enemies.findIndex(enemy=>enemy.rawId===tick.targetId);
     const isHero=liveData.profile.id===tick.targetId;
     const value=tick.healing>0?'+'+tick.healing:tick.damage>0?'−'+tick.damage:null;
     return value&&(isHero||index>=0)?[{text:value,x:isHero?245:foeX(index),effect:tick.name}]:[];
    });
+   for(const event of confirmedHeroEffects){
+    const cue=statusCap(event);
+    if(cue)labels.push({...cue,x:245});
+   }
    confirmedTicks=[];
+   confirmedHeroEffects=[];
    if(labels.length)impact(labels,'tick');
   }
   renderLiveBattle();
