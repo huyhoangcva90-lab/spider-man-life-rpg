@@ -101,3 +101,12 @@ body.dark:not(.quest) .app .primary{background:#a93f41;border:1px solid #ef706b;
 }
 
 .app-header .habit-add{background:var(--accent);color:#fff;border-color:transparent;border-radius:5px}
+
+.habit-grid .habit-row{min-height:60px;padding:6px 8px;gap:8px}
+.habit-grid .habit-row .tag{display:flex;align-items:center;gap:9px;min-height:44px;padding:2px 0;background:none;border:0}
+.habit-symbol{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:7px;background:color-mix(in srgb,var(--habit) 43%,var(--surface));color:var(--ink);text-decoration:none}
+.habit-symbol svg{width:17px;height:17px}
+.habit-row .tag.finished>span:last-child{text-decoration:line-through}
+.habit-row .streak{padding-inline:5px;min-width:32px}
+.habit-progress{padding:10px 12px;gap:6px}
+body[data-spider-frame=true] .app-header{min-height:64px;padding-block:10px}

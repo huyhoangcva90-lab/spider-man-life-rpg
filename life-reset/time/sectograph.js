@@ -243,8 +243,8 @@ function editor() {
 function begin(e) {
  if(!e?.readOnly){window.open(googleCreateUrl(anchor()),'_blank','noopener');return;}
   if(e?.readOnly){
-    dialog(esc(e.name),`<p class="note">Nguồn: ${esc(e.source)}. Sự kiện này được đọc từ lịch gốc. Sửa tại nguồn rồi làm mới để đồng bộ.</p>${sourceLink(e.sourceUrl,'Mở sự kiện gốc ↗')}`,()=>{});
-    $('#editor [type="submit"]').textContent='Đóng';return;
+    showEventDetail(e);
+    return;
   }
   editing = e?.id || null;
   const a = new Date(anchor()),
@@ -265,6 +265,34 @@ function begin(e) {
         reminder: "None",
       };
   render();
+}
+
+let detailedEvent;
+function showEventDetail(event){
+ const detail=$('#sg-event-detail');
+ detailedEvent=event;
+ const {start,end}=times(event),dayFormatter=new Intl.DateTimeFormat('vi-VN',{day:'numeric',month:'numeric'});
+ const startDay=dayFormatter.format(start),endDay=dayFormatter.format(event.allDay?end-1:end);
+ const range=event.allDay?'Cả ngày':`${time(new Date(start))} – ${time(new Date(end))}`;
+ const dates=startDay===endDay?startDay:`${startDay} – ${endDay}`;
+ const symbol=event.eventIcon||event.routine?.icon||'calendar';
+ detail.innerHTML=`<header class="sg-event-detail-head"><span>${icon(symbol)}${esc(event.source)}</span><form method="dialog"><button autofocus aria-label="Đóng chi tiết sự kiện">${icon('close')}</button></form></header>
+  <h2 id="sg-event-title">${esc(event.name)}</h2>
+  <p class="sg-detail-range">${esc(dates)} · ${esc(range)}</p>
+  <div class="sg-detail-dial" style="--event-color:${event.color}"><div><strong data-event-countdown></strong><small data-event-phase></small></div></div>
+  <footer>${sourceLink(event.sourceUrl,'Mở sự kiện gốc ↗')}</footer>`;
+ updateEventDetail();
+ if(!detail.open)detail.showModal();
+}
+function updateEventDetail(){
+ const detail=$('#sg-event-detail');
+ if(!detailedEvent||!detail.firstElementChild)return;
+ const {start,end}=times(detailedEvent),now=Date.now(),duration=end-start;
+ const progress=duration>0?Math.min(100,Math.max(0,(now-start)/duration*100)):0;
+ const remaining=now<start?start-now:now<end?end-now:Math.max(0,duration);
+ $('.sg-detail-dial',detail).style.setProperty('--elapsed',progress+'%');
+ $('[data-event-countdown]',detail).textContent=remaining?fmt(Math.ceil(remaining/60000)*60000):time(new Date(start));
+ $('[data-event-phase]',detail).textContent=now<start?'Còn đến lúc bắt đầu':now<end?'Còn lại':duration?'Đã kết thúc · Thời lượng':'Mốc giờ';
 }
 function readDraft(form) {
   const f = new FormData(form);
@@ -864,6 +892,7 @@ function action(a) {
   if (a === "export-ics") return exportIcs();
 }
 setInterval(() => {
+  if($('#sg-event-detail')?.open)updateEventDetail();
   if (
     screen === "main" &&
     !draft &&
