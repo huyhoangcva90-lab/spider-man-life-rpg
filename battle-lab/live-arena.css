@@ -45,7 +45,8 @@ body[data-live-notion] #hero-energy-bar {
 body[data-live-notion][data-mode=native] .arena[data-linked-map=rooftop] {
   isolation: isolate;
   background:
-    linear-gradient(transparent 74%,#36516b 74% 75%,#111b31 76%,#10142a 100%),
+    radial-gradient(circle at 76% 21%,#ffd6ab 0 21px,#e19b89 22px 27px,transparent 28px),
+    radial-gradient(circle at 76% 21%,#df9b8666 0,transparent 11%),
     radial-gradient(ellipse at 66% 61%,#985468 0%,#422d57 34%,#172440 73%);
 }
 
@@ -60,6 +61,19 @@ body[data-live-notion] .arena[data-linked-map=rooftop]::before {
     repeating-linear-gradient(90deg,#272e49 0 7px,#d5a57a 7px 10px,#272e49 10px 16px);
   clip-path: polygon(0 68%,5% 68%,5% 54%,12% 54%,12% 72%,17% 72%,17% 33%,25% 33%,25% 57%,31% 57%,31% 44%,40% 44%,40% 73%,49% 73%,49% 56%,56% 56%,56% 29%,62% 29%,62% 56%,69% 56%,69% 69%,76% 69%,76% 47%,85% 47%,85% 63%,91% 63%,91% 39%,100% 39%,100% 100%,0 100%);
   opacity: .8;
+}
+
+body[data-live-notion] .arena[data-linked-map=rooftop]::after {
+  content: '';
+  position: absolute;
+  inset: var(--scene-ground,76.67%) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  border-top: 4px solid #577287;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 80px,#32445f 81px 83px),
+    repeating-linear-gradient(0deg,#111b31 0 28px,#283a54 29px 31px);
+  box-shadow: 0 -3px #142038, inset 0 -35px 40px #0c1226c9;
 }
 
 body[data-live-notion] .arena .location {
@@ -104,3 +118,26 @@ body[data-live-notion][data-mode=native] #native-impact [data-tone=enemy][data-i
   body[data-live-notion] .hero-resources label em,
   body[data-live-notion] #foe-plates em { transition: none; }
 }
+
+/* Effects read from the confirmed runtime and stay visible on their target. */
+.v4-hero-effects,
+.v4-enemy-effects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.v4-hero-effects { flex-basis: 100%; }
+.v4-hero-effects:empty, .v4-enemy-effects:empty { display: none; }
+.v4-enemy-effects { justify-content: center; }
+.v4-effect-chip {
+  --effect-tone: #9bddd1;
+  display: inline-block;
+  padding: 1px 4px 2px;
+  border: 1px solid color-mix(in srgb,var(--effect-tone) 50%,transparent);
+  background: linear-gradient(90deg,#385870 var(--effect-meter,0%),#141b31 var(--effect-meter,0%));
+  color: var(--effect-tone);
+  font: 650 clamp(8px,1.2vw,11px)/1.3 'Be Vietnam Pro',sans-serif;
+}
+.v4-effect-chip[data-tone=electric] { --effect-tone: #b5caff; }
+.v4-effect-chip[data-tone=web] { --effect-tone: #9feaf3; }
+.v4-effect-chip[data-tone=damage] { --effect-tone: #ffad97; }

@@ -28,7 +28,7 @@ export async function readNotionGameState(token, { fetcher = fetch } = {}) {
   const p = data.profile;
   if(runtime?.version==='spider-v4.1'&&runtime.battleId===p['Battle ID']){
     const actor=a=>({id:a.id,cooldowns:Object.fromEntries(Object.entries(a.cooldowns||{}).filter(([,v])=>Number.isSafeInteger(v)&&v>=0)),effects:(a.effects||[]).map(e=>Object.fromEntries(['id','name','remaining','meter','stacks','potency'].map(k=>[k,e[k]])))});
-    data.runtime={battleId:runtime.battleId,hero:actor(runtime.hero),enemies:runtime.enemies.map(actor)};
+    data.runtime={battleId:runtime.battleId,day:runtime.day,closed:runtime.closed===true,hero:actor(runtime.hero),enemies:runtime.enemies.map(actor)};
   }
   await records('missions', relationIds(p['🚨 Missions']));
   await records('enemies', [...relationIds(p['👹 Bosses & Minion']), ...data.missions.flatMap((mission) => relationIds(mission['Bosses & Minions']))]);

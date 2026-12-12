@@ -1,4 +1,4 @@
-import {installNativeLab} from './native-lab.mjs?build=arena-3';
+import {installNativeLab} from './native-lab.mjs?build=arena-4';
 import {GAME_MOVES,GAME_STATES} from './moveset.mjs';
 import {SKILLS,ENEMIES,createBattle,skillReason,beginSkill,resolveSkill,beginEnemyPhase,enemyTurn,nextPlayerTurn} from './combat.mjs';
 import {sequenceDuration,sampleSequence,heroPlan,enemyPlan,reactionPlan} from './choreography.mjs';
@@ -66,4 +66,35 @@ $('review-reaction').onclick=()=>{if(busy||!ready||state.result)return;const tar
 $('enemy-count').onchange=reset;$('reset').onclick=reset;$('replay').onclick=reset;
 const states=$('source-state');for(const entry of GAME_STATES){const option=document.createElement('option');option.value=entry.id;option.textContent=entry.name;states.append(option);}states.onchange=()=>{$('state-clips').textContent=GAME_STATES.find(s=>s.id===states.value).clips.join(' → ');};states.onchange();
 $('preview-state').onclick=()=>{if(busy||!ready||state.result)return;const entry=GAME_STATES.find(s=>s.id===states.value);sourcePreview={...entry,start:time};heroReaction=null;busy=true;state.phase='review';reviewUntil=time+duration(entry.clips)+.5;$('effect-label').textContent=entry.name;render();};
-try{const response=await fetch('spiderman.json');if(!response.ok)throw Error('Không tải được dữ liệu sprite');data=await response.json();const enemyResponse=await fetch('enemy-original.json');if(!enemyResponse.ok)throw Error('Không tải được moveset quái');enemyData=await enemyResponse.json();for(const skill of SKILLS)for(const clip of skill.clips)if(!data.hero.clips[clip])throw Error('Thiếu clip '+clip);const load=async file=>{const image=new Image();image.src=file;await image.decode();return image;};[heroImage,...actorImages]=await Promise.all([load('spiderman.png'),...ENEMIES.map(e=>load(enemyData[e.id].texture))]);ready=true;reset();const nativeResponse=await fetch('native-game.json');if(!nativeResponse.ok)throw Error('Thiếu dữ liệu game gốc');await installNativeLab({game:await nativeResponse.json(),getTarget:()=>state.target,getEnemies:()=>state.enemies,setTarget:index=>{state.target=index;},onModeChange:reset});requestAnimationFrame(tick);}catch(error){$('phase').textContent='CHƯA TẢI ĐƯỢC SPRITE';$('turn-tip').textContent=error.message;}
+async function loadJson(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw Error('Không tải được '+path);
+  return response.json();
+}
+
+try {
+  const live = new URLSearchParams(location.search).get('notion') === '1';
+  const nativeGame = loadJson('native-game.json');
+  if (live) {
+    await installNativeLab({game:await nativeGame,getEnemies:()=>state.enemies,setTarget:index=>{state.target=index;},onModeChange:()=>{}});
+  } else {
+    [data,enemyData] = await Promise.all([loadJson('spiderman.json'),loadJson('enemy-original.json'),nativeGame]);
+    for (const skill of SKILLS) for (const clip of skill.clips) {
+      if (!data.hero.clips[clip]) throw Error('Thiếu clip '+clip);
+    }
+    const load = async file => {
+      const image = new Image();
+      image.src = file;
+      await image.decode();
+      return image;
+    };
+    [heroImage,...actorImages] = await Promise.all([load('spiderman.png'),...ENEMIES.map(enemy=>load(enemyData[enemy.id].texture))]);
+    ready = true;
+    reset();
+    await installNativeLab({game:await nativeGame,getEnemies:()=>state.enemies,setTarget:index=>{state.target=index;},onModeChange:reset});
+    requestAnimationFrame(tick);
+  }
+} catch (error) {
+  $('phase').textContent = 'CHƯA TẢI ĐƯỢC SPRITE';
+  $('turn-tip').textContent = error.message;
+}

@@ -9,7 +9,7 @@ export function liveBattleView(data,registry){
  const view=selectedGameView(data),p=view.profile;
  if(!Number.isFinite(p.HP)||!Number.isFinite(p['Max HP']))throw Error('Chưa xác nhận được HP Hero trong Notion.');
  const runtime=data.runtime?.battleId===p['Battle ID']?data.runtime:null;
- return {profile:p,hero:{hp:p.HP,maxHp:p['Max HP'],energy:p.Energy,maxEnergy:p['Max Energy'],bp:p['Battle Point'],focus:p.Focus,cooldowns:runtime?.hero?.cooldowns||{},effects:runtime?.hero?.effects||[]},round:p['Combat Turn']??0,
+ return {profile:p,runtime,hero:{hp:p.HP,maxHp:p['Max HP'],energy:p.Energy,maxEnergy:p['Max Energy'],bp:p['Battle Point'],focus:p.Focus,cooldowns:runtime?.hero?.cooldowns||{},effects:runtime?.hero?.effects||[]},round:p['Combat Turn']??0,
   skills:view.skills.filter(skill=>!['Passive','Modifier','Formula','Keystone'].includes(skill['Skill Type'])).map(skill=>({...skill,visual:notionCombatVisual(skill)})),
   enemies:view.enemies.map(enemy=>{const asset=resolveEnemyAsset(registry.records,{pageId:enemy.id,actorCode:enemy.actorCode,name:enemy.Boss});const code=asset?.actorCode||'';return {id:/AIMRifle|Gunner/i.test(code)?'aim':/Venom/i.test(code)?'venom':'bug',rawId:enemy.id,name:enemy.Boss,maxHp:enemy['Max HP'],hp:enemyHp(enemy),effects:runtime?.enemies?.find(e=>e.id===enemy.id)?.effects||[],bound:0,airborne:0,live:true,sprite:asset?.sprite||enemy['Idle Pose']||enemy.Image||'missing'};}),
   map:view.map,result:p['Battle Status']==='Victory'?'victory':p['Battle Status']==='Defeat'?'defeat':null,
@@ -26,6 +26,10 @@ export function liveSkillReason(profile,hero,skill){
  return null;
 }
 export const liveEffectLabel=effects=>(effects||[]).map(e=>e.name+(e.remaining>0?' '+e.remaining+' lượt':'')+(e.meter>0?' · '+e.meter+'/100':'')+(e.stacks>1?' ×'+e.stacks:'')).join(' · ');
+export function needsPatrolSetup(view,now=Date.now()){
+ const day=new Date(now+7*3600000).toISOString().slice(0,10);
+ return view.profile['Battle Status']!=='Ready'||!view.writerEnabled||!view.runtime||view.runtime.closed||view.runtime.day!==day;
+}
 export class LiveNotionBattle{
  constructor({onState,onMessage,onApplied,fetcher=globalThis.fetch.bind(globalThis),storage=localStorage}={}){this.onState=onState;this.onMessage=onMessage;this.onApplied=onApplied;this.fetcher=fetcher;this.storage=storage;this.pending=null;try{const value=JSON.parse(storage.getItem(KEY)||'null');if(/^[a-f0-9-]{36}$/i.test(value?.input?.actionId||''))this.pending=value;}catch{}this.loading=null;}
  async json(url,options){const response=await this.fetcher(url,{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(30000),...options});const body=await response.json();if(!response.ok||!body.ok)throw Object.assign(Error(body.error||'Chưa xác nhận được Notion.'),{status:response.status,accepted:body.accepted});return body;}
@@ -33,8 +37,10 @@ export class LiveNotionBattle{
  async init(){
   try{const session=await this.json('/api/notion-session');if(!session.connected)await linkGambitSession();}catch{await linkGambitSession();}
   await this.refresh();
-  // Do not delay the first visible state for a catalog scan.
-  void this.json('/api/battle',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'prepare'})}).catch(error=>this.onMessage(error.message));
+  const equipped=selectedGameView(this.data).skills;
+  if(equipped.some(skill=>!notionCombatVisual(skill))){
+   void this.json('/api/battle',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'prepare'})}).catch(error=>this.onMessage(error.message));
+  }
   this.timer=setInterval(()=>{if(!document.hidden&&!this.busy)void this.refresh().catch(error=>this.onMessage(error.message));},20000);
   if(this.pending?.writer==='v4')void this.waitForOperation(this.pending.input.actionId).catch(error=>this.onMessage(error.message));
   else if(this.pending?.logId)void this.waitForResult(this.pending.logId).catch(error=>this.onMessage(error.message));
