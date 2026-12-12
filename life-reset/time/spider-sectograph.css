@@ -3,3 +3,9 @@
 .toolbar,.sg-toolbar{border-bottom:2px solid #b63445}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #b63445;outline-offset:3px}
 @media(max-width:600px){.sg-layout{min-width:0}.sg-clock{max-width:100%}}
+
+.sg-routine-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.sg-routine-strip button{border:1px solid color-mix(in srgb,var(--routine-color) 55%,transparent);border-radius:9px;background:color-mix(in srgb,var(--routine-color) 15%,transparent);min-width:0;padding:8px 4px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;text-align:center;color:inherit}
+.sg-routine-strip .icon{width:17px;height:17px;stroke:var(--routine-color);flex:none}
+.sg-routine-strip strong,.sg-routine-strip small{display:block;white-space:nowrap}
+.sg-routine-strip small{font-size:clamp(9px,2.4vw,12px);font-variant-numeric:tabular-nums}

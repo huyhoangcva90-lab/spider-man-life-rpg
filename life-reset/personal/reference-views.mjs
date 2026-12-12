@@ -25,11 +25,36 @@ export function dayView({store,state,esc,icon,flavor,status}) {
 export function helloRail(icon){return `<aside class="rail"><div class="logo" title="Spider Habit"><button data-home aria-label="Về Spider Life">${icon('spider')}</button></div><nav aria-label="Habit từ Notion"><button data-route="reports" class="active" aria-label="Habit">${icon('check')}</button><button data-connect aria-label="Kết nối Notion">${icon('settings')}</button></nav><button class="theme-button" data-theme aria-label="Đổi giao diện">◐</button></aside>`;}
 export function helloHeader(title,left,right,color='',esc=s=>s){return `<header class="app-header" ${color?`style="background:${color}"`:''}><div class="left">${left}</div><div><h1>${esc(title)}</h1></div><div class="right">${right}</div></header>`;}
 export function helloList({store,state,esc,icon,shift,pretty,cleanId,status,colors}){
-  const habits=store.data.habits.filter(h=>(h.title||h.name||'').toLocaleLowerCase('vi').includes(state.search.toLocaleLowerCase('vi')));
-  const empty=`<div class="empty"><strong>${store.loading?'Đang tải thói quen…':!store.connected?'Chưa mở dữ liệu thói quen':store.data.habitsLoadedAt?'Chưa có thói quen':'Chưa tải được thói quen'}</strong>${!store.loading&&!store.connected?'<button class="secondary" data-connect>Kết nối thói quen</button>':''}</div>`;
-  const groups=new Map();for(const h of habits){const label=state.group==='time'?h.timeBlock||'Daily Habits':state.group==='category'?h.category||'Daily Habits':'Daily Habits';if(!groups.has(label))groups.set(label,[]);groups.get(label).push(h);}
-  const b=(attr,label,i)=>`<button class="icon-button" ${attr} aria-label="${label}">${icon(i)}</button>`;
-  return helloHeader('Habits',b('data-views','Views','tasks')+b('data-reports','Habit Reports','stats'),'')+`<div class="strip" id="date-strip">${Array.from({length:35},(_,i)=>{const d=shift(state.date,i-17);return `<button data-date="${d}" class="date-chip ${d===state.date?'selected':''}" aria-label="${esc(pretty(d))}"><small>${new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short'})}</small><strong>${Number(d.slice(-2))}</strong></button>`;}).join('')}</div><main class="content">${[...groups].map(([group,items])=>`<div class="group-title">${icon('habit')}${esc(group)}<small>${items.length} ⌄</small></div><div class="habit-grid">${items.map(h=>{const completed=store.checked(h,state.date),index=store.data.habits.indexOf(h);return `<article class="habit habit-row ${completed?'done':''}" style="--habit:${habitColor(h,index,colors)}"><button class="tag ${completed?'finished':''}" data-habit="${esc(h.id)}">${esc(h.title||h.name)}</button><span class="streak">${h.streak??'—'}♨</span><span class="value">${completed?'Đã ghi nhận':'Chưa ghi nhận'}</span><button class="complete ${completed?'done':''}" data-check="${esc(h.id)}" aria-label="${completed?'Mark as incomplete':'Complete'} ${esc(h.title||h.name)}" ${state.date!==new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Ho_Chi_Minh'})||!store.writable.has('habits')||store.busy.has('habit:'+cleanId(h.rawId))?'disabled':''}>${icon(completed?'check':'plus')}</button></article>`;}).join('')}</div>`).join('')||empty}${status()}</main><button class="fab" data-add-habit aria-label="Create Task / Habit">${icon('plus')}</button>`;
+  const habits=store.data.habits.map((habit,index)=>({habit,index,checked:store.checked(habit,state.date)}));
+  const verified=Boolean(store.data.habitHistorySyncedAt);
+  const done=habits.filter(item=>item.checked).length;
+  const filter=verified?state.habitFilter:'all';
+  const visible=habits.filter(({habit,checked})=>
+    (habit.title||habit.name||'').toLocaleLowerCase('vi').includes(state.search.toLocaleLowerCase('vi'))
+    &&(filter==='all'||checked===(filter==='done')));
+  const groups=new Map();
+  for(const item of visible){
+    const h=item.habit;
+    const label=state.group==='time'?h.timeBlock||'Thói quen':state.group==='category'?h.category||'Thói quen':'Thói quen';
+    if(!groups.has(label))groups.set(label,[]);
+    groups.get(label).push(item);
+  }
+  const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Ho_Chi_Minh'});
+  const weekday=new Intl.DateTimeFormat('vi-VN',{weekday:'short'});
+  const dateStrip=Array.from({length:35},(_,i)=>{
+    const date=shift(state.date,i-17);
+    return `<button data-date="${date}" class="date-chip ${date===state.date?'selected':''}" aria-label="${esc(pretty(date))}" aria-pressed="${date===state.date}"><small>${weekday.format(new Date(date+'T12:00:00'))}</small><strong>${Number(date.slice(-2))}</strong></button>`;
+  }).join('');
+  const sections=[...groups].map(([group,items])=>`<section><h2 class="group-title">${icon('habit')}${esc(group)}<small>${items.length}</small></h2><div class="habit-grid">${items.map(({habit:h,checked,index})=>{
+    const title=esc(h.title||h.name);
+    const busy=store.busy.has('habit:'+cleanId(h.rawId));
+    return `<article class="habit habit-row ${checked?'done':''}" style="--habit:${habitColor(h,index,colors)}"><button class="tag ${checked?'finished':''}" data-habit="${esc(h.id)}">${title}</button>${h.streak==null?'':`<span class="streak" aria-label="Streak ${h.streak} ngày">${icon('fire')} ${h.streak}</span>`}<button class="complete ${checked?'done':''}" data-check="${esc(h.id)}" aria-label="${checked?'Bỏ ghi nhận':'Ghi nhận'} ${title}" aria-pressed="${checked}" aria-busy="${busy}" ${state.date!==today||!store.writable.has('habits')||busy?'disabled':''}>${icon(checked?'check':'plus')}</button></article>`;
+  }).join('')}</div></section>`).join('');
+  const emptyText=habits.length?'Không có thói quen trong mục này':store.loading?'Đang tải thói quen…':store.data.habitsLoadedAt?'Chưa có thói quen':'Chưa tải được thói quen';
+  const empty=`<div class="empty"><strong>${emptyText}</strong>${!store.loading&&!store.connected?'<button class="secondary" data-connect>Kết nối thói quen</button>':''}</div>`;
+  const summary=verified&&habits.length?`<section class="habit-progress" aria-label="Lượt ghi nhận trong ngày"><div><strong>${done} / ${habits.length}</strong><span>đã ghi nhận</span></div><progress value="${done}" max="${habits.length}" aria-label="Thói quen đã ghi nhận"></progress><nav aria-label="Trạng thái thói quen">${[['all','Tất cả'],['open','Chưa ghi nhận'],['done','Đã ghi nhận']].map(([id,label])=>`<button data-habit-filter="${id}" aria-pressed="${filter===id}">${label}</button>`).join('')}</nav></section>`:'';
+  const toolbar=`<button class="icon-button" data-views aria-label="Đổi cách xem">${icon('tasks')}</button><button class="icon-button" data-reports aria-label="Báo cáo thói quen">${icon('stats')}</button>`;
+  return helloHeader('Habits',toolbar,'')+`<div class="strip" id="date-strip">${dateStrip}</div><main class="content">${summary}${sections||empty}${status()}</main><button class="fab" data-add-habit aria-label="Thêm thói quen">${icon('plus')}</button>`;
 }
 export function helloDetails({store,state,esc,icon,colors,cleanId,safeLink,shift}){
  const h=store.data.habits.find(h=>h.id===state.selected);if(!h)return '';

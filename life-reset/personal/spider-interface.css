@@ -78,3 +78,15 @@ body.dark:not(.quest) .detail-tabs button.active{border-bottom:3px solid #ef706b
 body.dark:not(.quest) .streak{box-shadow:none;border:1px solid var(--line)}
 body.dark:not(.quest) .activity-controls input{color-scheme:dark}
 body.dark:not(.quest) .app .primary{background:#a93f41;border:1px solid #ef706b;color:#fff;border-radius:4px}
+
+.habit-progress{display:grid;gap:8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:12px 14px;margin-block:4px 16px}
+.habit-progress>div{display:flex;align-items:baseline;gap:8px}
+.habit-progress strong{font-size:22px;font-variant-numeric:tabular-nums}
+.habit-progress span{color:var(--muted);font-size:12px}
+.habit-progress progress{width:100%;height:8px;accent-color:var(--accent)}
+.habit-progress nav{display:flex;flex-wrap:wrap;gap:5px}
+.habit-progress button{border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);min-height:36px;padding:4px 9px;font-size:12px}
+.habit-progress button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 -2px var(--accent);font-weight:700}
+.habit-row .tag{text-align:start}
+.habit-row .streak{display:inline-flex;align-items:center;justify-content:center;gap:3px;font-variant-numeric:tabular-nums}
+.habit-row .streak svg{width:14px;height:14px;flex:none}

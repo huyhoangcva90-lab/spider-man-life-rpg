@@ -1,7 +1,7 @@
 import { relayFieldRequest } from '../integrations/FieldDataBridge.mjs';
 import { NOTION_GAME_DATABASES, normalizeNotionPage, normalizeNotionCatalogPage, queryAllNotionPages, queueNotionWrite, flushPendingNotionWrites, readPendingNotionWrites } from '../integrations/notion/NotionGameData.js?build=arena-maps-1';
 import { vietnamDay } from '../core/GameDay.mjs';
-import { NotionGamePresenter } from './NotionGamePresenter.js?build=real-quest-google-1';
+import { NotionGamePresenter } from './NotionGamePresenter.js?build=daily-1';
 import { personalAppRoute } from './PersonalAppRoutes.mjs?build=real-quest-google-1';
 import { SpiderPersonalStore } from '../../life-reset/js/spider-personal-store.mjs';
 import { homeNotionPreview, homeTodayDashboard } from './HomeNotionPreview.mjs?build=canonical-quests-2';

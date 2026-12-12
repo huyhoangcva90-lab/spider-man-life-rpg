@@ -37,7 +37,7 @@ export class NotionGamePresenter {
 
   async init() {
     const screen=document.getElementById('action-rpg-screen');
-    if(screen&&!document.documentElement.hasAttribute('data-pk-embed')){screen.classList.add('battle-lab-home');const frame=document.createElement('iframe');frame.className='battle-lab-home__frame';frame.title='Battle · trận đấu Notion';frame.src='./battle-lab/index.html?embed=1&notion=1';screen.appendChild(frame);document.querySelector('.notion-home-preview')?.remove();}
+    if(screen&&!document.documentElement.hasAttribute('data-pk-embed')){screen.classList.add('battle-lab-home');const frame=document.createElement('iframe');frame.className='battle-lab-home__frame';frame.title='Battle · trận đấu Notion';frame.loading='lazy';frame.src='./battle-lab/index.html?embed=1&notion=1';screen.appendChild(frame);document.querySelector('.notion-home-preview')?.remove();}
     else{const stage=document.getElementById('action-combat-stage');if(stage)this.nativeArena=new NotionArenaCanvas(stage);}
     void this.loadout.init();
     let saved=null;

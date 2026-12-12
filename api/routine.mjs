@@ -12,7 +12,7 @@ export default async function handler(req, res) {
       const response = await ownerNotionRequest(req, path, options);
       if ([401, 403].includes(response.status)) denied = true;
       return response;
-    }).catch(error => { if (denied) error.status = 401; throw error; });
+    }, { calendar: req.query?.view === 'calendar' }).catch(error => { if (denied) error.status = 401; throw error; });
     return res.status(200).json(data);
   } catch (error) {
     if (error.status === 401) return res.status(401).json({ error: 'OWNER_SESSION_REQUIRED' });

@@ -17,7 +17,7 @@ export function projectItem(page) {
     icon: page.icon?.type === 'emoji' ? page.icon.emoji : null
   };
 }
-export async function loadRoutine(token, request = fetch) {
+export async function loadRoutine(token, request = fetch, { calendar = false } = {}) {
   const call = async (path, body) => {
     const res = await request(`https://api.notion.com/v1/${path}`, {
       method: body ? 'POST' : 'GET',
@@ -38,6 +38,14 @@ export async function loadRoutine(token, request = fetch) {
     return rows;
   };
   const pages = await list(`databases/${ROUTINE_DATABASE}/query`, { page_size: 100 });
+  const active = pages.filter(page => !page.archived && !page.in_trash);
+  if (calendar) {
+    const routines = active.map(page => {
+      const { id, name, url } = projectItem(page);
+      return { id, name, url, time: text(page.properties.Time?.rich_text) };
+    });
+    return { routines };
+  }
   const cache = new Map();
   const resolve = async (page, name) => {
     const prop = page.properties[name];
@@ -57,7 +65,7 @@ export async function loadRoutine(token, request = fetch) {
     return items;
   };
   const routines = [];
-  for (const page of pages.filter(p => !p.archived && !p.in_trash)) {
+  for (const page of active) {
     routines.push({ ...projectItem(page), time: text(page.properties.Time?.rich_text),
       habits: await resolve(page, 'Habits'), skincare: await resolve(page, 'Skincare product'),
       haircare: await resolve(page, 'Haircare product') });

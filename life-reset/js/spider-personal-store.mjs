@@ -12,10 +12,11 @@ export const cleanId = value => String(value||'').replace(/^notion_/,'').replace
 
 // Shared with the previous Life 66 screen: caches are observations, never write authority.
 export class SpiderPersonalStore {
-  constructor({fetcher=globalThis.fetch.bind(globalThis),storage=globalThis.localStorage,onChange=()=>{},onSaved=()=>{},sessionReader,linkSession=()=>typeof window!=='undefined'?linkGambitSession():Promise.resolve(false)}={}) {
+  constructor({fetcher=globalThis.fetch.bind(globalThis),storage=globalThis.localStorage,onChange=()=>{},onSaved=()=>{},sessionReader,view,linkSession=()=>typeof window!=='undefined'?linkGambitSession():Promise.resolve(false)}={}) {
     this.fetcher=fetcher; this.storage=storage; this.onChange=onChange; this.onSaved=onSaved;
     this.sessionReader=sessionReader||createSessionReader(fetcher);
     this.linkSession=linkSession;
+    this.view=view;
     this.busy=new Set(); this.writable=new Set(); this.connected=false; this.loading=false;
     this.revision=0; this.request=0; this.status='Đang kiểm tra kết nối Notion…'; this.data=read(storage,PERSONAL_CACHE_KEY);
     for(const kind of ['habits','tasks','activeQuests','habitPlans','quests'])this.data[kind]=Array.isArray(this.data[kind])?this.data[kind].filter(item=>item&&typeof item==='object'&&!Array.isArray(item)):[];
@@ -40,7 +41,8 @@ export class SpiderPersonalStore {
       if(request!==this.request)return;
       this.configured=session?.configured;this.connected=!!session?.connected;
       if(!this.connected)throw Error('Dùng kết nối Gambit / Notion hiện có để tải dữ liệu.');
-      const specs=[['habits',NOTION_GAME_DATABASES.habits],['tasks',NOTION_GAME_DATABASES.masterCalendar],['activeQuests',NOTION_GAME_DATABASES.activeQuests],['profile',NOTION_GAME_DATABASES.heroProfile],['habitPlans',HABIT_PLANNER_DATABASE_ID],['quests',NOTION_GAME_DATABASES.quests]];
+      const specs=[['habits',NOTION_GAME_DATABASES.habits],['tasks',NOTION_GAME_DATABASES.masterCalendar],['activeQuests',NOTION_GAME_DATABASES.activeQuests],['profile',NOTION_GAME_DATABASES.heroProfile],['habitPlans',HABIT_PLANNER_DATABASE_ID],['quests',NOTION_GAME_DATABASES.quests]].filter(([kind])=>
+        this.view==='quests'?kind==='quests':this.view==='habits'?kind==='habits'||kind==='habitPlans':true);
       const next={...this.data},errors=[];const writable=new Set();
       const current=()=>request===this.request&&revision===this.revision;
       const publish=()=>{if(current()){this.data={...next};this.writable=new Set(writable);this.persist();this.notify();}};
