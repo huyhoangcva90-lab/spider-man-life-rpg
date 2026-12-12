@@ -30,3 +30,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .sg-detail-dial strong{font:700 clamp(20px,6vw,28px)/1.1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .sg-detail-dial small{font-size:11px;line-height:1.35}
 #sg-event-detail footer{text-align:center}
+
+.sg-hours{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.sg-hours[aria-pressed=true]{background:var(--accent);color:#fff;border-color:transparent}
+.sg-dark .sg-hours:not([aria-pressed=true]){background:var(--soft)}
+.sg-routine-strip small{color:var(--ink)}
+.sg-event .initial{background:color-mix(in srgb,var(--color) 33%,var(--surface));color:var(--ink)}
+.sg-event .event-copy::after{content:'';position:absolute;inset:0;border-radius:4px}
+.sg-event .event-copy:focus-visible::after{outline:2px solid currentColor;outline-offset:-3px}
+.sg-event .event-more .icon{width:16px;height:16px;display:block}
+.sg-clock [data-hand]:focus-visible{stroke:var(--accent);stroke-dasharray:3 4}

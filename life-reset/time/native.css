@@ -13,7 +13,7 @@
   --accent: #54a9f1;
   --surface: #fff;
   --ink: #202020;
-  --muted: #8f8f8f;
+  --muted: #555e66;
   --line: #ededed;
   --soft: #edf6fe;
   background: #fff;
@@ -140,7 +140,7 @@ button {
   stroke-width: 2;
 }
 .sg-clock .hour-label {
-  fill: #aaa;
+  fill: var(--muted);
   text-anchor: middle;
   dominant-baseline: middle;
   font-size: 17px;
@@ -325,7 +325,7 @@ button {
 }
 .sg-event.past strong {
   text-decoration: line-through;
-  color: #888;
+  color: var(--muted);
 }
 .sg-event small {
   font-size: 10px;
@@ -333,13 +333,12 @@ button {
   margin-top: 4px;
 }
 .sg-event .event-more {
-  font-size: 22px;
-  color: #999;
+  color: var(--muted);
   padding: 0 3px;
 }
 .sg-event .duration-label {
   font-size: 10px;
-  color: #aaa;
+  color: var(--muted);
   position: absolute;
   right: 30px;
   bottom: 11px;
@@ -362,14 +361,14 @@ button {
   margin: 10px auto;
 }
 .sg-empty {
-  color: #aaa;
+  color: var(--muted);
   text-align: center;
   padding: 50px 15px;
   line-height: 1.7;
   font-size: 13px;
 }
 .sg-info {
-  color: #aaa;
+  color: var(--muted);
   font-size: 10px;
   line-height: 1.7;
   padding: 18px;

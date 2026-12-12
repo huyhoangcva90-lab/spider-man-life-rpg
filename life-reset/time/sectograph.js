@@ -178,8 +178,8 @@ function clock() {
   }
   const hand = point(a, 199),
     handInner = point(a, 61);
-  content += `<path class="hour-hand" d="M ${handInner} L ${hand}"/><path class="hand-hit" d="M ${handInner} L ${hand}" data-hand="true" role="slider" tabindex="0" aria-label="Drag hour hand to preview time" aria-valuemin="0" aria-valuemax="1440" aria-valuenow="${new Date(t).getHours() * 60 + new Date(t).getMinutes()}"/><circle cx="${hand[0]}" cy="${hand[1]}" r="4" fill="#fa4a59"/><circle cx="240" cy="240" r="54" fill="var(--accent)"/><text x="240" y="237" fill="white" text-anchor="middle" font-size="27" font-weight="300">${new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</text><text x="240" y="256" fill="white" text-anchor="middle" font-size="12">${new Date(t).toLocaleDateString("vi-VN", { weekday: "short", day: "numeric" })}</text>`;
-  return `<svg class="sg-clock" viewBox="0 0 480 480" aria-label="${s.mode} hour circular calendar">${content}</svg>`;
+  content += `<path class="hour-hand" d="M ${handInner} L ${hand}"/><path class="hand-hit" d="M ${handInner} L ${hand}" data-hand="true" role="slider" tabindex="0" aria-label="Xem trước giờ trên đồng hồ" aria-valuemin="0" aria-valuemax="1439" aria-valuetext="${time(new Date(t))}" aria-valuenow="${new Date(t).getHours() * 60 + new Date(t).getMinutes()}"/><circle cx="${hand[0]}" cy="${hand[1]}" r="4" fill="#fa4a59"/><circle cx="240" cy="240" r="54" fill="var(--accent)"/><text x="240" y="237" fill="white" text-anchor="middle" font-size="27" font-weight="300">${new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</text><text x="240" y="256" fill="white" text-anchor="middle" font-size="12">${new Date(t).toLocaleDateString("vi-VN", { weekday: "short", day: "numeric" })}</text>`;
+  return `<svg class="sg-clock" viewBox="0 0 480 480" role="group" aria-label="Mặt đồng hồ ${s.mode} giờ">${content}</svg>`;
 }
 function toolbar(title = "Sectograph") {
   return `<header class="sg-toolbar"><button data-action="${screen === "main" ? "drawer" : "back"}" aria-label="${screen === "main" ? "Open navigation menu" : "Back"}">${icon(screen === "main" ? "tasks" : "left")}</button><h1>${title}</h1><button data-action="calendars" aria-label="My calendars">${icon("calendar")}</button><button data-action="${screen==="main"?"add":"reset"}" aria-label="${screen==="main"?"Thêm sự kiện":"Về giờ hiện tại"}">${icon(screen==="main"?"plus":"reset")}</button><button data-action="more" aria-label="More options">⋮</button></header>`;
@@ -203,7 +203,7 @@ function agendaRow(event) {
   const range=event.allDay?"Cả ngày":`${time(new Date(event.a))} – ${time(new Date(event.b))}`;
   const eventId=esc(event.id);
   const initial=event.eventIcon?icon(event.eventIcon):esc(event.name[0]?.toUpperCase()||"E");
-  return `<article class="sg-event ${event.b<Date.now()?"past":""}" style="--color:${event.color}"><button class="initial" data-event="${eventId}" aria-label="Xem ${esc(event.name)}">${initial}</button><button class="event-copy" data-event="${eventId}"><strong>${esc(event.name)}</strong><small>${range}</small></button><button class="event-more" data-event="${eventId}" aria-label="Tùy chọn ${esc(event.name)}">⋮</button><span class="duration-label">${event.allDay?"":fmt(event.b-event.a)}</span></article>`;
+  return `<article class="sg-event ${event.b<Date.now()?"past":""}" style="--color:${event.color}"><span class="initial" aria-hidden="true">${initial}</span><button class="event-copy" data-event="${eventId}"><strong>${esc(event.name)}</strong><small>${range}</small></button><span class="event-more" aria-hidden="true">${icon("right")}</span><span class="duration-label">${event.allDay?"":fmt(event.b-event.a)}</span></article>`;
 }
 function agenda() {
   const [a,b]=dayRange();
@@ -222,7 +222,7 @@ function main() {
   const d = new Date(s.date + "T12:00:00");
   return (
     toolbar() +
-    `<main class="sg-main"><section class="sg-dial-pane"><div class="sg-caption">${d.toLocaleDateString("vi-VN", { month: "short", day: "numeric" })}<small>${d.toLocaleDateString("vi-VN", { weekday: "long" })}</small></div><button class="round-button sg-month-button" data-action="month" aria-label="Open month calendar">${icon("calendar")}</button><div class="sg-clock-wrap" id="clock-wrap">${clock()}<button class="sg-scrub-left" data-action="scrub-prev" aria-label="Earlier time">${icon("left")}</button><button class="sg-scrub-right" data-action="scrub-next" aria-label="Later time">${icon("right")}</button></div><div class="sg-dial-controls"><div class="sg-range"><button class="sg-hours" data-action="hours" aria-label="Choose hour range">${s.mode}</button>${s.mode === 24 ? `<button class="sg-hours" data-action="full-day" aria-label="Toggle full calendar day" style="background:${s.settings.fullDay ? "var(--accent)" : "#ddd"}">▣</button>` : ""}</div><span class="sg-preview-label" id="preview-label">${scrub !== null ? "Preview time · reset to return" : ""}</span><button class="round-button sg-reset" data-action="reset" aria-label="Return to now">${icon("reset")}</button></div></section><section class="sg-agenda-pane"><div class="sg-day-grip"></div>${agenda()}</section></main>${draft ? editor() : ""}`
+    `<main class="sg-main"><section class="sg-dial-pane"><div class="sg-caption">${d.toLocaleDateString("vi-VN", { month: "short", day: "numeric" })}<small>${d.toLocaleDateString("vi-VN", { weekday: "long" })}</small></div><button class="round-button sg-month-button" data-action="month" aria-label="Open month calendar">${icon("calendar")}</button><div class="sg-clock-wrap" id="clock-wrap">${clock()}<button class="sg-scrub-left" data-action="scrub-prev" aria-label="Earlier time">${icon("left")}</button><button class="sg-scrub-right" data-action="scrub-next" aria-label="Later time">${icon("right")}</button></div><div class="sg-dial-controls"><div class="sg-range"><button class="sg-hours" data-action="hours" aria-label="Khoảng giờ trên đồng hồ">${s.mode}</button>${s.mode === 24 ? `<button class="sg-hours" data-action="full-day" aria-label="Hiện trọn ngày" aria-pressed="${s.settings.fullDay}">▣</button>` : ""}</div><span class="sg-preview-label" id="preview-label">${scrub !== null ? "Preview time · reset to return" : ""}</span><button class="round-button sg-reset" data-action="reset" aria-label="Return to now">${icon("reset")}</button></div></section><section class="sg-agenda-pane"><div class="sg-day-grip"></div>${agenda()}</section></main>${draft ? editor() : ""}`
   );
 }
 function editor() {
@@ -314,8 +314,10 @@ function readDraft(form) {
 function refreshClock() {
   if ($("#clock-wrap")) {
     const wrap = $("#clock-wrap");
+    const focusedHand=document.activeElement?.matches("[data-hand]");
     wrap.querySelector("svg").outerHTML = clock();
     bindClock();
+    if(focusedHand)wrap.querySelector("[data-hand]")?.focus({preventScroll:true});
     if ($("#preview-label"))
       $("#preview-label").textContent =
         scrub !== null ? "Preview time · reset to return" : "";
@@ -338,9 +340,9 @@ function bindClock() {
   const hand = $("[data-hand]");
   if (!hand) return;
   hand.onkeydown = (e) => {
-    if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+    if (["ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp"].includes(e.key)) {
       e.preventDefault();
-      scrub = anchor() + (e.key === "ArrowLeft" ? -1 : 1) * 15 * 60000;
+      scrub = anchor() + (["ArrowLeft","ArrowDown"].includes(e.key)?-1:1) * 15 * 60000;
       refreshClock();
     }
   };

@@ -13,6 +13,7 @@ body[data-spider-frame=true] .app-header h1{font:700 24px/1.4 'Spider Personal',
 .date-chip{border-radius:3px;min-height:64px;border-color:transparent;background:transparent;color:var(--muted)}
 .date-chip.selected{background:#a94740;color:#fff;border-color:#a94740;box-shadow:none}
 .date-chip.selected :is(small,strong){color:#fff}
+.date-chip:not(.selected) small{color:var(--muted)}
 .date-chip strong{font-family:'Spider Personal',system-ui,sans-serif}
 .group-title{font:600 15px/1.5 'Spider Personal',system-ui,sans-serif;color:var(--ink);margin:18px 0 14px}
 .habit-row{border:1px solid var(--line);border-radius:5px;background:var(--surface);box-shadow:none;min-height:88px;padding:10px;gap:12px}
