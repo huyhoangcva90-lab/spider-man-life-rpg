@@ -26,3 +26,7 @@ The overall Notion enemy catalog contains 323 rows. A portrait is not an animate
 ## Verification
 
 Targeted domain tests cover canonical formula states, rejected acceptance, collection session loss, source frame timing, exact actor mappings, published image formats, map identities and writer wave progression. Browser fixtures cover 330/390/1280 px, actual original actor rendering, Habit list/month/year, Daily Quest detail/history and Google/Time presentation, with writes blocked. Mission initialization QA is read-only, not a live victory test of every campaign.
+
+## Authenticated live Quest QA
+
+On the deployed web with the existing owner session, a clearly labelled zero-reward QA Quest was exercised: Cancel left 0/2 unchanged; partial save persisted 1/2 with Status Active; Complete persisted 2/2, Status Complete, Done and Reward State Claimed. The check appeared and the card moved to the completed-today section after the Applied receipt. Notion readback verified exactly two Applied logs (one progress, one semantic claim), all six reward deltas and HP/BP/EN deltas zero. Hero remained HP 80, BP 1, EN 2. The QA Quest was archived after verification; its audit receipts remain. No real-world Habit was falsely checked. Private detailed evidence: output/quest-live-qa-verified.json.

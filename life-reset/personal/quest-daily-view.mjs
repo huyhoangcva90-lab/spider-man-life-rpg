@@ -9,7 +9,7 @@ export function dailyQuestGoals(q){
   q.taskIds?.length?{label:'Công việc',target:`${q.taskIds.length} việc`,verified:checks.task}:null,
   q.plannerIds?.length?{label:'Habit Planner',target:`${q.plannerIds.length} kế hoạch`,verified:checks.planner}:null,
   q.missionIds?.length?{label:'Nhiệm vụ chiến đấu',target:`${q.missionIds.length} mission`,verified:checks.mission}:null,
- ].filter(Boolean);
+ ].filter(Boolean).map(goal=>q.done&&q.rewardState==='Claimed'?{...goal,verified:true}:goal);
 }
 export function questDeadline(q){
  if(!q.dueDate)return '';

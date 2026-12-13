@@ -50,7 +50,7 @@ export async function commitQuestPlan(call,plan,logId){const s=await source(call
  const history=await relation(call,s.q,'Game Logs');if(!history.some(id=>sameId(id,logId))){if(history.length>=100)throw fail('Reconcile: Quest có quá nhiều nhật ký để nối an toàn.');await call('/v1/pages/'+s.q.id,'PATCH',{properties:{'Game Logs':rel([...history,logId])}});}
  const pending=Object.fromEntries(Object.entries(plan.heroWrites).filter(([key])=>value(hero,key)!==plan.after.hero[key]));if(Object.keys(pending).length)await call('/v1/pages/'+HERO_PAGE_ID,'PATCH',{properties:pending});
  for(const item of items)if(value(item.p,item.field)!==item.after)await call('/v1/pages/'+item.p.id,'PATCH',{properties:{[item.field]:sel(item.after)}});
- 
+
  if(value(s.q,'Status')!=='Complete'||plan.amount!==undefined)await call('/v1/pages/'+s.q.id,'PATCH',{properties:{Status:sel('Complete'),...(plan.amount!==undefined?{'Current Amount':number(plan.amount)}:{}),...(s.q.properties['Completed At']?{'Completed At':{date:{start:plan.completedAt||new Date().toISOString()}}}:{})}});
  const confirmedHero=await page(call,HERO_PAGE_ID,DB.heroProfile);for(const [key,n]of Object.entries(plan.after.hero))if(value(confirmedHero,key)!==n)throw fail('Reconcile: chưa xác nhận được '+key);
  const confirmed=await page(call,s.q.id,DB.quests);if(plan.amount!==undefined&&value(confirmed,'Current Amount')!==plan.amount)throw fail('Reconcile: chưa xác nhận số lượng Quest.');if(value(confirmed,'Status')!=='Complete'||!(await relation(call,confirmed,'Game Logs')).some(id=>sameId(id,logId)))throw fail('Reconcile: chưa xác nhận hoàn thành Quest.');for(const item of items)if(value(await page(call,item.p.id),item.field)!==item.after)throw fail('Reconcile: chưa xác nhận được '+item.field);

@@ -20,7 +20,7 @@ export function questCompletion({store,esc,icon,storage=localStorage,fetcher=fet
  return async function open(id){
   const q=store.data.quests.find(q=>q.id===id);if(!q)return;
   let dialog=document.getElementById('quest-completion');if(!dialog){dialog=document.createElement('dialog');dialog.id='quest-completion';document.body.append(dialog);}
-  dialog.setAttribute('aria-label','Hoàn thành '+q.title);dialog.innerHTML=`<form class="quest-completion-sheet"><span class="sheet-grip" aria-hidden="true"></span><p class="sheet-kicker">DAILY LOG</p><h2>${esc(q.title)}</h2><div data-sheet-body role="status">Đang kiểm tra tiến độ…</div><p class="error" role="alert"></p><footer><button type="button" data-cancel>Hủy</button><button type="submit" disabled data-submit>Hoàn thành ${icon('check')}</button></footer></form>`;
+  dialog.setAttribute('aria-label','Hoàn thành '+q.title);dialog.innerHTML=`<form class="quest-completion-sheet"><span class="sheet-grip" aria-hidden="true"></span><p class="sheet-kicker">QUEST LOG</p><h2>${esc(q.title)}</h2><div data-sheet-body role="status">Đang kiểm tra tiến độ…</div><p class="error" role="alert"></p><footer><button type="button" data-cancel>Hủy</button><button type="submit" disabled data-submit>Hoàn thành ${icon('check')}</button></footer></form>`;
   let busy=false;dialog.oncancel=e=>{if(busy)e.preventDefault();};dialog.querySelector('[data-cancel]').onclick=()=>dialog.close();if(!dialog.open)dialog.showModal();
   try{
    const proof=await request('/api/quest?id='+encodeURIComponent(id),{cache:'no-store'});if(!dialog.open)return;
