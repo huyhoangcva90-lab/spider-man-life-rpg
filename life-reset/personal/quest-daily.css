@@ -21,3 +21,10 @@ body.quest #detail.is-daily-quest{border-color:#72b9ce;border-radius:3px;backgro
  .daily-panel-art{min-height:94px;margin-top:9px}
  .daily-action{min-height:44px}
 }
+
+.daily-panel-art .quest-66-scene{filter:saturate(.92) brightness(.83)}
+.daily-panel-art:after{background:linear-gradient(#172e4488 0%,transparent 30%,#142b3fa8 100%)}
+
+.daily-panel-art .quest-66-scene[src$="/vintage_comic_book_suit_render.png"]{object-fit:contain;object-position:center top;height:350%;width:100%;top:8px;padding:0;background:radial-gradient(ellipse at 50% 15%,#3d4a67,#142335 45%);filter:none}
+.daily-panel-art:has(img[src$="/vintage_comic_book_suit_render.png"]) .daily-clock{left:auto;right:12px;top:auto;bottom:10px;transform:none;width:36px;height:36px}
+.daily-panel-art:has(img[src$="/vintage_comic_book_suit_render.png"]) .daily-clock svg{width:23px;height:23px}

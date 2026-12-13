@@ -51,6 +51,31 @@ test('private Notion session gates reads and writes without exposing the server 
     await notionHandler({ method: 'POST', headers: { ...headers, cookie }, query: { path: '/v1/databases/test/query' }, body: { page_size: 100 } }, authorized);
     assert.equal(authorized.statusCode, 200);
     assert.equal(calledUrl, 'https://api.notion.com/v1/databases/test/query');
+    assert.equal(authorized.headers.Vary, 'Cookie');
+    assert.equal(authorized.headers['Cache-Control'], 'private, no-store');
+
+    const rejectedPaths = [undefined, ['/v1/pages'], '//outside.example/v1/pages', '/v1/../../users', '/v1/%2e%2e/users', '/v1/pages#fragment', '/v1/\\outside', '/v1/pages\n'];
+    let requests = 0;
+    globalThis.fetch = async () => { requests++; throw Error('Unexpected upstream call'); };
+    for (const path of rejectedPaths) {
+      const invalid = response();
+      await notionHandler({ method: 'GET', headers: { ...headers, cookie }, query: { path } }, invalid);
+      assert.equal(invalid.statusCode, 400, String(path));
+    }
+    assert.equal(requests, 0);
+    const crossSite = response();
+    await notionHandler({ method: 'PATCH', headers: { ...headers, cookie, 'sec-fetch-site': 'cross-site' }, query: { path: '/v1/pages/test' } }, crossSite);
+    assert.equal(crossSite.statusCode, 403);
+    assert.equal(requests, 0);
+
+    let upstreamOptions;
+    globalThis.fetch = async (url, options) => { upstreamOptions = options; throw Error('Internal diagnostic with private detail'); };
+    const failure = response();
+    await notionHandler({ method: 'GET', headers: { ...headers, cookie }, query: { path: '/v1/pages/test' } }, failure);
+    assert.equal(upstreamOptions.redirect, 'error');
+    assert.ok(upstreamOptions.signal instanceof AbortSignal);
+    assert.equal(failure.statusCode, 502);
+    assert.doesNotMatch(JSON.stringify(failure.body), /private detail/);
 
     const logout = response();
     sessionHandler({ method: 'DELETE', headers }, logout);

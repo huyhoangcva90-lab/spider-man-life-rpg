@@ -203,7 +203,23 @@ function agendaRow(event) {
   const range=event.allDay?"Cả ngày":`${time(new Date(event.a))} – ${time(new Date(event.b))}`;
   const eventId=esc(event.id);
   const initial=event.eventIcon?icon(event.eventIcon):esc(event.name[0]?.toUpperCase()||"E");
-  return `<article class="sg-event ${event.b<Date.now()?"past":""}" style="--color:${event.color}"><span class="initial" aria-hidden="true">${initial}</span><button class="event-copy" data-event="${eventId}"><strong>${esc(event.name)}</strong><small>${range}</small></button><span class="event-more" aria-hidden="true">${icon("right")}</span><span class="duration-label">${event.allDay?"":fmt(event.b-event.a)}</span></article>`;
+  const timing=event.allDay?"":`data-starts-at="${event.a}" data-ends-at="${event.b}"`;
+  return `<article class="sg-event ${event.b<Date.now()?"past":""}" style="--color:${event.color}" ${timing}><span class="initial" aria-hidden="true">${initial}</span><button class="event-copy" data-event="${eventId}"><strong>${esc(event.name)}</strong><small>${range}<span class="sg-event-phase"></span></small></button><span class="event-more" aria-hidden="true">${icon("right")}</span><span class="duration-label">${event.allDay?"":fmt(event.b-event.a)}</span></article>`;
+}
+function updateAgendaPhases(){
+ const now=Date.now();
+ if(key(new Date(now))!==s.date)return;
+ const timed=[...document.querySelectorAll('.sg-event[data-starts-at]')];
+ const next=timed.find(row=>Number(row.dataset.startsAt)>now);
+ for(const row of timed){
+  const start=Number(row.dataset.startsAt),end=Number(row.dataset.endsAt);
+  const phase=start<=now&&now<end?'current':row===next?'next':'';
+  row.classList.toggle('past',end<=now);
+  if((row.dataset.phase||'')===phase)continue;
+  row.dataset.phase=phase;
+  row.querySelector('.sg-event-phase').textContent=phase==='current'?'Đang diễn ra':phase==='next'?'Sắp tới':'';
+
+ }
 }
 function agenda() {
   const [a,b]=dayRange();
@@ -482,6 +498,7 @@ function render() {
     }[screen]() +
     `<dialog id="editor"></dialog><dialog class="sg-drawer" id="nav-drawer"></dialog>`;
   bind();
+  updateAgendaPhases();
 }
 function sourceLink(url,label){try{const u=new URL(url);return u.protocol==='https:'?`<a class="primary" href="${esc(u.href)}" target="_blank" rel="noopener">${label}</a>`:'';}catch{return '';}}
 function sourceControls(){return `<div class="sg-setting-title">GOOGLE CALENDAR</div><p class="sg-info" role="status">${esc(sources.status)}</p><div class="sg-actions"><button class="primary" data-action="source-refresh" ${sources.loading?'disabled':''}>${sources.loading?'Đang tải…':'Đồng bộ Google'}</button>${sources.sessionRequired?'<button class="secondary" data-action="session-connect">Dùng phiên Gambit hiện có</button>':sources.grantMissing?'<button class="secondary" data-action="google-connect">Kết nối Google Calendar</button>':''}</div>${sources.calendars.map(c=>`<label class="sg-setting"><span>${esc(c.summaryOverride||c.summary||c.id)}</span><input type="checkbox" data-google-calendar="${esc(c.id)}" ${selectedGoogleIds().includes(c.id)?'checked':''}></label>`).join('')}<p class="sg-info">Lịch Google và Routine dùng dữ liệu gốc. Dấu + thêm lịch trên Google Calendar.</p>`;}
@@ -530,7 +547,8 @@ async function loadSources({force=false}={}){
 }
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent)return;if(e.data?.type==='spider:open-app-settings')action('settings');if(e.data?.type==='spider:session-changed'){monthCache.clear();sources.google=[];sources.routine=[];loadSources({force:true});}});
 let lastSourceRead=Date.now();
-function refreshVisibleSources(){if(document.visibilityState==='visible'&&!sources.loading&&!draft&&!$('#editor')?.open&&Date.now()-lastSourceRead>30000){lastSourceRead=Date.now();loadSources();}}
+function timeSurfaceVisible(){return document.visibilityState==='visible'&&(!window.frameElement||window.frameElement.getClientRects().length>0);}
+function refreshVisibleSources(){if(timeSurfaceVisible()&&!sources.loading&&!draft&&!$('#editor')?.open&&Date.now()-lastSourceRead>30000){lastSourceRead=Date.now();loadSources();}}
 let sourceFocusTimer;
 function queueSourceRead(){clearTimeout(sourceFocusTimer);sourceFocusTimer=setTimeout(refreshVisibleSources,300);}
 window.addEventListener('focus',queueSourceRead);document.addEventListener('visibilitychange',queueSourceRead);
@@ -894,6 +912,8 @@ function action(a) {
   if (a === "export-ics") return exportIcs();
 }
 setInterval(() => {
+  if(!timeSurfaceVisible())return;
+  updateAgendaPhases();
   if($('#sg-event-detail')?.open)updateEventDetail();
   if (
     screen === "main" &&

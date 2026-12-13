@@ -62,3 +62,6 @@ body.quest #detail{width:min(540px,calc(100vw - 24px));padding:0;border:2px soli
  .quest-board-content.with-daily>.quest-grid>.quest-66-card:only-child{grid-column:1/-1}
  .quest-board-content.with-daily .quest-66-card.quest-daily-card{min-height:430px}
 }
+
+.quest-66-layout .quest-66-card:not(.quest-daily-card) .quest-66-scene[src$="/vintage_comic_book_suit_render.png"]{object-fit:cover;object-position:center 12%;aspect-ratio:2.2;background:radial-gradient(ellipse at 50% 35%,#3d4a67,#142335 65%);padding:0}
+.quest-66-detail-art img[src$="/vintage_comic_book_suit_render.png"]{object-fit:contain;background:radial-gradient(ellipse at center,#35455d,#10202d)}

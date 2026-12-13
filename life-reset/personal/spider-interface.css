@@ -111,3 +111,5 @@ body.dark:not(.quest) .app .primary{background:#a93f41;border:1px solid #ef706b;
 .habit-row .streak{padding-inline:5px;min-width:32px}
 .habit-progress{padding:10px 12px;gap:6px}
 body[data-spider-frame=true] .app-header{min-height:64px;padding-block:10px}
+
+.group-title small{font-variant-numeric:tabular-nums}

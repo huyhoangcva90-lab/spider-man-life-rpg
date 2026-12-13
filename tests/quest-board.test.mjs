@@ -10,4 +10,5 @@ test('Quest artwork uses verified Notion image field and rejects executable URLs
  const q=normalizeNotionPage({properties:{'Ảnh Quest':{type:'files',files:[{external:{url:'https://example.com/quest.png'}}]}}},'quests');
  assert.equal(q.imageUrl,'https://example.com/quest.png');
  assert.equal(safeQuestArt('javascript:alert(1)','fallback.svg'),'fallback.svg');
+ assert.equal(safeQuestArt('https://username:private@example.com/quest.png','fallback.svg'),'fallback.svg');
 });

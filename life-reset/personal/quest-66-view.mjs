@@ -1,17 +1,18 @@
-import {questBoardItems,safeQuestArt} from './quest-board.mjs';
-import {dailyQuestGoals,dailyQuestPanel} from './quest-daily-view.mjs?build=layout-1';
+import {questBoardItems,safeQuestArt} from './quest-board.mjs?build=peter-2';
+import {dailyQuestGoals,dailyQuestPanel} from './quest-daily-view.mjs?build=peter-2';
 const GROUPS=[['all','Tất cả'],['main','Main'],['side','Side'],['daily','Daily'],['npc','NPC'],['challenge','Thử thách']];
 const SAMPLE=/^\[SPIDER_QUEST_SAMPLE_V1:[A-Z]+\]\s*/;
 export const questBrief=q=>String(q.description||'').replace(SAMPLE,'');
 export const isSampleQuest=q=>SAMPLE.test(String(q.description||''));
 export function quest66Category(q){return ({Main:'main',Side:'side',Daily:'daily',NPC:'npc',Challenge:'challenge'})[q.type]||'side';}
 export function quest66Bucket(q){return q.done?'done':q.status==='Locked'?'locked':q.status==='Failed'?'review':'todo';}
+const peterCover='/assets/spider_suits/renders/vintage_comic_book_suit_render.png';
 export function quest66Art(q){
- // These covers point to our existing bundled files; reuse the same bytes locally.
- try{const url=new URL(q.imageUrl);if(url.protocol==='https:'&&url.hostname==='spider.huykl.id.vn'&&/^\/life-reset\/assets\/images\/(read|run|meditate)_bg_men_2025\.webp$/.test(url.pathname))return url.pathname;}catch{}
- const scene=String(q.scene||'');
- const art=/Home|FEAST/.test(scene)?'meditate':/Lab|Study|Bedroom|Workshop/.test(scene)?'read':/Training|Patrol/.test(scene)?'run':/học|đọc|study|focus|tập trung/i.test(q.title||q.name||'')?'read':'run';
- return safeQuestArt(q.imageUrl,`../assets/images/${art}_bg_men_2025.webp`);
+ const cover=safeQuestArt(q.imageUrl,'');
+ if(!cover)return peterCover;
+ const url=new URL(cover);
+ const legacyCover=url.hostname==='spider.huykl.id.vn'&&/^\/life-reset\/assets\/images\/(read|run|meditate)_bg_men_2025\.webp$/.test(url.pathname);
+ return legacyCover?peterCover:cover;
 }
 export function quest66Objectives(q){return [q.focusTarget>0?{icon:'timer',label:`${q.focusTarget} phút`}:null,q.streakTarget>0?{icon:'fire',label:`Streak ${q.streakTarget} ngày`}:null,(q.habitIds||[]).length?{icon:'habit',label:`${q.habitIds.length} thói quen`}:null,(q.taskIds||[]).length?{icon:'tasks',label:`${q.taskIds.length} công việc`}:null].filter(Boolean);}
 export function quest66View({store,state,esc,icon}){
@@ -40,7 +41,7 @@ export function quest66View({store,state,esc,icon}){
   const meter=checks.some(goal=>typeof goal.verified==='boolean')
    ? `<div class="quest-card-progress"><div class="quest-segments" aria-hidden="true">${checks.map(goal=>`<i class="${goal.verified===true?'verified':''}"></i>`).join('')}</div><small>${confirmed}/${checks.length} mục tiêu xác nhận</small></div>`
    : '';
-  return `<article class="quest-art quest-card-wide quest-66-card ${q.done?'is-complete':''}" data-status="${esc(q.status||'')}" data-quest-id="${esc(q.id)}"><img class="quest-66-scene" data-quest-fallback="${esc(quest66Art({...q,imageUrl:null}))}" src="${esc(quest66Art(q))}" alt="" loading="lazy" decoding="async"><div class="quest-66-shade"></div><div class="quest-66-badges"><span>${esc(status)}</span>${isSampleQuest(q)?'<em>MẪU</em>':''}${reward.length?`<b>${esc(reward.join(' · '))}</b>`:''}</div><div class="quest-info"><button class="quest-name" data-quest-detail="${esc(q.id)}">${esc(title)}</button><div class="quest-meta">${meta.slice(0,2).map(m=>`<span>${icon(m.icon)}${esc(m.label)}</span>`).join('')}</div>${meter}</div>${q.status==='Available'?`<button class="quest-check quest-66-accept" data-quest-accept="${esc(q.id)}" aria-label="Nhận ${esc(title)}" ${!store.writable.has('quests')||busy?'disabled':''}>${icon('plus')}<span>Nhận</span></button>`:`<button class="quest-check quest-66-open ${q.done?'done':''}" data-quest-detail="${esc(q.id)}" aria-label="Chi tiết ${esc(title)}">${icon(q.done?'check':'right')}</button>`}</article>`;
+  return `<article class="quest-art quest-card-wide quest-66-card ${q.done?'is-complete':''}" data-status="${esc(q.status||'')}" data-quest-id="${esc(q.id)}"><img class="quest-66-scene" data-quest-fallback="${esc(quest66Art({...q,imageUrl:null}))}" src="${esc(quest66Art(q))}" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async"><div class="quest-66-shade"></div><div class="quest-66-badges"><span>${esc(status)}</span>${isSampleQuest(q)?'<em>MẪU</em>':''}${reward.length?`<b>${esc(reward.join(' · '))}</b>`:''}</div><div class="quest-info"><button class="quest-name" data-quest-detail="${esc(q.id)}">${esc(title)}</button><div class="quest-meta">${meta.slice(0,2).map(m=>`<span>${icon(m.icon)}${esc(m.label)}</span>`).join('')}</div>${meter}</div>${q.status==='Available'?`<button class="quest-check quest-66-accept" data-quest-accept="${esc(q.id)}" aria-label="Nhận ${esc(title)}" ${!store.writable.has('quests')||busy?'disabled':''}>${icon('plus')}<span>Nhận</span></button>`:`<button class="quest-check quest-66-open ${q.done?'done':''}" data-quest-detail="${esc(q.id)}" aria-label="Chi tiết ${esc(title)}">${icon(q.done?'check':'right')}</button>`}</article>`;
  };
  const overdueCount=all.filter(q=>quest66Bucket(q)===bucket&&overdue(q)).length;
  const overdueControl=state.overdue||overdueCount?`<button data-quest-overdue aria-pressed="${state.overdue}">Quá hạn<small>${overdueCount}</small></button>`:'';

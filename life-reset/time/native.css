@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap");
 .sg-main {
   padding: 0;
 }
@@ -9,7 +8,7 @@
   margin-right: auto;
 }
 :root {
-  font-family: Roboto, Arial, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   --accent: #54a9f1;
   --surface: #fff;
   --ink: #202020;
@@ -27,7 +26,7 @@ textarea,
 h1,
 h2,
 h3 {
-  font-family: Roboto, Arial, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 h1,
 h2,
@@ -129,7 +128,7 @@ button {
   overflow: visible;
 }
 .sg-clock text {
-  font-family: Roboto, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 .sg-clock .tick {
   stroke: #d4d4d4;

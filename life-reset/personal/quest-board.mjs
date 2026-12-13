@@ -6,7 +6,7 @@ export function questBoardItems(store) {
 export function safeQuestArt(url, fallback) {
   try {
     const parsed = new URL(url);
-    if (parsed.protocol === 'https:') return parsed.href;
+    if (parsed.protocol === 'https:' && !parsed.username && !parsed.password) return parsed.href;
   } catch { /* Use bundled Spider art for missing or unsafe URLs. */ }
   return fallback;
 }
