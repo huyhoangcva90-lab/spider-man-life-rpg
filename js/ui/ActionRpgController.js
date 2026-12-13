@@ -1,7 +1,7 @@
 import { relayFieldRequest } from '../integrations/FieldDataBridge.mjs';
 import { NOTION_GAME_DATABASES, normalizeNotionPage, normalizeNotionCatalogPage, queryAllNotionPages, queueNotionWrite, flushPendingNotionWrites, readPendingNotionWrites } from '../integrations/notion/NotionGameData.js?build=arena-maps-1';
 import { vietnamDay } from '../core/GameDay.mjs';
-import { NotionGamePresenter } from './NotionGamePresenter.js?build=hero-character-1';
+import { NotionGamePresenter } from './NotionGamePresenter.js?build=codex-1';
 import { personalAppRoute } from './PersonalAppRoutes.mjs?build=real-quest-google-1';
 import { SpiderPersonalStore } from '../../life-reset/js/spider-personal-store.mjs';
 import { homeNotionPreview, homeTodayDashboard } from './HomeNotionPreview.mjs?build=canonical-quests-2';
@@ -792,7 +792,7 @@ export class ActionRpgController {
       HERO: 'PROFILE',
       HABITS: 'APP',
       FIELD: 'SYSTEMS',
-      ARCHIVE: 'BESTIARY',
+      ARCHIVE: 'BACKPACKS',
       CHRONICLE: 'RHYTHM',
       SETTINGS: 'GAME'
     };
@@ -818,7 +818,7 @@ export class ActionRpgController {
       HERO: 'HERO // LOADOUT',
       HABITS: 'SPIDER LIFE // HABITS',
       FIELD: 'SPIDER OS // FIELD SYSTEMS',
-      ARCHIVE: 'SPIDEY ARCHIVE & BESTIARY', 
+      ARCHIVE: 'BỘ SƯU TẬP',
       CHRONICLE: 'PETER PARKER CHRONICLE', 
       SETTINGS: 'GAME SETTINGS & SAVE' 
     };
@@ -832,7 +832,7 @@ export class ActionRpgController {
       HERO: this.notionPresenter ? ['PROFILE', 'SUITS', 'SKILLS', 'MAPS', 'BADGES'] : ['PROFILE', 'SUITS', 'ROSTER', 'SKILLS', 'GADGETS', 'MAPS', 'BADGES'],
       HABITS: ['APP'],
       FIELD: ['SYSTEMS', 'TIME', 'GYM', 'PLACES', 'JOURNAL', 'ENEMIES'],
-      ARCHIVE: ['BESTIARY', 'BACKPACKS', 'BADGES'],
+      ARCHIVE: ['BACKPACKS', 'INVENTORY', 'SPIDERVERSE', 'SUITS', 'GADGETS', 'BADGES', 'BESTIARY'],
       CHRONICLE: ['RHYTHM', 'JOURNAL', 'GYM'],
       SETTINGS: this.notionPresenter ? ['GAME'] : ['GAME', 'SAVE']
     };
@@ -1571,7 +1571,7 @@ export class ActionRpgController {
      3. TAB [ARCHIVE]: BESTIARY (BOSS & MINION), BACKPACKS, BADGES
   ------------------------------------------------------------- */
   renderArchiveSection() {
-    if (this.notionPresenter) return this.panelTab === 'BADGES' ? this.notionPresenter.renderHero('BADGES') : this.notionPresenter.renderEnemyRecords();
+    if (this.notionPresenter) return this.panelTab === 'BESTIARY' ? this.notionPresenter.renderEnemyRecords() : this.notionPresenter.collections.render(this.panelTab);
     if (this.panelTab === 'BESTIARY' && this.notionEnemies.length) {
       const gameReady = this.notionEnemies.filter((enemy) => Number(enemy['Max HP']) > 0 || Number(enemy.ATK) > 0);
       const roster = (gameReady.length ? gameReady : this.notionEnemies).slice(0, 48);
@@ -2063,6 +2063,8 @@ export class ActionRpgController {
     });
     this.notionPresenter?.loadout?.bind(content);
     this.notionPresenter?.bindPortrait?.(content);
+    this.notionPresenter?.collections?.bind(content);
+    content.querySelector('[data-open-collection]')?.addEventListener('click',()=>this.selectSection('ARCHIVE'));
     content.querySelector('[data-open-quests]')?.addEventListener('click', () => this.selectSection('QUESTS'));
     content.querySelectorAll('[data-open-hero-maps]').forEach((button) => button.addEventListener('click', () => {
       this.panelTab = 'MAPS';

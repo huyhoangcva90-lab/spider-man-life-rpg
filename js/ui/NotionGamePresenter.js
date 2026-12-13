@@ -1,3 +1,4 @@
+import {NotionCollections} from './NotionCollections.mjs?build=codex-1';
 import {heroCharacterScreen} from './HeroCharacterScreen.mjs?build=hero-character-1';
 import { enemyHp } from '../game/NotionEnemyVitals.mjs';
 import { NotionArenaCanvas } from './NotionArenaCanvas.mjs?build=battle-flow-2';
@@ -34,6 +35,7 @@ export class NotionGamePresenter {
     this.vitalsConfirmed=false;
     this.logTracker=new CombatLogTracker();this.playbackQueue=[];this.playingLogs=false;
     this.loadout = new HeroLoadout(this);
+    this.collections = new NotionCollections(this);
   }
 
   async init() {

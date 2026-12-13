@@ -1,4 +1,6 @@
-import { $, esc, icon, read, write, toast, dialog } from "./common.js";
+import {readDailySleep} from './notion-sleep.mjs?build=habits-time-4';
+import {activityPaths} from './activity-style.mjs?build=habits-time-4';
+import { $, esc, icon, read, write, toast, dialog } from "./common.js?build=habits-time-4";
 import {
   key,
   time,
@@ -11,8 +13,8 @@ import {
   validEvent,
 } from "./calendar-model.mjs";
 
-import {routineEvents,mergeEvents} from './spider-calendar-sources.mjs?build=layout-1';
-import {calendarDays,readGoogleCalendar,selectedCalendarIds,googleCreateUrl} from './google-calendar.mjs?build=layout-1';
+import {routineEvents,mergeEvents} from './spider-calendar-sources.mjs?build=habits-time-4';
+import {calendarDays,readGoogleCalendar,selectedCalendarIds,googleCreateUrl} from './google-calendar.mjs?build=habits-time-4';
 import {linkGambitSession} from '../../js/integrations/GambitSessionLink.mjs';
 const storage = "spider_sectograph_v1",
   now = new Date(),
@@ -57,6 +59,7 @@ let screen = "main",
   editing = null,
   importWarning = "";
 let sources={google:[],notion:[],routine:[],calendars:[],googleConnected:false,status:'Đang đọc nguồn lịch…',loading:false,date:null,request:0};
+let sleepRecord={state:'loading'},sleepCache=new Map();
 let calendarConfig;try{calendarConfig=JSON.parse(localStorage.getItem('notionKingGoogleCalendar')||'{}');}catch{calendarConfig={};}
 const save = () => write(storage, s),
   all = () =>
@@ -109,7 +112,8 @@ function clock() {
     visible = visibleEvents(from, to),
     events = [...laneEvents(visible.filter(e=>!e.routine)),...visible.filter(e=>e.routine)],
     a = angle(t);
-  let content = '<circle cx="240" cy="240" r="203" fill="var(--surface)"/>';
+  let content = '<defs><linearGradient id="sleep-night" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#232c57"/><stop offset="1" stop-color="#8a72b4"/></linearGradient><pattern id="sleep-stars" width="26" height="29" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r=".8" fill="#fff2c4"/><path d="M19 17v4m-2-2h4" stroke="#ded4f4" stroke-width=".7"/></pattern></defs><circle cx="240" cy="240" r="203" fill="var(--surface)"/>';
+  if(s.mode===24&&sleepRecord.state==='recorded'){const a=angle(sleepRecord.a),b=a+(sleepRecord.b-sleepRecord.a)/86400000*Math.PI*2;const shape=arc(a,b,64,175,5);const moon=point((a+b)/2,148);content+=`<g class="sg-sleep-orbit" role="img" aria-label="Giấc ngủ đã ghi trong Daily"><title>Giấc ngủ ${time(new Date(sleepRecord.a))}–${time(new Date(sleepRecord.b))} · Daily Notion</title><path transform="translate(240 240)" d="${shape}" fill="url(#sleep-night)"/><path transform="translate(240 240)" d="${shape}" fill="url(#sleep-stars)"/><g class="sg-sleep-moon" transform="translate(${moon[0]-10} ${moon[1]-10}) scale(.85)"><path d="${activityPaths.sleep}"/></g></g>`;}
   if (s.settings.scales) {
     const count = s.mode >= 12 ? 60 : 48;
     for (let i = 0; i < count; i++) {
@@ -166,6 +170,7 @@ function clock() {
         deg = ((theta * 180) / Math.PI) % 360,
         rotation = deg > 180 ? deg + 90 : deg - 90;
       content += `<text class="sector-text" transform="translate(${p}) rotate(${rotation})">${esc(e.name.length > 25 ? e.name.slice(0, 23) + "…" : e.name)}</text>`;
+      if(endAngle-startAngle>.2&&activityPaths[e.eventIcon]){const spot=point(theta,outer-15);content+=`<g class="sg-sector-activity" transform="translate(${spot[0]-8} ${spot[1]-8}) scale(.67)"><path d="${activityPaths[e.eventIcon]}"/></g>`;}
     }
   }
   const pBoundary1 = point(angle(from), 64),
@@ -178,11 +183,11 @@ function clock() {
   }
   const hand = point(a, 199),
     handInner = point(a, 61);
-  content += `<path class="hour-hand" d="M ${handInner} L ${hand}"/><path class="hand-hit" d="M ${handInner} L ${hand}" data-hand="true" role="slider" tabindex="0" aria-label="Xem trước giờ trên đồng hồ" aria-valuemin="0" aria-valuemax="1439" aria-valuetext="${time(new Date(t))}" aria-valuenow="${new Date(t).getHours() * 60 + new Date(t).getMinutes()}"/><circle cx="${hand[0]}" cy="${hand[1]}" r="4" fill="#fa4a59"/><circle cx="240" cy="240" r="54" fill="var(--accent)"/><text x="240" y="237" fill="white" text-anchor="middle" font-size="27" font-weight="300">${new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</text><text x="240" y="256" fill="white" text-anchor="middle" font-size="12">${new Date(t).toLocaleDateString("vi-VN", { weekday: "short", day: "numeric" })}</text>`;
+  content += `<path class="hour-hand" d="M ${handInner} L ${hand}"/><path class="hand-hit" d="M ${handInner} L ${hand}" data-hand="true" role="slider" tabindex="0" aria-label="Xem trước giờ trên đồng hồ" aria-valuemin="0" aria-valuemax="1439" aria-valuetext="${time(new Date(t))}" aria-valuenow="${new Date(t).getHours() * 60 + new Date(t).getMinutes()}"/><circle cx="${hand[0]}" cy="${hand[1]}" r="4" fill="#fa4a59"/><circle cx="240" cy="240" r="54" fill="var(--accent)"/><g class="sg-center-spider" transform="translate(229 199)"><path d="${activityPaths.spider}"/></g><text x="240" y="242" fill="white" text-anchor="middle" font-size="27" font-weight="300">${new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</text><text x="240" y="265" fill="white" text-anchor="middle" font-size="12">${new Date(t).toLocaleDateString("vi-VN", { weekday: "short", day: "numeric" })}</text>`;
   return `<svg class="sg-clock" viewBox="0 0 480 480" role="group" aria-label="Mặt đồng hồ ${s.mode} giờ">${content}</svg>`;
 }
-function toolbar(title = "Sectograph") {
-  return `<header class="sg-toolbar"><button data-action="${screen === "main" ? "drawer" : "back"}" aria-label="${screen === "main" ? "Open navigation menu" : "Back"}">${icon(screen === "main" ? "tasks" : "left")}</button><h1>${title}</h1><button data-action="calendars" aria-label="My calendars">${icon("calendar")}</button><button data-action="${screen==="main"?"add":"reset"}" aria-label="${screen==="main"?"Thêm sự kiện":"Về giờ hiện tại"}">${icon(screen==="main"?"plus":"reset")}</button><button data-action="more" aria-label="More options">⋮</button></header>`;
+function toolbar(title = "Spider Time") {
+  return `<header class="sg-toolbar"><button data-action="${screen === "main" ? "drawer" : "back"}" aria-label="${screen === "main" ? "Open navigation menu" : "Back"}">${icon(screen === "main" ? "tasks" : "left")}</button><h1>${title==='Spider Time'?icon('spider')+'<span class="sg-visually-hidden">Spider Time</span>':esc(title)}</h1><button data-action="calendars" aria-label="My calendars">${icon("calendar")}</button><button data-action="${screen==="main"?"add":"reset"}" aria-label="${screen==="main"?"Thêm sự kiện":"Về giờ hiện tại"}">${icon(screen==="main"?"plus":"reset")}</button><button data-action="more" aria-label="More options">⋮</button></header>`;
 }
 function dayRange() {
   const a = stamp(s.date),
@@ -234,11 +239,16 @@ function agenda() {
     sources.grantMissing?'<button class="primary" data-action="google-connect">Kết nối Google Calendar</button>':'';
   return `${agendaDate()}<div class="sg-list">${routineStrip(events)}${calendarEvents.map(agendaRow).join('')||`<p class="sg-empty">${empty}</p>`}<p class="sg-info">${esc(summary)}${sources.routine.length?'<br>Routine · Notion':''}</p>${connect}</div>`;
 }
+function sleepSummary(){
+ const recorded=sleepRecord.state==='recorded',range=recorded?time(new Date(sleepRecord.a))+' – '+time(new Date(sleepRecord.b)):'Chưa ghi giờ ngủ';
+ const note=recorded?fmt(sleepRecord.b-sleepRecord.a)+' · Daily Notion':sleepRecord.state==='loading'?'Đang đọc Daily…':sleepRecord.state==='unavailable'?'Chưa đọc được Daily':'Nhập giờ ngủ và giờ dậy trong Daily';
+ return `<div class="sg-sleep-card" data-sleep-state="${sleepRecord.state}">${icon('sleep')}<div><small>${s.date===key(new Date())?'GIẤC NGỦ ĐÊM QUA':'GIẤC NGỦ ĐÊM TRƯỚC'}</small><strong>${esc(range)}</strong><span>${esc(note)}</span></div>${sleepRecord.sourceUrl?sourceLink(sleepRecord.sourceUrl,'Daily ↗'):''}</div>`;
+}
 function main() {
   const d = new Date(s.date + "T12:00:00");
   return (
     toolbar() +
-    `<main class="sg-main"><section class="sg-dial-pane"><div class="sg-caption">${d.toLocaleDateString("vi-VN", { month: "short", day: "numeric" })}<small>${d.toLocaleDateString("vi-VN", { weekday: "long" })}</small></div><button class="round-button sg-month-button" data-action="month" aria-label="Open month calendar">${icon("calendar")}</button><div class="sg-clock-wrap" id="clock-wrap">${clock()}<button class="sg-scrub-left" data-action="scrub-prev" aria-label="Earlier time">${icon("left")}</button><button class="sg-scrub-right" data-action="scrub-next" aria-label="Later time">${icon("right")}</button></div><div class="sg-dial-controls"><div class="sg-range"><button class="sg-hours" data-action="hours" aria-label="Khoảng giờ trên đồng hồ">${s.mode}</button>${s.mode === 24 ? `<button class="sg-hours" data-action="full-day" aria-label="Hiện trọn ngày" aria-pressed="${s.settings.fullDay}">▣</button>` : ""}</div><span class="sg-preview-label" id="preview-label">${scrub !== null ? "Preview time · reset to return" : ""}</span><button class="round-button sg-reset" data-action="reset" aria-label="Return to now">${icon("reset")}</button></div></section><section class="sg-agenda-pane"><div class="sg-day-grip"></div>${agenda()}</section></main>${draft ? editor() : ""}`
+    `<main class="sg-main"><section class="sg-dial-pane"><div class="sg-caption">${d.toLocaleDateString("vi-VN", { month: "short", day: "numeric" })}<small>${d.toLocaleDateString("vi-VN", { weekday: "long" })}</small></div><button class="round-button sg-month-button" data-action="month" aria-label="Open month calendar">${icon("calendar")}</button><div class="sg-clock-wrap" id="clock-wrap">${clock()}<button class="sg-scrub-left" data-action="scrub-prev" aria-label="Earlier time">${icon("left")}</button><button class="sg-scrub-right" data-action="scrub-next" aria-label="Later time">${icon("right")}</button></div><div class="sg-dial-controls"><div class="sg-range"><button class="sg-hours" data-action="hours" aria-label="Khoảng giờ trên đồng hồ">${s.mode}</button>${s.mode === 24 ? `<button class="sg-hours" data-action="full-day" aria-label="Hiện trọn ngày" aria-pressed="${s.settings.fullDay}">▣</button>` : ""}</div><span class="sg-preview-label" id="preview-label">${scrub !== null ? "Preview time · reset to return" : ""}</span><button class="round-button sg-reset" data-action="reset" aria-label="Return to now">${icon("reset")}</button></div>${sleepSummary()}</section><section class="sg-agenda-pane"><div class="sg-day-grip"></div>${agenda()}</section></main>${draft ? editor() : ""}`
   );
 }
 function editor() {
@@ -506,7 +516,7 @@ function selectedGoogleIds(){return selectedCalendarIds(calendarConfig,sources.c
 function sourceKey(){return screen==='month'?'month:'+key(month).slice(0,7):'day:'+s.date;}
 const monthCache=new Map();
 let routineCache;
-window.addEventListener('spider:session-linked',()=>{routineCache=null;});
+window.addEventListener('spider:session-linked',()=>{routineCache=null;sleepCache.clear();});
 function readRoutine(force) {
  if(force||!routineCache||Date.now()-routineCache.at>300000){
   const value=fetch('/api/routine?view=calendar',{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(15000)})
@@ -518,7 +528,7 @@ function readRoutine(force) {
 }
 async function loadSources({force=false}={}){
  const request=++sources.request,scope=sourceKey(),day=screen==='month'?key(month):s.date,monthMode=screen==='month';
- if(sources.date!==scope){sources.google=[];sources.routine=[];}
+ if(sources.date!==scope){sources.google=[];sources.routine=[];sleepRecord={state:'loading'};}
  sources.date=scope;sources.loading=true;sources.sessionRequired=false;sources.grantMissing=false;sources.status='Đang đọc Google Calendar…';
  const updateRoutine=()=>readRoutine(force).then(({routines})=>{
   if(request!==sources.request)return;
@@ -530,6 +540,7 @@ async function loadSources({force=false}={}){
   if(!draft&&!document.querySelector('dialog[open]'))render();
  });
  void updateRoutine();
+ if(!monthMode){let cached=sleepCache.get(day);if(force||!cached||Date.now()-cached.at>180000){cached={at:Date.now(),value:readDailySleep(day)};sleepCache.set(day,cached);cached.value.catch(()=>{if(sleepCache.get(day)===cached)sleepCache.delete(day);});}void cached.value.then(value=>{if(request!==sources.request)return;sleepRecord=value;if(!draft&&!document.querySelector('dialog[open]'))render();}).catch(()=>{if(request!==sources.request)return;sleepRecord={state:'unavailable'};if(!draft&&!document.querySelector('dialog[open]'))render();});}
  try{
   const cacheKey=scope+JSON.stringify(calendarConfig),cached=monthMode&&!force?monthCache.get(cacheKey):null;
   const result=cached&&Date.now()-cached.at<300000?cached.value:await readGoogleCalendar({day,month:monthMode,config:calendarConfig,onProgress:({events,calendars})=>{
@@ -545,7 +556,7 @@ async function loadSources({force=false}={}){
  }catch(error){if(request!==sources.request)return;sources.googleConnected=false;sources.sessionRequired=error.code==='SESSION_REQUIRED';sources.status=error.message;}
  sources.loading=false;render();
 }
-window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent)return;if(e.data?.type==='spider:open-app-settings')action('settings');if(e.data?.type==='spider:session-changed'){monthCache.clear();sources.google=[];sources.routine=[];loadSources({force:true});}});
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent)return;if(e.data?.type==='spider:open-app-settings')action('settings');if(e.data?.type==='spider:session-changed'){monthCache.clear();sleepCache.clear();sources.google=[];sources.routine=[];loadSources({force:true});}});
 let lastSourceRead=Date.now();
 function timeSurfaceVisible(){return document.visibilityState==='visible'&&(!window.frameElement||window.frameElement.getClientRects().length>0);}
 function refreshVisibleSources(){if(timeSurfaceVisible()&&!sources.loading&&!draft&&!$('#editor')?.open&&Date.now()-lastSourceRead>30000){lastSourceRead=Date.now();loadSources();}}

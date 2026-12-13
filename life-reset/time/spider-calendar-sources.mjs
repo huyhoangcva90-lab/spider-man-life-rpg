@@ -1,3 +1,4 @@
+import {activityStyle} from './activity-style.mjs?build=habits-time-4';
 import { key, time } from './calendar-model.mjs';
 const title=p=>(Object.values(p.properties||{}).find(v=>v.type==='title')?.title||[]).map(x=>x.plain_text||x.text?.content||'').join('');
 const color=c=>/^#[\da-f]{6}$/i.test(c)?c:'#54a9f1';
@@ -11,7 +12,7 @@ export function datedEvent({id,name,start,end,allDay=false,source,sourceUrl='',c
 export function googleEvents(calendars) {
   return calendars.flatMap(({items=[],calendar={}})=>items.filter(event=>event.status!=='cancelled').flatMap(event=>{
     const label=String(event.summary||'').replace(/^[^\p{L}]+/u,'').trim().toLowerCase();
-    const tone=googleRoutineTones.get(label);
+    const tone=googleRoutineTones.get(label)||activityStyle(event.summary);
     const record=datedEvent({
       id:'google:'+calendar.id+':'+event.id,name:event.summary,start:event.start?.dateTime||event.start?.date,
       end:event.end?.dateTime||event.end?.date,allDay:!!event.start?.date,source:'Google Calendar',sourceUrl:event.htmlLink,
