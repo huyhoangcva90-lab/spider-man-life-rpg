@@ -37,7 +37,7 @@ export function helloList({store,state,esc,icon,shift,pretty,cleanId,status,colo
   const groups=new Map();
   for(const item of visible){
     const h=item.habit;
-    const label=state.group==='time'?h.timeBlock||'Thói quen':state.group==='category'?h.category||'Thói quen':'Thói quen';
+    const label=state.group==='time'?h.timeBlock||'Thói quen':state.group==='category'?h.category||'Habits':'Habits';
     const name=state.group==='time'?habitBlocks.get(label)||label:label;
     if(!groups.has(name))groups.set(name,[]);
     groups.get(name).push(item);
@@ -53,18 +53,20 @@ export function helloList({store,state,esc,icon,shift,pretty,cleanId,status,colo
   const sections=[...groups].sort(([a],[b])=>state.group==='time'?rank(a)-rank(b):0).map(([group,items])=>{
      const checkedCount=items.filter(item=>item.checked).length;
     const showProgress=verified&&filter==='all'&&!state.search.trim();
-   return `<section><h2 class="group-title">${icon('habit')}${esc(group)}<small aria-label="${showProgress?`${checkedCount} trên ${items.length} đã ghi nhận`:`${items.length} habits`}">${showProgress?`${checkedCount}/${items.length}`:items.length}</small></h2><div class="habit-grid">${items.map(({habit:h,checked,index})=>{
+   const collapsed=!state.search.trim()&&(state.collapsedGroups||[]).includes(group);
+   return `<section><h2 class="group-title"><button class="habit-group-toggle" data-habit-group="${esc(group)}" aria-expanded="${!collapsed}">${icon('habit')}<span>${esc(group)}</span><small>${items.length}</small><i class="habit-group-ring" style="--group-progress:${showProgress?checkedCount/items.length*100:0}%" aria-label="${showProgress?checkedCount+' / '+items.length+' completed':'History unverified'}">${icon('right')}</i></button></h2><div class="habit-grid" ${collapsed?'hidden':''}>${items.map(({habit:h,checked,index})=>{
     const title=esc(h.title||h.name);
     const busy=store.busy.has('habit:'+cleanId(h.rawId));
-    return `<article class="habit habit-row ${checked?'done':''}" style="--habit:${habitColor(h,index,colors)}"><button class="tag ${checked?'finished':''}" data-habit="${esc(h.id)}"><span class="habit-symbol">${activityIcon(activityStyle(h.title||h.name).icon)}</span><span>${title}</span></button>${h.streak==null?'':`<span class="streak" aria-label="Streak ${h.streak} ngày">${icon('fire')} ${h.streak}</span>`}<span class="value">${checked?1:0} / 1 time</span><button class="complete ${checked?'done':''}" data-check="${esc(h.id)}" aria-label="${checked?'Bỏ ghi nhận':'Ghi nhận'} ${title}" aria-pressed="${checked}" aria-busy="${busy}" ${state.date!==today||!store.writable.has('habits')||busy?'disabled':''}>${icon(checked?'check':'plus')}</button></article>`;
+    return `<article class="habit habit-row ${checked?'done':''}" style="--habit:${habitColor(h,index,colors)};--habit-complete:${checked?1:0}"><button class="tag ${checked?'finished':''}" data-habit="${esc(h.id)}"><span class="habit-symbol">${activityIcon(activityStyle(h.title||h.name).icon)}</span><span>${title}</span></button>${h.streak==null?'':`<span class="streak" aria-label="Streak ${h.streak} ngày">${h.streak}${icon('fire')}</span>`}<span class="value">${checked?1:0} / 1 time</span><button class="complete ${checked?'done':''}" data-check="${esc(h.id)}" aria-label="${checked?'Bỏ ghi nhận':'Ghi nhận'} ${title}" aria-pressed="${checked}" aria-busy="${busy}" ${state.date!==today||!store.writable.has('habits')||busy?'disabled':''}>${icon(checked?'check':'plus')}</button></article>`;
    }).join('')}</div></section>`;
   }).join('');
   const emptyText=habits.length?'No habits in this view':store.loading?'Reading habits…':store.data.habitsLoadedAt?'No habits yet':'Habits unavailable';
   const empty=`<div class="empty"><strong>${emptyText}</strong>${!store.loading&&!store.connected?'<button class="secondary" data-connect>Kết nối habits</button>':''}</div>`;
-  const summary=verified&&habits.length?`<section class="habit-progress" aria-label="Lượt ghi nhận trong ngày"><div><strong>${done} / ${habits.length}</strong><span>completed</span></div><progress value="${done}" max="${habits.length}" aria-label="Thói quen đã ghi nhận"></progress><nav aria-label="Trạng thái habits">${[['all','All'],['open','To-do'],['done','Done']].map(([id,label])=>`<button data-habit-filter="${id}" aria-pressed="${filter===id}">${label}</button>`).join('')}</nav></section>`:'';
-  const toolbar=`<button class="icon-button" data-views aria-label="Đổi cách xem">${icon('tasks')}</button><button class="icon-button" data-reports aria-label="Báo cáo habits">${icon('stats')}</button>`;
-  const add=`<button class="icon-button habit-add" data-add-habit aria-label="Thêm habits">${icon('plus')}</button>`;
-  return helloHeader('Today',toolbar,add)+`<nav class="habit-view-switch" aria-label="Cách xem Habit">${[['list','Danh sách'],['month','Tháng'],['year','Năm']].map(([id,label])=>`<button data-habit-view="${id}" aria-pressed="${(state.habitView||'list')===id}">${label}</button>`).join('')}</nav>${!state.habitView||state.habitView==='list'?`<div class="strip" id="date-strip">${dateStrip}</div>`:''}<main class="content">${state.habitView&&state.habitView!=='list'&&heatmap?heatmap():summary+(sections||empty)}${status()}</main>`;
+  const toolbar=`<button class="icon-button" data-views aria-label="Hiển thị">${icon('tasks')}</button><button class="icon-button" data-reports aria-label="Reports">${icon('stats')}</button>`;
+  const timer=`<button class="icon-button" data-app="someday" aria-label="Focus timer">${icon('timer')}</button>`;
+  const footer=store.pending?.().length||!store.connected||!store.loading&&!store.writable.has('habits')?status():store.loading&&!verified?'<p class="habit-sync" role="status">Reading Daily history…</p>':'';
+  return helloHeader(!state.habitView||state.habitView==='list'?'Today':'Reports',toolbar,timer)+`${!state.habitView||state.habitView==='list'?`<div class="strip" id="date-strip">${dateStrip}</div>`:''}<main class="content">${state.habitView&&state.habitView!=='list'&&heatmap?heatmap():sections||empty}${footer}</main>`;
+
 }
 export function helloDetails({store,state,esc,icon,colors,cleanId,safeLink,shift}){
  const h=store.data.habits.find(h=>h.id===state.selected);if(!h)return '';

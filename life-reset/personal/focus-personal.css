@@ -34,3 +34,28 @@ body.quest .quest-focus-layout{max-width:100%;background:#0b1c2b!important}
 .quest-solo-board>footer{padding-top:16px;font:400 10px/1.5 'Spider Personal',sans-serif;color:#b1c7d0;display:flex;justify-content:space-between;gap:10px}.quest-solo-board>footer span{color:#7d9eaf;font-size:9px;text-align:right}
 .quest-todo-section{margin-top:26px}.quest-todo-section>h2{font:500 11px/1.4 Archivo,sans-serif;letter-spacing:.12em;color:#92adbd;margin:0 0 4px}.quest-todo-section>h2 small{margin-left:8px;color:#c4d3db}.quest-focus-layout .quest-completed-below{margin-top:24px;padding-top:14px}.quest-focus-layout .quest-task-row.is-complete{opacity:.7}
 @media(max-width:600px){.quest-focus-layout main{padding:16px 12px 28px}.quest-solo-board{padding-inline:14px}.quest-solo-board header small{right:14px}.quest-focus-layout .quest-task-row .quest-name{font-size:14px!important}.quest-focus-layout .quest-task-row.quest-66-card{gap:8px}.quest-task-icon{width:23px}.quest-solo-board h2{font-size:17px}}
+
+/* Match the APK Home: header, date strip, grouped rows. Views stay in the drawer. */
+body:not(.quest) .content{padding-bottom:92px}
+body:not(.quest) .strip{gap:4px}
+body:not(.quest) .date-chip{flex-basis:calc((100% - 24px)/7);min-width:0}
+body:not(.quest) .habit-row .habit-symbol{display:none}
+body:not(.quest) .habit-grid .habit-row .tag{flex:0 1 auto;width:auto;max-width:58%;padding:11px 10px;font-size:13px;line-height:1.35}
+body:not(.quest) .habit-row .value{font-size:12px;color:var(--ink)}
+body:not(.quest) .habit-row .streak{font-size:12px;border:2px solid var(--soft);box-shadow:none;gap:3px;padding:5px 6px;min-height:31px}
+body:not(.quest) .habit-row.done .streak svg{fill:var(--habit);color:var(--habit)}
+body:not(.quest) .habit-grid .habit-row{isolation:isolate}
+body:not(.quest) .habit-row:before{right:auto;width:calc(var(--habit-complete,0)*100%);opacity:.12;z-index:-1}
+body:not(.quest) .group-title{padding:0;height:auto;min-height:42px;margin:5px 0}
+.habit-group-toggle{display:flex;align-items:center;gap:8px;width:100%;padding:5px 4px;min-height:42px;background:none;border:0;color:var(--ink);text-align:left;font:500 14px/1.4 Inter,sans-serif}
+.habit-group-toggle>svg{width:20px;height:20px}.habit-group-toggle>small{margin-left:auto;font:400 14px/1 Inter,sans-serif;color:var(--muted)}
+.habit-group-ring{position:relative;display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:conic-gradient(var(--accent) var(--group-progress),#c7cae8 0);font-style:normal}
+.habit-group-ring:before{content:'';position:absolute;inset:3px;background:var(--surface);border-radius:50%}.habit-group-ring svg{position:relative;width:15px;height:15px;transform:rotate(90deg)}
+.habit-group-toggle[aria-expanded=false] .habit-group-ring svg{transform:rotate(0deg)}
+.habit-grid[hidden]{display:none!important}
+.habit-sync{font-size:11px;color:var(--muted);padding:6px 4px}
+.native-views-header{display:flex;align-items:center;justify-content:space-between;gap:15px}.native-views-header h3{margin:0;font-size:18px}.native-views-header button{width:42px;height:42px;border:0;background:var(--soft);color:var(--ink);border-radius:5px;padding:10px}.native-views-header svg{width:20px;height:20px}
+.native-view-options{display:flex;gap:6px;margin:18px 0}.native-view-options button{flex:1;min-height:42px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink);padding:8px;font-size:12px}.native-view-options button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.native-view-source{margin-top:24px;border-top:1px solid var(--line);padding-top:10px}.native-view-source p{font-size:10px;line-height:1.5;color:var(--muted)}
+
+.native-view-options[hidden]{display:none!important}
