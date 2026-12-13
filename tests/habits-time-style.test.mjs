@@ -20,6 +20,10 @@ test('sleep uses actual cross-midnight timestamps, not checkboxes or a stale old
 test('sleep reader is an authenticated read query scoped to yesterday and selected day',async()=>{
  let calls=0;await readDailySleep(day,async(url,opts)=>{calls++;assert.match(decodeURIComponent(url),/databases\/.*\/query/);assert.equal(opts.method,'POST');const body=JSON.parse(opts.body);assert.equal(body.filter.and[0].date.on_or_after,'2026-12-12');assert.equal(body.filter.and[1].date.on_or_before,day);return new Response(JSON.stringify({ok:true,data:{results:[],has_more:false}}));});assert.equal(calls,1);
 });
+test('conflicting raw sleep dates use exact Daily display clocks with provenance, without changing source',()=>{
+ const p=sleep('2026-12-12T12:00:00+07:00','2026-12-13T21:00:00+07:00');p.properties.start={formula:{string:'05:00'}};p.properties.end={formula:{string:'14:00'}};
+ const original=structuredClone(p),r=dailySleep([p],day);assert.equal(r.state,'recorded');assert.equal(r.displayOnly,true);assert.equal(r.b-r.a,9*3600000);assert.equal(new Date(r.a).toISOString(),'2026-12-12T22:00:00.000Z');assert.deepEqual(p,original);
+});
 test('heatmaps include leap days and only color confirmed recorded history',()=>{
  assert.equal(heatmapDates('year','2024-05-01').length,366);assert.equal(heatmapDates('year','2100-01-01').length,365);assert.equal(heatmapDates('month','2024-02-01').length,29);
  const store={data:{habits:[{id:'a',title:'Read',color:'Blue'}],habitHistorySyncedAt:'now'},days:()=>['2026-12-01']};

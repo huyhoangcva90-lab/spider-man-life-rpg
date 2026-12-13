@@ -1,0 +1,15 @@
+/* Compact navigation stays clear of the four corner objects and ticker frame. */
+:root{--mission-dock-height:58px}
+html:not([data-pk-embed]) #tracker-main>.game-primary-nav{width:max-content!important;max-width:calc(100% - 100px)!important;grid-template-columns:repeat(5,auto)!important;gap:3px;bottom:7px!important;min-height:44px;padding:3px!important;border:1px solid #547b8a;background:#081925ed}
+html:not([data-pk-embed]) .game-primary-nav button{min-width:44px;min-height:44px!important;padding:7px 10px!important;display:flex;align-items:center;justify-content:center;gap:7px;border:0!important;box-shadow:none!important;background:transparent!important;color:#aac3cc;transform:none!important;font:600 10px/1.2 'Be Vietnam Pro',sans-serif!important}
+html:not([data-pk-embed]) .game-primary-nav button svg{margin:0!important;width:21px;height:21px;flex:none}
+html:not([data-pk-embed]) .game-primary-nav button>span{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html:not([data-pk-embed]) .game-primary-nav button.active{background:#203d4c!important;box-shadow:inset 0 -2px #df7663!important;color:#fff0da}
+html:not([data-pk-embed]) .game-primary-nav button.active>span{display:block;position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+.ticker-wrap{margin-right:0!important;min-width:0;align-items:center!important}
+.ticker-wrap .ticker-content{display:flex;align-items:center;width:max-content;min-width:200%;height:100%;line-height:1.2!important;animation:game-log-scroll var(--ticker-seconds,35s) linear infinite!important;font:500 11px/1.2 'Be Vietnam Pro',sans-serif!important;color:#c0e6ed}
+.game-log-ticker-copy{display:block;flex:0 0 auto;min-width:50%;padding-inline:28px;box-sizing:border-box}
+.ticker-wrap:hover .ticker-content,.ticker-wrap:focus .ticker-content{animation-play-state:paused!important}
+@keyframes game-log-scroll{to{transform:translateX(-50%)}}
+@media(max-width:600px){html:not([data-pk-embed]) #tracker-main>.game-primary-nav{max-width:calc(100% - 70px)!important}.game-primary-nav button.active>span{font-size:8px}.ticker-wrap .ticker-content{font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){.ticker-wrap .ticker-content{animation:none!important;transform:none!important}.game-log-ticker-copy[aria-hidden=true]{display:none}}

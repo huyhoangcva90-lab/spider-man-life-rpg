@@ -29,7 +29,7 @@ export const activityPaths={
  creative:'m3 17 3 4 15-15-4-4ZM3 17l-1 5 4-1m9-17 4 4',
  fashion:'m8 3-5 3-2 5 5 2v8h12v-8l5-2-2-5-5-3a4 4 0 0 1-8 0Z',
  spider:'M9 10h6v7H9z M10 7h4v3h-4z M9 11 4 7 2 8 M9 13 3 12 2 14 M9 15 4 17 4 21 M15 11l5-4 2 1 M15 13l6-1 1 2 M15 15l5 2v4',
- activity:'M12 2v20M2 12h20M5 5l14 14M5 19 19 5',
+ activity:'M8 3h8v4H8ZM8 5H4v16h16V5h-4M8 12l2 2 5-5M8 18h8',
 };
 const styles=[
  [/wake|day som|thuc day|morning/,'sunrise','#d6a058'],
@@ -38,7 +38,7 @@ const styles=[
  [/sleep|ngu|bedtime|nap\b/,'sleep','#6960b1'],[/yoga|stretch|gian co/,'yoga','#66a993'],[/meditat|thien|breath|hit tho/,'meditate','#6fa4bb'],
  [/gym|weight|strength|tap ta|push.?up/,'gym','#cb7185'],[/run|cardio|chay|cycling|dap xe|swim|boi/,'run','#df8458'],[/walk|di bo|hike/,'walk','#85a459'],
  [/cook|nau an/,'cook','#df9b4e'],[/breakfast|lunch|dinner|meal|an sang|an trua|an toi/,'meal','#c89742'],[/water|uong nuoc/,'water','#489db9'],[/coffee|ca phe/,'coffee','#a77c62'],
- [/code|coding|lap trinh|dev\b/,'code','#599b99'],[/deep work|focus|work|lam viec|business/,'work','#5c8fb2'],[/study|learn|hoc|read|doc sach|english|tieng anh/,'study','#7c8fc6'],
+ [/code|coding|lap trinh|dev\b/,'code','#599b99'],[/deep work|focus|work|lam viec|business/,'work','#5c8fb2'],[/study|learn|hoc|read|doc\b|english|tieng anh/,'study','#7c8fc6'],
  [/journal|nhat ky|viet/,'journal','#a789ba'],[/game|gaming/,'gamepad','#a078bc'],[/facebook|tiktok|youtube|social|mang xa hoi/,'social','#708ec7'],
  [/clean|don dep|lau nha/,'cleaning','#6aa596'],[/money|economy|tai chinh|kinh te/,'money','#b99b50'],[/fashion|trang phuc/,'fashion','#c18091'],
  [/meet|hop|call|goi dien/,'meeting','#77a5bd'],[/travel|di chuyen|commut|di lam/,'travel','#729cb2'],[/draw|paint|ve tranh|creative/,'creative','#c37a79'],

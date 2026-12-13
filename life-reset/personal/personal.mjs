@@ -1,11 +1,11 @@
 import {questCompletion} from './quest-completion.mjs';
-import {habitHeatmap} from './habit-heatmap.mjs?build=quest-progress-3';
-import { helloRail, helloList, helloDetails } from './reference-views.mjs?build=quest-progress-3';
+import {habitHeatmap} from './habit-heatmap.mjs?build=focus-5';
+import { helloRail, helloList, helloDetails } from './reference-views.mjs?build=focus-5';
 import { SpiderPersonalStore, cleanId } from '../js/spider-personal-store.mjs?build=daily-1';
 import { vietnamDay } from '../js/personal-progress.mjs';
 import { HabitEditor } from './habit-editor.mjs';
-import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs?build=quest-progress-3';
-import {dailyQuestPanel} from './quest-daily-view.mjs?build=quest-progress-3';
+import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs?build=focus-5';
+import {dailyQuestPanel} from './quest-daily-view.mjs?build=focus-5';
 import {questEvidence} from './quest-evidence.mjs';
 import {linkGambitSession} from '../../js/integrations/GambitSessionLink.mjs';
 
@@ -28,12 +28,12 @@ document.addEventListener('error',event=>{const image=event.target;if(image?.tag
 function openQuestDetail(id,error=''){
  const q=store.data.quests.find(q=>q.id===id);if(!q)return;
  const dialog=document.getElementById('detail'),objectives=quest66Objectives(q);
- const status=q.done?'Đã hoàn thành':q.status==='Active'?'Đang làm':q.status==='Available'?'Sẵn sàng nhận':q.status==='Locked'?'Chưa mở':q.status==='Failed'?'Cần xem lại':q.status||'';
- dialog.setAttribute('aria-label','Chi tiết '+(q.title||q.name));
+ const status=q.done?'Completed':q.status==='Active'?'Active':q.status==='Available'?'Available':q.status==='Locked'?'Locked':q.status==='Failed'?'Review':q.status||'';
+ dialog.setAttribute('aria-label','Details '+(q.title||q.name));
  const daily=q.type==='Daily';dialog.classList.toggle('is-daily-quest',daily);
  const linked=[['habitIds','Habit'],['taskIds','Công việc'],['plannerIds','Habit Planner'],['missionIds','Mission']].flatMap(([key,label])=>(q[key]||[]).map((id,i)=>/^[a-f0-9-]{32,36}$/i.test(id)?safeLink('https://www.notion.so/'+id.replaceAll('-',''),label+' '+(i+1)+' ↗'):'')).join('');
- const actions=`${linked?`<div class="quest-linked-objectives"><p>Mở mục tiêu liên kết để thực hiện. Tiến độ và hoàn thành do Notion xác nhận.</p>${linked}</div>`:''}${questEvidence({q,esc,icon,daily})}<p class="error" role="alert"></p><div class="quest-66-detail-actions">${q.status==='Available'&&!q.done?`<button data-detail-accept ${!store.writable.has('quests')?'disabled':''}>Nhận nhiệm vụ</button>`:''}${safeLink(q.sourceUrl,'Mở Quest trong Notion ↗')}</div>`;
- dialog.innerHTML=daily?`<div class="quest-daily-card quest-daily-detail"><button class="quest-66-detail-close" aria-label="Đóng chi tiết">×</button>${dailyQuestPanel({q,esc,icon,art:quest66Art(q),fallback:quest66Art({...q,imageUrl:null}),detail:true})}${questBrief(q)?`<div class="quest-66-detail-body"><p>${esc(questBrief(q))}</p></div>`:''}<div class="quest-66-detail-body">${actions}</div></div>`:`<div class="quest-66-detail-art"><img data-quest-fallback="${esc(quest66Art({...q,imageUrl:null}))}" src="${esc(quest66Art(q))}" alt=""><button class="quest-66-detail-close" aria-label="Đóng chi tiết">×</button></div><div class="quest-66-detail-body"><p>${esc(status)}${isSampleQuest(q)?' · Nhiệm vụ mẫu':''}</p><h2>${esc(q.title||q.name)}</h2>${questBrief(q)?`<p>${esc(questBrief(q))}</p>`:''}<div class="quest-66-objectives">${objectives.map(o=>`<span>${icon(o.icon)}${esc(o.label)}</span>`).join('')}</div>${actions}</div>`;
+ const actions=`${linked?`<div class="quest-linked-objectives"><p>Complete the linked objectives. Progress is verified against Notion.</p>${linked}</div>`:''}${questEvidence({q,esc,icon,daily})}<p class="error" role="alert"></p><div class="quest-66-detail-actions">${q.status==='Available'&&!q.done?`<button data-detail-accept ${!store.writable.has('quests')?'disabled':''}>Accept quest</button>`:''}${safeLink(q.sourceUrl,'Open Quest in Notion ↗')}</div>`;
+ dialog.innerHTML=daily?`<div class="quest-daily-card quest-daily-detail"><button class="quest-66-detail-close" aria-label="Close details">×</button>${dailyQuestPanel({q,esc,icon,art:quest66Art(q),fallback:quest66Art({...q,imageUrl:null}),detail:true})}${questBrief(q)?`<div class="quest-66-detail-body"><p>${esc(questBrief(q))}</p></div>`:''}<div class="quest-66-detail-body">${actions}</div></div>`:`<div class="quest-66-detail-art"><img data-quest-fallback="${esc(quest66Art({...q,imageUrl:null}))}" src="${esc(quest66Art(q))}" alt=""><button class="quest-66-detail-close" aria-label="Close details">×</button></div><div class="quest-66-detail-body"><p>${esc(status)}${isSampleQuest(q)?' · Nhiệm vụ mẫu':''}</p><h2>${esc(q.title||q.name)}</h2>${questBrief(q)?`<p>${esc(questBrief(q))}</p>`:''}<div class="quest-66-objectives">${objectives.map(o=>`<span>${icon(o.icon)}${esc(o.label)}</span>`).join('')}</div>${actions}</div>`;
  dialog.querySelector('.quest-66-detail-close').onclick=()=>dialog.close();
  dialog.querySelector('.error').textContent=error;
  dialog.querySelector('[data-detail-accept]')?.addEventListener('click',async event=>{event.target.disabled=true;const saved=await store.acceptQuest(id);if(saved)openQuestDetail(id);else{dialog.querySelector('.error').textContent=store.status;event.target.disabled=!store.writable.has('quests');}});
@@ -49,7 +49,7 @@ const shift=(day,n)=>{const d=new Date(day+'T12:00:00');d.setDate(d.getDate()+n)
 const pretty=day=>new Date(day+'T12:00:00').toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long'});
 function navigate(id){if(id==='pomodoro')id='someday';if(parent!==window)parent.postMessage({type:'spider:gambit-open',id},location.origin);else location.href='/?game=FIELD&spiderApp='+encodeURIComponent(id);}
 function route(tab){if(parent!==window)parent.postMessage({type:'spider:personal-open',section:tab==='quests'?'QUESTS':'HABITS'},location.origin);else location.href='./index.html?tab='+tab;}
-function status(){const pending=store.pending();return `${pending.length?`<div class="notice">${pending.length} thao tác Habit chưa hoàn tất. <button data-retry>Thử gửi lại</button> ${pending.some(a=>a.status==='review')?'<button data-review>Bỏ thao tác cần xem lại</button>':''}</div>`:''}<div class="status" role="status"><span>${esc(store.status)}</span><button data-refresh ${store.loading?'disabled':''}>${store.loading?'Đang tải…':'Làm mới'}</button>${!store.connected?'<button data-connect>Mở kết nối Gambit / Notion</button>':''}</div>`;}
+function status(){const pending=store.pending();return `${pending.length?`<div class="notice">${pending.length} thao tác Habit chưa hoàn tất. <button data-retry>Thử gửi lại</button> ${pending.some(a=>a.status==='review')?'<button data-review>Bỏ thao tác cần xem lại</button>':''}</div>`:''}<div class="status" role="status"><span>${esc(store.status)}</span><button data-refresh ${store.loading?'disabled':''}>${store.loading?'Loading…':'Refresh'}</button>${!store.connected?'<button data-connect>Mở kết nối Gambit / Notion</button>':''}</div>`;}
 const colors=['#c4c6e9','#ac95ce','#80beb9','#ed8e95','#fdb44e','#9ba9c4','#a9c794','#b99d89'];
 function habits(){return helloList({store,state,esc,icon,shift,pretty,cleanId,status,colors,heatmap:()=>habitHeatmap({store,state,esc,colors})});}
 function flavor(q){const t=(q.title||q.name||'')+' '+(q.description||'');return /học|đọc|study|read|work|viết|code|làm việc/i.test(t)?'study':/ngủ|nghỉ|sleep|recover|thiền|meditat|uống|water/i.test(t)?'recover':'patrol';}
@@ -82,7 +82,7 @@ function connection(){
 }
 function manualConnection(){
  const dialog=document.getElementById('connection');
- dialog.innerHTML='<h3>Mở '+(quest?'nhiệm vụ':'thói quen')+' của bạn</h3><form><label class="form-row">Mật khẩu Gambit<input name="accessCode" type="password" autocomplete="current-password" required></label><p class="error" role="alert"></p><button class="primary" type="submit">Kết nối</button><button class="secondary" type="button" data-cancel>Để sau</button></form>';
+ dialog.innerHTML='<h3>Mở '+(quest?'nhiệm vụ':'habits')+' của bạn</h3><form><label class="form-row">Mật khẩu Gambit<input name="accessCode" type="password" autocomplete="current-password" required></label><p class="error" role="alert"></p><button class="primary" type="submit">Kết nối</button><button class="secondary" type="button" data-cancel>Để sau</button></form>';
  dialog.querySelector('[data-cancel]').onclick=()=>dialog.close();
  dialog.querySelector('form').onsubmit=async event=>{event.preventDefault();const button=dialog.querySelector('[type=submit]');button.disabled=true;try{await store.connect(new FormData(event.target).get('accessCode'));if(!store.connected)throw Error(store.status);dialog.close();parent.postMessage({type:'SPIDEY_NOTION_CONNECTED'},location.origin);}catch(error){dialog.querySelector('.error').textContent=error.message;}finally{button.disabled=false;}};
  dialog.showModal();

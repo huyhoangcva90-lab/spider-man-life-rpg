@@ -7,7 +7,7 @@ import {questEvidence} from '../life-reset/personal/quest-evidence.mjs';
 test('Quest string formulas preserve completion and unconfigured rewards without inventing a claim',()=>{
  const q=normalizeNotionPage({properties:{Status:{select:{name:'Active'}},Done:{formula:{string:'Done'}},'Reward State':{formula:{string:'Not configured'}},'Focus Target':{number:10},'Focus Done':{formula:{string:'Not Done'}},'Game Logs':{type:'relation',relation:[{id:'a'.repeat(32)}]}}},'quests');
  assert.equal(q.done,true);assert.equal(q.objectiveChecks.focus,false);assert.equal(q.rewardState,'Not configured');
- const html=questEvidence({q,esc:String,icon:()=>''});assert.match(html,/Chưa đạt/);assert.match(html,/Thưởng chưa được cấu hình/);assert.match(html,/notion.so\/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/);assert.doesNotMatch(html,/data-claim|Đã nhận thưởng/);
+ const html=questEvidence({q,esc:String,icon:()=>''});assert.match(html,/Pending/);assert.match(html,/Rewards are not configured/);assert.match(html,/notion.so\/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/);assert.doesNotMatch(html,/data-claim|Claimed/);
  assert.equal(normalizeNotionPage({properties:{Done:{formula:{string:'Not configured'}}}},'quests').completionVerified,null);
 });
 

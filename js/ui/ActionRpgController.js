@@ -1,7 +1,7 @@
 import { relayFieldRequest } from '../integrations/FieldDataBridge.mjs';
 import { NOTION_GAME_DATABASES, normalizeNotionPage, normalizeNotionCatalogPage, queryAllNotionPages, queueNotionWrite, flushPendingNotionWrites, readPendingNotionWrites } from '../integrations/notion/NotionGameData.js?build=arena-maps-1';
 import { vietnamDay } from '../core/GameDay.mjs';
-import { NotionGamePresenter } from './NotionGamePresenter.js?build=quest-sync-2';
+import { NotionGamePresenter } from './NotionGamePresenter.js?build=focus-5';
 import { personalAppRoute } from './PersonalAppRoutes.mjs?build=real-quest-google-1';
 import { SpiderPersonalStore } from '../../life-reset/js/spider-personal-store.mjs';
 import { homeNotionPreview, homeTodayDashboard } from './HomeNotionPreview.mjs?build=canonical-quests-2';
@@ -579,6 +579,7 @@ export class ActionRpgController {
 
   setActiveNav(section) {
     document.querySelectorAll('[data-game-section]').forEach((button) => {
+      if(button.closest('.game-primary-nav'))button.title=button.textContent.trim();
       const active = button.dataset.gameSection === section && (!button.dataset.primaryApp || this.fieldAppId === button.dataset.primaryApp);
       button.classList.toggle('active', active);
       if (active) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');

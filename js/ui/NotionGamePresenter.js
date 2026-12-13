@@ -1,3 +1,4 @@
+import {renderGameTicker} from './GameTicker.mjs';
 import {NotionCollections} from './NotionCollections.mjs?build=codex-1';
 import {heroCharacterScreen} from './HeroCharacterScreen.mjs?build=hero-character-1';
 import { enemyHp } from '../game/NotionEnemyVitals.mjs';
@@ -40,7 +41,7 @@ export class NotionGamePresenter {
 
   async init() {
     const screen=document.getElementById('action-rpg-screen');
-    if(screen&&!document.documentElement.hasAttribute('data-pk-embed')){screen.classList.add('battle-lab-home');const frame=document.createElement('iframe');frame.className='battle-lab-home__frame';frame.title='Battle · trận đấu Notion';frame.loading='lazy';frame.src='./battle-lab/index.html?embed=1&notion=1';screen.appendChild(frame);document.querySelector('.notion-home-preview')?.remove();}
+    if(screen&&!document.documentElement.hasAttribute('data-pk-embed')){screen.classList.add('battle-lab-home');const frame=screen.querySelector('.battle-lab-home__frame')||document.createElement('iframe');frame.className='battle-lab-home__frame';frame.title='Battle · trận đấu Notion';frame.loading='eager';if(!frame.getAttribute('src'))frame.src='./battle-lab/index.html?embed=1&notion=1';if(!frame.isConnected)screen.appendChild(frame);document.querySelector('.notion-home-preview')?.remove();}
     else{const stage=document.getElementById('action-combat-stage');if(stage)this.nativeArena=new NotionArenaCanvas(stage);}
     void this.loadout.init();
     let saved=null;
@@ -78,7 +79,7 @@ export class NotionGamePresenter {
     const previous = this.data,previousMode=this.mode;
     if(mode==='live'&&previousMode==='live'&&Date.parse(data.metadata?.syncedAt)<Date.parse(previous?.metadata?.syncedAt))return;
     if(previous?.profile?.['Battle ID']!==data.profile?.['Battle ID']){this.playbackQueue=[];this.nativeArena?.finishAction();}
-    this.data = data;
+    this.data = data;renderGameTicker(data,{live:mode==='live'});
     this.mode = mode;
     if(mode==='live'){this.vitalsConfirmed=true;try{localStorage.setItem('spidey_public_game_cache_v1',JSON.stringify(data));}catch{}}
     if(mode==='live'&&!this.loadout.busy&&Date.parse(data.metadata?.syncedAt)>=this.loadout.ownedProfileAt)this.loadout.ownedProfile=null;

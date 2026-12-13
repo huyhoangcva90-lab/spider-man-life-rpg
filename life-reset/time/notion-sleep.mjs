@@ -17,6 +17,15 @@ export function dailySleep(pages,day){
  candidates.sort((a,b)=>b.b-a.b);
  const interval=candidates[0];
  const entry=pages.find(p=>!p.archived&&!p.in_trash&&p.properties?.Date?.date?.start?.slice(0,10)===day);
+ // Preserve the exact clocks already displayed by Daily when raw dates conflict.
+ // This is labelled as display data, never a verified 33h measurement or a source edit.
+ if(!interval&&entry){
+  const p=entry.properties,start=p.start?.formula?.string,end=p.end?.formula?.string;
+  if(/^([01]\d|2[0-3]):[0-5]\d$/.test(start||'')&&/^([01]\d|2[0-3]):[0-5]\d$/.test(end||'')&&start!==end){
+   const b=Date.parse(day+'T'+end+':00+07:00');let a=Date.parse(day+'T'+start+':00+07:00');if(a>=b)a-=86400000;
+   if(b-a<=20*3600000)return {state:'recorded',day,a,b,id:entry.id,displayOnly:true,sourceUrl:'https://www.notion.so/'+String(entry.id).replaceAll('-','')};
+  }
+ }
  return interval?{state:'recorded',day,...interval}:{state:'missing',day,sourceUrl:entry?'https://www.notion.so/'+String(entry.id).replaceAll('-',''):'https://www.notion.so/'+DAILY_DATABASE_ID};
 }
 export async function readDailySleep(day,fetcher=fetch){

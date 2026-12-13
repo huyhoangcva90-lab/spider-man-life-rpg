@@ -49,6 +49,6 @@ test('binary empty objectives cannot be completed by supplying a screenshot quan
 test('commands reject bad quantities and metrics use actual repeat/streak only',()=>{
  for(const amount of [-1,Infinity,NaN,1e10])assert.throws(()=>command({action:'progress-quest',questId:id,actionId,amount}));
  const metrics=questMetrics({type:'Daily',habitIds:[id],plannerIds:[logId],targetAmount:20,currentAmount:8,progressUnit:'pages'}, {habits:[{id,streak:7}],habitPlans:[{id:logId,frequency:3,unit:'Week'}]});
- assert.equal(metrics.repeat,'3 lần/tuần');assert.equal(metrics.streak,7);assert.equal(metrics.quantity,'8 / 20 trang');assert.equal(metrics.progress,.4);assert.equal(metrics.difficulty,null);
+ assert.equal(metrics.repeat,'3×/week');assert.equal(metrics.streak,7);assert.equal(metrics.quantity,'8 / 20 pages');assert.equal(metrics.progress,.4);assert.equal(metrics.difficulty,null);
  assert.equal(questMetrics({type:'Daily'}).streak,null);
 });
