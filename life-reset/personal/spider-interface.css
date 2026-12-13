@@ -113,3 +113,8 @@ body.dark:not(.quest) .app .primary{background:#a93f41;border:1px solid #ef706b;
 body[data-spider-frame=true] .app-header{min-height:64px;padding-block:10px}
 
 .group-title small{font-variant-numeric:tabular-nums}
+.habit-grid .habit-symbol{width:48px;height:48px;flex-basis:48px;overflow:hidden;background:#18343d}
+.habit-symbol img{display:block;width:100%;height:100%;object-fit:cover;object-position:65% 35%}
+.habit-detail-art{margin:0 0 16px;overflow:hidden;border-radius:8px;background:#18343d;aspect-ratio:3/2;max-height:280px}
+.habit-detail-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.habit-row .tag>span:last-child{min-width:0;overflow-wrap:anywhere}

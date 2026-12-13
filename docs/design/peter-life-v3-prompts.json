@@ -1,0 +1,201 @@
+{
+  "identity": "Peter Parker, fictional comic-book civilian identity, adult in his early twenties, short tousled chestnut-brown hair, clean-shaven, warm brown eyes, lean athletic build, consistent recognizable face, not based on any movie actor. Wears thin dark rectangular eyeglasses for studying, desk work, reading and quiet daily activities. NO glasses for gym, sports, yoga, stretching, shower or sleeping. Everyday clothes: navy or muted teal T-shirt, occasional red hoodie, dark trousers; gym clothes for workouts. No superhero mask, no goggles, no armor, no new superhero costume. Cozy New York / Queens everyday setting with red-brick buildings, fire escapes, rooftop water tanks, subway details, brownstones and distant Manhattan skyline where appropriate. Polished warm hand-inked 2D lifestyle comic illustration with soft cel shading, restrained paper texture, amber sun or lamp light, dusty teal/navy shadows, readable clear gestures, harmonious Habit 66 app illustration style. No text, logos, interface, borders or watermarks.",
+  "habit66Keys": [
+    "alcohol",
+    "basketball",
+    "business",
+    "cardio",
+    "cleaning",
+    "cycling",
+    "deep_breathe",
+    "fap",
+    "gym",
+    "hike",
+    "journal",
+    "junkfood",
+    "language",
+    "meditate",
+    "music",
+    "pray",
+    "protein",
+    "pushup",
+    "read",
+    "run",
+    "screentime",
+    "screentime_blocked",
+    "shower",
+    "side_project",
+    "situp",
+    "skincare",
+    "sleep",
+    "sleephours",
+    "smoke",
+    "stretch",
+    "study",
+    "swim",
+    "take_5_deep_breath",
+    "tennis",
+    "vitamins",
+    "walk",
+    "water",
+    "weighttraining",
+    "yoga"
+  ],
+  "sheets": [
+    {
+      "id": 1,
+      "keys": [
+        "morning",
+        "focus",
+        "language",
+        "sleep",
+        "gym",
+        "yoga"
+      ]
+    },
+    {
+      "id": 2,
+      "keys": [
+        "alcohol",
+        "basketball",
+        "business",
+        "cardio",
+        "cleaning",
+        "cycling"
+      ]
+    },
+    {
+      "id": 3,
+      "keys": [
+        "deep_breathe",
+        "fap",
+        "hike",
+        "journal",
+        "junkfood",
+        "meditate"
+      ]
+    },
+    {
+      "id": 4,
+      "keys": [
+        "music",
+        "pray",
+        "protein",
+        "pushup",
+        "read",
+        "run"
+      ]
+    },
+    {
+      "id": 5,
+      "keys": [
+        "screentime",
+        "screentime_blocked",
+        "shower",
+        "side_project",
+        "situp",
+        "skincare"
+      ]
+    },
+    {
+      "id": 6,
+      "keys": [
+        "sleephours",
+        "smoke",
+        "stretch",
+        "study",
+        "swim",
+        "take_5_deep_breath"
+      ]
+    },
+    {
+      "id": 7,
+      "keys": [
+        "tennis",
+        "vitamins",
+        "walk",
+        "water",
+        "weighttraining",
+        "gaming"
+      ]
+    },
+    {
+      "id": 8,
+      "keys": [
+        "social",
+        "short_video",
+        "video",
+        "style",
+        "money",
+        "science_lab"
+      ]
+    },
+    {
+      "id": 9,
+      "keys": [
+        "recovery",
+        "patrol",
+        "chinatown",
+        "community",
+        "workshop",
+        "default"
+      ]
+    }
+  ],
+  "scenes": {
+    "morning": "Waking and stretching beside an open Queens apartment window at golden sunrise, no glasses yet, red-brick fire escape outside",
+    "focus": "Working with concentration at a tidy laptop desk, a small timer beside the keyboard",
+    "language": "Learning a language with headphones, an open book and blank flashcards",
+    "sleep": "Sleeping peacefully under a blanket in a moonlit bedroom",
+    "gym": "Training with dumbbells in a neighborhood New York gym with old brick walls, navy sleeveless gym shirt, no glasses",
+    "yoga": "Holding a balanced yoga pose on a mat in a quiet room",
+    "alcohol": "Choosing sparkling water while putting a closed unlabelled bottle aside",
+    "basketball": "Practicing a basketball shot on a neighborhood court",
+    "business": "Planning a small business with a blank notebook, calculator and laptop",
+    "cardio": "Training on an indoor exercise bike with a wall clock",
+    "cleaning": "Tidying a cozy apartment with a broom and storage boxes",
+    "cycling": "Cycling on a city park path with a helmet",
+    "deep_breathe": "Sitting upright by a window taking one slow calming breath",
+    "fap": "Practicing self-control by putting a phone away and going outside, fully clothed",
+    "hike": "Hiking a green hillside with a compact backpack",
+    "journal": "Writing in a personal journal at a warm desk",
+    "junkfood": "Choosing a fresh balanced meal over a closed takeaway box",
+    "meditate": "Meditating cross-legged in a peaceful room at dawn",
+    "music": "Practicing an acoustic guitar beside a window",
+    "pray": "Quietly praying with clasped hands in a calm room, no specific religious symbols",
+    "protein": "Preparing a protein-rich meal with eggs, beans and vegetables",
+    "pushup": "Doing a technically correct push-up on a rooftop exercise mat",
+    "read": "Reading a paperback book in a comfortable armchair",
+    "run": "Running along a city riverside at dawn",
+    "screentime": "Turning off a phone and reaching for a book",
+    "screentime_blocked": "Putting a phone into a closed desk drawer before focused work",
+    "shower": "Preparing for a shower in a modest tiled Queens apartment bathroom, wearing an opaque navy bathrobe, no glasses, no nudity",
+    "side_project": "Building a small electronics hobby project at a workbench",
+    "situp": "Doing a sit-up on a gym mat with bent knees",
+    "skincare": "Applying facial moisturizer at a small Queens apartment bathroom mirror, bare face without glasses, wearing a navy T-shirt",
+    "sleephours": "Preparing a calm bedroom for a full night of sleep, drawing curtains",
+    "smoke": "Turning away from an unopened cigarette packet and choosing a fresh-air walk, no smoking",
+    "stretch": "Stretching shoulders and hamstrings on a quiet rooftop",
+    "study": "Studying science at a university library desk with notebooks",
+    "swim": "Swimming freestyle in a clear blue pool, wearing a swimming cap and goggles",
+    "take_5_deep_breath": "Taking five mindful breaths while seated in a green park",
+    "tennis": "Practicing a tennis forehand on an outdoor court",
+    "vitamins": "Taking daily vitamins with a glass of water and a plain pill organizer",
+    "walk": "Walking through a leafy neighborhood carrying a small day bag",
+    "water": "Drinking fresh water from a reusable bottle after exercise",
+    "weighttraining": "Lifting a barbell with safe posture in a neighborhood gym",
+    "gaming": "Putting a game controller aside after a short session and standing up",
+    "social": "Closing a social feed on a phone and talking with a friend",
+    "short_video": "Setting a vertical-video phone aside and choosing an outdoor activity",
+    "video": "Closing a video laptop and reaching for a paperback",
+    "style": "Choosing a neat casual jacket from a wardrobe",
+    "money": "Reviewing a household budget with a calculator, coins and blank notebook",
+    "science_lab": "Peter wearing glasses doing careful microscope research at a university science laboratory in New York",
+    "recovery": "Resting with a cup of tea in a cozy apartment after a busy day",
+    "patrol": "Peter in red hoodie, without glasses, looking across the city from a Queens rooftop at blue hour",
+    "chinatown": "Peter in red hoodie walking above a lantern-lit Chinatown street on a rooftop walkway, distant New York skyline",
+    "community": "Helping pack food boxes with neighbors at a community kitchen",
+    "workshop": "Peter wearing glasses repairing a compact electronics project in a Queens bedroom workshop",
+    "default": "Peter in his red hoodie and glasses standing on a Queens fire escape looking over the neighborhood"
+  }
+}

@@ -1,3 +1,4 @@
+import {habitArt} from './habit-art.mjs?build=peter-life-3';
 import { dateKey } from './personal-progress.mjs';
 
 const element = (tag, className, text) => {
@@ -198,6 +199,9 @@ export class HelloHabitView {
     title.id = 'hh-detail-title';
     title.tabIndex = -1;
     panel.append(back, title, element('p', 'hh-detail-meta', [habit.category, habit.timeBlock].filter(Boolean).join(' · ')));
+    const artwork=element('img','hh-detail-art');
+    artwork.src=habitArt(habit,'detail'); artwork.alt=''; artwork.width=512; artwork.height=342; artwork.decoding='async';
+    panel.append(artwork);
     const nav = element('nav', 'hh-detail-nav');
     nav.setAttribute('aria-label', 'Chi tiết Habit');
     for (const [key, label] of [['track', 'Theo dõi'], ['stats', 'Thống kê'], ['activity', 'Hoạt động']]) {

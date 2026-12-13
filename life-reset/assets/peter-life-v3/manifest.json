@@ -1,0 +1,1075 @@
+{
+  "version": 3,
+  "character": "Peter Parker, fictional comic-book civilian identity, adult in his early twenties, short tousled chestnut-brown hair, clean-shaven, warm brown eyes, lean athletic build, consistent recognizable face, not based on any movie actor. Wears thin dark rectangular eyeglasses for studying, desk work, reading and quiet daily activities. NO glasses for gym, sports, yoga, stretching, shower or sleeping. Everyday clothes: navy or muted teal T-shirt, occasional red hoodie, dark trousers; gym clothes for workouts. No superhero mask, no goggles, no armor, no new superhero costume. Cozy New York / Queens everyday setting with red-brick buildings, fire escapes, rooftop water tanks, subway details, brownstones and distant Manhattan skyline where appropriate. Polished warm hand-inked 2D lifestyle comic illustration with soft cel shading, restrained paper texture, amber sun or lamp light, dusty teal/navy shadows, readable clear gestures, harmonious Habit 66 app illustration style. No text, logos, interface, borders or watermarks.",
+  "source": "Antigravity native image generator and ChatGPT image generation, shared character references",
+  "activities": 54,
+  "habit66Keys": [
+    "alcohol",
+    "basketball",
+    "business",
+    "cardio",
+    "cleaning",
+    "cycling",
+    "deep_breathe",
+    "fap",
+    "gym",
+    "hike",
+    "journal",
+    "junkfood",
+    "language",
+    "meditate",
+    "music",
+    "pray",
+    "protein",
+    "pushup",
+    "read",
+    "run",
+    "screentime",
+    "screentime_blocked",
+    "shower",
+    "side_project",
+    "situp",
+    "skincare",
+    "sleep",
+    "sleephours",
+    "smoke",
+    "stretch",
+    "study",
+    "swim",
+    "take_5_deep_breath",
+    "tennis",
+    "vitamins",
+    "walk",
+    "water",
+    "weighttraining",
+    "yoga"
+  ],
+  "records": [
+    {
+      "key": "morning",
+      "scene": "Waking and stretching beside an open Queens apartment window at golden sunrise, no glasses yet, red-brick fire escape outside",
+      "sheet": 1,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/morning-card.webp",
+          "bytes": 27880
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/morning-detail.webp",
+          "bytes": 38842
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/morning-thumb.webp",
+          "bytes": 2378
+        }
+      }
+    },
+    {
+      "key": "focus",
+      "scene": "Working with concentration at a tidy laptop desk, a small timer beside the keyboard",
+      "sheet": 1,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/focus-card.webp",
+          "bytes": 26428
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/focus-detail.webp",
+          "bytes": 36910
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/focus-thumb.webp",
+          "bytes": 2386
+        }
+      }
+    },
+    {
+      "key": "language",
+      "scene": "Learning a language with headphones, an open book and blank flashcards",
+      "sheet": 1,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/language-card.webp",
+          "bytes": 28452
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/language-detail.webp",
+          "bytes": 39842
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/language-thumb.webp",
+          "bytes": 2430
+        }
+      }
+    },
+    {
+      "key": "sleep",
+      "scene": "Sleeping peacefully under a blanket in a moonlit bedroom",
+      "sheet": 1,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/sleep-card.webp",
+          "bytes": 20498
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/sleep-detail.webp",
+          "bytes": 30912
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/sleep-thumb.webp",
+          "bytes": 1896
+        }
+      }
+    },
+    {
+      "key": "gym",
+      "scene": "Training with dumbbells in a neighborhood New York gym with old brick walls, navy sleeveless gym shirt, no glasses",
+      "sheet": 1,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/gym-card.webp",
+          "bytes": 36096
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/gym-detail.webp",
+          "bytes": 50604
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/gym-thumb.webp",
+          "bytes": 2602
+        }
+      }
+    },
+    {
+      "key": "yoga",
+      "scene": "Holding a balanced yoga pose on a mat in a quiet room",
+      "sheet": 1,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/yoga-card.webp",
+          "bytes": 20932
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/yoga-detail.webp",
+          "bytes": 30268
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/yoga-thumb.webp",
+          "bytes": 1818
+        }
+      }
+    },
+    {
+      "key": "alcohol",
+      "scene": "Choosing sparkling water while putting a closed unlabelled bottle aside",
+      "sheet": 2,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/alcohol-card.webp",
+          "bytes": 28240
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/alcohol-detail.webp",
+          "bytes": 38822
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/alcohol-thumb.webp",
+          "bytes": 2454
+        }
+      }
+    },
+    {
+      "key": "basketball",
+      "scene": "Practicing a basketball shot on a neighborhood court",
+      "sheet": 2,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/basketball-card.webp",
+          "bytes": 46082
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/basketball-detail.webp",
+          "bytes": 60912
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/basketball-thumb.webp",
+          "bytes": 2756
+        }
+      }
+    },
+    {
+      "key": "business",
+      "scene": "Planning a small business with a blank notebook, calculator and laptop",
+      "sheet": 2,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/business-card.webp",
+          "bytes": 27588
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/business-detail.webp",
+          "bytes": 37946
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/business-thumb.webp",
+          "bytes": 2440
+        }
+      }
+    },
+    {
+      "key": "cardio",
+      "scene": "Training on an indoor exercise bike with a wall clock",
+      "sheet": 2,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/cardio-card.webp",
+          "bytes": 26676
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/cardio-detail.webp",
+          "bytes": 36604
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/cardio-thumb.webp",
+          "bytes": 2520
+        }
+      }
+    },
+    {
+      "key": "cleaning",
+      "scene": "Tidying a cozy apartment with a broom and storage boxes",
+      "sheet": 2,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/cleaning-card.webp",
+          "bytes": 23602
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/cleaning-detail.webp",
+          "bytes": 33556
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/cleaning-thumb.webp",
+          "bytes": 2096
+        }
+      }
+    },
+    {
+      "key": "cycling",
+      "scene": "Cycling on a city park path with a helmet",
+      "sheet": 2,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/cycling-card.webp",
+          "bytes": 45472
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/cycling-detail.webp",
+          "bytes": 60992
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/cycling-thumb.webp",
+          "bytes": 3412
+        }
+      }
+    },
+    {
+      "key": "deep_breathe",
+      "scene": "Sitting upright by a window taking one slow calming breath",
+      "sheet": 3,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/deep_breathe-card.webp",
+          "bytes": 56710
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/deep_breathe-detail.webp",
+          "bytes": 78982
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/deep_breathe-thumb.webp",
+          "bytes": 3074
+        }
+      }
+    },
+    {
+      "key": "fap",
+      "scene": "Practicing self-control by putting a phone away and going outside, fully clothed",
+      "sheet": 3,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/fap-card.webp",
+          "bytes": 48256
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/fap-detail.webp",
+          "bytes": 67100
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/fap-thumb.webp",
+          "bytes": 2710
+        }
+      }
+    },
+    {
+      "key": "hike",
+      "scene": "Hiking a green hillside with a compact backpack",
+      "sheet": 3,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/hike-card.webp",
+          "bytes": 84662
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/hike-detail.webp",
+          "bytes": 110654
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/hike-thumb.webp",
+          "bytes": 3902
+        }
+      }
+    },
+    {
+      "key": "journal",
+      "scene": "Writing in a personal journal at a warm desk",
+      "sheet": 3,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/journal-card.webp",
+          "bytes": 45930
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/journal-detail.webp",
+          "bytes": 67656
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/journal-thumb.webp",
+          "bytes": 2684
+        }
+      }
+    },
+    {
+      "key": "junkfood",
+      "scene": "Choosing a fresh balanced meal over a closed takeaway box",
+      "sheet": 3,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/junkfood-card.webp",
+          "bytes": 46232
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/junkfood-detail.webp",
+          "bytes": 66408
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/junkfood-thumb.webp",
+          "bytes": 2918
+        }
+      }
+    },
+    {
+      "key": "meditate",
+      "scene": "Meditating cross-legged in a peaceful room at dawn",
+      "sheet": 3,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/meditate-card.webp",
+          "bytes": 38958
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/meditate-detail.webp",
+          "bytes": 56456
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/meditate-thumb.webp",
+          "bytes": 2458
+        }
+      }
+    },
+    {
+      "key": "music",
+      "scene": "Practicing an acoustic guitar beside a window",
+      "sheet": 4,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/music-card.webp",
+          "bytes": 70786
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/music-detail.webp",
+          "bytes": 97540
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/music-thumb.webp",
+          "bytes": 3376
+        }
+      }
+    },
+    {
+      "key": "pray",
+      "scene": "Quietly praying with clasped hands in a calm room, no specific religious symbols",
+      "sheet": 4,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/pray-card.webp",
+          "bytes": 44340
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/pray-detail.webp",
+          "bytes": 63952
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/pray-thumb.webp",
+          "bytes": 2228
+        }
+      }
+    },
+    {
+      "key": "protein",
+      "scene": "Preparing a protein-rich meal with eggs, beans and vegetables",
+      "sheet": 4,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/protein-card.webp",
+          "bytes": 56852
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/protein-detail.webp",
+          "bytes": 78754
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/protein-thumb.webp",
+          "bytes": 3334
+        }
+      }
+    },
+    {
+      "key": "pushup",
+      "scene": "Doing a technically correct push-up on a rooftop exercise mat",
+      "sheet": 4,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/pushup-card.webp",
+          "bytes": 59322
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/pushup-detail.webp",
+          "bytes": 84672
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/pushup-thumb.webp",
+          "bytes": 3036
+        }
+      }
+    },
+    {
+      "key": "read",
+      "scene": "Reading a paperback book in a comfortable armchair",
+      "sheet": 4,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/read-card.webp",
+          "bytes": 66920
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/read-detail.webp",
+          "bytes": 92596
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/read-thumb.webp",
+          "bytes": 3232
+        }
+      }
+    },
+    {
+      "key": "run",
+      "scene": "Running along a city riverside at dawn",
+      "sheet": 4,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/run-card.webp",
+          "bytes": 72250
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/run-detail.webp",
+          "bytes": 97986
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/run-thumb.webp",
+          "bytes": 3596
+        }
+      }
+    },
+    {
+      "key": "screentime",
+      "scene": "Turning off a phone and reaching for a book",
+      "sheet": 5,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/screentime-card.webp",
+          "bytes": 56446
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/screentime-detail.webp",
+          "bytes": 78424
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/screentime-thumb.webp",
+          "bytes": 3056
+        }
+      }
+    },
+    {
+      "key": "screentime_blocked",
+      "scene": "Putting a phone into a closed desk drawer before focused work",
+      "sheet": 5,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/screentime_blocked-card.webp",
+          "bytes": 50710
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/screentime_blocked-detail.webp",
+          "bytes": 71840
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/screentime_blocked-thumb.webp",
+          "bytes": 3080
+        }
+      }
+    },
+    {
+      "key": "shower",
+      "scene": "Preparing for a shower in a modest tiled Queens apartment bathroom, wearing an opaque navy bathrobe, no glasses, no nudity",
+      "sheet": 5,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/shower-card.webp",
+          "bytes": 52228
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/shower-detail.webp",
+          "bytes": 76854
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/shower-thumb.webp",
+          "bytes": 2542
+        }
+      }
+    },
+    {
+      "key": "side_project",
+      "scene": "Building a small electronics hobby project at a workbench",
+      "sheet": 5,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/side_project-card.webp",
+          "bytes": 50910
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/side_project-detail.webp",
+          "bytes": 70478
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/side_project-thumb.webp",
+          "bytes": 3212
+        }
+      }
+    },
+    {
+      "key": "situp",
+      "scene": "Doing a sit-up on a gym mat with bent knees",
+      "sheet": 5,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/situp-card.webp",
+          "bytes": 48422
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/situp-detail.webp",
+          "bytes": 71356
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/situp-thumb.webp",
+          "bytes": 2620
+        }
+      }
+    },
+    {
+      "key": "skincare",
+      "scene": "Applying facial moisturizer at a small Queens apartment bathroom mirror, bare face without glasses, wearing a navy T-shirt",
+      "sheet": 5,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/skincare-card.webp",
+          "bytes": 38328
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/skincare-detail.webp",
+          "bytes": 53984
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/skincare-thumb.webp",
+          "bytes": 2652
+        }
+      }
+    },
+    {
+      "key": "sleephours",
+      "scene": "Preparing a calm bedroom for a full night of sleep, drawing curtains",
+      "sheet": 6,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/sleephours-card.webp",
+          "bytes": 53402
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/sleephours-detail.webp",
+          "bytes": 75364
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/sleephours-thumb.webp",
+          "bytes": 2686
+        }
+      }
+    },
+    {
+      "key": "smoke",
+      "scene": "Turning away from an unopened cigarette packet and choosing a fresh-air walk, no smoking",
+      "sheet": 6,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/smoke-card.webp",
+          "bytes": 61502
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/smoke-detail.webp",
+          "bytes": 85726
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/smoke-thumb.webp",
+          "bytes": 3890
+        }
+      }
+    },
+    {
+      "key": "stretch",
+      "scene": "Stretching shoulders and hamstrings on a quiet rooftop",
+      "sheet": 6,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/stretch-card.webp",
+          "bytes": 63072
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/stretch-detail.webp",
+          "bytes": 88304
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/stretch-thumb.webp",
+          "bytes": 3012
+        }
+      }
+    },
+    {
+      "key": "study",
+      "scene": "Studying science at a university library desk with notebooks",
+      "sheet": 6,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/study-card.webp",
+          "bytes": 54086
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/study-detail.webp",
+          "bytes": 75816
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/study-thumb.webp",
+          "bytes": 3094
+        }
+      }
+    },
+    {
+      "key": "swim",
+      "scene": "Swimming freestyle in a clear blue pool, wearing a swimming cap and goggles",
+      "sheet": 6,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/swim-card.webp",
+          "bytes": 72154
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/swim-detail.webp",
+          "bytes": 98636
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/swim-thumb.webp",
+          "bytes": 3938
+        }
+      }
+    },
+    {
+      "key": "take_5_deep_breath",
+      "scene": "Taking five mindful breaths while seated in a green park",
+      "sheet": 6,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/take_5_deep_breath-card.webp",
+          "bytes": 82574
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/take_5_deep_breath-detail.webp",
+          "bytes": 111228
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/take_5_deep_breath-thumb.webp",
+          "bytes": 3752
+        }
+      }
+    },
+    {
+      "key": "tennis",
+      "scene": "Practicing a tennis forehand on an outdoor court",
+      "sheet": 7,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/tennis-card.webp",
+          "bytes": 41088
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/tennis-detail.webp",
+          "bytes": 55852
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/tennis-thumb.webp",
+          "bytes": 2694
+        }
+      }
+    },
+    {
+      "key": "vitamins",
+      "scene": "Taking daily vitamins with a glass of water and a plain pill organizer",
+      "sheet": 7,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/vitamins-card.webp",
+          "bytes": 29624
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/vitamins-detail.webp",
+          "bytes": 42294
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/vitamins-thumb.webp",
+          "bytes": 2590
+        }
+      }
+    },
+    {
+      "key": "walk",
+      "scene": "Walking through a leafy neighborhood carrying a small day bag",
+      "sheet": 7,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/walk-card.webp",
+          "bytes": 44518
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/walk-detail.webp",
+          "bytes": 59960
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/walk-thumb.webp",
+          "bytes": 3198
+        }
+      }
+    },
+    {
+      "key": "water",
+      "scene": "Drinking fresh water from a reusable bottle after exercise",
+      "sheet": 7,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/water-card.webp",
+          "bytes": 39216
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/water-detail.webp",
+          "bytes": 54862
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/water-thumb.webp",
+          "bytes": 2746
+        }
+      }
+    },
+    {
+      "key": "weighttraining",
+      "scene": "Lifting a barbell with safe posture in a neighborhood gym",
+      "sheet": 7,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/weighttraining-card.webp",
+          "bytes": 35442
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/weighttraining-detail.webp",
+          "bytes": 50084
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/weighttraining-thumb.webp",
+          "bytes": 2568
+        }
+      }
+    },
+    {
+      "key": "gaming",
+      "scene": "Putting a game controller aside after a short session and standing up",
+      "sheet": 7,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/gaming-card.webp",
+          "bytes": 26480
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/gaming-detail.webp",
+          "bytes": 37014
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/gaming-thumb.webp",
+          "bytes": 2382
+        }
+      }
+    },
+    {
+      "key": "social",
+      "scene": "Closing a social feed on a phone and talking with a friend",
+      "sheet": 8,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/social-card.webp",
+          "bytes": 75294
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/social-detail.webp",
+          "bytes": 104916
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/social-thumb.webp",
+          "bytes": 4406
+        }
+      }
+    },
+    {
+      "key": "short_video",
+      "scene": "Setting a vertical-video phone aside and choosing an outdoor activity",
+      "sheet": 8,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/short_video-card.webp",
+          "bytes": 44030
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/short_video-detail.webp",
+          "bytes": 63816
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/short_video-thumb.webp",
+          "bytes": 2660
+        }
+      }
+    },
+    {
+      "key": "video",
+      "scene": "Closing a video laptop and reaching for a paperback",
+      "sheet": 8,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/video-card.webp",
+          "bytes": 46822
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/video-detail.webp",
+          "bytes": 68172
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/video-thumb.webp",
+          "bytes": 2586
+        }
+      }
+    },
+    {
+      "key": "style",
+      "scene": "Choosing a neat casual jacket from a wardrobe",
+      "sheet": 8,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/style-card.webp",
+          "bytes": 56242
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/style-detail.webp",
+          "bytes": 78748
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/style-thumb.webp",
+          "bytes": 2790
+        }
+      }
+    },
+    {
+      "key": "money",
+      "scene": "Reviewing a household budget with a calculator, coins and blank notebook",
+      "sheet": 8,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/money-card.webp",
+          "bytes": 48904
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/money-detail.webp",
+          "bytes": 70066
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/money-thumb.webp",
+          "bytes": 2962
+        }
+      }
+    },
+    {
+      "key": "science_lab",
+      "scene": "Peter wearing glasses doing careful microscope research at a university science laboratory in New York",
+      "sheet": 8,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/science_lab-card.webp",
+          "bytes": 56194
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/science_lab-detail.webp",
+          "bytes": 77740
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/science_lab-thumb.webp",
+          "bytes": 3290
+        }
+      }
+    },
+    {
+      "key": "recovery",
+      "scene": "Resting with a cup of tea in a cozy apartment after a busy day",
+      "sheet": 9,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/recovery-card.webp",
+          "bytes": 67090
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/recovery-detail.webp",
+          "bytes": 94104
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/recovery-thumb.webp",
+          "bytes": 3576
+        }
+      }
+    },
+    {
+      "key": "patrol",
+      "scene": "Peter in red hoodie, without glasses, looking across the city from a Queens rooftop at blue hour",
+      "sheet": 9,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/patrol-card.webp",
+          "bytes": 61198
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/patrol-detail.webp",
+          "bytes": 86788
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/patrol-thumb.webp",
+          "bytes": 2794
+        }
+      }
+    },
+    {
+      "key": "chinatown",
+      "scene": "Peter in red hoodie walking above a lantern-lit Chinatown street on a rooftop walkway, distant New York skyline",
+      "sheet": 9,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/chinatown-card.webp",
+          "bytes": 70476
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/chinatown-detail.webp",
+          "bytes": 97746
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/chinatown-thumb.webp",
+          "bytes": 3660
+        }
+      }
+    },
+    {
+      "key": "community",
+      "scene": "Helping pack food boxes with neighbors at a community kitchen",
+      "sheet": 9,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/community-card.webp",
+          "bytes": 57566
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/community-detail.webp",
+          "bytes": 82390
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/community-thumb.webp",
+          "bytes": 3096
+        }
+      }
+    },
+    {
+      "key": "workshop",
+      "scene": "Peter wearing glasses repairing a compact electronics project in a Queens bedroom workshop",
+      "sheet": 9,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/workshop-card.webp",
+          "bytes": 54284
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/workshop-detail.webp",
+          "bytes": 78514
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/workshop-thumb.webp",
+          "bytes": 3056
+        }
+      }
+    },
+    {
+      "key": "default",
+      "scene": "Peter in his red hoodie and glasses standing on a Queens fire escape looking over the neighborhood",
+      "sheet": 9,
+      "files": {
+        "card": {
+          "url": "/life-reset/assets/peter-life-v3/default-card.webp",
+          "bytes": 73662
+        },
+        "detail": {
+          "url": "/life-reset/assets/peter-life-v3/default-detail.webp",
+          "bytes": 100074
+        },
+        "thumb": {
+          "url": "/life-reset/assets/peter-life-v3/default-thumb.webp",
+          "bytes": 3786
+        }
+      }
+    }
+  ]
+}

@@ -1,9 +1,9 @@
-import { helloRail, helloList, helloDetails } from './reference-views.mjs?build=peter-2';
+import { helloRail, helloList, helloDetails } from './reference-views.mjs?build=peter-life-3';
 import { SpiderPersonalStore, cleanId } from '../js/spider-personal-store.mjs?build=daily-1';
 import { vietnamDay } from '../js/personal-progress.mjs';
 import { HabitEditor } from './habit-editor.mjs';
-import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs?build=peter-2';
-import {dailyQuestPanel} from './quest-daily-view.mjs?build=peter-2';
+import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs?build=peter-life-3';
+import {dailyQuestPanel} from './quest-daily-view.mjs?build=peter-life-3';
 import {linkGambitSession} from '../../js/integrations/GambitSessionLink.mjs';
 
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -1,18 +1,19 @@
-import {questBoardItems,safeQuestArt} from './quest-board.mjs?build=peter-2';
-import {dailyQuestGoals,dailyQuestPanel} from './quest-daily-view.mjs?build=peter-2';
+import {questBoardItems,safeQuestArt} from './quest-board.mjs?build=peter-life-3';
+import {dailyQuestGoals,dailyQuestPanel} from './quest-daily-view.mjs?build=peter-life-3';
+import {activityArt,questArtKey} from '../js/habit-art.mjs?build=peter-life-3';
 const GROUPS=[['all','Tất cả'],['main','Main'],['side','Side'],['daily','Daily'],['npc','NPC'],['challenge','Thử thách']];
 const SAMPLE=/^\[SPIDER_QUEST_SAMPLE_V1:[A-Z]+\]\s*/;
 export const questBrief=q=>String(q.description||'').replace(SAMPLE,'');
 export const isSampleQuest=q=>SAMPLE.test(String(q.description||''));
 export function quest66Category(q){return ({Main:'main',Side:'side',Daily:'daily',NPC:'npc',Challenge:'challenge'})[q.type]||'side';}
 export function quest66Bucket(q){return q.done?'done':q.status==='Locked'?'locked':q.status==='Failed'?'review':'todo';}
-const peterCover='/assets/spider_suits/renders/vintage_comic_book_suit_render.png';
 export function quest66Art(q){
  const cover=safeQuestArt(q.imageUrl,'');
- if(!cover)return peterCover;
+ const fallback=activityArt(questArtKey(q));
+ if(!cover)return fallback;
  const url=new URL(cover);
- const legacyCover=url.hostname==='spider.huykl.id.vn'&&/^\/life-reset\/assets\/images\/(read|run|meditate)_bg_men_2025\.webp$/.test(url.pathname);
- return legacyCover?peterCover:cover;
+ const legacyCover=url.hostname==='spider.huykl.id.vn'&&(/^\/life-reset\/assets\/images\/\w+_bg_(?:men|women)_2025\.webp$/.test(url.pathname)||url.pathname==='/assets/spider_suits/renders/vintage_comic_book_suit_render.png');
+ return legacyCover?fallback:cover;
 }
 export function quest66Objectives(q){return [q.focusTarget>0?{icon:'timer',label:`${q.focusTarget} phút`}:null,q.streakTarget>0?{icon:'fire',label:`Streak ${q.streakTarget} ngày`}:null,(q.habitIds||[]).length?{icon:'habit',label:`${q.habitIds.length} thói quen`}:null,(q.taskIds||[]).length?{icon:'tasks',label:`${q.taskIds.length} công việc`}:null].filter(Boolean);}
 export function quest66View({store,state,esc,icon}){

@@ -12,7 +12,7 @@ param(
     [ValidateSet('text', 'json', 'stream-json')]
     [string]$OutputFormat = 'stream-json',
 
-    [string]$Model = 'gemini-3.6-flash-high',
+    [string]$Model,
 
     [string]$PrintTimeout = '20m'
 )
@@ -33,14 +33,20 @@ if ($PSCmdlet.ParameterSetName -eq 'TaskFile') {
 
 Push-Location $workspacePath
 try {
-    & $agyPath `
-        -p $Prompt `
-        --add-dir $workspacePath `
-        --mode $Mode `
-        --sandbox `
-        --model $Model `
-        --output-format $OutputFormat `
-        --print-timeout $PrintTimeout
+    # Let the signed-in account select its supported default model unless the
+    # caller explicitly requests one. Old model identifiers may be retired.
+    $agyArguments = @(
+        '-p', $Prompt,
+        '--add-dir', $workspacePath,
+        '--mode', $Mode,
+        '--sandbox',
+        '--output-format', $OutputFormat,
+        '--print-timeout', $PrintTimeout
+    )
+    if (-not [string]::IsNullOrWhiteSpace($Model)) {
+        $agyArguments += @('--model', $Model)
+    }
+    & $agyPath @agyArguments
 
     if ($LASTEXITCODE -ne 0) {
         throw "Antigravity CLI exited with code $LASTEXITCODE"

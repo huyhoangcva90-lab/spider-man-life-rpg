@@ -1,3 +1,4 @@
+import { habit66Art } from './habit-art.mjs?build=peter-life-3';
 import { dateKey, vietnamDay, rollDailyState, questBucket, selectQuests, campaignDays } from './personal-progress.mjs';
 import { HelloHabitView } from './hello-habit-view.mjs';
 import { readDailyHabitHistory, recordedHabitDays, HABIT_PLANNER_DATABASE_ID, normalizeHabitPlan } from '../../js/integrations/notion/NotionHabitHistory.mjs';
@@ -860,7 +861,7 @@ class LifeResetApp {
 
       const card = document.createElement('div');
       card.className = `anime-card-body ${isDone ? 'completed' : ''}`;
-      card.style.backgroundImage = `url('assets/images/${habit.cover}')`;
+      card.style.backgroundImage = `url('${habit66Art(habit.cover)}')`;
 
       const pct = Math.min(100, Math.round((habit.currentVal / habit.targetVal) * 100));
 
@@ -1263,7 +1264,7 @@ class LifeResetApp {
     core8.forEach(item => {
       const box = document.createElement('div');
       box.className = 'core-cell-box';
-      box.style.backgroundImage = `url('assets/images/${item.cover}')`;
+      box.style.backgroundImage = `url('${habit66Art(item.cover)}')`;
       box.innerHTML = `
         <span class="core-cell-icon">${item.icon}</span>
         <span class="core-cell-name">${item.name}</span>
@@ -1336,7 +1337,7 @@ class LifeResetApp {
 
     if (!sheet) return;
 
-    if (coverBg) coverBg.style.backgroundImage = `url('assets/images/${habit.cover}')`;
+    if (coverBg) coverBg.style.backgroundImage = `url('${habit66Art(habit.cover)}')`;
     if (flameTag) flameTag.textContent = `🔥 ${habit.streak} days`;
     if (titleEl) titleEl.textContent = habit.title;
     if (subEl) subEl.textContent = habit.subtitle;

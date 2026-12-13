@@ -28,3 +28,8 @@ body.quest #detail.is-daily-quest{border-color:#72b9ce;border-radius:3px;backgro
 .daily-panel-art .quest-66-scene[src$="/vintage_comic_book_suit_render.png"]{object-fit:contain;object-position:center top;height:350%;width:100%;top:8px;padding:0;background:radial-gradient(ellipse at 50% 15%,#3d4a67,#142335 45%);filter:none}
 .daily-panel-art:has(img[src$="/vintage_comic_book_suit_render.png"]) .daily-clock{left:auto;right:12px;top:auto;bottom:10px;transform:none;width:36px;height:36px}
 .daily-panel-art:has(img[src$="/vintage_comic_book_suit_render.png"]) .daily-clock svg{width:23px;height:23px}
+.daily-panel-art:has(img[src*="/peter-life-v3/"]){min-height:145px;flex:none;aspect-ratio:3/1.6;background:#172e44}
+.daily-panel-art img[src*="/peter-life-v3/"]{object-position:center 40%;filter:brightness(.9)}
+.daily-panel-art:has(img[src*="/peter-life-v3/"]):after{background:linear-gradient(#172e44aa,transparent 35%,#142b3f66)}
+.daily-panel-art:has(img[src*="/peter-life-v3/"]) .daily-clock{left:auto;right:10px;top:auto;bottom:8px;transform:none;width:32px;height:32px}
+.daily-panel-art:has(img[src*="/peter-life-v3/"]) .daily-clock svg{width:21px;height:21px}
