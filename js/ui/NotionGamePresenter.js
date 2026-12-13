@@ -1,3 +1,4 @@
+import {heroCharacterScreen} from './HeroCharacterScreen.mjs?build=hero-character-1';
 import { enemyHp } from '../game/NotionEnemyVitals.mjs';
 import { NotionArenaCanvas } from './NotionArenaCanvas.mjs?build=battle-flow-2';
 import { notionCombatVisual } from '../game/NotionCombatVisuals.mjs';
@@ -6,7 +7,7 @@ import { paintHeroPortrait } from './HeroPortrait.mjs';
 import {skillGroup} from '../game/SkillPresentation.mjs';
 import {heroVitals,newerGameSnapshot} from '../game/HeroVitals.mjs';
 import {CombatLogTracker,battleLogs} from '../game/CombatLogPlayback.mjs';
-import { HeroLoadout } from './HeroLoadout.js?v=shared-notion-sync-1';
+import { HeroLoadout } from './HeroLoadout.js?v=hero-character-1';
 import { selectedGameView, linkedRecords, sameId } from '../integrations/notion/NotionGameAuthority.mjs?build=battle-flow-2';
 import { notionSkillAnimation } from '../game/NotionSkillAnimation.js';
 
@@ -304,17 +305,15 @@ export class NotionGamePresenter {
     // Unknown skills are never replaced with a random or default attack.
   }
 
-  bindPortrait(content){paintHeroPortrait(content.querySelector('[data-hero-portrait]'));}
+  bindPortrait(content){
+    const canvas=content.querySelector('[data-hero-portrait]'),art=content.querySelector('[data-hero-suit-art]');
+    if(art){const fallback=()=>{art.hidden=true;if(canvas){canvas.hidden=false;void paintHeroPortrait(canvas);}};art.addEventListener('error',fallback,{once:true});if(art.complete&&!art.naturalWidth)fallback();}
+    else void paintHeroPortrait(canvas);
+  }
 
   renderHero(tab) {
     if (['SUITS','SKILLS','MAPS','BADGES'].includes(tab)) return this.loadout.render(tab);
-    const v = this.view(), p = v.profile,health=heroVitals(p,this.vitalsConfirmed);
-    const header = `<div class="notion-view-banner"><div><strong>${e(this.sourceNote())}</strong><p>Đổi lựa chọn trong Hero trên Notion; trang tự đọc lại khi kết nối.</p></div>${link(HERO_URL, 'CHỌN TRONG HERO')}</div>`;
-    if (tab === 'SKILLS') return header + `<div class="notion-record-grid">${v.skills.map((skill) => this.skillCard(skill)).join('') || '<p>Chưa có chiêu được chọn trong Skill Slot.</p>'}</div>`;
-    if (tab === 'MAPS') return header + (v.map ? this.recordCard(v.map, v.map.Map, 'CURRENT MAP // NOTION', '', `${v.map.District || ''} · ${v.map.Weather || ''}`) : '<div class="notion-empty-card"><h3>Chưa chọn Current Map</h3><p>Chọn map trong Hero Notion để đổi khung cảnh sân đấu.</p></div>');
-    if (tab === 'SUITS') return header + (v.suit ? this.recordCard(v.suit, v.suit.Suit, 'TRANG PHỤC ĐANG CHỌN', picture(v.suit)) : '<div class="notion-empty-card"><h3>Chưa chọn Equipped Suit</h3><p>Hero đang để trống quan hệ này. Chọn một trang phục trên Notion để hiện ở đây.</p></div>');
-    if (tab === 'BADGES') return header + `<div class="notion-record-grid">${v.badges.map((badge) => `<article class="notion-record-card">${this.ui.badgeArtwork(badge)}<small>${badge.Equipped && badge.Unlocked ? 'ĐANG TRANG BỊ' : badge.Unlocked ? 'ĐÃ MỞ KHÓA' : 'CHƯA MỞ KHÓA'}</small><h3>${e(badge.Medal)}</h3><p>${e(badge.Requirement)}</p>${link(badge.sourceUrl, 'XEM TRONG NOTION')}</article>`).join('') || '<p>Chưa chọn huy hiệu trên Hero.</p>'}</div>`;
-    return `<section class="notion-hero-profile"><div class="notion-hero-portrait"><canvas class="hero-character-canvas" data-hero-portrait width="280" height="340" role="img" aria-label="Spider-Man, minh họa nhân vật game"></canvas></div><div><small>HERO // NOTION</small><h3>${e(p.Hero || 'Chưa đọc được Hero')}</h3><p>${e(v.suit?.Suit || 'Chưa chọn trang phục trong Equipped Suit')}</p><div class="notion-stat-grid"><span>LEVEL<b>${n(p.Level)}</b></span><span>EXP<b>${n(p.Exp)}</b></span><span>HP<b>${health.known?n(health.hp)+' / '+n(health.max):'ĐANG ĐỌC'}</b></span><span>ENERGY<b>${n(p.Energy)} / ${n(p['Max Energy'])}</b></span></div></div></section>${this.loadout.equipped()}<details class="hero-mission-brief"><summary>NHIỆM VỤ & CÁC ĐỢT ĐỐI THỦ</summary>${this.missionContent()}</details>`;
+    return heroCharacterScreen({view:this.view(),profile:this.loadout.profile(),catalog:this.loadout.catalog,confirmed:this.vitalsConfirmed,mode:this.mode})+`<details class="hero-mission-brief"><summary>NHIỆM VỤ & CÁC ĐỢT ĐỐI THỦ</summary>${this.missionContent()}</details>`;
   }
 
   skillCard(skill) {

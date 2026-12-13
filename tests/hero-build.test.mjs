@@ -11,6 +11,12 @@ test('live Hero state does not falsely mark every collection as refreshed',()=>{
  const l=loadout();l.catalogTimes.suits='2026-10-19T00:00:00Z';
  assert.match(l.render('SUITS'),/Kho: đã đọc lại từ Notion/);assert.match(l.render('SKILLS'),/Kho: bản lưu từ Notion/);assert.match(l.detail(),/<dd>0<\/dd>/);assert.equal(l.slot,'Skill Slot 1');
 });
+
+test('newly equipped live skills remain inspectable while the saved catalog is stale',()=>{
+ const l=loadout();l.tab='SKILLS';l.slot='Skill Slot 1';
+ l.p.view=()=>({profile:{'Skill Slot 1':['new']},skills:[{id:'new',Skill:'Live skill','Skill Type':'Active'}]});
+ assert.equal(l.records()[0].Skill,'Live skill');assert.match(l.detail(),/Live skill/);
+});
 test('equip writes only the requested relation after inspection and confirms the saved build',async()=>{
  const l=loadout();l.tab='SUITS';l.inspectIds.SUITS='next';let writes=0;const old=globalThis.fetch;
  globalThis.fetch=async(url,options={})=>{const write=options.method==='PATCH';if(write){writes++;assert.deepEqual(JSON.parse(options.body),{properties:{'Equipped Suit':{relation:[{id:'next'}]}}});}return {ok:true,json:async()=>({data:{id:'hero',properties:{'Equipped Suit':{type:'relation',relation:[{id:write?'next':'old'}]}}}})};};
