@@ -1,9 +1,9 @@
 // Targets and verification come from the canonical Quest, never synthetic counters.
 export function dailyQuestGoals(q){
- const checks=q.objectiveChecks||{};
+ const checks=q.objectiveChecks||{},sameFocus=q.targetAmount>0&&q.progressUnit==='minutes'&&q.focusTarget===q.targetAmount;
  return [
-  q.targetAmount>0?{label:'Progress',target:`${q.currentAmount??0} / ${q.targetAmount} ${q.progressUnit||''}`,verified:(q.currentAmount??0)>=q.targetAmount}:null,
-  q.focusTarget>0?{label:'Focus',target:`${q.focusTarget} min`,verified:checks.focus}:null,
+  q.targetAmount>0?{label:sameFocus?'Focus':'Progress',target:`${q.currentAmount??0} / ${q.targetAmount} ${sameFocus?'min':q.progressUnit||''}`,verified:sameFocus?checks.focus===true&&(q.currentAmount??0)>=q.targetAmount:((q.currentAmount??0)>=q.targetAmount)}:null,
+  q.focusTarget>0&&!sameFocus?{label:'Focus',target:`${q.focusTarget} min`,verified:checks.focus}:null,
   q.streakTarget>0?{label:'Streak',target:`${q.streakTarget} days / habit`,verified:checks.habit}:null,
   q.habitIds?.length?{label:'Habit',target:`${q.habitIds.length} habit`,verified:checks.habit}:null,
   q.taskIds?.length?{label:'Tasks',target:`${q.taskIds.length} tasks`,verified:checks.task}:null,

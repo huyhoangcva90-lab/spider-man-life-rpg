@@ -21,7 +21,7 @@ try{for(const width of [1280,390,330]){
   }
   if(url.pathname==='/api/notion'){
    const path=url.searchParams.get('path')||'';let rows=[];
-   if(path.includes(DB.quests))rows=[{id,parent:{database_id:DB.quests},properties:{Quest:{type:'title',title:[{plain_text:'Đọc 20 trang'}]},Status:s(status),Type:s('Daily'),'Target Amount':n(20),'Current Amount':n(current),'Progress Unit':s('pages'),Difficulty:s('Easy'),Habits:rel([habit]),'Habit Planner':rel([planner]),'Completed At':{type:'date',date:status==='Complete'?{start:day+'T09:00:00+07:00'}:null}}}];
+   if(path.includes(DB.quests))rows=[{id,parent:{database_id:DB.quests},properties:{Quest:{type:'title',title:[{plain_text:'Đọc 20 trang'}]},Status:s(status),Type:s('Main'),'Target Amount':n(20),'Current Amount':n(current),'Progress Unit':s('pages'),Difficulty:s('Easy'),Habits:rel([habit]),'Habit Planner':rel([planner]),'Completed At':{type:'date',date:status==='Complete'?{start:day+'T09:00:00+07:00'}:null}}}];
    if(path.includes(DB.habits))rows=[{id:habit,properties:{Name:{type:'title',title:[{plain_text:'Đọc sách'}]},Streak:{type:'formula',formula:{string:'Curr:7🔥 Long:19🔥'}}}}];
    if(path.includes(HABIT_PLANNER_DATABASE_ID))rows=[{id:planner,properties:{Name:{type:'title',title:[{plain_text:'Đọc sách 3×/week'}]},Frequency:n(3),Unit:s('Week'),Habits:rel([habit])}}];
    return send({ok:true,data:{results:rows,has_more:false}});
@@ -30,7 +30,7 @@ try{for(const width of [1280,390,330]){
  await page.goto((process.env.SPIDER_BASE_URL||'http://127.0.0.1:4196')+'/life-reset/personal/index.html?tab=quests');
  await page.getByText('3×/week',{exact:true}).waitFor();assert.equal(await page.locator('.quest-streak').innerText(),'7d');assert.match(await page.locator('.quest-meta').innerText(),/8 \/ 20 pages/);
  await page.locator('[data-quest-complete]').click();await page.locator('[name=amount]').waitFor();await page.getByRole('button',{name:'Cancel',exact:true}).click();assert.equal(writes.length,0);
- await page.locator('[data-quest-complete]').click();await page.locator('[name=amount]').fill('12');await page.getByRole('button',{name:'Save progress',exact:true}).click();await page.waitForFunction(()=>!document.getElementById('quest-completion').open);assert.equal(writes[0].action,'progress-quest');assert.equal(status,'Active');assert.match(await page.locator('.quest-meta').innerText(),/12 \/ 20 pages/);
+ await page.locator('[data-quest-complete]').click();await page.locator('[name=amount]').fill('12');await page.getByRole('button',{name:'Save progress',exact:true}).click();await page.waitForFunction(()=>!document.getElementById('quest-completion').open);assert.equal(writes[0].action,'progress-quest');assert.equal(status,'Active');assert.match(await page.locator('.daily-panel-body').innerText(),/12 \/ 20 pages/);
  await page.locator('[data-quest-complete]').click();await page.locator('[name=amount]').fill('20');await page.getByRole('button',{name:'Complete',exact:true}).click();assert.equal(await page.locator('.quest-check.done').count(),0);
  await page.locator('.quest-completed-below .quest-check.done').waitFor();assert.equal(applied,true);assert.equal(status,'Complete');assert.equal(writes.length,2);assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await page.screenshot({path:'output/quest-complete-'+width+'.png'});results.push({width,cancelWrites:0,partial:12,completed:20,errors});await context.close();

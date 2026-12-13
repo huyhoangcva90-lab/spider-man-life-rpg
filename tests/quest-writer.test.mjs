@@ -43,6 +43,9 @@ test('changed quantity or reward is reconciled before any mutation',async()=>{
 test('pending semantic receipt blocks a second claim, including different action UUID',async()=>{
  const f=fixture();f.setReceipt('Processing');await assert.rejects(makeQuestPlan(f.call,{questId:id,amount:20}),/không tạo phần thưởng lần hai/);assert.equal(f.writes.length,0);
 });
+test('inspection is read-only for an unlinked legacy Quest; writer still requires its fixed Hero link',async()=>{
+ const f=fixture();f.quest.properties.Hero=rel([]);const proof=await inspectQuest(f.call,id);assert.equal(proof.heroLinkRequired,true);assert.equal(f.writes.length,0);await assert.rejects(makeQuestPlan(f.call,{questId:id,amount:20}),/liên kết đúng Hero/);
+});
 test('binary empty objectives cannot be completed by supplying a screenshot quantity',async()=>{
  const f=fixture();f.quest.properties['Target Amount']=n(null);await assert.rejects(makeQuestPlan(f.call,{questId:id,amount:20}),/không có mục tiêu định lượng/);assert.equal(f.writes.length,0);
 });

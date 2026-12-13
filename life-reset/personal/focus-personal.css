@@ -59,3 +59,11 @@ body:not(.quest) .group-title{padding:0;height:auto;min-height:42px;margin:5px 0
 .native-view-source{margin-top:24px;border-top:1px solid var(--line);padding-top:10px}.native-view-source p{font-size:10px;line-height:1.5;color:var(--muted)}
 
 .native-view-options[hidden]{display:none!important}
+
+/* Restored Quest composition uses the existing Life Reset cards and original Daily panel. */
+.quest-restored-layout .quest-restored-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+.quest-restored-layout .daily-action{display:flex;align-items:center;justify-content:center;gap:6px}.quest-restored-layout .daily-action svg{width:16px;height:16px}
+.quest-restored-layout .quest-check:not(.done):not([data-quest-accept]) svg{opacity:.28}
+.quest-restored-layout .quest-streak{position:static;display:inline-flex;align-items:center;gap:4px;box-shadow:none}
+.quest-restored-layout .quest-streak svg{width:13px;height:13px}
+@media(max-width:700px){.quest-restored-layout .quest-restored-cards{grid-template-columns:minmax(0,1fr)}}

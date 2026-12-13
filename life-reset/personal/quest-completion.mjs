@@ -1,3 +1,4 @@
+import {ensureQuestHero} from './quest-hero-link.mjs';
 import {questMetrics,unitLabel} from './quest-metrics.mjs';
 // A persistent UUID survives timeouts/reloads. Never issue a second claim while its outcome is unknown.
 export function questCompletion({store,esc,icon,storage=localStorage,fetcher=fetch}){
@@ -42,6 +43,7 @@ export function questCompletion({store,esc,icon,storage=localStorage,fetcher=fet
     const lock='quest:'+id.replaceAll('-','');store.busy.add(lock);store.revision++;store.notify();
     try{
      const n=amount?.valueAsNumber,partial=quant&&n<quant.target;
+     if(!resumable&&proof.heroLinkRequired)await ensureQuestHero(id,fetcher);
      if(!resumable&&!partial&&dialog.querySelector('[name=habit]')?.checked){const habit=store.data.habits.find(h=>h.rawId?.replaceAll('-','')===proof.habitId?.replaceAll('-',''));if(!habit)throw Error('Chưa đọc được Habit hiện tại; tải lại trước khi xác nhận.');await request('/api/habit-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:crypto.randomUUID(),habitId:habit.rawId,day:new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date()),checked:true,expectedEditedAt:habit.editedAt})});}
      await send(id,{action:partial?'progress-quest':'claim-quest',...(quant?{amount:n}:{}),...(dialog.querySelector('[name=focus]')?.checked?{attestFocus:true}:{})});
      await store.refresh({force:true});store.onSaved({kind:'quests',id});dialog.close();
