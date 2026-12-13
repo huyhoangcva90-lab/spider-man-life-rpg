@@ -1,10 +1,11 @@
-import {habitHeatmap} from './habit-heatmap.mjs?build=codex-1';
-import { helloRail, helloList, helloDetails } from './reference-views.mjs?build=codex-1';
+import {habitHeatmap} from './habit-heatmap.mjs?build=quest-sync-2';
+import { helloRail, helloList, helloDetails } from './reference-views.mjs?build=quest-sync-2';
 import { SpiderPersonalStore, cleanId } from '../js/spider-personal-store.mjs?build=daily-1';
 import { vietnamDay } from '../js/personal-progress.mjs';
 import { HabitEditor } from './habit-editor.mjs';
-import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs?build=codex-1';
-import {dailyQuestPanel} from './quest-daily-view.mjs?build=codex-1';
+import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs?build=quest-sync-2';
+import {dailyQuestPanel} from './quest-daily-view.mjs?build=quest-sync-2';
+import {questEvidence} from './quest-evidence.mjs';
 import {linkGambitSession} from '../../js/integrations/GambitSessionLink.mjs';
 
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -28,7 +29,7 @@ function openQuestDetail(id,error=''){
  dialog.setAttribute('aria-label','Chi tiết '+(q.title||q.name));
  const daily=q.type==='Daily';dialog.classList.toggle('is-daily-quest',daily);
  const linked=[['habitIds','Habit'],['taskIds','Công việc'],['plannerIds','Habit Planner'],['missionIds','Mission']].flatMap(([key,label])=>(q[key]||[]).map((id,i)=>/^[a-f0-9-]{32,36}$/i.test(id)?safeLink('https://www.notion.so/'+id.replaceAll('-',''),label+' '+(i+1)+' ↗'):'')).join('');
- const actions=`${linked?`<div class="quest-linked-objectives"><p>Mở mục tiêu liên kết để thực hiện. Tiến độ và hoàn thành do Notion xác nhận.</p>${linked}</div>`:''}<p class="error" role="alert"></p><div class="quest-66-detail-actions">${q.status==='Available'?`<button data-detail-accept ${!store.writable.has('quests')?'disabled':''}>Nhận nhiệm vụ</button>`:''}${safeLink(q.sourceUrl,'Mở Quest trong Notion ↗')}</div>`;
+ const actions=`${linked?`<div class="quest-linked-objectives"><p>Mở mục tiêu liên kết để thực hiện. Tiến độ và hoàn thành do Notion xác nhận.</p>${linked}</div>`:''}${questEvidence({q,esc,icon,daily})}<p class="error" role="alert"></p><div class="quest-66-detail-actions">${q.status==='Available'&&!q.done?`<button data-detail-accept ${!store.writable.has('quests')?'disabled':''}>Nhận nhiệm vụ</button>`:''}${safeLink(q.sourceUrl,'Mở Quest trong Notion ↗')}</div>`;
  dialog.innerHTML=daily?`<div class="quest-daily-card quest-daily-detail"><button class="quest-66-detail-close" aria-label="Đóng chi tiết">×</button>${dailyQuestPanel({q,esc,icon,art:quest66Art(q),fallback:quest66Art({...q,imageUrl:null}),detail:true})}${questBrief(q)?`<div class="quest-66-detail-body"><p>${esc(questBrief(q))}</p></div>`:''}<div class="quest-66-detail-body">${actions}</div></div>`:`<div class="quest-66-detail-art"><img data-quest-fallback="${esc(quest66Art({...q,imageUrl:null}))}" src="${esc(quest66Art(q))}" alt=""><button class="quest-66-detail-close" aria-label="Đóng chi tiết">×</button></div><div class="quest-66-detail-body"><p>${esc(status)}${isSampleQuest(q)?' · Nhiệm vụ mẫu':''}</p><h2>${esc(q.title||q.name)}</h2>${questBrief(q)?`<p>${esc(questBrief(q))}</p>`:''}<div class="quest-66-objectives">${objectives.map(o=>`<span>${icon(o.icon)}${esc(o.label)}</span>`).join('')}</div>${actions}</div>`;
  dialog.querySelector('.quest-66-detail-close').onclick=()=>dialog.close();
  dialog.querySelector('.error').textContent=error;

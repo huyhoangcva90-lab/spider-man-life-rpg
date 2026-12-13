@@ -52,6 +52,14 @@ const text = (property) => (property?.title || property?.rich_text || [])
 const named = (property) => property?.select?.name || property?.status?.name ||
   property?.multi_select?.map((item) => item.name).join(', ') || '';
 
+// The existing Quest formulas can return booleans or the strings Done/Not Done.
+// Missing or unconfigured formulas are unknown, never proof of completion.
+export function questFormulaFlag(property) {
+  if (typeof property?.formula?.boolean === 'boolean') return property.formula.boolean;
+  const value = property?.formula?.string?.trim();
+  return value === 'Done' ? true : value === 'Not Done' ? false : null;
+}
+
 export function normalizeNotionPage(page, kind) {
   const properties = page.properties || {};
   const titleProperty = properties.Name || properties.Title || properties.Task || properties.Habit ||
@@ -61,7 +69,9 @@ export function normalizeNotionPage(page, kind) {
   const base = { id: page.id, title, name: title, sourceUrl: page.url || '', editedAt: page.last_edited_time || null, imageUrl: notionValue(properties['Ảnh Quest']) || page.cover?.external?.url || page.cover?.file?.url || null };
   if (kind === 'quests') return {
     ...base, status, type: named(properties.Type),
-    done: properties.Done?.formula?.boolean === true || status === 'Complete',
+    done: questFormulaFlag(properties.Done) === true || status === 'Complete',
+    completionVerified: questFormulaFlag(properties.Done),
+    rewardState: properties['Reward State']?.formula?.string?.trim() || null,
     xp: properties['Reward XP']?.number || 0,
     dueDate: properties.Deadline?.date?.start || properties.Date?.date?.start || null,
     description: text(properties['Quest Brief']),
@@ -71,7 +81,10 @@ export function normalizeNotionPage(page, kind) {
     playMode: named(properties['Play Mode']),
     gold: properties['Reward Gold']?.number ?? 0,
     gems: properties['Reward Gem']?.number ?? 0,
-    objectiveChecks: Object.fromEntries([['focus','Focus Done'],['habit','Habit Done'],['task','Task Done'],['planner','Planner Done'],['mission','Mission Done']].map(([key,name])=>[key,properties[name]?.formula?.boolean??null])),
+    objectiveChecks: Object.fromEntries([['focus','Focus Done'],['habit','Habit Done'],['task','Task Done'],['planner','Planner Done'],['mission','Mission Done']].map(([key,name])=>[key,questFormulaFlag(properties[name])])),
+    cityActivityIds: notionValue(properties['City Activity']) || [],
+    collectibleIds: notionValue(properties['Collectible Reward']) || [],
+    gameLogIds: notionValue(properties['Game Logs']) || [],
     plannerIds: notionValue(properties['Habit Planner']) || [], missionIds: notionValue(properties.Mission) || [],
     taskIds: notionValue(properties.Tasks) || [], habitIds: notionValue(properties.Habits) || []
   };

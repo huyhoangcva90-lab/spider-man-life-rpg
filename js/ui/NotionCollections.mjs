@@ -7,16 +7,16 @@ export class NotionCollections{
  redraw(){if(this.p.ui.panelSection==='ARCHIVE')this.p.ui.renderPanel();}
  async loadSnapshot(){
   if(this.initializing)return this.initializing;
-  this.initializing=(async()=>{try{const r=await fetch('./data/notion-collections.json');if(!r.ok)throw Error();const data=await r.json();for(const c of Object.values(COLLECTIONS))if(this.modes[c.kind]!=='live')this.data[c.kind]=data[c.kind]||[];this.savedAt=data.metadata?.syncedAt;this.redraw();}catch{this.message='Chưa tải được bộ sưu tập.';this.redraw();}})();
+  this.initializing=(async()=>{try{const r=await fetch('./data/notion-collections.json');if(!r.ok)throw Error();const data=await r.json();for(const c of Object.values(COLLECTIONS))if(!this.data[c.kind])this.data[c.kind]=data[c.kind]||[];this.savedAt=data.metadata?.syncedAt;this.redraw();}catch{this.message='Chưa tải được bộ sưu tập.';this.redraw();}})();
   this.timer=setInterval(()=>{if(!document.hidden&&this.p.ui.panelSection==='ARCHIVE'&&COLLECTIONS[this.p.ui.panelTab]&&!this.dialog?.open)void this.refresh(this.p.ui.panelTab);},60000);
   return this.initializing;
  }
  async refresh(tab,force=false){
   const c=COLLECTIONS[tab];if(!c||this.busy.has(c.kind)||!force&&Date.now()-(this.readAt[c.kind]||0)<55000)return;
   this.busy.add(c.kind);this.readAt[c.kind]=Date.now();
-  try{const response=await fetch('/api/notion-session',{cache:'no-store'});const session=await response.json();if(!response.ok||!session.connected)return;
+  try{const response=await fetch('/api/notion-session',{cache:'no-store'});const session=await response.json();if(!response.ok||!session.connected){if(this.modes[c.kind]==='live')this.modes[c.kind]='cached';this.message='Đang xem bản lưu; cần kết nối Notion để cập nhật.';return;}
    const pages=await queryAllNotionPages(c.db);const saved=this.data[c.kind]||[];this.data[c.kind]=pages.map(p=>collectionItem(c.kind,p)).filter(Boolean).map(row=>{const previous=saved.find(r=>r.id.replaceAll('-','')===row.id.replaceAll('-',''));return previous?.image===row.image&&previous.thumb?{...row,thumb:previous.thumb}:row;});this.modes[c.kind]='live';this.message='';
-  }catch{this.message='Đang xem bản lưu; chưa đọc lại được Notion.';}finally{this.busy.delete(c.kind);if(this.tab===tab)this.redraw();}
+  }catch{if(this.modes[c.kind]==='live')this.modes[c.kind]='cached';this.message='Đang xem bản lưu; chưa đọc lại được Notion.';}finally{this.busy.delete(c.kind);if(this.tab===tab)this.redraw();}
  }
  rows(){return this.data[COLLECTIONS[this.tab].kind]||[];}
  filtered(){const q=this.query.toLocaleLowerCase('vi');return this.rows().filter(r=>(r.name+' '+r.description).toLocaleLowerCase('vi').includes(q)&&(this.filter==='all'||r.state===this.filter)&&(!this.category||r.category===this.category));}
@@ -37,7 +37,7 @@ export class NotionCollections{
   host.querySelector('[data-codex-more]')?.addEventListener('click',()=>{this.limit+=48;results();});
   host.querySelector('[data-codex-refresh]')?.addEventListener('click',()=>{void this.refresh(this.tab,true);});this.bindCards(host);
  }
- bindCards(host){host.querySelectorAll('[data-codex-item]').forEach(b=>b.onclick=()=>this.inspect(b.dataset.codexItem));}
+ bindCards(host){host.querySelectorAll('[data-codex-item]').forEach(b=>{b.onclick=()=>this.inspect(b.dataset.codexItem);const img=b.querySelector('img');if(img){const row=this.rows().find(r=>r.id===b.dataset.codexItem);let retried=false;img.onerror=()=>{if(!retried&&row?.thumb&&row.image){retried=true;img.src=row.image;return;}img.hidden=true;if(!img.parentElement.querySelector('b'))img.insertAdjacentHTML('afterend','<b aria-hidden="true">✦</b>');};if(img.complete&&!img.naturalWidth)img.onerror();}});}
  inspect(id){
   const row=this.rows().find(r=>r.id===id);if(!row)return;
   if(!this.dialog){this.dialog=document.createElement('dialog');this.dialog.className='codex-detail';document.body.append(this.dialog);}

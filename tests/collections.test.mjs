@@ -1,6 +1,11 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {collectionItem,collectionArt,COLLECTIONS} from '../js/ui/collection-model.mjs';
 import {NotionCollections} from '../js/ui/NotionCollections.mjs';
+
+test('lost Notion session clears the live label while keeping the last confirmed records',async()=>{
+ const original=globalThis.fetch;globalThis.fetch=async()=>Response.json({connected:false});
+ try{const c=new NotionCollections({});c.redraw=()=>{};c.modes.badges='live';c.data.badges=[{id:'b',state:'locked'}];await c.refresh('BADGES',true);assert.equal(c.modes.badges,'cached');assert.equal(c.data.badges[0].state,'locked');assert.match(c.message,/bản lưu/);}finally{globalThis.fetch=original;}
+});
 test('collection projection distinguishes collected items, locked medals and unknown Spider-Verse ownership',()=>{
  assert.equal(collectionItem('collectibles',{id:'a','Kỷ Vật / Vật Phẩm':'ESU','Trạng Thái':'Đã thu thập'}).state,'open');
  assert.equal(collectionItem('badges',{id:'b',Medal:'Night',Unlocked:'__NO__'}).state,'locked');

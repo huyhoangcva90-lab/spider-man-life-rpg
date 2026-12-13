@@ -1,0 +1,1721 @@
+{
+  "version": 1,
+  "sourceGame": "MARVEL Cosmic Invasion",
+  "adaptation": "Source actor types grouped into at most six web waves; not original spawn order/counts. Rewards remain unconfigured until approved in Notion.",
+  "records": [
+    {
+      "mapId": "401d787636c68109b33ee2c162c76b99",
+      "mapKey": "cosmic-07-asgard",
+      "level": "Level07",
+      "title": "[COSMIC] Asgard — Fall of the Golden City",
+      "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level07]",
+      "missionId": null,
+      "sourceRoster": [
+        {
+          "code": "Bug",
+          "kind": "Enemies",
+          "id": "3f5d787636c68181bceee006ba180b2d",
+          "name": "Bug (Cosmic Invasion)"
+        },
+        {
+          "code": "BugFlying",
+          "kind": "Enemies",
+          "id": "3f5d787636c681dba4e6e837e98e12c3",
+          "name": "Bug Flying (Cosmic Invasion)"
+        },
+        {
+          "code": "BugGrabber",
+          "kind": "Enemies",
+          "id": "3f5d787636c68138afeccc546cf9b540",
+          "name": "Bug Grabber (Cosmic Invasion)"
+        },
+        {
+          "code": "BugShield",
+          "kind": "Enemies",
+          "id": "3f5d787636c681bd9dc9feec861ade11",
+          "name": "Bug Shield (Cosmic Invasion)"
+        },
+        {
+          "code": "BugTank",
+          "kind": "Enemies",
+          "id": "3f5d787636c6817bad03dc6b77191008",
+          "name": "Bug Tank (Cosmic Invasion)"
+        },
+        {
+          "code": "SwarmerSpiker",
+          "kind": "Enemies",
+          "id": "3f5d787636c68176b480e8a41854193b",
+          "name": "Swarmer Spiker (Cosmic Invasion)"
+        },
+        {
+          "code": "BugCarrier",
+          "kind": "Enemies",
+          "id": "3f5d787636c68109a40ee6c3514c768f",
+          "name": "Bug Carrier (Cosmic Invasion)"
+        },
+        {
+          "code": "Hela",
+          "kind": "Bosses",
+          "id": "3cbd787636c6812e8769e127e25f22b1",
+          "name": "Hela"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "enemyIds": [
+            "3f5d787636c68181bceee006ba180b2d",
+            "3f5d787636c681dba4e6e837e98e12c3"
+          ],
+          "actorCodes": [
+            "Bug",
+            "BugFlying"
+          ]
+        },
+        {
+          "number": 2,
+          "enemyIds": [
+            "3f5d787636c68138afeccc546cf9b540",
+            "3f5d787636c681bd9dc9feec861ade11"
+          ],
+          "actorCodes": [
+            "BugGrabber",
+            "BugShield"
+          ]
+        },
+        {
+          "number": 3,
+          "enemyIds": [
+            "3cbd787636c6812e8769e127e25f22b1"
+          ],
+          "actorCodes": [
+            "Hela"
+          ]
+        }
+      ],
+      "unmapped": [
+        {
+          "code": "Galactus",
+          "kind": "Bosses",
+          "reason": "Friendly or background actor; not a combat enemy"
+        }
+      ],
+      "sourceFiles": [
+        "Content/Level/Scene2d/Level07/Level07.zpbn",
+        "Content/Level/Scene2d/Level07/Level07_part02.zpbn",
+        "Content/Level/Scene2d/Level07/Level07_part03.zpbn"
+      ],
+      "notes": "[SPIDER_COSMIC_CAMPAIGN_V1:Level07]\nMission chuyển thể cho Spider từ roster actor có thật trong Scene2d gốc. Các wave gom theo loại quái (tối đa 2 loại/wave, boss riêng); không phải số lượng/thứ tự spawn nguyên bản. HP, kỹ năng và chi phí dùng các template Notion hiện có. Không tự nhận thưởng hoặc đổi trận Hero. Những actor chưa ánh xạ chắc chắn được bỏ qua: Galactus.",
+      "background": "/assets/battle-maps/cosmic-original/cosmic-07-asgard.webp"
+    },
+    {
+      "mapId": "401d787636c6812abc3cc0c32dc238d1",
+      "mapKey": "cosmic-06-blue-area-of-the-moon",
+      "level": "Level06",
+      "title": "[COSMIC] Blue Area of the Moon — Full Moon of the Insectoids",
+      "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level06]",
+      "missionId": null,
+      "sourceRoster": [
+        {
+          "code": "DarkPhoenix",
+          "kind": "Bosses",
+          "id": "3cbd787636c681c5abd1d092a4ae39f1",
+          "name": "Dark Phoenix"
+        },
+        {
+          "code": "BugSpikedShield",
+          "kind": "Enemies",
+          "id": "3f5d787636c68191bc2eefa43ad60aad",
+          "name": "Bug Spiked Shield (Cosmic Invasion)"
+        },
+        {
+          "code": "Bug",
+          "kind": "Enemies",
+          "id": "3f5d787636c68181bceee006ba180b2d",
+          "name": "Bug (Cosmic Invasion)"
+        },
+        {
+          "code": "BugRanged",
+          "kind": "Enemies",
+          "id": "3f5d787636c6814695f0f83f3c4b7968",
+          "name": "Bug Ranged (Cosmic Invasion)"
+        },
+        {
+          "code": "Worm",
+          "kind": "Enemies",
+          "id": "3f5d787636c6811eabcbf9c130a76c94",
+          "name": "Worm (Cosmic Invasion)"
+        },
+        {
+          "code": "BugSkiffGunner",
+          "kind": "Enemies",
+          "id": "3f5d787636c681bc8e8ede173f7cc3f0",
+          "name": "Bug Skiff Gunner (Cosmic Invasion)"
+        },
+        {
+          "code": "SwarmerGluer",
+          "kind": "Enemies",
+          "id": "3f5d787636c681d9b468c535d100abe9",
+          "name": "Swarmer Gluer (Cosmic Invasion)"
+        },
+        {
+          "code": "BugSkiffDropper",
+          "kind": "Enemies",
+          "id": "3f5d787636c681ca87dbc9e7f86ce528",
+          "name": "Bug Skiff Dropper (Cosmic Invasion)"
+        },
+        {
+          "code": "BugFlyingRanged",
+          "kind": "Enemies",
+          "id": "3f5d787636c681fa8cd1db69d1b56bfa",
+          "name": "Bug Flying Ranged (Cosmic Invasion)"
+        },
+        {
+          "code": "BugCarrier",
+          "kind": "Enemies",
+          "id": "3f5d787636c68109a40ee6c3514c768f",
+          "name": "Bug Carrier (Cosmic Invasion)"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "enemyIds": [
+            "3f5d787636c68191bc2eefa43ad60aad",
+            "3f5d787636c68181bceee006ba180b2d"
+          ],
+          "actorCodes": [
+            "BugSpikedShield",
+            "Bug"
+          ]
+        },
+        {
+          "number": 2,
+          "enemyIds": [
+            "3f5d787636c6814695f0f83f3c4b7968",
+            "3f5d787636c6811eabcbf9c130a76c94"
+          ],
+          "actorCodes": [
+            "BugRanged",
+            "Worm"
+          ]
+        },
+        {
+          "number": 3,
+          "enemyIds": [
+            "3cbd787636c681c5abd1d092a4ae39f1"
+          ],
+          "actorCodes": [
+            "DarkPhoenix"
+          ]
+        }
+      ],
+      "unmapped": [],
+      "sourceFiles": [
+        "Content/Level/Scene2d/Level06/Level06.zpbn"
+      ],
+      "notes": "[SPIDER_COSMIC_CAMPAIGN_V1:Level06]\nMission chuyển thể cho Spider từ roster actor có thật trong Scene2d gốc. Các wave gom theo loại quái (tối đa 2 loại/wave, boss riêng); không phải số lượng/thứ tự spawn nguyên bản. HP, kỹ năng và chi phí dùng các template Notion hiện có. Không tự nhận thưởng hoặc đổi trận Hero. Những actor chưa ánh xạ chắc chắn được bỏ qua: không có.",
+      "background": "/assets/battle-maps/cosmic-original/cosmic-06-blue-area-of-the-moon.webp"
+    },
+    {
+      "mapId": "401d787636c6812cad50e7a409981553",
+      "mapKey": "cosmic-05-wakanda",
+      "level": "Level05",
+      "title": "[COSMIC] Wakanda — Battle for Birnin Zana",
+      "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level05]",
+      "missionId": null,
+      "sourceRoster": [
+        {
+          "code": "Bug",
+          "kind": "Enemies",
+          "id": "3f5d787636c68181bceee006ba180b2d",
+          "name": "Bug (Cosmic Invasion)"
+        },
+        {
+          "code": "AIMJetpack",
+          "kind": "Enemies",
+          "id": "3f5d787636c6812ba348cf174cc6a9ac",
+          "name": "A.I.M. Jetpack (Cosmic Invasion)"
+        },
+        {
+          "code": "AIMRifle",
+          "kind": "Enemies",
+          "id": "3f5d787636c681629d65ddd4ce7a0347",
+          "name": "A.I.M. Rifle (Cosmic Invasion)"
+        },
+        {
+          "code": "BugArmadillo",
+          "kind": "Enemies",
+          "id": "3f5d787636c68197b01ada5e61e6a95d",
+          "name": "Bug Armadillo (Cosmic Invasion)"
+        },
+        {
+          "code": "BugCarrier",
+          "kind": "Enemies",
+          "id": "3f5d787636c68109a40ee6c3514c768f",
+          "name": "Bug Carrier (Cosmic Invasion)"
+        },
+        {
+          "code": "BugSkiffDropper",
+          "kind": "Enemies",
+          "id": "3f5d787636c681ca87dbc9e7f86ce528",
+          "name": "Bug Skiff Dropper (Cosmic Invasion)"
+        },
+        {
+          "code": "BugShield",
+          "kind": "Enemies",
+          "id": "3f5d787636c681bd9dc9feec861ade11",
+          "name": "Bug Shield (Cosmic Invasion)"
+        },
+        {
+          "code": "AIMGrenade",
+          "kind": "Enemies",
+          "id": "3f5d787636c68120aa91d8c671c49d81",
+          "name": "A.I.M. Grenade (Cosmic Invasion)"
+        },
+        {
+          "code": "Klaw",
+          "kind": "Bosses",
+          "id": "3dbd787636c68155aa48c3d25b25e8bb",
+          "name": "Klaw — Ulysses Klaue"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "enemyIds": [
+            "3f5d787636c68181bceee006ba180b2d",
+            "3f5d787636c6812ba348cf174cc6a9ac"
+          ],
+          "actorCodes": [
+            "Bug",
+            "AIMJetpack"
+          ]
+        },
+        {
+          "number": 2,
+          "enemyIds": [
+            "3f5d787636c681629d65ddd4ce7a0347",
+            "3f5d787636c68197b01ada5e61e6a95d"
+          ],
+          "actorCodes": [
+            "AIMRifle",
+            "BugArmadillo"
+          ]
+        },
+        {
+          "number": 3,
+          "enemyIds": [
+            "3dbd787636c68155aa48c3d25b25e8bb"
+          ],
+          "actorCodes": [
+            "Klaw"
+          ]
+        }
+      ],
+      "unmapped": [],
+      "sourceFiles": [
+        "Content/Level/Scene2d/Level05/Level05_part01.zpbn",
+        "Content/Level/Scene2d/Level05/Level05_part02.zpbn",
+        "Content/Level/Scene2d/Level05/Level05_part03.zpbn"
+      ],
+      "notes": "[SPIDER_COSMIC_CAMPAIGN_V1:Level05]\nMission chuyển thể cho Spider từ roster actor có thật trong Scene2d gốc. Các wave gom theo loại quái (tối đa 2 loại/wave, boss riêng); không phải số lượng/thứ tự spawn nguyên bản. HP, kỹ năng và chi phí dùng các template Notion hiện có. Không tự nhận thưởng hoặc đổi trận Hero. Những actor chưa ánh xạ chắc chắn được bỏ qua: không có.",
+      "background": "/assets/battle-maps/cosmic-original/cosmic-05-wakanda.webp"
+    },
+    {
+      "mapId": "401d787636c681368f10f3cc2ddeb228",
+      "mapKey": "cosmic-14-arthros-citadel",
+      "level": "Level14",
+      "title": "[COSMIC] Arthros Citadel — Negative Zone Showdown",
+      "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level14]",
+      "missionId": null,
+      "sourceRoster": [
+        {
+          "code": "SymbioteCrawler",
+          "kind": "Enemies",
+          "id": "3e8d787636c68131afc9c02dcbe02dfa",
+          "name": "Symbiote Crawler"
+        },
+        {
+          "code": "AIMRifle",
+          "kind": "Enemies",
+          "id": "3f5d787636c681629d65ddd4ce7a0347",
+          "name": "A.I.M. Rifle (Cosmic Invasion)"
+        },
+        {
+          "code": "AIMFlamer",
+          "kind": "Enemies",
+          "id": "3f5d787636c681ff8e52dd2ab3889c73",
+          "name": "A.I.M. Flamer (Cosmic Invasion)"
+        },
+        {
+          "code": "AIMGrenade",
+          "kind": "Enemies",
+          "id": "3f5d787636c68120aa91d8c671c49d81",
+          "name": "A.I.M. Grenade (Cosmic Invasion)"
+        },
+        {
+          "code": "SymbioteGoon",
+          "kind": "Enemies",
+          "id": "3e8d787636c681119ad2e82dc7028c42",
+          "name": "Symbiote Goon"
+        },
+        {
+          "code": "Annihilus",
+          "kind": "Bosses",
+          "id": "3cbd787636c68160a7baf87fd5b8ff02",
+          "name": "Annihilus"
+        },
+        {
+          "code": "AIMJetpack",
+          "kind": "Enemies",
+          "id": "3f5d787636c6812ba348cf174cc6a9ac",
+          "name": "A.I.M. Jetpack (Cosmic Invasion)"
+        },
+        {
+          "code": "BugRanged",
+          "kind": "Enemies",
+          "id": "3f5d787636c6814695f0f83f3c4b7968",
+          "name": "Bug Ranged (Cosmic Invasion)"
+        },
+        {
+          "code": "BugBrawler",
+          "kind": "Enemies",
+          "id": "3f5d787636c681c6898fe34c97aa22ef",
+          "name": "Bug Brawler (Cosmic Invasion)"
+        },
+        {
+          "code": "Bug",
+          "kind": "Enemies",
+          "id": "3f5d787636c68181bceee006ba180b2d",
+          "name": "Bug (Cosmic Invasion)"
+        },
+        {
+          "code": "BugCarrier",
+          "kind": "Enemies",
+          "id": "3f5d787636c68109a40ee6c3514c768f",
+          "name": "Bug Carrier (Cosmic Invasion)"
+        },
+        {
+          "code": "BugGrabber",
+          "kind": "Enemies",
+          "id": "3f5d787636c68138afeccc546cf9b540",
+          "name": "Bug Grabber (Cosmic Invasion)"
+        },
+        {
+          "code": "BugSkiffReinforced",
+          "kind": "Enemies",
+          "id": "3f5d787636c681d191f2f8f8fa4da2e8",
+          "name": "Bug Skiff Reinforced (Cosmic Invasion)"
+        },
+        {
+          "code": "MODOK",
+          "kind": "Bosses",
+          "id": "3cbd787636c68146bacbe1613983cfb3",
+          "name": "M.O.D.O.K."
+        },
+        {
+          "code": "AIMShock",
+          "kind": "Enemies",
+          "id": "3f5d787636c6814dbae5d2dcc4395346",
+          "name": "A.I.M. Shock (Cosmic Invasion)"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "enemyIds": [
+            "3e8d787636c68131afc9c02dcbe02dfa",
+            "3f5d787636c681629d65ddd4ce7a0347"
+          ],
+          "actorCodes": [
+            "SymbioteCrawler",
+            "AIMRifle"
+          ]
+        },
+        {
+          "number": 2,
+          "enemyIds": [
+            "3f5d787636c681ff8e52dd2ab3889c73",
+            "3f5d787636c68120aa91d8c671c49d81"
+          ],
+          "actorCodes": [
+            "AIMFlamer",
+            "AIMGrenade"
+          ]
+        },
+        {
+          "number": 3,
+          "enemyIds": [
+            "3cbd787636c68160a7baf87fd5b8ff02"
+          ],
+          "actorCodes": [
+            "Annihilus"
+          ]
+        },
+        {
+          "number": 4,
+          "enemyIds": [
+            "3cbd787636c68146bacbe1613983cfb3"
+          ],
+          "actorCodes": [
+            "MODOK"
+          ]
+        }
+      ],
+      "unmapped": [
+        {
+          "code": "GalactusAlly",
+          "kind": "Bosses",
+          "reason": "Friendly or background actor; not a combat enemy"
+        }
+      ],
+      "sourceFiles": [
+        "Content/Level/Scene2d/Level14/Level14_part01.zpbn",
+        "Content/Level/Scene2d/Level14/Level14_part02.zpbn",
+        "Content/Level/Scene2d/Level14/Level14_part03.zpbn"
+      ],
+      "notes": "[SPIDER_COSMIC_CAMPAIGN_V1:Level14]\nMission chuyển thể cho Spider từ roster actor có thật trong Scene2d gốc. Các wave gom theo loại quái (tối đa 2 loại/wave, boss riêng); không phải số lượng/thứ tự spawn nguyên bản. HP, kỹ năng và chi phí dùng các template Notion hiện có. Không tự nhận thưởng hoặc đổi trận Hero. Những actor chưa ánh xạ chắc chắn được bỏ qua: GalactusAlly.",
+      "background": "/assets/battle-maps/cosmic-original/cosmic-14-arthros-citadel.webp"
+    },
+    {
+      "mapId": "401d787636c6813e9c2ff66d2615124b",
+      "mapKey": "cosmic-03-helicarrier",
+      "level": "Level03",
+      "title": "[COSMIC] Helicarrier — Operation Jailbreak",
+      "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level03]",
+      "missionId": null,
+      "sourceRoster": [
+        {
+          "code": "AIMRifle",
+          "kind": "Enemies",
+          "id": "3f5d787636c681629d65ddd4ce7a0347",
+          "name": "A.I.M. Rifle (Cosmic Invasion)"
+        },
+        {
+          "code": "AIMJetpack",
+          "kind": "Enemies",
+          "id": "3f5d787636c6812ba348cf174cc6a9ac",
+          "name": "A.I.M. Jetpack (Cosmic Invasion)"
+        },
+        {
+          "code": "AIMShock",
+          "kind": "Enemies",
+          "id": "3f5d787636c6814dbae5d2dcc4395346",
+          "name": "A.I.M. Shock (Cosmic Invasion)"
+        },
+        {
+          "code": "AIMFlamer",
+          "kind": "Enemies",
+          "id": "3f5d787636c681ff8e52dd2ab3889c73",
+          "name": "A.I.M. Flamer (Cosmic Invasion)"
+        },
+        {
+          "code": "BugFlyingRanged",
+          "kind": "Enemies",
+          "id": "3f5d787636c681fa8cd1db69d1b56bfa",
+          "name": "Bug Flying Ranged (Cosmic Invasion)"
+        },
+        {
+          "code": "Taskmaster",
+          "kind": "Bosses",
+          "id": "3cbd787636c681e3b271df11fdd4dacb",
+          "name": "Taskmaster — Tony Masters"
+        },
+        {
+          "code": "BugRanged",
+          "kind": "Enemies",
+          "id": "3f5d787636c6814695f0f83f3c4b7968",
+          "name": "Bug Ranged (Cosmic Invasion)"
+        },
+        {
+          "code": "Bug",
+          "kind": "Enemies",
+          "id": "3f5d787636c68181bceee006ba180b2d",
+          "name": "Bug (Cosmic Invasion)"
+        },
+        {
+          "code": "BugFlying",
+          "kind": "Enemies",
+          "id": "3f5d787636c681dba4e6e837e98e12c3",
+          "name": "Bug Flying (Cosmic Invasion)"
+        },
+        {
+          "code": "BugCarrier",
+          "kind": "Enemies",
+          "id": "3f5d787636c68109a40ee6c3514c768f",
+          "name": "Bug Carrier (Cosmic Invasion)"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "enemyIds": [
+            "3f5d787636c681629d65ddd4ce7a0347",
+            "3f5d787636c6812ba348cf174cc6a9ac"
+          ],
+          "actorCodes": [
+            "AIMRifle",
+            "AIMJetpack"
+          ]
+        },
+        {
+          "number": 2,
+          "enemyIds": [
+            "3f5d787636c6814dbae5d2dcc4395346",
+            "3f5d787636c681ff8e52dd2ab3889c73"
+          ],
+          "actorCodes": [
+            "AIMShock",
+            "AIMFlamer"
+          ]
+        },
+        {
+          "number": 3,
+          "enemyIds": [
+            "3cbd787636c681e3b271df11fdd4dacb"
+          ],
+          "actorCodes": [
+            "Taskmaster"
+          ]
+        }
+      ],
+      "unmapped": [],
+      "sourceFiles": [
+        "Content/Level/Scene2d/Level03/Level03_part01.zpbn",
+        "Content/Level/Scene2d/Level03/Level03_part02.zpbn",
+        "Content/Level/Scene2d/Level03/Level03_part03.zpbn"
+      ],
+      "notes": "[SPIDER_COSMIC_CAMPAIGN_V1:Level03]\nMission chuyển thể cho Spider từ roster actor có thật trong Scene2d gốc. Các wave gom theo loại quái (tối đa 2 loại/wave, boss riêng); không phải số lượng/thứ tự spawn nguyên bản. HP, kỹ năng và chi phí dùng các template Notion hiện có. Không tự nhận thưởng hoặc đổi trận Hero. Những actor chưa ánh xạ chắc chắn được bỏ qua: không có.",
+      "background": "/assets/battle-maps/cosmic-original/cosmic-03-helicarrier.webp"
+    },
+    {
+      "mapId": "401d787636c68146b834d3de392ab37b",
+      "mapKey": "cosmic-02-genosha",
+      "level": "Level02",
+      "title": "[COSMIC] Genosha — Heavy Metal",
+      "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level02]",
+      "missionId": null,
+      "sourceRoster": [
+        {
+          "code": "Sentinel",
+          "kind": "Enemies",
+          "id": "3eed787636c681039242f7151a958fda",
+          "name": "Sentinel"
+        },
+        {
+          "code": "SentinelMK2",
+          "kind": "Enemies",
+          "id": "3e8d787636c6812e829edf4b72c71ea2",
+          "name": "Sentinel MK2"
+        },
+        {
+          "code": "SentinelCannon",
+          "kind": "Enemies",
+          "id": "3e8d787636c6819c9051c785c985594f",
+          "name": "Sentinel (Cannon)"
+        },
+        {
+          "code": "Bug",
+          "kind": "Enemies",
+          "id": "3f5d787636c68181bceee006ba180b2d",
+          "name": "Bug (Cosmic Invasion)"
+        },
+        {
+          "code": "BugCarrier",
+          "kind": "Enemies",
+          "id": "3f5d787636c68109a40ee6c3514c768f",
+          "name": "Bug Carrier (Cosmic Invasion)"
+        },
+        {
+          "code": "MasterMold",
+          "kind": "Bosses",
+          "id": "3ccd787636c681b9b54feeb2b56f87bf",
+          "name": "Master Mold"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "enemyIds": [
+            "3eed787636c681039242f7151a958fda",
+            "3e8d787636c6812e829edf4b72c71ea2"
+          ],
+          "actorCodes": [
+            "Sentinel",
+            "SentinelMK2"
+          ]
+        },
+        {
+          "number": 2,
+          "enemyIds": [
+            "3e8d787636c6819c9051c785c985594f",
+            "3f5d787636c68181bceee006ba180b2d"
+          ],
+          "actorCodes": [
+            "SentinelCannon",
+            "Bug"
+          ]
+        },
+        {
+          "number": 3,
+          "enemyIds": [
+            "3ccd787636c681b9b54feeb2b56f87bf"
+          ],
+          "actorCodes": [
+            "MasterMold"
+          ]
+        }
+      ],
+      "unmapped": [],
+      "sourceFiles": [
+        "Content/Level/Scene2d/Level02/Level02.zpbn",
+        "Content/Level/Scene2d/Level02/Level02_part02.zpbn"
+      ],
+      "notes": "[SPIDER_COSMIC_CAMPAIGN_V1:Level02]\nMission chuyển thể cho Spider từ roster actor có thật trong Scene2d gốc. Các wave gom theo loại quái (tối đa 2 loại/wave, boss riêng); không phải số lượng/thứ tự spawn nguyên bản. HP, kỹ năng và chi phí dùng các template Notion hiện có. Không tự nhận thưởng hoặc đổi trận Hero. Những actor chưa ánh xạ chắc chắn được bỏ qua: không có.",
+      "background": "/assets/battle-maps/cosmic-original/cosmic-02-genosha.webp"
+    },
+    {
+      "mapId": "401d787636c6816da63accf403ca3387",
+      "mapKey": "cosmic-09-klyntar",
+      "level": "Level09",
+      "title": "[COSMIC] Klyntar — Return of the King",
+      "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level09]",
+      "missionId": null,
+      "sourceRoster": [
+        {
+          "code": "SymbioteCrawler",
+          "kind": "Enemies",
+          "id": "3e8d787636c68131afc9c02dcbe02dfa",
+          "name": "Symbiote Crawler"
+        },
+        {
+          "code": "SymbioteGoon",
+          "kind": "Enemies",
+          "id": "3e8d787636c681119ad2e82dc7028c42",
+          "name": "Symbiote Goon"
+        },
+        {
+          "code": "AIMGrenade",
+          "kind": "Enemies",
+          "id": "3f5d787636c68120aa91d8c671c49d81",
+          "name": "A.I.M. Grenade (Cosmic Invasion)"
+        },
+        {
+          "code": "AIMShock",
+          "kind": "Enemies",
+          "id": "3f5d787636c6814dbae5d2dcc4395346",
+          "name": "A.I.M. Shock (Cosmic Invasion)"
+        },
+        {
+          "code": "SymbioteBat",
+          "kind": "Enemies",
+          "id": "3e8d787636c681738011f68e738488a9",
+          "name": "Symbiote Bat"
+        },
+        {
+          "code": "BugCarrier",
+          "kind": "Enemies",
+          "id": "3f5d787636c68109a40ee6c3514c768f",
+          "name": "Bug Carrier (Cosmic Invasion)"
+        },
+        {
+          "code": "Knull",
+          "kind": "Bosses",
+          "id": "3cbd787636c6818d833fdb2d7e8b9a40",
+          "name": "Knull"
+        },
+        {
+          "code": "AIMJetpack",
+          "kind": "Enemies",
+          "id": "3f5d787636c6812ba348cf174cc6a9ac",
+          "name": "A.I.M. Jetpack (Cosmic Invasion)"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "enemyIds": [
+            "3e8d787636c68131afc9c02dcbe02dfa",
+            "3e8d787636c681119ad2e82dc7028c42"
+          ],
+          "actorCodes": [
+            "SymbioteCrawler",
+            "SymbioteGoon"
+          ]
+        },
+        {
+          "number": 2,
+          "enemyIds": [
+            "3f5d787636c68120aa91d8c671c49d81",
+            "3f5d787636c6814dbae5d2dcc4395346"
+          ],
+          "actorCodes": [
+            "AIMGrenade",
+            "AIMShock"
+          ]
+        },
+        {
+          "number": 3,
+          "enemyIds": [
+            "3cbd787636c6818d833fdb2d7e8b9a40"
+          ],
+          "actorCodes": [
+            "Knull"
+          ]
+        }
+      ],
+      "unmapped": [],
+      "sourceFiles": [
+        "Content/Level/Scene2d/Level09/Level09.zpbn"
+      ],
+      "notes": "[SPIDER_COSMIC_CAMPAIGN_V1:Level09]\nMission chuyển thể cho Spider từ roster actor có thật trong Scene2d gốc. Các wave gom theo loại quái (tối đa 2 loại/wave, boss riêng); không phải số lượng/thứ tự spawn nguyên bản. HP, kỹ năng và chi phí dùng các template Notion hiện có. Không tự nhận thưởng hoặc đổi trận Hero. Những actor chưa ánh xạ chắc chắn được bỏ qua: không có.",
+      "background": "/assets/battle-maps/cosmic-original/cosmic-09-klyntar.webp"
+    },
+    {
+      "mapId": "401d787636c6819ca6b5ca75d9aea67f",
+      "mapKey": "cosmic-13-heteropteron",
+      "level": "Level13",
+      "title": "[COSMIC] Heteropteron — Hell is the Hive",
+      "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level13]",
+      "missionId": null,
+      "sourceRoster": [
+        {
+          "code": "BugFlying",
+          "kind": "Enemies",
+          "id": "3f5d787636c681dba4e6e837e98e12c3",
+          "name": "Bug Flying (Cosmic Invasion)"
+        },
+        {
+          "code": "BugArmadillo",
+          "kind": "Enemies",
+          "id": "3f5d787636c68197b01ada5e61e6a95d",
+          "name": "Bug Armadillo (Cosmic Invasion)"
+        },
+        {
+          "code": "BugTank",
+          "kind": "Enemies",
+          "id": "3f5d787636c6817bad03dc6b77191008",
+          "name": "Bug Tank (Cosmic Invasion)"
+        },
+        {
+          "code": "Bug",
+          "kind": "Enemies",
+          "id": "3f5d787636c68181bceee006ba180b2d",
+          "name": "Bug (Cosmic Invasion)"
+        },
+        {
+          "code": "SwarmerBiter",
+          "kind": "Enemies",
+          "id": "3f5d787636c68161b2abdf41e8d4c825",
+          "name": "Swarmer Biter (Cosmic Invasion)"
+        },
+        {
+          "code": "SwarmerGluer",
+          "kind": "Enemies",
+          "id": "3f5d787636c681d9b468c535d100abe9",
+          "name": "Swarmer Gluer (Cosmic Invasion)"
+        },
+        {
+          "code": "SwarmerSpiker",
+          "kind": "Enemies",
+          "id": "3f5d787636c68176b480e8a41854193b",
+          "name": "Swarmer Spiker (Cosmic Invasion)"
+        },
+        {
+          "code": "BugGrabber",
+          "kind": "Enemies",
+          "id": "3f5d787636c68138afeccc546cf9b540",
+          "name": "Bug Grabber (Cosmic Invasion)"
+        },
+        {
+          "code": "QueenExtirpia",
+          "kind": "Bosses",
+          "id": "3f5d787636c681ec8a98e4d0c8395d14",
+          "name": "Queen Extirpia (Cosmic Invasion)"
+        },
+        {
+          "code": "QueenEradica",
+          "kind": "Bosses",
+          "id": "3f5d787636c68128bb27e03857ff2e11",
+          "name": "Queen Eradica (Cosmic Invasion)"
+        },
+        {
+          "code": "QueenExtermina",
+          "kind": "Bosses",
+          "id": "3f5d787636c681d68336fe945cabfef5",
+          "name": "Queen Extermina (Cosmic Invasion)"
+        },
+        {
+          "code": "Worm",
+          "kind": "Enemies",
+          "id": "3f5d787636c6811eabcbf9c130a76c94",
+          "name": "Worm (Cosmic Invasion)"
+        },
+        {
+          "code": "BugCarrier",
+          "kind": "Enemies",
+          "id": "3f5d787636c68109a40ee6c3514c768f",
+          "name": "Bug Carrier (Cosmic Invasion)"
+        },
+        {
+          "code": "BugShield",
+          "kind": "Enemies",
+          "id": "3f5d787636c681bd9dc9feec861ade11",
+          "name": "Bug Shield (Cosmic Invasion)"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "enemyIds": [
+            "3f5d787636c681dba4e6e837e98e12c3",
+            "3f5d787636c68197b01ada5e61e6a95d"
+          ],
+          "actorCodes": [
+            "BugFlying",
+            "BugArmadillo"
+          ]
+        },
+        {
+          "number": 2,
+          "enemyIds": [
+            "3f5d787636c6817bad03dc6b77191008",
+            "3f5d787636c68181bceee006ba180b2d"
+          ],
+          "actorCodes": [
+            "BugTank",
+            "Bug"
+          ]
+        },
+        {
+          "number": 3,
+          "enemyIds": [
+            "3f5d787636c681ec8a98e4d0c8395d14"
+          ],
+          "actorCodes": [
+            "QueenExtirpia"
+          ]
+        },
+        {
+          "number": 4,
+          "enemyIds": [
+            "3f5d787636c68128bb27e03857ff2e11"
+          ],
+          "actorCodes": [
+            "QueenEradica"
+          ]
+        },
+        {
+          "number": 5,
+          "enemyIds": [
+            "3f5d787636c681d68336fe945cabfef5"
+          ],
+          "actorCodes": [
+            "QueenExtermina"
+          ]
+        }
+      ],
+      "unmapped": [],
+      "sourceFiles": [
+        "Content/Level/Scene2d/Level13/Level13.zpbn",
+        "Content/Level/Scene2d/Level13/Level13_part02.zpbn"
+      ],
+      "notes": "[SPIDER_COSMIC_CAMPAIGN_V1:Level13]\nMission chuyển thể cho Spider từ roster actor có thật trong Scene2d gốc. Các wave gom theo loại quái (tối đa 2 loại/wave, boss riêng); không phải số lượng/thứ tự spawn nguyên bản. HP, kỹ năng và chi phí dùng các template Notion hiện có. Không tự nhận thưởng hoặc đổi trận Hero. Những actor chưa ánh xạ chắc chắn được bỏ qua: không có.",
+      "background": "/assets/battle-maps/cosmic-original/cosmic-13-heteropteron.webp"
+    },
+    {
+      "mapId": "401d787636c6819db9a0eede5839b20e",
+      "mapKey": "cosmic-15-nyc-rooftops",
+      "level": "Level15",
+      "title": "[COSMIC] NYC Rooftops — The Last Battle",
+      "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level15]",
+      "missionId": null,
+      "sourceRoster": [
+        {
+          "code": "BugShield",
+          "kind": "Enemies",
+          "id": "3f5d787636c681bd9dc9feec861ade11",
+          "name": "Bug Shield (Cosmic Invasion)"
+        },
+        {
+          "code": "BugBrawler",
+          "kind": "Enemies",
+          "id": "3f5d787636c681c6898fe34c97aa22ef",
+          "name": "Bug Brawler (Cosmic Invasion)"
+        },
+        {
+          "code": "Worm",
+          "kind": "Enemies",
+          "id": "3f5d787636c6811eabcbf9c130a76c94",
+          "name": "Worm (Cosmic Invasion)"
+        },
+        {
+          "code": "Bug",
+          "kind": "Enemies",
+          "id": "3f5d787636c68181bceee006ba180b2d",
+          "name": "Bug (Cosmic Invasion)"
+        },
+        {
+          "code": "BugTank",
+          "kind": "Enemies",
+          "id": "3f5d787636c6817bad03dc6b77191008",
+          "name": "Bug Tank (Cosmic Invasion)"
+        },
+        {
+          "code": "BugSpikedShield",
+          "kind": "Enemies",
+          "id": "3f5d787636c68191bc2eefa43ad60aad",
+          "name": "Bug Spiked Shield (Cosmic Invasion)"
+        },
+        {
+          "code": "BugFlying",
+          "kind": "Enemies",
+          "id": "3f5d787636c681dba4e6e837e98e12c3",
+          "name": "Bug Flying (Cosmic Invasion)"
+        },
+        {
+          "code": "BugRanged",
+          "kind": "Enemies",
+          "id": "3f5d787636c6814695f0f83f3c4b7968",
+          "name": "Bug Ranged (Cosmic Invasion)"
+        },
+        {
+          "code": "BugFlyingRanged",
+          "kind": "Enemies",
+          "id": "3f5d787636c681fa8cd1db69d1b56bfa",
+          "name": "Bug Flying Ranged (Cosmic Invasion)"
+        },
+        {
+          "code": "Annihilus",
+          "kind": "Bosses",
+          "id": "3cbd787636c68160a7baf87fd5b8ff02",
+          "name": "Annihilus"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "enemyIds": [
+            "3f5d787636c681bd9dc9feec861ade11",
+            "3f5d787636c681c6898fe34c97aa22ef"
+          ],
+          "actorCodes": [
+            "BugShield",
+            "BugBrawler"
+          ]
+        },
+        {
+          "number": 2,
+          "enemyIds": [
+            "3f5d787636c6811eabcbf9c130a76c94",
+            "3f5d787636c68181bceee006ba180b2d"
+          ],
+          "actorCodes": [
+            "Worm",
+            "Bug"
+          ]
+        },
+        {
+          "number": 3,
+          "enemyIds": [
+            "3cbd787636c68160a7baf87fd5b8ff02"
+          ],
+          "actorCodes": [
+            "Annihilus"
+          ]
+        }
+      ],
+      "unmapped": [
+        {
+          "code": "GalactusAlly",
+          "kind": "Bosses",
+          "reason": "Friendly or background actor; not a combat enemy"
+        }
+      ],
+      "sourceFiles": [
+        "Content/Level/Scene2d/Level15/Level15.zpbn"
+      ],
+      "notes": "[SPIDER_COSMIC_CAMPAIGN_V1:Level15]\nMission chuyển thể cho Spider từ roster actor có thật trong Scene2d gốc. Các wave gom theo loại quái (tối đa 2 loại/wave, boss riêng); không phải số lượng/thứ tự spawn nguyên bản. HP, kỹ năng và chi phí dùng các template Notion hiện có. Không tự nhận thưởng hoặc đổi trận Hero. Những actor chưa ánh xạ chắc chắn được bỏ qua: GalactusAlly.",
+      "background": "/assets/battle-maps/cosmic-original/cosmic-15-nyc-rooftops.webp"
+    },
+    {
+      "mapId": "401d787636c681a5bf55dd4c015043de",
+      "mapKey": "cosmic-10-hala",
+      "level": "Level10",
+      "title": "[COSMIC] Hala — The Kree/Bugs War",
+      "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level10]",
+      "missionId": null,
+      "sourceRoster": [
+        {
+          "code": "Drone",
+          "kind": "Enemies",
+          "id": "3f5d787636c681319e14c5e4029f760a",
+          "name": "Drone (Cosmic Invasion)"
+        },
+        {
+          "code": "Bug",
+          "kind": "Enemies",
+          "id": "3f5d787636c68181bceee006ba180b2d",
+          "name": "Bug (Cosmic Invasion)"
+        },
+        {
+          "code": "BugRanged",
+          "kind": "Enemies",
+          "id": "3f5d787636c6814695f0f83f3c4b7968",
+          "name": "Bug Ranged (Cosmic Invasion)"
+        },
+        {
+          "code": "BugGrabber",
+          "kind": "Enemies",
+          "id": "3f5d787636c68138afeccc546cf9b540",
+          "name": "Bug Grabber (Cosmic Invasion)"
+        },
+        {
+          "code": "BugFlying",
+          "kind": "Enemies",
+          "id": "3f5d787636c681dba4e6e837e98e12c3",
+          "name": "Bug Flying (Cosmic Invasion)"
+        },
+        {
+          "code": "BugFlyingRanged",
+          "kind": "Enemies",
+          "id": "3f5d787636c681fa8cd1db69d1b56bfa",
+          "name": "Bug Flying Ranged (Cosmic Invasion)"
+        },
+        {
+          "code": "Worm",
+          "kind": "Enemies",
+          "id": "3f5d787636c6811eabcbf9c130a76c94",
+          "name": "Worm (Cosmic Invasion)"
+        },
+        {
+          "code": "BugCarrier",
+          "kind": "Enemies",
+          "id": "3f5d787636c68109a40ee6c3514c768f",
+          "name": "Bug Carrier (Cosmic Invasion)"
+        },
+        {
+          "code": "PhylaVell",
+          "kind": "Bosses",
+          "id": "3f5d787636c681458b1afcd29f1711ce",
+          "name": "Phyla-Vell — Boss (Cosmic Invasion)"
+        },
+        {
+          "code": "BugSkiffDropper",
+          "kind": "Enemies",
+          "id": "3f5d787636c681ca87dbc9e7f86ce528",
+          "name": "Bug Skiff Dropper (Cosmic Invasion)"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "enemyIds": [
+            "3f5d787636c681319e14c5e4029f760a",
+            "3f5d787636c68181bceee006ba180b2d"
+          ],
+          "actorCodes": [
+            "Drone",
+            "Bug"
+          ]
+        },
+        {
+          "number": 2,
+          "enemyIds": [
+            "3f5d787636c6814695f0f83f3c4b7968",
+            "3f5d787636c68138afeccc546cf9b540"
+          ],
+          "actorCodes": [
+            "BugRanged",
+            "BugGrabber"
+          ]
+        },
+        {
+          "number": 3,
+          "enemyIds": [
+            "3f5d787636c681458b1afcd29f1711ce"
+          ],
+          "actorCodes": [
+            "PhylaVell"
+          ]
+        }
+      ],
+      "unmapped": [],
+      "sourceFiles": [
+        "Content/Level/Scene2d/Level10/Level10.zpbn",
+        "Content/Level/Scene2d/Level10/Level10_part02.zpbn"
+      ],
+      "notes": "[SPIDER_COSMIC_CAMPAIGN_V1:Level10]\nMission chuyển thể cho Spider từ roster actor có thật trong Scene2d gốc. Các wave gom theo loại quái (tối đa 2 loại/wave, boss riêng); không phải số lượng/thứ tự spawn nguyên bản. HP, kỹ năng và chi phí dùng các template Notion hiện có. Không tự nhận thưởng hoặc đổi trận Hero. Những actor chưa ánh xạ chắc chắn được bỏ qua: không có.",
+      "background": "/assets/battle-maps/cosmic-original/cosmic-10-hala.webp"
+    },
+    {
+      "mapId": "401d787636c681ac85f5c1205e0707a3",
+      "mapKey": "cosmic-11-sanctuary-ii",
+      "level": "Level11",
+      "title": "[COSMIC] Sanctuary II — The Great Experiment",
+      "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level11]",
+      "missionId": null,
+      "sourceRoster": [
+        {
+          "code": "Sentinel",
+          "kind": "Enemies",
+          "id": "3eed787636c681039242f7151a958fda",
+          "name": "Sentinel"
+        },
+        {
+          "code": "BugSpikedShield",
+          "kind": "Enemies",
+          "id": "3f5d787636c68191bc2eefa43ad60aad",
+          "name": "Bug Spiked Shield (Cosmic Invasion)"
+        },
+        {
+          "code": "SentinelCannon",
+          "kind": "Enemies",
+          "id": "3e8d787636c6819c9051c785c985594f",
+          "name": "Sentinel (Cannon)"
+        },
+        {
+          "code": "BugFlyingRanged",
+          "kind": "Enemies",
+          "id": "3f5d787636c681fa8cd1db69d1b56bfa",
+          "name": "Bug Flying Ranged (Cosmic Invasion)"
+        },
+        {
+          "code": "Bug",
+          "kind": "Enemies",
+          "id": "3f5d787636c68181bceee006ba180b2d",
+          "name": "Bug (Cosmic Invasion)"
+        },
+        {
+          "code": "BugRanged",
+          "kind": "Enemies",
+          "id": "3f5d787636c6814695f0f83f3c4b7968",
+          "name": "Bug Ranged (Cosmic Invasion)"
+        },
+        {
+          "code": "BugBrawler",
+          "kind": "Enemies",
+          "id": "3f5d787636c681c6898fe34c97aa22ef",
+          "name": "Bug Brawler (Cosmic Invasion)"
+        },
+        {
+          "code": "BugFlying",
+          "kind": "Enemies",
+          "id": "3f5d787636c681dba4e6e837e98e12c3",
+          "name": "Bug Flying (Cosmic Invasion)"
+        },
+        {
+          "code": "BugCarrier",
+          "kind": "Enemies",
+          "id": "3f5d787636c68109a40ee6c3514c768f",
+          "name": "Bug Carrier (Cosmic Invasion)"
+        },
+        {
+          "code": "Thanos",
+          "kind": "Bosses",
+          "id": "3cbd787636c681f7b11fc1fcc8f302b1",
+          "name": "Thanos"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "enemyIds": [
+            "3eed787636c681039242f7151a958fda",
+            "3f5d787636c68191bc2eefa43ad60aad"
+          ],
+          "actorCodes": [
+            "Sentinel",
+            "BugSpikedShield"
+          ]
+        },
+        {
+          "number": 2,
+          "enemyIds": [
+            "3e8d787636c6819c9051c785c985594f",
+            "3f5d787636c681fa8cd1db69d1b56bfa"
+          ],
+          "actorCodes": [
+            "SentinelCannon",
+            "BugFlyingRanged"
+          ]
+        },
+        {
+          "number": 3,
+          "enemyIds": [
+            "3cbd787636c681f7b11fc1fcc8f302b1"
+          ],
+          "actorCodes": [
+            "Thanos"
+          ]
+        }
+      ],
+      "unmapped": [],
+      "sourceFiles": [
+        "Content/Level/Scene2d/Level11/Level11.zpbn",
+        "Content/Level/Scene2d/Level11/Level11_part02.zpbn",
+        "Content/Level/Scene2d/Level11/Level11_part03.zpbn",
+        "Content/Level/Scene2d/Level11/Level11_part04.zpbn"
+      ],
+      "notes": "[SPIDER_COSMIC_CAMPAIGN_V1:Level11]\nMission chuyển thể cho Spider từ roster actor có thật trong Scene2d gốc. Các wave gom theo loại quái (tối đa 2 loại/wave, boss riêng); không phải số lượng/thứ tự spawn nguyên bản. HP, kỹ năng và chi phí dùng các template Notion hiện có. Không tự nhận thưởng hoặc đổi trận Hero. Những actor chưa ánh xạ chắc chắn được bỏ qua: không có.",
+      "background": "/assets/battle-maps/cosmic-original/cosmic-11-sanctuary-ii.webp"
+    },
+    {
+      "mapId": "401d787636c681b2bad4fb9b3fab5e61",
+      "mapKey": "cosmic-04-savage-land",
+      "level": "Level04",
+      "title": "[COSMIC] Savage Land — Rumble in the Jungle",
+      "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level04]",
+      "missionId": null,
+      "sourceRoster": [
+        {
+          "code": "Sentinel",
+          "kind": "Enemies",
+          "id": "3eed787636c681039242f7151a958fda",
+          "name": "Sentinel"
+        },
+        {
+          "code": "Bug",
+          "kind": "Enemies",
+          "id": "3f5d787636c68181bceee006ba180b2d",
+          "name": "Bug (Cosmic Invasion)"
+        },
+        {
+          "code": "BugRanged",
+          "kind": "Enemies",
+          "id": "3f5d787636c6814695f0f83f3c4b7968",
+          "name": "Bug Ranged (Cosmic Invasion)"
+        },
+        {
+          "code": "BugFlying",
+          "kind": "Enemies",
+          "id": "3f5d787636c681dba4e6e837e98e12c3",
+          "name": "Bug Flying (Cosmic Invasion)"
+        },
+        {
+          "code": "Sauron",
+          "kind": "Bosses",
+          "id": "3d6d787636c68147b022da8ce252a691",
+          "name": "Sauron - Karl Lykos"
+        },
+        {
+          "code": "BugGrabber",
+          "kind": "Enemies",
+          "id": "3f5d787636c68138afeccc546cf9b540",
+          "name": "Bug Grabber (Cosmic Invasion)"
+        },
+        {
+          "code": "BugCarrier",
+          "kind": "Enemies",
+          "id": "3f5d787636c68109a40ee6c3514c768f",
+          "name": "Bug Carrier (Cosmic Invasion)"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "enemyIds": [
+            "3eed787636c681039242f7151a958fda",
+            "3f5d787636c68181bceee006ba180b2d"
+          ],
+          "actorCodes": [
+            "Sentinel",
+            "Bug"
+          ]
+        },
+        {
+          "number": 2,
+          "enemyIds": [
+            "3f5d787636c6814695f0f83f3c4b7968",
+            "3f5d787636c681dba4e6e837e98e12c3"
+          ],
+          "actorCodes": [
+            "BugRanged",
+            "BugFlying"
+          ]
+        },
+        {
+          "number": 3,
+          "enemyIds": [
+            "3d6d787636c68147b022da8ce252a691"
+          ],
+          "actorCodes": [
+            "Sauron"
+          ]
+        }
+      ],
+      "unmapped": [],
+      "sourceFiles": [
+        "Content/Level/Scene2d/Level04/Level04.zpbn"
+      ],
+      "notes": "[SPIDER_COSMIC_CAMPAIGN_V1:Level04]\nMission chuyển thể cho Spider từ roster actor có thật trong Scene2d gốc. Các wave gom theo loại quái (tối đa 2 loại/wave, boss riêng); không phải số lượng/thứ tự spawn nguyên bản. HP, kỹ năng và chi phí dùng các template Notion hiện có. Không tự nhận thưởng hoặc đổi trận Hero. Những actor chưa ánh xạ chắc chắn được bỏ qua: không có.",
+      "background": "/assets/battle-maps/cosmic-original/cosmic-04-savage-land.webp"
+    },
+    {
+      "mapId": "401d787636c681f78b47e30e7a747aec",
+      "mapKey": "cosmic-12-fort-galactus",
+      "level": "Level12",
+      "title": "[COSMIC] Fort Galactus — Free the Eater of Worlds",
+      "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level12]",
+      "missionId": null,
+      "sourceRoster": [
+        {
+          "code": "PossessedSilverSurfer",
+          "kind": "Bosses",
+          "id": "3f5d787636c681e799a6cb6f595cef1c",
+          "name": "Possessed Silver Surfer (Cosmic Invasion)"
+        },
+        {
+          "code": "Bug",
+          "kind": "Enemies",
+          "id": "3f5d787636c68181bceee006ba180b2d",
+          "name": "Bug (Cosmic Invasion)"
+        },
+        {
+          "code": "BugRanged",
+          "kind": "Enemies",
+          "id": "3f5d787636c6814695f0f83f3c4b7968",
+          "name": "Bug Ranged (Cosmic Invasion)"
+        },
+        {
+          "code": "BugSkiffReinforced",
+          "kind": "Enemies",
+          "id": "3f5d787636c681d191f2f8f8fa4da2e8",
+          "name": "Bug Skiff Reinforced (Cosmic Invasion)"
+        },
+        {
+          "code": "Sentinel",
+          "kind": "Enemies",
+          "id": "3eed787636c681039242f7151a958fda",
+          "name": "Sentinel"
+        },
+        {
+          "code": "SentinelMK2",
+          "kind": "Enemies",
+          "id": "3e8d787636c6812e829edf4b72c71ea2",
+          "name": "Sentinel MK2"
+        },
+        {
+          "code": "BugCarrier",
+          "kind": "Enemies",
+          "id": "3f5d787636c68109a40ee6c3514c768f",
+          "name": "Bug Carrier (Cosmic Invasion)"
+        },
+        {
+          "code": "SentinelCannon",
+          "kind": "Enemies",
+          "id": "3e8d787636c6819c9051c785c985594f",
+          "name": "Sentinel (Cannon)"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "enemyIds": [
+            "3f5d787636c68181bceee006ba180b2d",
+            "3f5d787636c6814695f0f83f3c4b7968"
+          ],
+          "actorCodes": [
+            "Bug",
+            "BugRanged"
+          ]
+        },
+        {
+          "number": 2,
+          "enemyIds": [
+            "3f5d787636c681d191f2f8f8fa4da2e8",
+            "3eed787636c681039242f7151a958fda"
+          ],
+          "actorCodes": [
+            "BugSkiffReinforced",
+            "Sentinel"
+          ]
+        },
+        {
+          "number": 3,
+          "enemyIds": [
+            "3f5d787636c681e799a6cb6f595cef1c"
+          ],
+          "actorCodes": [
+            "PossessedSilverSurfer"
+          ]
+        }
+      ],
+      "unmapped": [
+        {
+          "code": "GalactusChained",
+          "kind": "Bosses",
+          "reason": "Friendly or background actor; not a combat enemy"
+        }
+      ],
+      "sourceFiles": [
+        "Content/Level/Scene2d/Level12/Level12.zpbn",
+        "Content/Level/Scene2d/Level12/Level12_part02.zpbn",
+        "Content/Level/Scene2d/Level12/Level12_part03.zpbn"
+      ],
+      "notes": "[SPIDER_COSMIC_CAMPAIGN_V1:Level12]\nMission chuyển thể cho Spider từ roster actor có thật trong Scene2d gốc. Các wave gom theo loại quái (tối đa 2 loại/wave, boss riêng); không phải số lượng/thứ tự spawn nguyên bản. HP, kỹ năng và chi phí dùng các template Notion hiện có. Không tự nhận thưởng hoặc đổi trận Hero. Những actor chưa ánh xạ chắc chắn được bỏ qua: GalactusChained.",
+      "background": "/assets/battle-maps/cosmic-original/cosmic-12-fort-galactus.webp"
+    },
+    {
+      "mapId": "401d787636c681fda5a9da6542d42459",
+      "mapKey": "cosmic-08-destromundo",
+      "level": "Level08",
+      "title": "[COSMIC] Destromundo — The Flying Menagerie",
+      "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level08]",
+      "missionId": null,
+      "sourceRoster": [
+        {
+          "code": "BugRanged",
+          "kind": "Enemies",
+          "id": "3f5d787636c6814695f0f83f3c4b7968",
+          "name": "Bug Ranged (Cosmic Invasion)"
+        },
+        {
+          "code": "BugArmadillo",
+          "kind": "Enemies",
+          "id": "3f5d787636c68197b01ada5e61e6a95d",
+          "name": "Bug Armadillo (Cosmic Invasion)"
+        },
+        {
+          "code": "AIMFlamer",
+          "kind": "Enemies",
+          "id": "3f5d787636c681ff8e52dd2ab3889c73",
+          "name": "A.I.M. Flamer (Cosmic Invasion)"
+        },
+        {
+          "code": "Worm",
+          "kind": "Enemies",
+          "id": "3f5d787636c6811eabcbf9c130a76c94",
+          "name": "Worm (Cosmic Invasion)"
+        },
+        {
+          "code": "BugFlyingRanged",
+          "kind": "Enemies",
+          "id": "3f5d787636c681fa8cd1db69d1b56bfa",
+          "name": "Bug Flying Ranged (Cosmic Invasion)"
+        },
+        {
+          "code": "BugCarrier",
+          "kind": "Enemies",
+          "id": "3f5d787636c68109a40ee6c3514c768f",
+          "name": "Bug Carrier (Cosmic Invasion)"
+        },
+        {
+          "code": "VenomBoss",
+          "kind": "Bosses",
+          "id": "3cbd787636c681fb8da9ed452876d580",
+          "name": "Venom — Eddie Brock"
+        },
+        {
+          "code": "SymbioteBat",
+          "kind": "Enemies",
+          "id": "3e8d787636c681738011f68e738488a9",
+          "name": "Symbiote Bat"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "enemyIds": [
+            "3f5d787636c6814695f0f83f3c4b7968",
+            "3f5d787636c68197b01ada5e61e6a95d"
+          ],
+          "actorCodes": [
+            "BugRanged",
+            "BugArmadillo"
+          ]
+        },
+        {
+          "number": 2,
+          "enemyIds": [
+            "3f5d787636c681ff8e52dd2ab3889c73",
+            "3f5d787636c6811eabcbf9c130a76c94"
+          ],
+          "actorCodes": [
+            "AIMFlamer",
+            "Worm"
+          ]
+        },
+        {
+          "number": 3,
+          "enemyIds": [
+            "3cbd787636c681fb8da9ed452876d580"
+          ],
+          "actorCodes": [
+            "VenomBoss"
+          ]
+        }
+      ],
+      "unmapped": [],
+      "sourceFiles": [
+        "Content/Level/Scene2d/Level08/Level08.zpbn",
+        "Content/Level/Scene2d/Level08/Level08_part02.zpbn",
+        "Content/Level/Scene2d/Level08/Level08_part03.zpbn"
+      ],
+      "notes": "[SPIDER_COSMIC_CAMPAIGN_V1:Level08]\nMission chuyển thể cho Spider từ roster actor có thật trong Scene2d gốc. Các wave gom theo loại quái (tối đa 2 loại/wave, boss riêng); không phải số lượng/thứ tự spawn nguyên bản. HP, kỹ năng và chi phí dùng các template Notion hiện có. Không tự nhận thưởng hoặc đổi trận Hero. Những actor chưa ánh xạ chắc chắn được bỏ qua: không có.",
+      "background": "/assets/battle-maps/cosmic-original/cosmic-08-destromundo.webp"
+    },
+    {
+      "mapId": "401d787636c6812cb5cbfb318c79a5e3",
+      "mapKey": "cosmic-00-nova-cruiser",
+      "level": "LevelPrologue",
+      "title": "[COSMIC] Nova Cruiser — Train for Battle",
+      "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:LevelPrologue]",
+      "missionId": null,
+      "sourceRoster": [
+        {
+          "code": "SwarmerBiter",
+          "kind": "Enemies",
+          "id": "3f5d787636c68161b2abdf41e8d4c825",
+          "name": "Swarmer Biter (Cosmic Invasion)"
+        },
+        {
+          "code": "BugFlying",
+          "kind": "Enemies",
+          "id": "3f5d787636c681dba4e6e837e98e12c3",
+          "name": "Bug Flying (Cosmic Invasion)"
+        },
+        {
+          "code": "Bug",
+          "kind": "Enemies",
+          "id": "3f5d787636c68181bceee006ba180b2d",
+          "name": "Bug (Cosmic Invasion)"
+        },
+        {
+          "code": "BugGrabber",
+          "kind": "Enemies",
+          "id": "3f5d787636c68138afeccc546cf9b540",
+          "name": "Bug Grabber (Cosmic Invasion)"
+        },
+        {
+          "code": "BugShield",
+          "kind": "Enemies",
+          "id": "3f5d787636c681bd9dc9feec861ade11",
+          "name": "Bug Shield (Cosmic Invasion)"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "enemyIds": [
+            "3f5d787636c68161b2abdf41e8d4c825",
+            "3f5d787636c681dba4e6e837e98e12c3"
+          ],
+          "actorCodes": [
+            "SwarmerBiter",
+            "BugFlying"
+          ]
+        },
+        {
+          "number": 2,
+          "enemyIds": [
+            "3f5d787636c68181bceee006ba180b2d",
+            "3f5d787636c68138afeccc546cf9b540"
+          ],
+          "actorCodes": [
+            "Bug",
+            "BugGrabber"
+          ]
+        }
+      ],
+      "unmapped": [],
+      "sourceFiles": [
+        "Content/Level/Scene2d/LevelPrologue/LevelPrologue.zpbn"
+      ],
+      "notes": "[SPIDER_COSMIC_CAMPAIGN_V1:LevelPrologue]\nMission chuyển thể cho Spider từ roster actor có thật trong Scene2d gốc. Các wave gom theo loại quái (tối đa 2 loại/wave, boss riêng); không phải số lượng/thứ tự spawn nguyên bản. HP, kỹ năng và chi phí dùng các template Notion hiện có. Không tự nhận thưởng hoặc đổi trận Hero. Những actor chưa ánh xạ chắc chắn được bỏ qua: không có.",
+      "background": "/assets/battle-maps/cosmic-original/cosmic-00-nova-cruiser.webp"
+    },
+    {
+      "mapId": "401d787636c6816d8346c41942310145",
+      "mapKey": "cosmic-01-nyc",
+      "level": "Level01",
+      "title": "[COSMIC] New York City — Road to Annihilation",
+      "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level01]",
+      "missionId": null,
+      "sourceRoster": [
+        {
+          "code": "Bug",
+          "kind": "Enemies",
+          "id": "3f5d787636c68181bceee006ba180b2d",
+          "name": "Bug (Cosmic Invasion)"
+        },
+        {
+          "code": "Beetle",
+          "kind": "Bosses",
+          "id": "3ccd787636c68164b9f2dea0d6fc772c",
+          "name": "Beetle — Abner Jenkins"
+        },
+        {
+          "code": "BugRanged",
+          "kind": "Enemies",
+          "id": "3f5d787636c6814695f0f83f3c4b7968",
+          "name": "Bug Ranged (Cosmic Invasion)"
+        },
+        {
+          "code": "BugFlying",
+          "kind": "Enemies",
+          "id": "3f5d787636c681dba4e6e837e98e12c3",
+          "name": "Bug Flying (Cosmic Invasion)"
+        },
+        {
+          "code": "BugShield",
+          "kind": "Enemies",
+          "id": "3f5d787636c681bd9dc9feec861ade11",
+          "name": "Bug Shield (Cosmic Invasion)"
+        },
+        {
+          "code": "SwarmerBiter",
+          "kind": "Enemies",
+          "id": "3f5d787636c68161b2abdf41e8d4c825",
+          "name": "Swarmer Biter (Cosmic Invasion)"
+        },
+        {
+          "code": "BugCarrier",
+          "kind": "Enemies",
+          "id": "3f5d787636c68109a40ee6c3514c768f",
+          "name": "Bug Carrier (Cosmic Invasion)"
+        }
+      ],
+      "waves": [
+        {
+          "number": 1,
+          "enemyIds": [
+            "3f5d787636c68181bceee006ba180b2d",
+            "3f5d787636c6814695f0f83f3c4b7968"
+          ],
+          "actorCodes": [
+            "Bug",
+            "BugRanged"
+          ]
+        },
+        {
+          "number": 2,
+          "enemyIds": [
+            "3f5d787636c681dba4e6e837e98e12c3",
+            "3f5d787636c681bd9dc9feec861ade11"
+          ],
+          "actorCodes": [
+            "BugFlying",
+            "BugShield"
+          ]
+        },
+        {
+          "number": 3,
+          "enemyIds": [
+            "3ccd787636c68164b9f2dea0d6fc772c"
+          ],
+          "actorCodes": [
+            "Beetle"
+          ]
+        }
+      ],
+      "unmapped": [],
+      "sourceFiles": [
+        "Content/Level/Scene2d/Level01/Level01.zpbn"
+      ],
+      "notes": "[SPIDER_COSMIC_CAMPAIGN_V1:Level01]\nMission chuyển thể cho Spider từ roster actor có thật trong Scene2d gốc. Các wave gom theo loại quái (tối đa 2 loại/wave, boss riêng); không phải số lượng/thứ tự spawn nguyên bản. HP, kỹ năng và chi phí dùng các template Notion hiện có. Không tự nhận thưởng hoặc đổi trận Hero. Những actor chưa ánh xạ chắc chắn được bỏ qua: không có.",
+      "background": "/assets/battle-maps/cosmic-original/cosmic-01-nyc.webp"
+    }
+  ]
+}

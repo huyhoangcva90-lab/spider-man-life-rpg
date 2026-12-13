@@ -1,26 +1,30 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { propertyValue as value } from '../js/integrations/notion/NotionGameAuthority.mjs';
-const rows=JSON.parse(fs.readFileSync('output/enemy-live-audit.json','utf8'));
+const rows=JSON.parse(fs.readFileSync(process.env.ENEMY_AUDIT_INPUT||'output/enemy-live-audit.json','utf8'));
 const key=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const bosses=JSON.parse(fs.readFileSync('data/bosses.json','utf8').replace(/^\uFEFF/,''));
 const reviewedSources=JSON.parse(fs.readFileSync('data/minion-art-provenance.json','utf8')).records;
 const generatedSources=JSON.parse(fs.readFileSync('data/generated-minion-art.json','utf8')).records;
+const currentRegistry=JSON.parse(fs.readFileSync('data/enemy-assets.json','utf8')).records;
+const originalSources=JSON.parse(fs.readFileSync('data/cosmic-source-actors.json','utf8')).records;
 const files=['assets/sprites/minions','assets/notion-actors'].flatMap(dir=>fs.readdirSync(dir).filter(f=>/\.(png|webp|svg)$/i.test(f)).map(f=>({key:key(path.parse(f).name),url:dir+'/'+f})));
 const records=rows.map(page=>{
  const p=page.properties,name=value(p.Boss);
  const definition=bosses.find(b=>key(b.name)===key(name));
  const sourceCode=String(value(p.Notes)||'').match(/mã nội bộ ([a-zA-Z0-9]+)/)?.[1];
- const code=sourceCode||definition?.defid||null;
+ const original=originalSources.find(r=>r.pageId===page.id.replaceAll('-',''));
+ const code=sourceCode||original?.actorCode||definition?.defid||null;
  const candidates=[code,name,definition?.defid,definition?.slug].filter(Boolean).map(key);
  const exact=files.filter(f=>candidates.includes(f.key));
  // Never select a similar enemy, faction, or portrait for another character.
  const generated=generatedSources.find(r=>r.pageId===page.id.replaceAll('-',''));
- const asset=exact.find(f=>!f.url.includes('-idle.'))||exact[0]||(generated?{url:generated.sprite.slice(1)}:null);
+ const retained=currentRegistry.find(r=>r.pageId===page.id.replaceAll('-','')&&r.actorCode===code&&/^\/assets\/(?:notion-actors|sprites\/minions)\/[\w.-]+\.(?:png|webp|svg)$/.test(r.sprite||'')&&fs.existsSync('.'+r.sprite)&&(!r.animated||fs.existsSync('.'+r.animated.path)));
+ const asset=retained?{url:retained.sprite.slice(1)}:exact.find(f=>!f.url.includes('-idle.'))||exact[0]||(generated?{url:generated.sprite.slice(1)}:null);
  const reviewed=reviewedSources.find(r=>r.pageId===page.id.replaceAll('-',''));
  const notionImage=reviewed?`https://static.marvelsnap.pro/art/${reviewed.defId}.webp`:value(p.Image)||value(p['Marvel Snap'])||value(p['Idle Pose'])||null;
  const publicImage=notionImage&&!new URL(notionImage).search?notionImage:null;
- return {pageId:page.id.replaceAll('-',''),actorCode:code,actorCodeSource:sourceCode?'Notion Notes':definition?.defid?'local catalog':null,name,role:value(p['Enemy Role']),sprite:asset?'/'+asset.url:null,sourceKind:generated&&asset?.url===generated.sprite.slice(1)?'generated-fanart':'existing-asset',animated:generated&&asset?.url===generated.sprite.slice(1)?false:null,notionImage:publicImage,hasIdlePose:!!value(p['Idle Pose']),status:asset?'local-sprite':notionImage?'portrait-only':'missing-art'};
+ return {pageId:page.id.replaceAll('-',''),actorCode:code,actorCodeSource:sourceCode?'Notion Notes':original?'Verified source manifest':definition?.defid?'local catalog':null,name,role:value(p['Enemy Role']),sprite:asset?'/'+asset.url:null,sourceKind:retained?.sourceKind||(generated&&asset?.url===generated.sprite.slice(1)?'generated-fanart':'existing-asset'),animated:retained?.animated||(generated&&asset?.url===generated.sprite.slice(1)?false:null),notionImage:publicImage,hasIdlePose:!!value(p['Idle Pose']),status:asset?'local-sprite':notionImage?'portrait-only':'missing-art'};
 });
 fs.writeFileSync('data/enemy-assets.json',JSON.stringify({generatedAt:new Date().toISOString(),records},null,2)+'\n');
 const counts=Object.fromEntries(['local-sprite','portrait-only','missing-art'].map(s=>[s,records.filter(r=>r.status===s).length]));

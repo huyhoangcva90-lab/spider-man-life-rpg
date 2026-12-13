@@ -1,4 +1,5 @@
 import {dodgeDistance,resolveDefense,defenseScene} from './defense.mjs';
+import {idleFrame} from './idle-frame.mjs';
 import {techniques,makeTimeline,sampleTimeline,impulseDistance} from './native-techniques.mjs';
 import {GAME_STATES} from './moveset.mjs';
 import {sequenceDuration,sampleSequence,frameTime} from './choreography.mjs';
@@ -6,7 +7,7 @@ import {createBattle,SKILLS,skillReason,beginSkill,resolveSkill,beginEnemyPhase,
 import {enemyPlan} from './choreography.mjs';
 import {installNativeNotion} from './native-notion.mjs';
 import {loadLinkedEncounter,subwayMissionId} from './linked-encounter.mjs';
-import {LiveNotionBattle,liveBattleView,liveSkillReason,liveEffectLabel,needsPatrolSetup,commandDeck} from './live-notion.mjs?build=comic-proxies-1';
+import {LiveNotionBattle,liveBattleView,liveSkillReason,liveEffectLabel,needsPatrolSetup,commandDeck} from './live-notion.mjs?build=cosmic-source-2';
 import {cueIcon,impactKind,statusCap} from './battle-cues.mjs?build=status-cues-1';
 const $=id=>document.getElementById(id),S=2.3;let GROUND=345;
 const put=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
@@ -442,7 +443,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   try{const log=await liveClient.use(move.notionSkillId,target.rawId);showLiveReceipt(log);queueCounters(log);start(move);defense=null;liveImpact={log,target:Math.max(0,battle.enemies.findIndex(enemy=>enemy.rawId===target.rawId)),emitted:false};impactAt=Math.max(.15,timeline.events.find(e=>e.type==='hit'||e.type==='shoot')?.time||timeline.duration*.5);showMessage('Notion đã xác nhận '+(log.Outcome||'chiêu')+(Number.isFinite(log['Direct Damage'])?' · '+log['Direct Damage']+' sát thương':''));}
   catch(error){showMessage(error.message);}finally{liveBusy=false;renderLiveBattle();}
  }
- const registryReady=liveMode?fetch('../data/enemy-assets.json?build=spider-proxies-1').then(r=>{if(!r.ok)throw Error('Chưa tải được danh mục tài nguyên quái.');return r.json();}).catch(()=>({records:[]})):null;
+ const registryReady=liveMode?fetch('../data/enemy-assets.json?build=cosmic-source-2').then(r=>{if(!r.ok)throw Error('Chưa tải được danh mục tài nguyên quái.');return r.json();}).catch(()=>({records:[]})):null;
  function resetBattle(){if(liveMode){void liveClient?.refresh().catch(error=>showMessage(error.message));return;}
   battle=newNativeBattle(getEnemies().length);
   if(linkedEncounter){
@@ -528,7 +529,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    ctx.filter='brightness('+String(1+kick*.85)+')';
   }
   if(idleImage&&idleImage.width===idle.width*idle.frames&&idleImage.height===idle.height){
-   const frame=clip==='Idle'&&!matchMedia('(prefers-reduced-motion: reduce)').matches?Math.floor(age*8)%idle.frames:0;
+   const frame=clip==='Idle'?idleFrame(idle,age,matchMedia('(prefers-reduced-motion: reduce)').matches):0;
    const height=Math.min(218,idle.height*1.8),width=height*idle.width/idle.height;
    ctx.drawImage(idleImage,frame*idle.width,0,idle.width,idle.height,-width/2,-height,width,height);
   }else if(image)ctx.drawImage(image,-size/2,-size+30,size,size);

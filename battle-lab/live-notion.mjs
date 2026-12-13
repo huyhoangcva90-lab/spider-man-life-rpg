@@ -13,7 +13,7 @@ function publishedProxy(url, expected){
 }
 function enemyArt(enemy,registry){
  const asset=resolveEnemyAsset(registry.records,{pageId:enemy.id,actorCode:enemy.actorCode,name:enemy.Boss});
- if(asset?.sourceKind==='spider-original-proxy'){
+ if(['spider-original-proxy','cosmic-original-extracted'].includes(asset?.sourceKind)){
   const strip=publishedProxy(enemy['Spider Battle Idle'],asset.animated.path);
   return {
    code:asset.actorCode,

@@ -52,7 +52,7 @@ export class SpiderPersonalStore {
         if(kind==='habits'){next.habits=pages.filter(p=>!p.archived&&!p.in_trash).map(p=>{const h=normalizeNotionPage(p,'habits');return {...h,rawId:h.id,id:'notion_'+h.id};});next.habitsLoadedAt=new Date().toISOString();}
         else if(kind==='profile'){const p=pages.map(normalizeNotionCatalogPage)[0];next.heroXp=typeof p?.Exp==='number'?p.Exp:null;}
         else if(kind==='habitPlans')next.habitPlans=pages.map(normalizeHabitPlan).filter(p=>!p.archived);
-        else {next[kind]=pages.map(p=>normalizeNotionPage(p,kind==='tasks'?'masterCalendar':kind));writable.add(kind==='tasks'?'masterCalendar':kind);}
+        else {next[kind]=pages.filter(p=>!p.archived&&!p.in_trash).map(p=>normalizeNotionPage(p,kind==='tasks'?'masterCalendar':kind));writable.add(kind==='tasks'?'masterCalendar':kind);}
         this.status='Đang đồng bộ Notion…';publish();
         if(kind==='habits'){
           try {const history=await readDailyHabitHistory(next.habits.map(h=>h.rawId),this.fetcher);if(!current())return;next.remoteHabitHistory=history;next.habitHistorySyncedAt=new Date().toISOString();next.habitSyncedAt=next.habitHistorySyncedAt;writable.add('habits');publish();}
@@ -112,7 +112,7 @@ export class SpiderPersonalStore {
       const url='/api/notion?path='+encodeURIComponent('/v1/pages/'+cleanId(id));
       const before=await this.fetcher(url,{cache:'no-store'}),read=await before.json();
       const parent=read.data?.parent;
-      if(!before.ok||!read.ok||cleanId(read.data?.id)!==cleanId(id)||cleanId(parent?.database_id)!==cleanId(NOTION_GAME_DATABASES.quests)||read.data.properties?.Status?.select?.name!=='Available'||read.data.properties?.Done?.formula?.boolean===true)throw Error('Quest đã đổi trong Notion; hãy làm mới.');
+      if(!before.ok||!read.ok||cleanId(read.data?.id)!==cleanId(id)||read.data.archived||read.data.in_trash||cleanId(parent?.database_id)!==cleanId(NOTION_GAME_DATABASES.quests)||read.data.properties?.Status?.select?.name!=='Available'||normalizeNotionPage(read.data,'quests').done)throw Error('Quest đã đổi trong Notion; hãy làm mới.');
       const r=await this.fetcher(url,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({properties:{Status:{select:{name:'Active'}}}})}),p=await r.json();
       if(!r.ok||!p.ok)throw Error('Chưa nhận được nhiệm vụ trong Notion.');
       const after=await this.fetcher(url,{cache:'no-store'}),confirmed=await after.json();

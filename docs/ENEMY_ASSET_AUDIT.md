@@ -2,44 +2,44 @@
 
 Generated from a captured live Notion snapshot and the reviewed Snap source manifest; no gameplay values were changed.
 
-323 records. Actor codes from Notion Notes: 31; local catalog aliases: 20. Local sprite: 128; portrait only: 195; missing art: 0.
+323 records. Actor codes from Notion Notes: 31; local catalog aliases: 19. Local sprite: 167; portrait only: 156; missing art: 0.
 
 Battle ID is runtime state, never an artwork identity. Match page ID first, then a source actor code. Local catalog aliases are not fields written into Notion. An image/portrait does not prove an animated combat rig exists.
 
 | Notion ID | Actor code | Code source | Enemy | Asset status | Local sprite |
 |---|---|---|---|---|---|
-| 3f5d787636c68109a40ee6c3514c768f | BugCarrier | Notion Notes | Bug Carrier (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c6811eabcbf9c130a76c94 | Worm | Notion Notes | Worm (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c68120aa91d8c671c49d81 | AIMGrenade | Notion Notes | A.I.M. Grenade (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c68128bb27e03857ff2e11 | QueenEradica | Notion Notes | Queen Eradica (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c6812ba348cf174cc6a9ac | AIMJetpack | Notion Notes | A.I.M. Jetpack (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c681319e14c5e4029f760a | Drone | Notion Notes | Drone (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c68138afeccc546cf9b540 | BugGrabber | Notion Notes | Bug Grabber (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c681458b1afcd29f1711ce | PhylaVell | Notion Notes | Phyla-Vell — Boss (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c6814695f0f83f3c4b7968 | BugRanged | Notion Notes | Bug Ranged (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c6814dbae5d2dcc4395346 | AIMShock | Notion Notes | A.I.M. Shock (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c68160b6bdc0510ced919f | Egg | Notion Notes | Egg (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c68161b2abdf41e8d4c825 | SwarmerBiter | Notion Notes | Swarmer Biter (Cosmic Invasion) | local-sprite | /assets/sprites/minions/generated_swarmer-biter_v1.png |
-| 3f5d787636c681629d65ddd4ce7a0347 | AIMRifle | Notion Notes | A.I.M. Rifle (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c6816e9335f9b7f9f6e096 | BugCarrierFat | Notion Notes | Bug Carrier Fat (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c68176b480e8a41854193b | SwarmerSpiker | Notion Notes | Swarmer Spiker (Cosmic Invasion) | local-sprite | /assets/sprites/minions/generated_swarmer-spiker_v1.png |
-| 3f5d787636c6817bad03dc6b77191008 | BugTank | Notion Notes | Bug Tank (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c68181bceee006ba180b2d | Bug | Notion Notes | Bug (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c68191bc2eefa43ad60aad | BugSpikedShield | Notion Notes | Bug Spiked Shield (Cosmic Invasion) | local-sprite | /assets/notion-actors/bug-spiked-shield.png |
-| 3f5d787636c68197b01ada5e61e6a95d | BugArmadillo | Notion Notes | Bug Armadillo (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c681bc8e8ede173f7cc3f0 | BugSkiffGunner | Notion Notes | Bug Skiff Gunner (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c681bd9dc9feec861ade11 | BugShield | Notion Notes | Bug Shield (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c681c6898fe34c97aa22ef | BugBrawler | Notion Notes | Bug Brawler (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c681ca87dbc9e7f86ce528 | BugSkiffDropper | Notion Notes | Bug Skiff Dropper (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c681d191f2f8f8fa4da2e8 | BugSkiffReinforced | Notion Notes | Bug Skiff Reinforced (Cosmic Invasion) | local-sprite | /assets/sprites/minions/generated_bug-skiff-reinforced_v1.png |
-| 3f5d787636c681d68336fe945cabfef5 | QueenExtermina | Notion Notes | Queen Extermina (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c681d9b468c535d100abe9 | SwarmerGluer | Notion Notes | Swarmer Gluer (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c681dba4e6e837e98e12c3 | BugFlying | Notion Notes | Bug Flying (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c681e799a6cb6f595cef1c | PossessedSilverSurfer | Notion Notes | Possessed Silver Surfer (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c681ec8a98e4d0c8395d14 | QueenExtirpia | Notion Notes | Queen Extirpia (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c681fa8cd1db69d1b56bfa | BugFlyingRanged | Notion Notes | Bug Flying Ranged (Cosmic Invasion) | portrait-only | — |
-| 3f5d787636c681ff8e52dd2ab3889c73 | AIMFlamer | Notion Notes | A.I.M. Flamer (Cosmic Invasion) | portrait-only | — |
-| 3eed787636c681039242f7151a958fda | — | — | Sentinel | portrait-only | — |
+| 3f5d787636c68109a40ee6c3514c768f | BugCarrier | Notion Notes | Bug Carrier (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-BugCarrier.png |
+| 3f5d787636c6811eabcbf9c130a76c94 | Worm | Notion Notes | Worm (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-Worm.png |
+| 3f5d787636c68120aa91d8c671c49d81 | AIMGrenade | Notion Notes | A.I.M. Grenade (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-AIMGrenade.png |
+| 3f5d787636c68128bb27e03857ff2e11 | QueenEradica | Notion Notes | Queen Eradica (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-QueenEradica.png |
+| 3f5d787636c6812ba348cf174cc6a9ac | AIMJetpack | Notion Notes | A.I.M. Jetpack (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-AIMJetpack.png |
+| 3f5d787636c681319e14c5e4029f760a | Drone | Notion Notes | Drone (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-Drone.png |
+| 3f5d787636c68138afeccc546cf9b540 | BugGrabber | Notion Notes | Bug Grabber (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-BugGrabber.png |
+| 3f5d787636c681458b1afcd29f1711ce | PhylaVell | Notion Notes | Phyla-Vell — Boss (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-PhylaVell.png |
+| 3f5d787636c6814695f0f83f3c4b7968 | BugRanged | Notion Notes | Bug Ranged (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-BugRanged.png |
+| 3f5d787636c6814dbae5d2dcc4395346 | AIMShock | Notion Notes | A.I.M. Shock (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-AIMShock.png |
+| 3f5d787636c68160b6bdc0510ced919f | Egg | Notion Notes | Egg (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-Egg.png |
+| 3f5d787636c68161b2abdf41e8d4c825 | SwarmerBiter | Notion Notes | Swarmer Biter (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-SwarmerBiter.png |
+| 3f5d787636c681629d65ddd4ce7a0347 | AIMRifle | Notion Notes | A.I.M. Rifle (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-AIMRifle.png |
+| 3f5d787636c6816e9335f9b7f9f6e096 | BugCarrierFat | Notion Notes | Bug Carrier Fat (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-BugCarrierFat.png |
+| 3f5d787636c68176b480e8a41854193b | SwarmerSpiker | Notion Notes | Swarmer Spiker (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-SwarmerSpiker.png |
+| 3f5d787636c6817bad03dc6b77191008 | BugTank | Notion Notes | Bug Tank (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-BugTank.png |
+| 3f5d787636c68181bceee006ba180b2d | Bug | Notion Notes | Bug (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-Bug.png |
+| 3f5d787636c68191bc2eefa43ad60aad | BugSpikedShield | Notion Notes | Bug Spiked Shield (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-BugSpikedShield.png |
+| 3f5d787636c68197b01ada5e61e6a95d | BugArmadillo | Notion Notes | Bug Armadillo (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-BugArmadillo.png |
+| 3f5d787636c681bc8e8ede173f7cc3f0 | BugSkiffGunner | Notion Notes | Bug Skiff Gunner (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-BugSkiffGunner.png |
+| 3f5d787636c681bd9dc9feec861ade11 | BugShield | Notion Notes | Bug Shield (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-BugShield.png |
+| 3f5d787636c681c6898fe34c97aa22ef | BugBrawler | Notion Notes | Bug Brawler (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-BugBrawler.png |
+| 3f5d787636c681ca87dbc9e7f86ce528 | BugSkiffDropper | Notion Notes | Bug Skiff Dropper (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-BugSkiffDropper.png |
+| 3f5d787636c681d191f2f8f8fa4da2e8 | BugSkiffReinforced | Notion Notes | Bug Skiff Reinforced (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-BugSkiffReinforced.png |
+| 3f5d787636c681d68336fe945cabfef5 | QueenExtermina | Notion Notes | Queen Extermina (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-QueenExtermina.png |
+| 3f5d787636c681d9b468c535d100abe9 | SwarmerGluer | Notion Notes | Swarmer Gluer (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-SwarmerGluer.png |
+| 3f5d787636c681dba4e6e837e98e12c3 | BugFlying | Notion Notes | Bug Flying (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-BugFlying.png |
+| 3f5d787636c681e799a6cb6f595cef1c | PossessedSilverSurfer | Notion Notes | Possessed Silver Surfer (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-PossessedSilverSurfer.png |
+| 3f5d787636c681ec8a98e4d0c8395d14 | QueenExtirpia | Notion Notes | Queen Extirpia (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-QueenExtirpia.png |
+| 3f5d787636c681fa8cd1db69d1b56bfa | BugFlyingRanged | Notion Notes | Bug Flying Ranged (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-BugFlyingRanged.png |
+| 3f5d787636c681ff8e52dd2ab3889c73 | AIMFlamer | Notion Notes | A.I.M. Flamer (Cosmic Invasion) | local-sprite | /assets/notion-actors/cosmic-original-AIMFlamer.png |
+| 3eed787636c681039242f7151a958fda | Sentinel | Verified source manifest | Sentinel | local-sprite | /assets/notion-actors/cosmic-original-Sentinel.png |
 | 3eed787636c68110865fcccaf657c9bc | — | — | Hoppsak | local-sprite | /assets/sprites/minions/generated_hoppsak_v1.png |
 | 3eed787636c6812ca589fb24b5689245 | — | — | Slysax | local-sprite | /assets/sprites/minions/generated_slysax_v1.png |
 | 3eed787636c68161b22effe1e6ae03a6 | — | — | Rolodox | local-sprite | /assets/sprites/minions/generated_rolodox_v1.png |
@@ -54,11 +54,11 @@ Battle ID is runtime state, never an artwork identity. Match page ID first, then
 | 3e8d787636c68153b7e4ea20e0009c4c | — | — | Arthrosian (Ranged) | local-sprite | /assets/sprites/minions/Arthrosian_Ranged.png |
 | 3e8d787636c6819ab812dee2ade7c6ad | — | — | Cosmic Drone | local-sprite | /assets/sprites/minions/Cosmic_Drone.png |
 | 3e8d787636c6813b8cf1f9ec1db46f2a | — | — | S.H.I.E.L.D. Soldier | local-sprite | /assets/sprites/minions/SHIELD_Soldier.png |
-| 3e8d787636c6812e829edf4b72c71ea2 | — | — | Sentinel MK2 | local-sprite | /assets/sprites/minions/Sentinel_MK2.png |
-| 3e8d787636c6819c9051c785c985594f | — | — | Sentinel (Cannon) | local-sprite | /assets/sprites/minions/Sentinel_Cannon.png |
-| 3e8d787636c681119ad2e82dc7028c42 | — | — | Symbiote Goon | local-sprite | /assets/sprites/minions/Symbiote_Goon.png |
-| 3e8d787636c68131afc9c02dcbe02dfa | — | — | Symbiote Crawler | local-sprite | /assets/sprites/minions/Symbiote_Crawler.png |
-| 3e8d787636c681738011f68e738488a9 | — | — | Symbiote Bat | local-sprite | /assets/sprites/minions/Symbiote_Bat.png |
+| 3e8d787636c6812e829edf4b72c71ea2 | SentinelMK2 | Verified source manifest | Sentinel MK2 | local-sprite | /assets/notion-actors/cosmic-original-SentinelMK2.png |
+| 3e8d787636c6819c9051c785c985594f | SentinelCannon | Verified source manifest | Sentinel (Cannon) | local-sprite | /assets/notion-actors/cosmic-original-SentinelCannon.png |
+| 3e8d787636c681119ad2e82dc7028c42 | SymbioteGoon | Verified source manifest | Symbiote Goon | local-sprite | /assets/notion-actors/cosmic-original-SymbioteGoon.png |
+| 3e8d787636c68131afc9c02dcbe02dfa | SymbioteCrawler | Verified source manifest | Symbiote Crawler | local-sprite | /assets/notion-actors/cosmic-original-SymbioteCrawler.png |
+| 3e8d787636c681738011f68e738488a9 | SymbioteBat | Verified source manifest | Symbiote Bat | local-sprite | /assets/notion-actors/cosmic-original-SymbioteBat.png |
 | 3e0d787636c68112a13cd299a36057c0 | BlackSwan | local catalog | Black Swan | portrait-only | — |
 | 3e0d787636c68119bebcd8038dbf14d4 | Orka | local catalog | Orka | portrait-only | — |
 | 3e0d787636c681628199f848ee6ae148 | MorganLeFay | local catalog | Morgan Le Fay | portrait-only | — |
@@ -95,7 +95,7 @@ Battle ID is runtime state, never an artwork identity. Match page ID first, then
 | 3dbd787636c681209751d854db7c19b4 | — | — | Arnim Zola | portrait-only | — |
 | 3dbd787636c681468c52f287b7cda7c7 | — | — | Ajax — Francis Freeman | portrait-only | — |
 | 3dbd787636c681508007e8413beb3737 | — | — | Selene Gallio | portrait-only | — |
-| 3dbd787636c68155aa48c3d25b25e8bb | — | — | Klaw — Ulysses Klaue | portrait-only | — |
+| 3dbd787636c68155aa48c3d25b25e8bb | Klaw | Verified source manifest | Klaw — Ulysses Klaue | local-sprite | /assets/notion-actors/cosmic-original-Klaw.png |
 | 3dbd787636c6816399afe2c0abd55d7b | — | — | Typhoid Mary | portrait-only | — |
 | 3dbd787636c6816782a3da71580ed605 | — | — | Magus | portrait-only | — |
 | 3dbd787636c6818987a5e854237086fa | — | — | Alioth | portrait-only | — |
@@ -112,7 +112,7 @@ Battle ID is runtime state, never an artwork identity. Match page ID first, then
 | 3d6d787636c6817ab820d9c53c3c80a6 | — | — | Zabu | portrait-only | — |
 | 3d6d787636c6818a8ea9eafab649f087 | Viper | local catalog | Viper - Madame Hydra | portrait-only | — |
 | 3d6d787636c6811b8e9bf3ee1aadc67e | — | — | Sebastian Shaw | portrait-only | — |
-| 3d6d787636c68147b022da8ce252a691 | Sauron | local catalog | Sauron - Karl Lykos | portrait-only | — |
+| 3d6d787636c68147b022da8ce252a691 | Sauron | Verified source manifest | Sauron - Karl Lykos | local-sprite | /assets/notion-actors/cosmic-original-Sauron.png |
 | 3d6d787636c681db9e26cc1ef7b2f88d | — | — | Dracula - Vlad Dracula | portrait-only | — |
 | 3d6d787636c6813fae34dee28c3396a8 | Crossbones | local catalog | Crossbones - Brock Rumlow | portrait-only | — |
 | 3d6d787636c681479fa0d194daf6858a | Blob | local catalog | Blob - Fred Dukes | portrait-only | — |
@@ -138,7 +138,7 @@ Battle ID is runtime state, never an artwork identity. Match page ID first, then
 | 3ccd787636c68154aafed38fa0f5eb9d | — | — | Tarantula — Anton Miguel Rodriguez | portrait-only | — |
 | 3ccd787636c681579c91c8a04e2c007f | — | — | Overdrive | portrait-only | — |
 | 3ccd787636c6815da4dce10914f5c032 | — | — | Stegron | portrait-only | — |
-| 3ccd787636c68164b9f2dea0d6fc772c | — | — | Beetle — Abner Jenkins | portrait-only | — |
+| 3ccd787636c68164b9f2dea0d6fc772c | Beetle | Verified source manifest | Beetle — Abner Jenkins | local-sprite | /assets/notion-actors/cosmic-original-Beetle.png |
 | 3ccd787636c68173a07dc6d1fbdd350d | — | — | Tinkerer — Phin Mason (Insomniac) | portrait-only | — |
 | 3ccd787636c681809aaef27fc89b20d3 | — | — | Sin-Eater — Stanley Carter | portrait-only | — |
 | 3ccd787636c68181bbf4c588a1ebd783 | — | — | Man-Wolf — John Jameson | portrait-only | — |
@@ -226,7 +226,7 @@ Battle ID is runtime state, never an artwork identity. Match page ID first, then
 | 3ccd787636c68139bbeace5a2a606ad7 | — | — | Ego the Living Planet | portrait-only | — |
 | 3ccd787636c68145bd06e28a214eda1d | — | — | Nimrod | portrait-only | — |
 | 3ccd787636c68150ad31ec1cc6d7f647 | — | — | Beyonder | portrait-only | — |
-| 3ccd787636c681b9b54feeb2b56f87bf | — | — | Master Mold | portrait-only | — |
+| 3ccd787636c681b9b54feeb2b56f87bf | MasterMold | Verified source manifest | Master Mold | local-sprite | /assets/notion-actors/cosmic-original-MasterMold.png |
 | 3ccd787636c681bd9f2fe2b20d9f5c9a | — | — | Wenwu — The Mandarin | portrait-only | — |
 | 3ccd787636c681e3b51ceb6450c88e86 | — | — | Korvac — Michael Korvac | portrait-only | — |
 | 3ccd787636c681148311edb79123aafd | — | — | Hunter Shieldbearer | local-sprite | /assets/sprites/minions/Hunter_Shieldbearer.png |
@@ -248,7 +248,7 @@ Battle ID is runtime state, never an artwork identity. Match page ID first, then
 | 3cbd787636c6813e9fd0efc1d19e0d5b | — | — | Mystique — Raven Darkhölme | portrait-only | — |
 | 3cbd787636c6816787aced3568639a5f | — | — | Tinkerer — Phineas Mason | portrait-only | — |
 | 3cbd787636c68168b7e2e7aaf1b3e4fa | — | — | Wraith — Yuri Watanabe | portrait-only | — |
-| 3cbd787636c681e3b271df11fdd4dacb | — | — | Taskmaster — Tony Masters | portrait-only | — |
+| 3cbd787636c681e3b271df11fdd4dacb | Taskmaster | Verified source manifest | Taskmaster — Tony Masters | local-sprite | /assets/notion-actors/cosmic-original-Taskmaster.png |
 | 3cbd787636c681e49226de8b2617f93d | — | — | Enchantress — Amora | portrait-only | — |
 | 3cbd787636c681e9bd77db179b8fbc97 | — | — | Omega Red — Arkady Rossovich | portrait-only | — |
 | 3cbd787636c681138aaed1666c4d5df9 | — | — | Symbiote — Brute | local-sprite | /assets/sprites/minions/Symbiote_Brute.png |
@@ -277,16 +277,16 @@ Battle ID is runtime state, never an artwork identity. Match page ID first, then
 | 3cbd787636c6811ab7c9fc551022379f | — | — | Purple Man — Zebediah Killgrave | portrait-only | — |
 | 3cbd787636c68126ab76ccd05f1504f0 | — | — | Shocker — Herman Schultz | portrait-only | — |
 | 3cbd787636c6812dafd8dfc13681d282 | — | — | Malekith the Accursed | portrait-only | — |
-| 3cbd787636c6812e8769e127e25f22b1 | — | — | Hela | portrait-only | — |
+| 3cbd787636c6812e8769e127e25f22b1 | Hela | Verified source manifest | Hela | local-sprite | /assets/notion-actors/cosmic-original-Hela.png |
 | 3cbd787636c68134a5a2dc472692db26 | — | — | Shadow King | portrait-only | — |
 | 3cbd787636c6813893befa08d672d225 | — | — | Lizard — Curt Connors | portrait-only | — |
 | 3cbd787636c6813a8a6cfac2702e06da | — | — | Chameleon — Dmitri Smerdyakov | portrait-only | — |
 | 3cbd787636c6813b80a8d9f9bad10d0a | — | — | Morlun | portrait-only | — |
 | 3cbd787636c68146844ecdd7eaf5c53a | — | — | Hydro-Man — Morris Bench | portrait-only | — |
-| 3cbd787636c68146bacbe1613983cfb3 | — | — | M.O.D.O.K. | portrait-only | — |
+| 3cbd787636c68146bacbe1613983cfb3 | MODOK | Verified source manifest | M.O.D.O.K. | local-sprite | /assets/notion-actors/cosmic-original-MODOK.png |
 | 3cbd787636c6814987ddfe9fa9c4d540 | — | — | Mister Negative — Martin Li | portrait-only | — |
 | 3cbd787636c681549f76e9b8493235f4 | — | — | Molten Man — Mark Raxton | portrait-only | — |
-| 3cbd787636c68160a7baf87fd5b8ff02 | — | — | Annihilus | portrait-only | — |
+| 3cbd787636c68160a7baf87fd5b8ff02 | Annihilus | Verified source manifest | Annihilus | local-sprite | /assets/notion-actors/cosmic-original-Annihilus.png |
 | 3cbd787636c68162862cfb2f4b7c503f | — | — | Loki Laufeyson | portrait-only | — |
 | 3cbd787636c68171875ee593229154e7 | — | — | Morbius — Michael Morbius | portrait-only | — |
 | 3cbd787636c681739108eea00b8156fd | — | — | Shriek — Frances Barrison | portrait-only | — |
@@ -299,7 +299,7 @@ Battle ID is runtime state, never an artwork identity. Match page ID first, then
 | 3cbd787636c68182a2f1cbe09a384e6e | — | — | Abomination — Emil Blonsky | portrait-only | — |
 | 3cbd787636c68183afa9c5ef5ff6e04d | — | — | Rhino — Aleksei Sytsevich | portrait-only | — |
 | 3cbd787636c681869f0cc9446affc3cd | — | — | Surtur | portrait-only | — |
-| 3cbd787636c6818d833fdb2d7e8b9a40 | — | — | Knull | portrait-only | — |
+| 3cbd787636c6818d833fdb2d7e8b9a40 | Knull | Verified source manifest | Knull | local-sprite | /assets/notion-actors/cosmic-original-Knull.png |
 | 3cbd787636c6818f8e78e56ec606e31a | — | — | Tombstone — Lonnie Lincoln | portrait-only | — |
 | 3cbd787636c68198ac9acc4e930d9efc | — | — | Mandarin | portrait-only | — |
 | 3cbd787636c68198bf19f0450095ebee | — | — | Killmonger — Erik Killmonger | portrait-only | — |
@@ -312,7 +312,7 @@ Battle ID is runtime state, never an artwork identity. Match page ID first, then
 | 3cbd787636c681c2a8ade4efd80d92b6 | — | — | Dormammu | portrait-only | — |
 | 3cbd787636c681c38481fd68cb6f7140 | — | — | Mysterio — Quentin Beck | portrait-only | — |
 | 3cbd787636c681c4ab08fa5d0a5a0f94 | — | — | Sandman — Flint Marko | portrait-only | — |
-| 3cbd787636c681c5abd1d092a4ae39f1 | — | — | Dark Phoenix | portrait-only | — |
+| 3cbd787636c681c5abd1d092a4ae39f1 | DarkPhoenix | Verified source manifest | Dark Phoenix | local-sprite | /assets/notion-actors/cosmic-original-DarkPhoenix.png |
 | 3cbd787636c681cab155d9f00409ad1b | — | — | Juggernaut — Cain Marko | portrait-only | — |
 | 3cbd787636c681cba86ec24e6016dd8c | — | — | Ultron | local-sprite | /assets/sprites/minions/Ultron.png |
 | 3cbd787636c681d19e87ec5554216caa | — | — | Mister Sinister — Nathaniel Essex | portrait-only | — |
@@ -326,8 +326,8 @@ Battle ID is runtime state, never an artwork identity. Match page ID first, then
 | 3cbd787636c681eebf20ef5f70f7a220 | — | — | Kraven the Hunter — Sergei Kravinoff | portrait-only | — |
 | 3cbd787636c681f5a863c96dd2f321fa | — | — | Apocalypse — En Sabah Nur | portrait-only | — |
 | 3cbd787636c681f7a4a4e26235e149c5 | — | — | Magneto — Erik Lehnsherr | portrait-only | — |
-| 3cbd787636c681f7b11fc1fcc8f302b1 | — | — | Thanos | local-sprite | /assets/notion-actors/thanos.png |
-| 3cbd787636c681fb8da9ed452876d580 | — | — | Venom — Eddie Brock | portrait-only | — |
+| 3cbd787636c681f7b11fc1fcc8f302b1 | Thanos | Verified source manifest | Thanos | local-sprite | /assets/notion-actors/cosmic-original-Thanos.png |
+| 3cbd787636c681fb8da9ed452876d580 | VenomBoss | Verified source manifest | Venom — Eddie Brock | local-sprite | /assets/notion-actors/cosmic-original-VenomBoss.png |
 | 3cbd787636c681fca0cafc951ccd3868 | — | — | Maestro | portrait-only | — |
 | 3cbd787636c681fdbfecf83075f18e39 | — | — | Super-Skrull — Kl’rt | portrait-only | — |
 | 3cbd787636c681ffa87ccc6cd3794864 | — | — | Onslaught | portrait-only | — |

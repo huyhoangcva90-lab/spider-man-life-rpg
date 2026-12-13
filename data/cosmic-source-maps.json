@@ -1,0 +1,277 @@
+{
+  "method": "Deterministic 16:9 camera crops from original Scene2d art layers and original texture/animation atlases. Static first frames; no game process, combat entities, HUD or AI repaint. Dynamic particles/shaders are omitted.",
+  "records": [
+    {
+      "mapId": "401d787636c68109b33ee2c162c76b99",
+      "key": "cosmic-07-asgard",
+      "name": "Asgard — Fall of the Golden City",
+      "level": "Level07",
+      "image": "/assets/battle-maps/cosmic-original/cosmic-07-asgard.webp",
+      "source": "Content/Level/Scene2d/Level07/Level07_part02Art.zpbn",
+      "sourceSHA256": "73c86e365206f583a2e35260a9e048a6137a6e897b8a42382766d0ff34f7f800",
+      "camera": [
+        0,
+        12,
+        480,
+        270
+      ],
+      "layers": 14,
+      "omittedDecorativeLayers": 0
+    },
+    {
+      "mapId": "401d787636c6812abc3cc0c32dc238d1",
+      "key": "cosmic-06-blue-area-of-the-moon",
+      "name": "Blue Area of the Moon — Full Moon of the Insectoids",
+      "level": "Level06",
+      "image": "/assets/battle-maps/cosmic-original/cosmic-06-blue-area-of-the-moon.webp",
+      "source": "Content/Level/Scene2d/Level06/Level06Art.zpbn",
+      "sourceSHA256": "cd049953455d8e4b1e99efeff0994502d9053e8506fcb90a3bcdf4389704fea2",
+      "camera": [
+        0,
+        12,
+        480,
+        270
+      ],
+      "layers": 4,
+      "omittedDecorativeLayers": 0
+    },
+    {
+      "mapId": "401d787636c6812cad50e7a409981553",
+      "key": "cosmic-05-wakanda",
+      "name": "Wakanda — Battle for Birnin Zana",
+      "level": "Level05",
+      "image": "/assets/battle-maps/cosmic-original/cosmic-05-wakanda.webp",
+      "source": "Content/Level/Scene2d/Level05/Level05_part01Art.zpbn",
+      "sourceSHA256": "b087c367ed50a63f103d6eaa3e489a0807a6038d50d15d4231366612a9eeee55",
+      "camera": [
+        160,
+        288,
+        480,
+        270
+      ],
+      "layers": 6,
+      "omittedDecorativeLayers": 0
+    },
+    {
+      "mapId": "401d787636c681368f10f3cc2ddeb228",
+      "key": "cosmic-14-arthros-citadel",
+      "name": "Arthros Citadel — Negative Zone Showdown",
+      "level": "Level14",
+      "image": "/assets/battle-maps/cosmic-original/cosmic-14-arthros-citadel.webp",
+      "source": "Content/Level/Scene2d/Level14/Level14_part01_art.zpbn",
+      "sourceSHA256": "bebe06cc27baae6ce083a6470ea386d8840546230695118b9eed0e2d480d231a",
+      "camera": [
+        360,
+        12,
+        480,
+        270
+      ],
+      "layers": 5,
+      "omittedDecorativeLayers": 0
+    },
+    {
+      "mapId": "401d787636c6813e9c2ff66d2615124b",
+      "key": "cosmic-03-helicarrier",
+      "name": "Helicarrier — Operation Jailbreak",
+      "level": "Level03",
+      "image": "/assets/battle-maps/cosmic-original/cosmic-03-helicarrier.webp",
+      "source": "Content/Level/Scene2d/Level03/Level03_part01Art.zpbn",
+      "sourceSHA256": "18fb39865b9c2baee7d6bf91f1ef029eef639e6300ee3da43cdd76314d65f266",
+      "camera": [
+        0,
+        12,
+        480,
+        270
+      ],
+      "layers": 3,
+      "omittedDecorativeLayers": 0
+    },
+    {
+      "mapId": "401d787636c68146b834d3de392ab37b",
+      "key": "cosmic-02-genosha",
+      "name": "Genosha — Heavy Metal",
+      "level": "Level02",
+      "image": "/assets/battle-maps/cosmic-original/cosmic-02-genosha.webp",
+      "source": "Content/Level/Scene2d/Level02/Level02Art.zpbn",
+      "sourceSHA256": "7fb3a7320b5f9ab37db260f7c617b5f2907893a6fe8b5318901c6239163c89ea",
+      "camera": [
+        320,
+        108,
+        480,
+        270
+      ],
+      "layers": 5,
+      "omittedDecorativeLayers": 0
+    },
+    {
+      "mapId": "401d787636c6816da63accf403ca3387",
+      "key": "cosmic-09-klyntar",
+      "name": "Klyntar — Return of the King",
+      "level": "Level09",
+      "image": "/assets/battle-maps/cosmic-original/cosmic-09-klyntar.webp",
+      "source": "Content/Level/Scene2d/Level09/Level09Art.zpbn",
+      "sourceSHA256": "00e18c182dc155683449292c6c08f2b459684d8f1307e41230851e8c73360c86",
+      "camera": [
+        40,
+        12,
+        480,
+        270
+      ],
+      "layers": 3,
+      "omittedDecorativeLayers": 0
+    },
+    {
+      "mapId": "401d787636c6819ca6b5ca75d9aea67f",
+      "key": "cosmic-13-heteropteron",
+      "name": "Heteropteron — Hell is the Hive",
+      "level": "Level13",
+      "image": "/assets/battle-maps/cosmic-original/cosmic-13-heteropteron.webp",
+      "source": "Content/Level/Scene2d/Level13/Level13_art.zpbn",
+      "sourceSHA256": "bb75e0aacb41074ec01ebc64b7acda03ebc64ba20d1b6f971ba0ada82f4c25a2",
+      "camera": [
+        2688,
+        24,
+        480,
+        270
+      ],
+      "layers": 8,
+      "omittedDecorativeLayers": 0
+    },
+    {
+      "mapId": "401d787636c6819db9a0eede5839b20e",
+      "key": "cosmic-15-nyc-rooftops",
+      "name": "NYC Rooftops — The Last Battle",
+      "level": "Level15",
+      "image": "/assets/battle-maps/cosmic-original/cosmic-15-nyc-rooftops.webp",
+      "source": "Content/Level/Scene2d/Level15/Level15_art.zpbn",
+      "sourceSHA256": "592f60a9a9067039915960bdfaffc940ef7f88965800b75ca76b145bd6df8c0a",
+      "camera": [
+        640,
+        12,
+        480,
+        270
+      ],
+      "layers": 26,
+      "omittedDecorativeLayers": 0
+    },
+    {
+      "mapId": "401d787636c681a5bf55dd4c015043de",
+      "key": "cosmic-10-hala",
+      "name": "Hala — The Kree/Bugs War",
+      "level": "Level10",
+      "image": "/assets/battle-maps/cosmic-original/cosmic-10-hala.webp",
+      "source": "Content/Level/Scene2d/Level10/Level10Art.zpbn",
+      "sourceSHA256": "a015eb46017e9f425ad98b3000e4a87c8d06b64450030538e247c1e4ee786c64",
+      "camera": [
+        480,
+        12,
+        480,
+        270
+      ],
+      "layers": 6,
+      "omittedDecorativeLayers": 0
+    },
+    {
+      "mapId": "401d787636c681ac85f5c1205e0707a3",
+      "key": "cosmic-11-sanctuary-ii",
+      "name": "Sanctuary II — The Great Experiment",
+      "level": "Level11",
+      "image": "/assets/battle-maps/cosmic-original/cosmic-11-sanctuary-ii.webp",
+      "source": "Content/Level/Scene2d/Level11/Level11Art.zpbn",
+      "sourceSHA256": "c5477109498a35d2936428f4bd7237085c1f7d5ec39930a316f81f3d507a8a15",
+      "camera": [
+        640,
+        12,
+        480,
+        270
+      ],
+      "layers": 13,
+      "omittedDecorativeLayers": 0
+    },
+    {
+      "mapId": "401d787636c681b2bad4fb9b3fab5e61",
+      "key": "cosmic-04-savage-land",
+      "name": "Savage Land — Rumble in the Jungle",
+      "level": "Level04",
+      "image": "/assets/battle-maps/cosmic-original/cosmic-04-savage-land.webp",
+      "source": "Content/Level/Scene2d/Level04/Level04Art.zpbn",
+      "sourceSHA256": "131a16716ac1b00cd694fd51898ff78c880635edaeb260f905b4e27d79998774",
+      "camera": [
+        480,
+        96,
+        480,
+        270
+      ],
+      "layers": 8,
+      "omittedDecorativeLayers": 0
+    },
+    {
+      "mapId": "401d787636c681f78b47e30e7a747aec",
+      "key": "cosmic-12-fort-galactus",
+      "name": "Fort Galactus — Free the Eater of Worlds",
+      "level": "Level12",
+      "image": "/assets/battle-maps/cosmic-original/cosmic-12-fort-galactus.webp",
+      "source": "Content/Level/Scene2d/Level12/Level12_art.zpbn",
+      "sourceSHA256": "0ce3543b1045744c9ac5fdf0fd03f40c4c6f6de93c42c0c16cdf6e9cac4df45a",
+      "camera": [
+        320,
+        12,
+        480,
+        270
+      ],
+      "layers": 3,
+      "omittedDecorativeLayers": 0
+    },
+    {
+      "mapId": "401d787636c681fda5a9da6542d42459",
+      "key": "cosmic-08-destromundo",
+      "name": "Destromundo — The Flying Menagerie",
+      "level": "Level08",
+      "image": "/assets/battle-maps/cosmic-original/cosmic-08-destromundo.webp",
+      "source": "Content/Level/Scene2d/Level08/Level08Art.zpbn",
+      "sourceSHA256": "82b765664143237694f0524db0d1caebaa8d3a6be8c3e87338e9e18fdf5be1ca",
+      "camera": [
+        160,
+        12,
+        480,
+        270
+      ],
+      "layers": 10,
+      "omittedDecorativeLayers": 0
+    },
+    {
+      "mapId": "401d787636c6812cb5cbfb318c79a5e3",
+      "key": "cosmic-00-nova-cruiser",
+      "name": "Nova Cruiser — Train for Battle",
+      "level": "LevelPrologue",
+      "image": "/assets/battle-maps/cosmic-original/cosmic-00-nova-cruiser.webp",
+      "source": "Content/Level/Scene2d/LevelPrologue/LevelPrologueArt.zpbn",
+      "sourceSHA256": "1fefabf8d5c653132870ccddd7b2f878e7aa0c85b83169d0c695a96eafa71d26",
+      "camera": [
+        567,
+        12,
+        480,
+        270
+      ],
+      "layers": 1,
+      "omittedDecorativeLayers": 0
+    },
+    {
+      "mapId": "401d787636c6816d8346c41942310145",
+      "key": "cosmic-01-nyc",
+      "name": "New York City — Road to Annihilation",
+      "level": "Level01",
+      "image": "/assets/battle-maps/cosmic-original/cosmic-01-nyc.webp",
+      "source": "Content/Level/Scene2d/Level01/Level01Art.zpbn",
+      "sourceSHA256": "d2d7d5f217f566a2c5bcecfd47f5e5dc78a77a0e8c75124aecf079445bd6a9a3",
+      "camera": [
+        480,
+        540,
+        480,
+        270
+      ],
+      "layers": 1,
+      "omittedDecorativeLayers": 0
+    }
+  ]
+}
