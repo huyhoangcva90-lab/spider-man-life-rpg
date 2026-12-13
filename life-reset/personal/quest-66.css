@@ -56,6 +56,30 @@ body.quest #detail{width:min(540px,calc(100vw - 24px));padding:0;border:2px soli
 .quest-segments{display:flex;gap:3px}
 .quest-segments i{display:block;flex:1;height:3px;background:#395067}
 .quest-segments i.verified{background:#8adbb5}
+.quest-66-badges .quest-streak{position:static;display:flex;align-items:center;gap:4px;border-color:#f4a54f;color:#ffb159;background:#211b17e8;font-size:12px;text-transform:none}
+.quest-streak svg{width:14px;height:16px;fill:currentColor;stroke-width:1}
+.quest-quantity-track{height:4px;margin-top:10px;overflow:hidden;background:#3a4c5c;border-radius:1px}
+.quest-quantity-track i{display:block;height:100%;background:#7ecdeb;transition:width .25s ease}
+.quest-66-card .quest-check:not(.done):not(.quest-66-accept) svg{opacity:.28}
+.quest-completed-below{margin-top:28px;border-top:1px solid #40586b;padding-top:18px}
+.quest-completed-below h2{font:700 14px Archivo,Arial,sans-serif;color:#b4cfbf;margin:0 0 14px}
+#quest-completion{position:fixed;inset:auto 0 0;margin:0 auto;width:min(540px,100%);max-height:90dvh;overflow:auto;box-sizing:border-box;border:1px solid #75828c;border-bottom:0;border-radius:18px 18px 0 0;padding:0;background:#152432;color:#f2e6cd;box-shadow:0 -10px 50px #0008}
+#quest-completion::backdrop{background:#030c16b8;backdrop-filter:blur(3px)}
+.quest-completion-sheet{padding:12px 22px max(22px,env(safe-area-inset-bottom));font:14px/1.5 Archivo,Arial,sans-serif}
+.sheet-grip{display:block;width:38px;height:4px;background:#75828c;border-radius:4px;margin:0 auto 20px}
+.sheet-kicker{font-size:10px;letter-spacing:.15em;color:#f3b178;margin:0 0 5px}
+.quest-completion-sheet h2{font-size:24px;line-height:1.25;margin:0 0 22px;overflow-wrap:anywhere}
+.quest-amount-label{display:block;font-size:13px;font-weight:700}.quest-amount-label>span{float:right;color:#b8c8d2;font-weight:400}
+.quest-amount-control{display:flex;gap:10px;margin:10px 0}
+.quest-amount-control input{min-width:0;width:100%;font:700 28px Archivo,Arial,sans-serif;text-align:center;background:#0c1b29;color:#fff1d4;border:1px solid #647d8f;border-radius:4px;padding:10px;box-sizing:border-box}
+.quest-amount-control button{flex:0 0 44px;border:1px solid #8296a2;background:#263b4b;color:#fff1d4;border-radius:4px;font-size:24px}
+.quest-completion-sheet progress{width:100%;height:5px;accent-color:#7ecdeb;display:block;margin:12px 0 20px}
+.quest-proof-list{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px;color:#bdccd5;font-size:12px}
+.quest-proof-list li{display:flex;align-items:start;gap:9px}.quest-proof-list svg{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:2}.quest-proof-list .verified{color:#9bd4b5}
+.quest-attestation{display:flex;align-items:start;gap:10px;padding:12px 0;font-size:13px;border-top:1px solid #3b5263}.quest-attestation input{width:20px;height:20px;flex-shrink:0;accent-color:#df7656}
+.quest-completion-sheet footer{display:flex;gap:12px;margin-top:22px}.quest-completion-sheet footer button{min-height:48px;flex:1;padding:10px;border:1px solid #8b998e;border-radius:4px;color:#eee4cd;background:#243b4b;font-weight:700;font-size:14px}.quest-completion-sheet [data-submit]{flex:1.6;background:#eee1c2;color:#23323a;border-color:#fff3d4;display:flex;align-items:center;justify-content:center;gap:8px}.quest-completion-sheet [data-submit] svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.quest-completion-sheet button:disabled{opacity:.45}.quest-completion-sheet .error{color:#ffb8a5;font-size:13px;white-space:pre-wrap}.quest-completion-sheet :focus-visible{outline:2px solid #a5d9ed;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.quest-quantity-track i{transition:none}}
 @media(min-width:900px){
  .quest-board-content.with-daily{grid-template-columns:minmax(0,355px) minmax(0,1fr);align-items:start}
  .quest-board-content.with-daily>.quest-grid{align-self:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:33px}

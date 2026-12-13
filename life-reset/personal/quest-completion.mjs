@@ -1,0 +1,53 @@
+import {questMetrics,unitLabel} from './quest-metrics.mjs';
+// A persistent UUID survives timeouts/reloads. Never issue a second claim while its outcome is unknown.
+export function questCompletion({store,esc,icon,storage=localStorage,fetcher=fetch}){
+ const key=id=>'spider_quest_action_v1:'+id.replaceAll('-','');
+ async function request(url,options){const response=await fetcher(url,options),p=await response.json();if(!response.ok||!p.ok)throw Object.assign(Error(p.error||'Chưa xác nhận lưu Quest.'),{accepted:p.accepted});return p;}
+ async function send(id,input){
+  let pending;try{pending=JSON.parse(storage.getItem(key(id))||'null');}catch{throw Error('Chưa đọc được lệnh đang lưu trên thiết bị.');}
+  if(!pending){pending={...input,questId:id,actionId:crypto.randomUUID()};storage.setItem(key(id),JSON.stringify(pending));}
+  let receipt;
+  try{receipt=pending.resumeOnly?await request('/api/quest?operation='+pending.actionId,{cache:'no-store'}):await request('/api/quest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pending)});}catch(error){if(error.accepted===false)storage.removeItem(key(id));throw error;}
+  for(let n=0;n<90;n++){
+   const status=receipt.operation?.status;
+   if(status==='Applied'){storage.removeItem(key(id));return receipt;}
+   if(status==='Rejected'){storage.removeItem(key(id));throw Error(receipt.operation.error||'Quest chưa đạt mục tiêu.');}
+   if(status==='Error')throw Error(receipt.operation.error||'Lệnh cần đối chiếu; chưa gửi thêm lần hai.');
+   await new Promise(r=>setTimeout(r,1500));receipt=await request('/api/quest?operation='+pending.actionId,{cache:'no-store'});
+  }
+  throw Error('Lệnh vẫn đang xử lý. Mở lại để kiểm tra, không bấm tạo lệnh khác.');
+ }
+ return async function open(id){
+  const q=store.data.quests.find(q=>q.id===id);if(!q)return;
+  let dialog=document.getElementById('quest-completion');if(!dialog){dialog=document.createElement('dialog');dialog.id='quest-completion';document.body.append(dialog);}
+  dialog.setAttribute('aria-label','Hoàn thành '+q.title);dialog.innerHTML=`<form class="quest-completion-sheet"><span class="sheet-grip" aria-hidden="true"></span><p class="sheet-kicker">DAILY LOG</p><h2>${esc(q.title)}</h2><div data-sheet-body role="status">Đang kiểm tra tiến độ…</div><p class="error" role="alert"></p><footer><button type="button" data-cancel>Hủy</button><button type="submit" disabled data-submit>Hoàn thành ${icon('check')}</button></footer></form>`;
+  let busy=false;dialog.oncancel=e=>{if(busy)e.preventDefault();};dialog.querySelector('[data-cancel]').onclick=()=>dialog.close();if(!dialog.open)dialog.showModal();
+  try{
+   const proof=await request('/api/quest?id='+encodeURIComponent(id),{cache:'no-store'});if(!dialog.open)return;
+   const metrics=questMetrics(q,store.data),quant=proof.quantity;
+   if(proof.pending&&proof.actionId&&!storage.getItem(key(id)))storage.setItem(key(id),JSON.stringify({actionId:proof.actionId,resumeOnly:true}));
+   const resumable=!!storage.getItem(key(id));
+   const body=dialog.querySelector('[data-sheet-body]');
+   body.innerHTML=proof.claimed?'<p>Đã hoàn thành và lưu phần thưởng trong Notion.</p>':proof.legacyComplete?'<p>Quest đã hoàn thành trong Notion.</p>':`${quant?`<label class="quest-amount-label">Đã thực hiện <span>/${esc(quant.target)} ${esc(unitLabel(quant.unit))}</span><div class="quest-amount-control"><button type="button" data-minus aria-label="Giảm tiến độ">−</button><input aria-label="Số lượng đã thực hiện" name="amount" type="number" min="0" max="1000000000" step="any" required value="${esc(quant.current??0)}"><button type="button" data-plus aria-label="Tăng tiến độ">+</button></div></label><progress max="${esc(quant.target)}" value="${esc(quant.current??0)}"></progress>`:''}<ul class="quest-proof-list">${(proof.checks||[]).map(c=>`<li data-proof="${esc(c.key)}" class="${c.verified?'verified':''}">${icon(c.verified?'check':'right')}<span>${esc(c.detail||c.label)}</span></li>`).join('')}</ul>${proof.habitAttestationAllowed?'<label class="quest-attestation"><input type="checkbox" name="habit">Tôi đã thực hiện Habit này hôm nay — lưu vào Daily</label>':''}${proof.manualFocusAllowed?'<label class="quest-attestation"><input type="checkbox" name="focus">Tôi xác nhận đã thực hiện đủ thời gian tập trung</label>':''}${proof.acceptRequired?'<p>Nhận nhiệm vụ trước khi ghi tiến độ.</p>':''}${resumable?'<p>Có lệnh chưa xác nhận. Kiểm tra lại kết quả trước khi gửi tiến độ mới.</p>':''}`;
+   const submit=dialog.querySelector('[data-submit]'),amount=dialog.querySelector('[name=amount]');
+   function update(){const n=amount?amount.valueAsNumber:null,partial=quant&&Number.isFinite(n)&&n<quant.target;const canCheck=(proof.checks||[]).every(c=>c.verified||c.key==='quantity'&&quant||c.key==='habit'&&dialog.querySelector('[name=habit]')?.checked||c.key==='focus'&&dialog.querySelector('[name=focus]')?.checked);
+    submit.disabled=!store.writable.has('quests')||proof.claimed||proof.legacyComplete||proof.blocked||proof.acceptRequired||!(resumable||partial||canCheck)||amount&&!amount.validity.valid;
+    submit.innerHTML=resumable?'Kiểm tra lệnh':partial?'Lưu tiến độ':`Hoàn thành ${icon('check')}`;
+    if(amount)dialog.querySelector('progress').value=Number.isFinite(n)?n:0;
+   }
+   body.oninput=update;body.onchange=update;
+   for(const [selector,delta]of [['[data-minus]',-1],['[data-plus]',1]])body.querySelector(selector)?.addEventListener('click',()=>{amount.value=String(Math.max(0,(amount.valueAsNumber||0)+delta));update();});
+   update();
+   dialog.querySelector('form').onsubmit=async event=>{event.preventDefault();if(busy||submit.disabled)return;busy=true;dialog.setAttribute('aria-busy','true');submit.disabled=true;dialog.querySelector('[data-cancel]').disabled=true;
+    const lock='quest:'+id.replaceAll('-','');store.busy.add(lock);store.revision++;store.notify();
+    try{
+     const n=amount?.valueAsNumber,partial=quant&&n<quant.target;
+     if(!resumable&&!partial&&dialog.querySelector('[name=habit]')?.checked){const habit=store.data.habits.find(h=>h.rawId?.replaceAll('-','')===proof.habitId?.replaceAll('-',''));if(!habit)throw Error('Chưa đọc được Habit hiện tại; tải lại trước khi xác nhận.');await request('/api/habit-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:crypto.randomUUID(),habitId:habit.rawId,day:new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date()),checked:true,expectedEditedAt:habit.editedAt})});}
+     await send(id,{action:partial?'progress-quest':'claim-quest',...(quant?{amount:n}:{}),...(dialog.querySelector('[name=focus]')?.checked?{attestFocus:true}:{})});
+     await store.refresh({force:true});store.onSaved({kind:'quests',id});dialog.close();
+    }catch(error){dialog.querySelector('.error').textContent=error.message;}
+    finally{busy=false;store.busy.delete(lock);store.notify();dialog.removeAttribute('aria-busy');dialog.querySelector('[data-cancel]').disabled=false;if(dialog.open){submit.disabled=false;submit.textContent='Kiểm tra và thử lại';}}
+   };
+  }catch(error){dialog.querySelector('.error').textContent=error.message;}
+ };
+}

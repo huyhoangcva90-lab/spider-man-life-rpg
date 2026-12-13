@@ -42,7 +42,7 @@ export class SpiderPersonalStore {
       this.configured=session?.configured;this.connected=!!session?.connected;
       if(!this.connected)throw Error('Dùng kết nối Gambit / Notion hiện có để tải dữ liệu.');
       const specs=[['habits',NOTION_GAME_DATABASES.habits],['tasks',NOTION_GAME_DATABASES.masterCalendar],['activeQuests',NOTION_GAME_DATABASES.activeQuests],['profile',NOTION_GAME_DATABASES.heroProfile],['habitPlans',HABIT_PLANNER_DATABASE_ID],['quests',NOTION_GAME_DATABASES.quests]].filter(([kind])=>
-        this.view==='quests'?kind==='quests':this.view==='habits'?kind==='habits'||kind==='habitPlans':true);
+        this.view==='quests'?['quests','habits','habitPlans'].includes(kind):this.view==='habits'?kind==='habits'||kind==='habitPlans':true);
       const next={...this.data},errors=[];const writable=new Set();
       const current=()=>request===this.request&&revision===this.revision;
       const publish=()=>{if(current()){this.data={...next};this.writable=new Set(writable);this.persist();this.notify();}};
@@ -54,7 +54,7 @@ export class SpiderPersonalStore {
         else if(kind==='habitPlans')next.habitPlans=pages.map(normalizeHabitPlan).filter(p=>!p.archived);
         else {next[kind]=pages.filter(p=>!p.archived&&!p.in_trash).map(p=>normalizeNotionPage(p,kind==='tasks'?'masterCalendar':kind));writable.add(kind==='tasks'?'masterCalendar':kind);}
         this.status='Đang đồng bộ Notion…';publish();
-        if(kind==='habits'){
+        if(kind==='habits'&&this.view!=='quests'){
           try {const history=await readDailyHabitHistory(next.habits.map(h=>h.rawId),this.fetcher);if(!current())return;next.remoteHabitHistory=history;next.habitHistorySyncedAt=new Date().toISOString();next.habitSyncedAt=next.habitHistorySyncedAt;writable.add('habits');publish();}
           catch{errors.push('lịch sử Habit');}
         }

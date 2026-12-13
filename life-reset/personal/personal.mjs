@@ -1,10 +1,11 @@
-import {habitHeatmap} from './habit-heatmap.mjs?build=quest-sync-2';
-import { helloRail, helloList, helloDetails } from './reference-views.mjs?build=quest-sync-2';
+import {questCompletion} from './quest-completion.mjs';
+import {habitHeatmap} from './habit-heatmap.mjs?build=quest-progress-3';
+import { helloRail, helloList, helloDetails } from './reference-views.mjs?build=quest-progress-3';
 import { SpiderPersonalStore, cleanId } from '../js/spider-personal-store.mjs?build=daily-1';
 import { vietnamDay } from '../js/personal-progress.mjs';
 import { HabitEditor } from './habit-editor.mjs';
-import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs?build=quest-sync-2';
-import {dailyQuestPanel} from './quest-daily-view.mjs?build=quest-sync-2';
+import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs?build=quest-progress-3';
+import {dailyQuestPanel} from './quest-daily-view.mjs?build=quest-progress-3';
 import {questEvidence} from './quest-evidence.mjs';
 import {linkGambitSession} from '../../js/integrations/GambitSessionLink.mjs';
 
@@ -19,6 +20,8 @@ const state={date:vietnamDay(),filter:'all',overdue:params.get('filter')==='over
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))||fallback;}catch{return fallback;}};
 state.habitView=['list','month','year'].includes(read('spider_habit_view_v2','list'))?read('spider_habit_view_v2','list'):'list';
 const store=new SpiderPersonalStore({view:quest?'quests':'habits',onChange:render,onSaved:detail=>{parent.postMessage({type:'SPIDEY_NOTION_CHECKIN',...detail},location.origin);}});
+const openQuestCompletion=questCompletion({store,esc,icon});
+document.addEventListener('click',event=>{const button=event.target.closest('[data-quest-complete]');if(button&&!button.disabled)openQuestCompletion(button.dataset.questComplete);});
 const habitEditor = new HabitEditor({ dialog: document.getElementById('detail'), store });
 document.addEventListener('click',event=>{const button=event.target.closest('[data-quest-detail]');if(button&&!button.disabled)openQuestDetail(button.dataset.questDetail);});
 document.addEventListener('error',event=>{const image=event.target;if(image?.tagName==='IMG'&&image.dataset.questFallback){const fallback=image.dataset.questFallback;delete image.dataset.questFallback;image.src=fallback;}},true);

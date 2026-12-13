@@ -57,6 +57,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/api/quest", "destination": "/api/quest.mjs" },
     {
       "source": "/api/battle",
       "destination": "/api/battle.mjs"

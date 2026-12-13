@@ -9,7 +9,7 @@
       "level": "Level07",
       "title": "[COSMIC] Asgard — Fall of the Golden City",
       "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level07]",
-      "missionId": null,
+      "missionId": "435d7876-36c6-81dc-8270-caa1d768c5e9",
       "sourceRoster": [
         {
           "code": "Bug",
@@ -114,7 +114,7 @@
       "level": "Level06",
       "title": "[COSMIC] Blue Area of the Moon — Full Moon of the Insectoids",
       "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level06]",
-      "missionId": null,
+      "missionId": "435d7876-36c6-81fd-9d60-ea912829a36e",
       "sourceRoster": [
         {
           "code": "DarkPhoenix",
@@ -223,7 +223,7 @@
       "level": "Level05",
       "title": "[COSMIC] Wakanda — Battle for Birnin Zana",
       "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level05]",
-      "missionId": null,
+      "missionId": "435d7876-36c6-8141-95ba-e8184b932f17",
       "sourceRoster": [
         {
           "code": "Bug",
@@ -328,7 +328,7 @@
       "level": "Level14",
       "title": "[COSMIC] Arthros Citadel — Negative Zone Showdown",
       "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level14]",
-      "missionId": null,
+      "missionId": "435d7876-36c6-81e5-ad73-cd5e839a52e9",
       "sourceRoster": [
         {
           "code": "SymbioteCrawler",
@@ -484,7 +484,7 @@
       "level": "Level03",
       "title": "[COSMIC] Helicarrier — Operation Jailbreak",
       "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level03]",
-      "missionId": null,
+      "missionId": "435d7876-36c6-811b-ba77-d83575aa6548",
       "sourceRoster": [
         {
           "code": "AIMRifle",
@@ -595,7 +595,7 @@
       "level": "Level02",
       "title": "[COSMIC] Genosha — Heavy Metal",
       "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level02]",
-      "missionId": null,
+      "missionId": "435d7876-36c6-81f1-9d7f-c2e0ae9204e6",
       "sourceRoster": [
         {
           "code": "Sentinel",
@@ -681,7 +681,7 @@
       "level": "Level09",
       "title": "[COSMIC] Klyntar — Return of the King",
       "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level09]",
-      "missionId": null,
+      "missionId": "435d7876-36c6-8129-8e8b-ef96b0090071",
       "sourceRoster": [
         {
           "code": "SymbioteCrawler",
@@ -778,7 +778,7 @@
       "level": "Level13",
       "title": "[COSMIC] Heteropteron — Hell is the Hive",
       "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level13]",
-      "missionId": null,
+      "missionId": "435d7876-36c6-81e0-b448-f8660178615c",
       "sourceRoster": [
         {
           "code": "BugFlying",
@@ -930,7 +930,7 @@
       "level": "Level15",
       "title": "[COSMIC] NYC Rooftops — The Last Battle",
       "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level15]",
-      "missionId": null,
+      "missionId": "435d7876-36c6-816b-989f-db815fd03465",
       "sourceRoster": [
         {
           "code": "BugShield",
@@ -1045,7 +1045,7 @@
       "level": "Level10",
       "title": "[COSMIC] Hala — The Kree/Bugs War",
       "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level10]",
-      "missionId": null,
+      "missionId": "435d7876-36c6-811c-94f8-f300c75cef1a",
       "sourceRoster": [
         {
           "code": "Drone",
@@ -1155,7 +1155,7 @@
       "level": "Level11",
       "title": "[COSMIC] Sanctuary II — The Great Experiment",
       "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level11]",
-      "missionId": null,
+      "missionId": "435d7876-36c6-81f9-b68f-f5a698abfe28",
       "sourceRoster": [
         {
           "code": "Sentinel",
@@ -1267,7 +1267,7 @@
       "level": "Level04",
       "title": "[COSMIC] Savage Land — Rumble in the Jungle",
       "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level04]",
-      "missionId": null,
+      "missionId": "435d7876-36c6-81bc-baf5-fecaf9f2f644",
       "sourceRoster": [
         {
           "code": "Sentinel",
@@ -1358,7 +1358,7 @@
       "level": "Level12",
       "title": "[COSMIC] Fort Galactus — Free the Eater of Worlds",
       "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level12]",
-      "missionId": null,
+      "missionId": "435d7876-36c6-81f7-8d24-d6cca03777d1",
       "sourceRoster": [
         {
           "code": "PossessedSilverSurfer",
@@ -1463,7 +1463,7 @@
       "level": "Level08",
       "title": "[COSMIC] Destromundo — The Flying Menagerie",
       "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level08]",
-      "missionId": null,
+      "missionId": "435d7876-36c6-815c-b04b-e30cce851b6a",
       "sourceRoster": [
         {
           "code": "BugRanged",
@@ -1562,7 +1562,7 @@
       "level": "LevelPrologue",
       "title": "[COSMIC] Nova Cruiser — Train for Battle",
       "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:LevelPrologue]",
-      "missionId": null,
+      "missionId": "435d7876-36c6-81bb-84e5-deb6236a3d0b",
       "sourceRoster": [
         {
           "code": "SwarmerBiter",
@@ -1632,7 +1632,7 @@
       "level": "Level01",
       "title": "[COSMIC] New York City — Road to Annihilation",
       "marker": "[SPIDER_COSMIC_CAMPAIGN_V1:Level01]",
-      "missionId": null,
+      "missionId": "435d7876-36c6-8177-a553-d38521e60a24",
       "sourceRoster": [
         {
           "code": "Bug",

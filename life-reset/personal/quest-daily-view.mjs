@@ -2,6 +2,7 @@
 export function dailyQuestGoals(q){
  const checks=q.objectiveChecks||{};
  return [
+  q.targetAmount>0?{label:'Đã thực hiện',target:`${q.currentAmount??0} / ${q.targetAmount} ${q.progressUnit||''}`,verified:(q.currentAmount??0)>=q.targetAmount}:null,
   q.focusTarget>0?{label:'Tập trung',target:`${q.focusTarget} phút`,verified:checks.focus}:null,
   q.streakTarget>0?{label:'Duy trì streak',target:`${q.streakTarget} ngày / habit`,verified:checks.habit}:null,
   q.habitIds?.length?{label:'Thói quen',target:`${q.habitIds.length} habit`,verified:checks.habit}:null,

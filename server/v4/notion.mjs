@@ -1,3 +1,4 @@
+import {makeQuestPlan,commitQuestPlan,createQuestLog,questLogProperties,questPublicLog,makeQuestProgressPlan,commitQuestProgressPlan} from './quest.mjs';
 import {HERO_PAGE_ID,GAME_LOG_DATABASE_ID,propertyValue,skillIds,sameId,publicGameRecord} from '../../js/integrations/notion/NotionGameAuthority.mjs';
 import {NOTION_GAME_DATABASES as DB} from '../../js/integrations/notion/NotionRecords.mjs';
 import {VERSION,fail,number,localDay,resolveTurn,convertEnergy} from './combat.mjs';
@@ -83,6 +84,8 @@ export async function loadState(call,heroPage,{fresh=false}={}){
 }
 export function stateProperties(state){return {[RUNTIME]:rich(JSON.stringify(state)),[INSTANCE]:rich(state.battleId),[OWNER]:rich(VERSION),'V4 Engine Enabled':{checkbox:true},HP:n(state.hero.hp),Energy:n(state.hero.energy),'Battle Point':n(state.hero.bp),Focus:n(state.hero.focus),Barrier:n(state.hero.barrier),'Battle Status':sel(state.status),'Combat Turn':n(state.turn),...(state.wave?{'Current Wave':n(state.wave)}:{}),'Effect State':rich(JSON.stringify(state.hero.effects)),'Cooldown State':rich(JSON.stringify(state.hero.cooldowns))};}
 export async function makePlan(call,input,{rng=Math.random}={}){
+ if(input.action==='claim-quest')return makeQuestPlan(call,input);
+ if(input.action==='progress-quest')return makeQuestProgressPlan(call,input);
  const heroPage=await page(call,HERO_PAGE_ID),p=fields(heroPage);
  if(input.action==='initialize'){
   const pending=await call('/v1/databases/'+GAME_LOG_DATABASE_ID+'/query','POST',{page_size:1,filter:{and:[{property:'Hero',relation:{contains:HERO_PAGE_ID}},{property:'V4 Mode',select:{does_not_equal:'QA'}},{or:[{property:'Combat Skill',relation:{is_not_empty:true}},{property:'Boss Skill',relation:{is_not_empty:true}},{property:'Source Event Key',rich_text:{starts_with:'combat-v4:'}}]},{or:['Draft','Processing','Error'].map(name=>({property:'Resolution Status',select:{equals:name}}))}]}});
@@ -114,7 +117,9 @@ export async function makePlan(call,input,{rng=Math.random}={}){
  return {before,after,result:resolved.result,writes,expected,heroId:HERO_PAGE_ID};
 }
 const comparable=p=>JSON.stringify(propertyValue(p));
-export async function commitPlan(call,plan){
+export async function commitPlan(call,plan,logId){
+ if(plan.kind==='quest')return commitQuestPlan(call,plan,logId);
+ if(plan.kind==='quest-progress')return commitQuestProgressPlan(call,plan,logId);
  const live=await page(call,HERO_PAGE_ID),pending={};
  for(const [key,after]of Object.entries(plan.writes)){
   const desired={type:Object.keys(after)[0],...after},actual=live.properties[key];
@@ -128,6 +133,7 @@ export async function commitPlan(call,plan){
 }
 export async function findLog(call,key){const q=await call('/v1/databases/'+GAME_LOG_DATABASE_ID+'/query','POST',{page_size:2,filter:{property:'Source Event Key',rich_text:{equals:key}}});if(q.has_more||q.results.length>1)throw fail('Trùng Source Event Key; cần đối chiếu.');return q.results[0];}
 export function logProperties(op,status){
+ if(op.plan.kind?.startsWith('quest'))return questLogProperties(op,status);
  const plan=op.plan,r=plan.result,hits=r.hits||[],counters=r.counters||[];
  return {'Resolution Status':sel(status),'V4 Payload':rich(op.fingerprint),'V4 Before':rich(JSON.stringify({state:plan.before,notion:plan.expected})),'V4 After':rich(JSON.stringify(plan.after)),'Combat Result':rich(JSON.stringify(r)),'V4 Error':rich(op.error||''),
   'HP Δ':n(plan.after.hero.hp-plan.before.hero.hp),'Enemy HP Δ':n(plan.after.enemies.reduce((sum,e)=>sum+e.hp,0)-plan.before.enemies.reduce((sum,e)=>sum+e.hp,0)),
@@ -135,6 +141,7 @@ export function logProperties(op,status){
   'Direct Damage':n(hits.reduce((sum,h)=>sum+h.damage,0)),'Boss Direct Damage':n(counters.reduce((sum,h)=>sum+h.damage,0)),'Effect Tick Damage':n(r.effectDamage||0),Outcome:sel(hits[0]?.outcome||'Applied')};
 }
 export async function createLog(call,op){
+ if(op.plan.kind?.startsWith('quest'))return createQuestLog(call,op);
  const input=op.input;
  return call('/v1/pages','POST',{parent:{database_id:GAME_LOG_DATABASE_ID},properties:{Event:{title:[{text:{content:'V4 · '+(input.action||'skill')}}]},Hero:rel([HERO_PAGE_ID]),'Combat Skill':rel(input.skillId?[input.skillId]:[]),'Boss Skill':rel(op.plan.result.counters?.[0]?.skillId?[op.plan.result.counters[0].skillId]:[]),'👹 Bosses & Minion':rel(op.plan.result.hits?.map(h=>h.targetId).filter(id=>!sameId(id,HERO_PAGE_ID))||[]),'Battle ID':rich(op.plan.after.battleId),'Source Event Key':rich(op.key),'Action ID':rich(input.actionId),'V4 Mode':sel('Live'),'Event Key':sel('Other'),Turn:n(op.plan.before.turn),...logProperties(op,'Processing')}});
 }
@@ -159,5 +166,5 @@ export async function setupSchema(call){
  }
  return {formulaSource:source,version:VERSION};
 }
-export const publicLog=page=>publicGameRecord(page,'logs');
+export const publicLog=page=>page.properties?.Quest?.relation?.length?questPublicLog(page):publicGameRecord(page,'logs');
 export {skills as loadCombatSkills};

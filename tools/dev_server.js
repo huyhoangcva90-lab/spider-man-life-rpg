@@ -67,6 +67,21 @@ const server = http.createServer((req, res) => {
       } catch (error) { res.writeHead(error.status || 502, { 'Content-Type': 'application/json', 'Cache-Control': 'private, no-store' }); res.end(JSON.stringify({ ok: false, partial: !!error.partial, error: error.message })); }
     }); return;
   }
+  if(rawUrl==='/api/quest'){
+    res.removeHeader('Access-Control-Allow-Origin');res.removeHeader('Access-Control-Allow-Methods');
+    if(!['GET','POST'].includes(req.method)||req.method==='POST'&&req.headers.origin!==`http://${req.headers.host}`){res.writeHead(403);res.end('{}');return;}
+    let body='';req.on('data',chunk=>{if(body.length<=8192)body+=chunk;});req.on('end',async()=>{try{
+      if(body.length>8192)throw Error('Request too large');
+      const {remoteBattle}=await import('../server/v4/remote.mjs');const query=new URL(req.url,'http://localhost').searchParams;
+      let result;if(req.method==='GET'&&!query.has('operation')){
+        const {notionClient}=await import('../server/v4/notion.mjs');const {inspectQuest}=await import('../server/v4/quest.mjs');
+        const token=process.env.NOTION_API_KEY||process.env.NOTION_TOKEN;if(!token)throw Error('Notion chưa kết nối');
+        const call=notionClient((path,options)=>fetch('https://api.notion.com'+path,{...options,headers:{Authorization:'Bearer '+token,'Notion-Version':'2022-06-28','Content-Type':'application/json'}}));
+        result={ok:true,...await inspectQuest(call,query.get('id'))};
+      }else result=await remoteBattle(req,body?JSON.parse(body):null,{operation:query.get('operation')});
+      res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(result));
+    }catch(error){res.writeHead(error.status||502,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false,error:error.message,accepted:error.accepted}));}});return;
+  }
   if (rawUrl === '/api/battle') {
     res.removeHeader('Access-Control-Allow-Origin');
     if (!['GET','POST'].includes(req.method) || req.method==='POST' && req.headers.origin!==`http://${req.headers.host}`) {res.writeHead(403);res.end('{}');return;}
