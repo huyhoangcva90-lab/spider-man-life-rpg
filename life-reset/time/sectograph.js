@@ -1,6 +1,6 @@
-import {readDailySleep} from './notion-sleep.mjs?build=focus-5';
-import {activityPaths} from './activity-style.mjs?build=focus-5';
-import { $, esc, icon, read, write, toast, dialog } from "./common.js?build=focus-5";
+import {readDailySleep} from './notion-sleep.mjs?build=time-layer-8';
+import {activityPaths} from './activity-style.mjs?build=time-layer-8';
+import { $, esc, icon, read, write, toast, dialog } from "./common.js?build=time-layer-8";
 import {
   key,
   time,
@@ -13,8 +13,8 @@ import {
   validEvent,
 } from "./calendar-model.mjs";
 
-import {routineEvents,mergeEvents} from './spider-calendar-sources.mjs?build=focus-5';
-import {calendarDays,readGoogleCalendar,selectedCalendarIds,googleCreateUrl} from './google-calendar.mjs?build=focus-5';
+import {routineEvents,mergeEvents} from './spider-calendar-sources.mjs?build=time-layer-8';
+import {calendarDays,readGoogleCalendar,selectedCalendarIds,googleCreateUrl} from './google-calendar.mjs?build=time-layer-8';
 import {linkGambitSession} from '../../js/integrations/GambitSessionLink.mjs';
 const storage = "spider_sectograph_v1",
   now = new Date(),
@@ -110,10 +110,16 @@ function clock() {
     [from, to] = rollingRange(t, s.mode, s.settings.fullDay),
     span = s.mode * 3600000,
     visible = visibleEvents(from, to),
-    events = [...laneEvents(visible.filter(e=>!e.routine)),...visible.filter(e=>e.routine)],
+    events = [...visible.filter(e=>!e.routine&&e.eventIcon==='sleep'),...laneEvents(visible.filter(e=>!e.routine&&e.eventIcon!=='sleep')),...visible.filter(e=>e.routine)],
     a = angle(t);
   let content = '<defs><linearGradient id="sleep-night" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#232c57"/><stop offset="1" stop-color="#8a72b4"/></linearGradient><pattern id="sleep-stars" width="26" height="29" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r=".8" fill="#fff2c4"/><path d="M19 17v4m-2-2h4" stroke="#ded4f4" stroke-width=".7"/></pattern></defs><circle cx="240" cy="240" r="203" fill="var(--surface)"/>';
-  if(s.mode===24&&sleepRecord.state==='recorded'){const a=angle(sleepRecord.a),b=a+(sleepRecord.b-sleepRecord.a)/86400000*Math.PI*2;const shape=arc(a,b,64,175,5);const moon=point((a+b)/2,148);content+=`<g class="sg-sleep-orbit" role="img" aria-label="Giấc ngủ đã ghi trong Daily"><title>Giấc ngủ ${time(new Date(sleepRecord.a))}–${time(new Date(sleepRecord.b))} · Daily Notion</title><path transform="translate(240 240)" d="${shape}" fill="url(#sleep-night)"/><path transform="translate(240 240)" d="${shape}" fill="url(#sleep-stars)"/><g class="sg-sleep-moon" transform="translate(${moon[0]-10} ${moon[1]-10}) scale(.85)"><path d="${activityPaths.sleep}"/></g></g>`;}
+  if(s.mode===24&&sleepRecord.state==='recorded'){
+    // Last night's tail belongs to this date; never wrap yesterday's bedtime
+    // around the dial and cover this afternoon's schedule.
+    const start=Math.max(sleepRecord.a,+new Date(s.date+'T00:00:00')),
+      end=Math.min(sleepRecord.b,+new Date(s.date+'T00:00:00')+86400000);
+    if(end>start){const a=angle(start),b=a+(end-start)/86400000*Math.PI*2,shape=arc(a,b,64,175,5),moon=point((a+b)/2,148);content+=`<g class="sg-sleep-orbit" role="img" aria-label="Giấc ngủ đã ghi trong Daily"><title>Giấc ngủ ${time(new Date(sleepRecord.a))}–${time(new Date(sleepRecord.b))} · Daily Notion</title><path transform="translate(240 240)" d="${shape}" fill="url(#sleep-night)"/><path transform="translate(240 240)" d="${shape}" fill="url(#sleep-stars)"/><g class="sg-sleep-moon" transform="translate(${moon[0]-10} ${moon[1]-10}) scale(.85)"><path d="${activityPaths.sleep}"/></g></g>`;}
+  }
   if (s.settings.scales) {
     const count = s.mode >= 12 ? 60 : 48;
     for (let i = 0; i < count; i++) {
@@ -124,13 +130,14 @@ function clock() {
     }
   }
   const labelCount = s.mode === 24 ? 24 : s.mode === 12 ? 12 : s.mode * 2;
+  let hourLabels='',eventLabels='';
   for (let i = 0; i < labelCount; i++) {
     const theta = (i / labelCount) * Math.PI * 2,
       p = point(theta, 184);
     let label =
       s.mode === 24 ? i : s.mode === 12 ? i || 12 : (i * s.mode) / labelCount;
     if (s.settings.noonTop && s.mode === 24) label = (i + 12) % 24;
-    content += `<text class="hour-label" x="${p[0]}" y="${p[1]}">${label}</text>`;
+    hourLabels += `<text class="hour-label" x="${p[0]}" y="${p[1]}">${label}</text>`;
   }
   if (s.settings.freeIntervals) {
     let end = from;
@@ -149,15 +156,16 @@ function clock() {
     }
   }
   for (const e of events) {
-    const start = Math.max(from, e.a),
-      end = Math.min(to, e.b);
-    if (end < start) continue;
+    const sleep=e.eventIcon==='sleep',dayStart=+new Date(s.date+'T00:00:00'),
+      start = Math.max(from, e.a, sleep?dayStart:-Infinity),
+      end = Math.min(to, e.b, sleep?dayStart+86400000:Infinity);
+    if (end < start || sleep&&end===start) continue;
     const isCurrent=start<=Date.now()&&Date.now()<end,isPast=end<=Date.now();
     const startAngle = angle(start),
       endAngle = startAngle + ((end - start) / span) * Math.PI * 2,
       color = /^#[\da-f]{6}$/i.test(e.color) ? e.color : palette[0],
-      outer = e.routine ? 189 : e.allDay ? 200 : Math.max(95, 176 - Math.min(e.lane, 3) * 24),
-      inner = e.routine ? 179 : e.allDay ? 192 : 63;
+      outer = e.routine ? 212 : e.allDay ? 212 : Math.max(95, 176 - Math.min(e.lane||0, 3) * 24),
+      inner = e.routine ? 206 : e.allDay ? 206 : 63;
     if (end === start) {
       const p1 = point(startAngle, 66),
         p2 = point(startAngle, 176);
@@ -170,10 +178,13 @@ function clock() {
         p = point(theta, (outer + inner) / 2),
         deg = ((theta * 180) / Math.PI) % 360,
         rotation = deg > 180 ? deg + 90 : deg - 90;
-      content += `<text class="sector-text" transform="translate(${p}) rotate(${rotation})">${esc(e.name.length > 25 ? e.name.slice(0, 23) + "…" : e.name)}</text>`;
+      const maxChars=Math.max(4,Math.floor((outer-inner-(activityPaths[e.eventIcon]?44:12))/6)),name=e.name.length>maxChars?e.name.slice(0,maxChars-1)+'…':e.name;
+      eventLabels += `<text class="sector-text" transform="translate(${p}) rotate(${rotation})"><title>${esc(e.name)} ${e.start}–${e.end}</title>${esc(name)}</text>`;
       if(endAngle-startAngle>.2&&activityPaths[e.eventIcon]){const spot=point(theta,outer-15);content+=`<g class="sg-sector-activity" transform="translate(${spot[0]-8} ${spot[1]-8}) scale(.67)"><path d="${activityPaths[e.eventIcon]}"/></g>`;}
     }
   }
+  // Labels paint after every sector, including long overnight Sleep events.
+  content+=`<g class="sg-event-labels">${eventLabels}</g><g class="sg-hour-labels">${hourLabels}</g>`;
   const pBoundary1 = point(angle(from), 64),
     pBoundary2 = point(angle(from), 205);
   content += `<path class="boundary" d="M ${pBoundary1} L ${pBoundary2}"/>`;
@@ -241,8 +252,9 @@ function agenda() {
   return `${agendaDate()}<div class="sg-list">${calendarEvents.map(agendaRow).join('')||`<p class="sg-empty">${empty}</p>`}<p class="sg-info">${esc(summary)}${sources.routine.length?'<br>Routine · Notion':''}</p>${connect}</div>`;
 }
 function sleepSummary(){
- const recorded=sleepRecord.state==='recorded',range=recorded?time(new Date(sleepRecord.a))+' – '+time(new Date(sleepRecord.b)):'No sleep interval';
- const note=recorded?fmt(sleepRecord.b-sleepRecord.a)+(sleepRecord.displayOnly?' · Daily display':' · Daily Notion'):sleepRecord.state==='loading'?'Reading Daily…':sleepRecord.state==='unavailable'?'Daily unavailable':'Add bedtime and wake time in Daily';
+ const recorded=sleepRecord.state==='recorded',start=recorded?Math.max(sleepRecord.a,+new Date(s.date+'T00:00:00')):0,
+   range=recorded?time(new Date(start))+' – '+time(new Date(sleepRecord.b)):'No sleep interval';
+ const note=recorded?fmt(sleepRecord.b-start)+(start>sleepRecord.a?' today':'')+(sleepRecord.displayOnly?' · Daily display':' · Daily Notion'):sleepRecord.state==='loading'?'Reading Daily…':sleepRecord.state==='unavailable'?'Daily unavailable':'Add bedtime and wake time in Daily';
  return `<div class="sg-sleep-card" data-sleep-state="${sleepRecord.state}">${icon('sleep')}<div><small>${sleepRecord.displayOnly?'SLEEP · DAILY DISPLAY':s.date===key(new Date())?'LAST NIGHT':'PREVIOUS NIGHT'}</small><strong>${esc(range)}</strong><span>${esc(note)}</span></div>${sleepRecord.sourceUrl?sourceLink(sleepRecord.sourceUrl,'Daily ↗'):''}</div>`;
 }
 function main() {

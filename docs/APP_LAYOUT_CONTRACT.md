@@ -11,3 +11,7 @@ Owner instruction, 2026-12-13: follow the supplied apps and stop inventing addit
 Use the local HelloHabit 3.6.1 APK onboarding Home/Reports images and existing clone as the visual reference. The Home image extracted for comparison is in ignored output, not redistributed. See [reference evidence](./FOCUS_UI_2026-12-13.md).
 
 A layout adjustment needs an actual source/reference or a new owner instruction. Missing source data must remain unknown; do not fabricate numbers to imitate promotional screenshots. Habit remains its own source. Only a Quest explicitly linked to a Habit by Hermes/Karen uses that Habit objective/art; never import the Habit list as Quest cards. Routine bug fixes should preserve this hierarchy.
+
+## Time overlap repair — 2026-12-14
+
+Preserve the restored Sectograph layout and circular time center. Last night's sleep is a background layer, clipped to the selected date (for an interval ending 07:00, show the 00:00–07:00 portion on that date). Keep the original timestamps in Notion. Google Sleep also paints before other activities and does not consume their overlap lanes. Paint activity names after all sectors and keep the outer routine ring clear of the hour track. Small/truncated labels retain full details through the existing agenda and event sheet.
