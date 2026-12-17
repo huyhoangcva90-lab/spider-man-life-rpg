@@ -83,3 +83,5 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .sg-clock .hour-label{font-size:16px;font-weight:500;pointer-events:none;paint-order:stroke fill;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
 .sg-clock .sector-text{paint-order:stroke fill;stroke:#142333;stroke-width:2px;stroke-linejoin:round}
 .sg-event-labels,.sg-hour-labels{pointer-events:none}
+/* Grab the hand near its tip; let activity sectors receive taps below it. */
+.sg-clock .hour-hand{pointer-events:none}

@@ -1,6 +1,6 @@
-import {readDailySleep} from './notion-sleep.mjs?build=time-layer-8';
-import {activityPaths} from './activity-style.mjs?build=time-layer-8';
-import { $, esc, icon, read, write, toast, dialog } from "./common.js?build=time-layer-8";
+import {readDailySleep} from './notion-sleep.mjs?build=time-layer-9';
+import {activityPaths} from './activity-style.mjs?build=time-layer-9';
+import { $, esc, icon, read, write, toast, dialog } from "./common.js?build=time-layer-9";
 import {
   key,
   time,
@@ -13,8 +13,8 @@ import {
   validEvent,
 } from "./calendar-model.mjs";
 
-import {routineEvents,mergeEvents} from './spider-calendar-sources.mjs?build=time-layer-8';
-import {calendarDays,readGoogleCalendar,selectedCalendarIds,googleCreateUrl} from './google-calendar.mjs?build=time-layer-8';
+import {routineEvents,mergeEvents} from './spider-calendar-sources.mjs?build=time-layer-9';
+import {calendarDays,readGoogleCalendar,selectedCalendarIds,googleCreateUrl} from './google-calendar.mjs?build=time-layer-9';
 import {linkGambitSession} from '../../js/integrations/GambitSessionLink.mjs';
 const storage = "spider_sectograph_v1",
   now = new Date(),
@@ -173,7 +173,7 @@ function clock() {
       continue;
     }
     content += `<path class="sector ${isCurrent?'is-current':isPast?'is-past':'is-upcoming'}" transform="translate(240 240)" d="${arc(startAngle, endAngle, inner, outer)}" fill="${isPast?'#'+[1,3,5].map(i=>Math.round(parseInt(color.slice(i,i+2),16)*.5).toString(16).padStart(2,'0')).join(''):color}" opacity="${isCurrent?1:isPast?.85:s.settings.opacity}" data-event="${e.id}" tabindex="0" role="button" aria-label="Details ${esc(e.name)} ${e.start} to ${e.end}"><title>${esc(e.name)} ${e.date} ${e.start}–${e.end}</title></path>`;
-    if (!e.allDay && !e.routine && endAngle - startAngle > 0.32) {
+    if (!e.allDay && !e.routine && endAngle - startAngle > 0.14) {
       const theta = (startAngle + endAngle) / 2,
         p = point(theta, (outer + inner) / 2),
         deg = ((theta * 180) / Math.PI) % 360,
@@ -195,7 +195,7 @@ function clock() {
   }
   const hand = point(a, 199),
     handInner = point(a, 61);
-  content += `<path class="hour-hand" d="M ${handInner} L ${hand}"/><path class="hand-hit" d="M ${handInner} L ${hand}" data-hand="true" role="slider" tabindex="0" aria-label="Xem trước giờ trên đồng hồ" aria-valuemin="0" aria-valuemax="1439" aria-valuetext="${time(new Date(t))}" aria-valuenow="${new Date(t).getHours() * 60 + new Date(t).getMinutes()}"/><circle cx="${hand[0]}" cy="${hand[1]}" r="4" fill="#fa4a59"/><circle cx="240" cy="240" r="54" fill="var(--accent)"/><text x="240" y="242" fill="white" text-anchor="middle" font-size="27" font-weight="300">${new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</text><text x="240" y="265" fill="white" text-anchor="middle" font-size="12">${new Date(t).toLocaleDateString("en-US", { weekday: "short", day: "numeric",month:"short" })}</text>`;
+  content += `<path class="hour-hand" d="M ${handInner} L ${hand}"/><path class="hand-hit" d="M ${point(a,180)} L ${hand}" data-hand="true" role="slider" tabindex="0" aria-label="Xem trước giờ trên đồng hồ" aria-valuemin="0" aria-valuemax="1439" aria-valuetext="${time(new Date(t))}" aria-valuenow="${new Date(t).getHours() * 60 + new Date(t).getMinutes()}"/><circle cx="${hand[0]}" cy="${hand[1]}" r="4" fill="#fa4a59"/><circle cx="240" cy="240" r="54" fill="var(--accent)"/><text x="240" y="242" fill="white" text-anchor="middle" font-size="27" font-weight="300">${new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</text><text x="240" y="265" fill="white" text-anchor="middle" font-size="12">${new Date(t).toLocaleDateString("en-US", { weekday: "short", day: "numeric",month:"short" })}</text>`;
   return `<svg class="sg-clock" viewBox="0 0 480 480" role="group" aria-label="Mặt đồng hồ ${s.mode} giờ">${content}</svg>`;
 }
 function toolbar(title = "Spider Time") {
