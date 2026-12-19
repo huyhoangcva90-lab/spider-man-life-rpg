@@ -211,7 +211,13 @@ function clock() {
   return `<svg class="sg-clock" viewBox="0 0 480 480" role="group" aria-label="Mặt đồng hồ ${s.mode} giờ">${content}</svg>`;
 }
 function toolbar(title = "Spider Time") {
-  return `<header class="sg-toolbar"><button data-action="${screen === "main" ? "drawer" : "back"}" aria-label="${screen === "main" ? "Open navigation menu" : "Back"}">${icon(screen === "main" ? "tasks" : "left")}</button><h1>${title==='Spider Time'?companionMarkup()+`<span class="tva-brand" aria-hidden="true"><strong>TIME DIVISION</strong><small>${sources.loading?'Reading calendar':sources.googleConnected?'Calendar linked':'Calendar unavailable'}</small></span><span class="sg-visually-hidden">Spider Time</span>`:esc(title)}</h1><button data-action="calendars" aria-label="My calendars">${icon("calendar")}</button><button data-action="${screen==="main"?"add":"reset"}" aria-label="${screen==="main"?"Thêm sự kiện":"Về giờ hiện tại"}">${icon(screen==="main"?"plus":"reset")}</button><button data-action="more" aria-label="More options">⋮</button></header>`;
+  const operatorInPanel=screen==='main'&&tvaKit.options.theme;
+  return `<header class="sg-toolbar"><button data-action="${screen === "main" ? "drawer" : "back"}" aria-label="${screen === "main" ? "Open navigation menu" : "Back"}">${icon(screen === "main" ? "tasks" : "left")}</button><h1>${operatorInPanel?'':companionMarkup()}${title==='Spider Time'?`<span class="tva-brand" aria-hidden="true"><strong>TVA</strong><small>TIME VARIANCE AUTHORITY</small></span><span class="sg-visually-hidden">Spider Time</span>`:esc(title)}</h1><button data-action="calendars" aria-label="My calendars">${icon("calendar")}</button><button data-action="${screen==="main"?"add":"reset"}" aria-label="${screen==="main"?"Thêm sự kiện":"Về giờ hiện tại"}">${icon(screen==="main"?"plus":"reset")}</button><button data-action="more" aria-label="More options">⋮</button></header>`;
+}
+function operatorPanel(){
+ if(!tvaKit.options.theme)return '';
+ const status=sources.loading?'Reading your timeline…':sources.googleConnected?'Your timeline is ready.':'Let’s reconnect your calendar.';
+ return `<aside class="tva-operator" aria-label="Miss Minutes calendar assistant"><div class="tva-operator-portrait" data-companion-home>${companionMarkup()}</div><div class="tva-operator-copy"><small>YOUR TIMEKEEPER</small><strong>Hey, y’all!</strong><p>${status}</p><span>Miss Minutes</span></div></aside>`;
 }
 function dayRange() {
   const a = stamp(s.date),
@@ -273,7 +279,7 @@ function main() {
   const d = new Date(s.date + "T12:00:00");
   return (
     toolbar() +
-    `<main class="sg-main"><section class="sg-dial-pane"><div class="sg-caption">${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}<small>${d.toLocaleDateString("en-US", { weekday: "long" })}</small></div><button class="round-button sg-month-button" data-action="month" aria-label="Open month calendar">${icon("calendar")}</button><div class="sg-clock-wrap" id="clock-wrap">${clock()}<button class="sg-scrub-left" data-action="scrub-prev" aria-label="Earlier time">${icon("left")}</button><button class="sg-scrub-right" data-action="scrub-next" aria-label="Later time">${icon("right")}</button></div><div class="sg-dial-controls"><div class="sg-range"><button class="sg-hours" data-action="hours" aria-label="Khoảng giờ trên đồng hồ">${s.mode}</button>${s.mode === 24 ? `<button class="sg-hours" data-action="full-day" aria-label="Hiện trọn ngày" aria-pressed="${s.settings.fullDay}">▣</button>` : ""}</div><span class="sg-preview-label" id="preview-label" role="status" aria-live="polite">${scrub !== null ? "Preview time · reset to return" : ""}</span><button class="round-button sg-reset" data-action="reset" aria-label="Return to now">${icon("reset")}</button></div>${sleepSummary()}</section><section class="sg-agenda-pane"><div class="sg-day-grip"></div>${agenda()}</section></main>${draft ? editor() : ""}`
+    `<main class="sg-main"><section class="sg-dial-pane"><div class="sg-caption">${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}<small>${d.toLocaleDateString("en-US", { weekday: "long" })}</small></div><button class="round-button sg-month-button" data-action="month" aria-label="Open month calendar">${icon("calendar")}</button><div class="sg-clock-wrap" id="clock-wrap">${clock()}<button class="sg-scrub-left" data-action="scrub-prev" aria-label="Earlier time">${icon("left")}</button><button class="sg-scrub-right" data-action="scrub-next" aria-label="Later time">${icon("right")}</button></div><div class="sg-dial-controls"><div class="sg-range"><button class="sg-hours" data-action="hours" aria-label="Khoảng giờ trên đồng hồ">${s.mode}</button>${s.mode === 24 ? `<button class="sg-hours" data-action="full-day" aria-label="Hiện trọn ngày" aria-pressed="${s.settings.fullDay}">▣</button>` : ""}</div><span class="sg-preview-label" id="preview-label" role="status" aria-live="polite">${scrub !== null ? "Preview time · reset to return" : ""}</span><button class="round-button sg-reset" data-action="reset" aria-label="Return to now">${icon("reset")}</button></div>${sleepSummary()}</section><section class="sg-agenda-pane"><div class="sg-day-grip"></div>${operatorPanel()}${agenda()}</section></main>${draft ? editor() : ""}`
   );
 }
 function editor() {
@@ -319,7 +325,7 @@ function begin(e) {
 }
 
 let detailedEvent;
-$('#sg-event-detail').addEventListener('close',()=>timeFeedback('close'));
+$('#sg-event-detail').addEventListener('close',()=>{const home=$('[data-companion-home]')||$('.sg-toolbar h1');const pet=$('.mm-companion',$('#sg-event-detail'));if(pet&&home)home.prepend(pet);timeFeedback('close');});
 function showEventDetail(event){
  const detail=$('#sg-event-detail');
  detailedEvent=event;
@@ -332,8 +338,9 @@ function showEventDetail(event){
   <h2 id="sg-event-title">${esc(event.name)}</h2>
   <p class="sg-detail-range">${esc(dates)} · ${esc(range)}</p>
   <div class="sg-detail-dial" style="--event-color:${event.color}"><div><strong data-event-countdown></strong><small data-event-phase></small></div></div>
-  <footer>${sourceLink(event.sourceUrl,'Open source event ↗')}</footer>`;
+  <div class="tva-detail-operator" data-companion-detail><span>MISS MINUTES<small>One moment at a time.</small></span></div><footer>${sourceLink(event.sourceUrl,'Open source event ↗')}</footer>`;
  updateEventDetail();
+ if(tvaKit.options.theme){const pet=$('.mm-companion');if(pet)$('[data-companion-detail]',detail).prepend(pet);}
  if(!detail.open)detail.showModal();
  timeFeedback('open',detail);
 }
@@ -538,6 +545,12 @@ function render() {
     `<dialog id="editor"></dialog><dialog class="sg-drawer" id="nav-drawer"></dialog>`;
   bind();
   missMinutes.attach($('.mm-companion'),{busy:sources.loading,unavailable:!sources.loading&&!sources.googleConnected});
+  const detail=$('#sg-event-detail');
+  if(detail.open&&tvaKit.options.theme){
+    $('.mm-companion',detail)?.remove();
+    const pet=$('.mm-companion');
+    if(pet)$('[data-companion-detail]',detail).prepend(pet);
+  }
   updateAgendaPhases();
   const scope=screen+':'+s.date+':'+key(month);
   if(scope!==renderedTimeScope){renderedTimeScope=scope;tvaKit.effect('open',$('.sg-main,.sg-settings,.sg-month'));}
@@ -842,7 +855,7 @@ function exportIcs() {
 function action(a) {
   if(a==='tva-settings'){
     const prefs=tvaKit.options;
-    dialog('TVA appearance & sound',`<div class="tva-options"><label><input type="checkbox" name="tvaTheme" ${prefs.theme?'checked':''}>TVA colors & subtle effects</label><label><input type="checkbox" name="tvaSound" ${prefs.sound?'checked':''}>Interface sounds</label><label>Volume <input type="range" name="tvaVolume" min="0" max="30" value="${Math.round(prefs.volume*100)}"></label><small>Sounds start after you interact. No background music.</small><a href="./tva-kit/index.html" target="_blank" rel="noopener">Explore the TVA design & sound library ↗</a></div>`,fd=>{tvaKit.configure({theme:fd.has('tvaTheme'),sound:fd.has('tvaSound'),volume:Number(fd.get('tvaVolume'))/100});});return;
+    dialog('TVA appearance & sound',`<div class="tva-options"><label><input type="checkbox" name="tvaTheme" ${prefs.theme?'checked':''}>TVA colors & subtle effects</label><label><input type="checkbox" name="tvaSound" ${prefs.sound?'checked':''}>Interface sounds</label><label>Volume <input type="range" name="tvaVolume" min="0" max="30" value="${Math.round(prefs.volume*100)}"></label><small>Sounds start after you interact. No background music.</small><a href="./tva-kit/index.html" target="_blank" rel="noopener">Explore the TVA design & sound library ↗</a></div>`,fd=>{tvaKit.configure({theme:fd.has('tvaTheme'),sound:fd.has('tvaSound'),volume:Number(fd.get('tvaVolume'))/100});render();});return;
   }
   timeFeedback(a==='source-refresh'?'scan':a==='close-editor'?'close':'key');
   if(a==='spider-home'){parent.postMessage({type:'spider:gambit-home'},location.origin);return;}

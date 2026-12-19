@@ -57,3 +57,56 @@
 /* A narrow instrument rim replaces the broad glossy bowl. */
 :root[data-tva=true] .sg-clock-wrap{background:linear-gradient(135deg,#f4ead1,#e3d4af);box-shadow:inset 0 0 0 1px #a59167,inset 0 0 0 5px #fff3,inset 0 0 0 6px #a5916726,0 2px 0 #87774f33}
 :root[data-tva=true] .sg-dark .sg-clock-wrap{background:linear-gradient(135deg,#354231,#253127);box-shadow:inset 0 0 0 1px #92916a,inset 0 0 0 5px #b9b28b0a,inset 0 0 0 6px #a49f7226,0 2px 0 #1119}
+/* TemPad housing: the round clock remains the instrument inside the case. */
+:root[data-tva=true]{background:#302c23}
+:root[data-tva=true] body{background:#302c23}
+:root[data-tva=true] #time-app{max-width:1360px;margin:auto;padding:12px;background:linear-gradient(110deg,#9b7050,#614c38 42%,#806044);border:1px solid #b79465;border-radius:20px;box-shadow:inset 0 0 0 3px #3d3226,inset 0 0 0 5px #b1895c,0 8px 28px #0005;min-height:100dvh}
+:root[data-tva=true] .sg-toolbar{top:0;height:60px;border:1px solid #252c20;border-bottom:3px solid #cf883e;border-radius:10px 10px 2px 2px;background:linear-gradient(#4f503b,#353a2b);gap:12px;padding-inline:12px}
+:root[data-tva=true] .sg-toolbar h1{display:flex;align-items:center;gap:8px;min-width:0;color:#f6dfaf}
+:root[data-tva=true] .sg-toolbar>button{width:44px;height:44px;flex:none}
+:root[data-tva=true] .tva-brand{display:flex!important;margin:0;gap:1px}
+:root[data-tva=true] .tva-brand strong{font:900 26px/.95 Georgia,serif;letter-spacing:-1px}
+:root[data-tva=true] .tva-brand small{font-size:9px;letter-spacing:.08em;color:#ead4a4}
+:root[data-tva=true] .sg-main{gap:14px;padding:14px 0 0;min-height:calc(100dvh - 86px);grid-template-columns:minmax(350px,1fr) minmax(300px,420px)}
+:root[data-tva=true] .sg-dial-pane{--surface:#2a362c;--ink:#f2e2b4;--muted:#c5c6a2;--line:#778266;--soft:#3d4937;--accent:#a46832;top:74px;height:calc(100dvh - 100px);min-height:480px;border:5px solid #393a2a;border-radius:16px;background:radial-gradient(ellipse at top,#3e4b37,#26332b 70%);box-shadow:0 0 0 1px #bd9460,inset 0 0 0 2px #77805c,inset 0 0 25px #0f1e16;padding:54px 18px 15px;justify-content:center}
+:root[data-tva=true] .sg-caption:before{content:'TEMPAD / DAY VIEW';color:#e7b872;letter-spacing:.13em}
+:root[data-tva=true] .sg-caption{left:18px;top:15px;color:#eeddba}
+:root[data-tva=true] .sg-month-button{top:14px;right:16px}
+:root[data-tva=true] .sg-clock-wrap{background:linear-gradient(135deg,#3e4c37,#2b382d);box-shadow:inset 0 0 0 1px #9f9768,inset 0 0 0 5px #a6a77c0c,inset 0 0 0 6px #a49f7226,0 2px 0 #101b17}
+:root[data-tva=true] .sg-clock .hour-label{fill:var(--ink);stroke:var(--surface)}
+:root[data-tva=true] .sg-clock .free-label{fill:var(--muted)}
+:root[data-tva=true] .sg-agenda-pane{min-width:0;border:5px solid #3e3b2b;border-radius:12px;box-shadow:0 0 0 1px #bd9460,inset 0 0 0 1px #fff5;overflow:clip;background:var(--surface)}
+:root[data-tva=true] .sg-day-grip{display:none}
+:root[data-tva=true] .sg-date-bar{top:60px;border-block:1px solid #a18b5f}
+:root[data-tva=true] .sg-list{padding:8px 12px 35px}
+:root[data-tva=true] .sg-event{margin:6px 0;border:1px solid #a9936866;border-left:3px solid var(--color);border-radius:3px}
+.tva-operator{display:flex;align-items:center;gap:12px;min-height:142px;padding:12px 18px;background:linear-gradient(125deg,#dba05e,#e9bc7a);color:#3b2e1d;border-bottom:4px solid #4e4931;box-shadow:inset 0 0 0 1px #ffe0a3}
+.tva-operator-portrait{display:grid;place-items:center;flex:none;width:100px;height:110px;background:radial-gradient(ellipse,#8b55282b,transparent 70%)}
+.tva-operator .mm-companion{width:96px;height:104px;color:#5d3a1e}
+.tva-operator .mm-sprite{transform:scale(2);image-rendering:auto}
+.tva-operator .mm-fallback{width:68px;height:68px}
+.tva-operator-copy{min-width:0}.tva-operator-copy small{display:block;font:700 10px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.12em;color:#594226}
+.tva-operator-copy strong{display:block;margin:4px 0;font:700 25px/1.15 Georgia,serif;letter-spacing:-.5px}
+.tva-operator-copy p{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.tva-operator-copy>span{display:block;margin-top:8px;font:italic 13px/1.3 Georgia,serif}
+.tva-detail-operator{display:none}
+:root[data-tva=true] .tva-detail-operator{display:flex;align-items:center;gap:12px;margin:14px 0;padding:8px 12px;background:#dba46422;border-block:1px solid var(--line)}
+.tva-detail-operator>span{font:700 11px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.1em}.tva-detail-operator small{display:block;letter-spacing:0;font:13px/1.5 system-ui}
+:root[data-tva=true] #sg-event-detail{border:6px solid #655139;outline:1px solid #bd9460;border-top:8px solid #bd7838;border-radius:12px}
+@media(min-width:761px){:root[data-tva=true] .sg-clock-wrap{width:min(100%,570px,max(260px,calc(100dvh - 300px)))}}
+@media(max-width:760px){
+ :root[data-tva=true] #time-app{padding:7px;border-radius:14px}
+ :root[data-tva=true] .sg-toolbar{gap:5px;padding-inline:6px;height:56px}
+ :root[data-tva=true] .tva-brand small{font-size:7px;letter-spacing:0}
+ :root[data-tva=true] .sg-main{display:block;padding-top:9px}
+ :root[data-tva=true] .sg-dial-pane{top:0;height:auto;min-height:0;padding:52px 8px 12px;border-width:4px;margin-bottom:10px}
+ :root[data-tva=true] .sg-agenda-pane{border-width:4px}
+ :root[data-tva=true] .sg-date-bar{position:relative;top:0;padding:7px 10px}
+ :root[data-tva=true] .sg-list{padding:5px 8px 25px}
+ .tva-operator{min-height:112px;padding:8px 14px;gap:12px}
+ .tva-operator-portrait{width:78px;height:88px}
+ .tva-operator .mm-companion{width:74px;height:82px}
+ .tva-operator .mm-sprite{transform:scale(1.55)}
+ .tva-operator-copy strong{font-size:23px;margin:2px 0}
+ .tva-operator-copy>span{margin-top:4px}
+}
