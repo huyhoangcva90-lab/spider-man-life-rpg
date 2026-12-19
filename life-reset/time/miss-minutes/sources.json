@@ -1,0 +1,15 @@
+{
+  "assetType": "unofficial AI-assisted fan animation, not film footage",
+  "author": "Nikeru8",
+  "repository": "https://github.com/nikeru8/codex-nikeru8-pets",
+  "commit": "ac4107f2bb026301c03d596ca42b8f4bdcb94660",
+  "path": "pets/miss-minutes--nikeru8/spritesheet.webp",
+  "sha256": "49fe8ee148cbfa79a60df2a9d052e100c28e4f28044201e7e3b1df88efdd40f4",
+  "licenseScope": "Creator permits personal non-commercial use of their production, motion design and arrangement. Character and trademark rights remain with their owners; not the repository root MIT image license.",
+  "dimensions": {"width":1536,"height":2288,"columns":8,"rows":11,"cellWidth":192,"cellHeight":208},
+  "references": [
+    {"url":"https://www.youtube.com/watch?v=5vpCIadly88","kind":"Marvel Entertainment official promo; reference only, no video imported"},
+    {"url":"https://www.rsp.com.au/our-work/filmography/loki-season-2/","kind":"Original VFX studio production reference; no rig or film clips imported"},
+    {"url":"https://github.com/steveballantyne/flipperzero-dolphin-Miss_Minutes","kind":"Alternative 14-frame monochrome fan animation; not used in Time"}
+  ]
+}

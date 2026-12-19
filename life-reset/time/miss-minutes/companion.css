@@ -1,0 +1,7 @@
+.sg-toolbar h1:has(.mm-companion){height:52px;display:flex;align-items:center}
+.sg-toolbar .mm-companion,.mm-companion{position:relative;display:grid;place-items:center;width:48px;height:52px;min-width:48px;padding:0;border:0;background:none;color:#fff0cf;cursor:pointer;flex:none;touch-action:manipulation}
+.mm-sprite{display:none;width:48px;height:52px;background-repeat:no-repeat;background-size:384px 572px;pointer-events:none}
+.mm-ready .mm-sprite{display:block}.mm-ready .mm-fallback{display:none}
+.mm-companion .mm-fallback{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5}
+.mm-companion:focus-visible{outline:2px solid currentColor;outline-offset:0;border-radius:6px}
+@media(prefers-reduced-motion:reduce){.mm-companion{scroll-behavior:auto}}

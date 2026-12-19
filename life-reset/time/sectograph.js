@@ -1,3 +1,4 @@
+import {companionMarkup,createCompanion} from './miss-minutes/companion.mjs?build=miss-minutes-1';
 import {readDailySleep} from './notion-sleep.mjs?build=time-layer-9';
 import {activityPaths} from './activity-style.mjs?build=time-layer-9';
 import { $, esc, icon, read, write, toast, dialog } from "./common.js?build=time-layer-9";
@@ -60,6 +61,7 @@ let screen = "main",
   importWarning = "";
 let sources={google:[],notion:[],routine:[],calendars:[],googleConnected:false,status:'Đang đọc nguồn lịch…',loading:false,date:null,request:0};
 let sleepRecord={state:'loading'},sleepCache=new Map();
+const missMinutes=createCompanion({visible:timeSurfaceVisible});
 let calendarConfig;try{calendarConfig=JSON.parse(localStorage.getItem('notionKingGoogleCalendar')||'{}');}catch{calendarConfig={};}
 const save = () => write(storage, s),
   all = () =>
@@ -199,7 +201,7 @@ function clock() {
   return `<svg class="sg-clock" viewBox="0 0 480 480" role="group" aria-label="Mặt đồng hồ ${s.mode} giờ">${content}</svg>`;
 }
 function toolbar(title = "Spider Time") {
-  return `<header class="sg-toolbar"><button data-action="${screen === "main" ? "drawer" : "back"}" aria-label="${screen === "main" ? "Open navigation menu" : "Back"}">${icon(screen === "main" ? "tasks" : "left")}</button><h1>${title==='Spider Time'?icon('spider')+'<span class="sg-visually-hidden">Spider Time</span>':esc(title)}</h1><button data-action="calendars" aria-label="My calendars">${icon("calendar")}</button><button data-action="${screen==="main"?"add":"reset"}" aria-label="${screen==="main"?"Thêm sự kiện":"Về giờ hiện tại"}">${icon(screen==="main"?"plus":"reset")}</button><button data-action="more" aria-label="More options">⋮</button></header>`;
+  return `<header class="sg-toolbar"><button data-action="${screen === "main" ? "drawer" : "back"}" aria-label="${screen === "main" ? "Open navigation menu" : "Back"}">${icon(screen === "main" ? "tasks" : "left")}</button><h1>${title==='Spider Time'?companionMarkup()+'<span class="sg-visually-hidden">Spider Time</span>':esc(title)}</h1><button data-action="calendars" aria-label="My calendars">${icon("calendar")}</button><button data-action="${screen==="main"?"add":"reset"}" aria-label="${screen==="main"?"Thêm sự kiện":"Về giờ hiện tại"}">${icon(screen==="main"?"plus":"reset")}</button><button data-action="more" aria-label="More options">⋮</button></header>`;
 }
 function dayRange() {
   const a = stamp(s.date),
@@ -523,6 +525,7 @@ function render() {
     }[screen]() +
     `<dialog id="editor"></dialog><dialog class="sg-drawer" id="nav-drawer"></dialog>`;
   bind();
+  missMinutes.attach($('.mm-companion'),{busy:sources.loading,unavailable:!sources.loading&&!sources.googleConnected});
   updateAgendaPhases();
 }
 function sourceLink(url,label){try{const u=new URL(url);return u.protocol==='https:'?`<a class="primary" href="${esc(u.href)}" target="_blank" rel="noopener">${label}</a>`:'';}catch{return '';}}

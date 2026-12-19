@@ -15,3 +15,5 @@ A layout adjustment needs an actual source/reference or a new owner instruction.
 ## Time overlap repair — 2026-12-14
 
 Preserve the restored Sectograph layout and circular time center. Last night's sleep is a background layer, clipped to the selected date (for an interval ending 07:00, show the 00:00–07:00 portion on that date). Keep the original timestamps in Notion. Google Sleep also paints before other activities and does not consume their overlap lanes. Paint activity names after all sectors and keep the outer routine ring clear of the hour track. Small/truncated labels retain full details through the existing agenda and event sheet.
+
+Miss Minutes companion: the owner subsequently requested animation in Time. A small transparent fan sprite replaces the toolbar spider glyph only. Preserve the original circular time center and all dial/agenda geometry. The companion may react to real loading/unavailable states or a greeting tap; it must not claim or change Notion/Google records. All imported motions can be inspected on the separate animation-library page.
