@@ -1,0 +1,12 @@
+{
+  "kind":"TVA research catalog and original web implementation, not a film production asset dump",
+  "sources":[
+    {"id":"fui","title":"Loki: Sacred Timeline, TemPad & TVA screens","author":"Darby Faccinto / Cantina Creative","url":"https://www.darbyfui.com/loki","use":"Primary reference for terminal typography, diagrams, CRT display framing and handheld screens","import":"External reference link; no production screen images redistributed"},
+    {"id":"production","title":"Loki Season One production design","author":"Kasra Farahani","url":"https://zafron.com/case-loki-season-one","use":"Primary reference for tactile mid-century materials and institutional spaces","import":"External reference link"},
+    {"id":"adg","title":"Loki production design presentation","url":"https://assets.adg.org/media/submissions/2021-11-03_07-37-10/Loki_Presentation_211202.pdf","use":"Additional presentation reference","import":"Linked only; direct PDF retrieval failed TLS, no local PDF claimed"},
+    {"id":"sound","title":"Behind the futuristic-retro sound of Loki","author":"Jennifer Walden interview with David Acord, Bonnie Wild and Danielle Dupre","url":"https://www.asoundeffect.com/loki-sound/","use":"Production-team explanation of mundane, low-tech mechanical and electronic sound choices","import":"External reference; none of the show's recorded effects or score imported"},
+    {"id":"vfx","title":"Loki Season 2","author":"Rising Sun Pictures","url":"https://www.rsp.com.au/our-work/filmography/loki-season-2/","use":"Miss Minutes hologram and animation-production reference","import":"External reference link"},
+    {"id":"marvel","title":"Journey to the End of the Timeline","author":"Marvel Entertainment","url":"https://www.youtube.com/watch?v=rLpyjK6o2x8","use":"Official behind-the-scenes reference","import":"External link; video not downloaded"}
+  ],
+  "localAssets":{"ui":"Original scoped CSS and SVG demo","effects":"Original short Web Animations and static scanline treatment","audio":"Seven original synthesized mono 24kHz WAV cues; no film audio or music","mascot":"Existing Nikeru8 fan pack, separately attributed"}
+}

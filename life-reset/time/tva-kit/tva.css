@@ -1,0 +1,16 @@
+:root[data-tva=true]{--surface:#f1e7cf;--ink:#292d25;--muted:#5d5d4d;--line:#b8a985;--soft:#e3d6b5;--accent:#704923;background:var(--surface);color:var(--ink)}
+:root[data-tva=true] .sg-toolbar{background:#3e3c30;border-bottom:3px solid #cb8039;box-shadow:0 2px 0 #282c26}
+:root[data-tva=true] :is(.sg-date-bar,.sg-dial-pane,.sg-agenda-pane){background:var(--surface)}
+:root[data-tva=true] .sg-caption,:root[data-tva=true] .sg-date-center small{font-family:ui-monospace,Consolas,monospace;letter-spacing:.04em}
+:root[data-tva=true] .sg-event{border-radius:2px;border-inline-start:3px solid var(--color);box-shadow:inset 0 -1px #5e523526}
+:root[data-tva=true] .sg-event .initial{border-radius:3px}
+:root[data-tva=true] .sg-event-detail-head{font-family:ui-monospace,Consolas,monospace;letter-spacing:.03em}
+:root[data-tva=true] .sg-dark{--surface:#252b25;--ink:#f0e3c5;--muted:#bdb69e;--line:#6c705b;--soft:#394035;--accent:#9b622d;background:var(--surface)}
+.tva-panel{position:relative;border:1px solid #8d7851;border-top:4px solid #b66d31;background:#efe3c4;color:#292d25;padding:20px}
+.tva-terminal{position:relative;overflow:hidden;background:#212b23;color:#f5d598;border:8px solid #5a5542;box-shadow:inset 0 0 25px #060e09;padding:22px;font:15px/1.65 ui-monospace,Consolas,monospace}
+.tva-terminal:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#0002 3px 4px);opacity:.35}
+.tva-label{font:600 11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
+.tva-button{min-height:44px;padding:10px 16px;border:1px solid #7f6b46;border-bottom:3px solid #4b4b37;border-radius:3px;background:#dbbd83;color:#292d25;font:600 14px/1.4 ui-monospace,Consolas,monospace;cursor:pointer}
+.tva-button:focus-visible{outline:3px solid #92532c;outline-offset:3px}.tva-button:active{transform:translateY(1px)}
+.tva-options{display:grid;gap:16px}.tva-options label{display:flex;align-items:center;gap:12px;min-height:44px;font-size:15px}.tva-options input[type=checkbox]{width:22px;height:22px}.tva-options input[type=range]{min-height:44px;max-width:100%}.tva-options small{display:block;color:var(--muted);line-height:1.6}.tva-options a{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.tva-button:active{transform:none}}

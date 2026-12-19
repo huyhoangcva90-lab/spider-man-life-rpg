@@ -1,4 +1,5 @@
 import {companionMarkup,createCompanion} from './miss-minutes/companion.mjs?build=miss-minutes-1';
+import {createTvaKit} from './tva-kit/kit.mjs?build=tva-kit-1';
 import {readDailySleep} from './notion-sleep.mjs?build=time-layer-9';
 import {activityPaths} from './activity-style.mjs?build=time-layer-9';
 import { $, esc, icon, read, write, toast, dialog } from "./common.js?build=time-layer-9";
@@ -62,6 +63,7 @@ let screen = "main",
 let sources={google:[],notion:[],routine:[],calendars:[],googleConnected:false,status:'Đang đọc nguồn lịch…',loading:false,date:null,request:0};
 let sleepRecord={state:'loading'},sleepCache=new Map();
 const missMinutes=createCompanion({visible:timeSurfaceVisible});
+const tvaKit=createTvaKit();
 let calendarConfig;try{calendarConfig=JSON.parse(localStorage.getItem('notionKingGoogleCalendar')||'{}');}catch{calendarConfig={};}
 const save = () => write(storage, s),
   all = () =>
@@ -324,6 +326,7 @@ function showEventDetail(event){
   <footer>${sourceLink(event.sourceUrl,'Open source event ↗')}</footer>`;
  updateEventDetail();
  if(!detail.open)detail.showModal();
+ tvaKit.feedback('open',detail);
 }
 function updateEventDetail(){
  const detail=$('#sg-event-detail');
@@ -822,6 +825,11 @@ function exportIcs() {
   download(lines.join("\r\n"), "sectograph-web.ics", "text/calendar");
 }
 function action(a) {
+  if(a==='tva-settings'){
+    const prefs=tvaKit.options;
+    dialog('TVA appearance & sound',`<div class="tva-options"><label><input type="checkbox" name="tvaTheme" ${prefs.theme?'checked':''}>TVA colors & subtle effects</label><label><input type="checkbox" name="tvaSound" ${prefs.sound?'checked':''}>Interface sounds</label><label>Volume <input type="range" name="tvaVolume" min="0" max="30" value="${Math.round(prefs.volume*100)}"></label><small>Sounds start after you interact. No background music.</small><a href="./tva-kit/index.html" target="_blank" rel="noopener">Explore the TVA design & sound library ↗</a></div>`,fd=>{tvaKit.configure({theme:fd.has('tvaTheme'),sound:fd.has('tvaSound'),volume:Number(fd.get('tvaVolume'))/100});});return;
+  }
+  tvaKit.feedback(a==='source-refresh'?'scan':a==='close-editor'?'close':'key');
   if(a==='spider-home'){parent.postMessage({type:'spider:gambit-home'},location.origin);return;}
   if(a==='source-refresh')return loadSources({force:true});
   if(a==='session-connect'){void linkGambitSession({interactive:true}).then(ok=>{if(ok)loadSources({force:true});else toast('Mở Gambit bằng phiên đang dùng rồi thử lại.');});return;}
@@ -919,7 +927,7 @@ function action(a) {
   if (a === "more") {
     dialog(
       "View",
-      `<div class="sg-actions"><button type="button" data-option="month" class="secondary">Month</button><button type="button" data-option="timeline" class="secondary">Day timeline</button><button type="button" data-option="settings" class="secondary">Settings</button></div>`,
+      `<div class="sg-actions"><button type="button" data-option="month" class="secondary">Month</button><button type="button" data-option="timeline" class="secondary">Day timeline</button><button type="button" data-option="settings" class="secondary">Settings</button><button type="button" data-option="tva-settings" class="secondary">TVA appearance & sound</button></div>`,
       () => {},
     );
     each(
