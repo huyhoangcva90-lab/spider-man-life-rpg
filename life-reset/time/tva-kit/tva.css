@@ -110,3 +110,11 @@
  .tva-operator-copy strong{font-size:23px;margin:2px 0}
  .tva-operator-copy>span{margin-top:4px}
 }
+/* The Spider frame can reduce a 330px phone to a 255px Time viewport. */
+@media(max-width:300px){
+ :root[data-tva=true] .sg-toolbar{gap:3px;padding-inline:4px}
+ :root[data-tva=true] .tva-brand small{display:none}
+ :root[data-tva=true] .tva-brand strong{font-size:19px;letter-spacing:-1px}
+ .tva-operator{gap:8px;padding-inline:8px}
+ .tva-operator-copy strong{font-size:20px}
+}

@@ -13,3 +13,10 @@ html:not([data-pk-embed]) .game-primary-nav button.active>span{display:block;pos
 @keyframes game-log-scroll{to{transform:translateX(-50%)}}
 @media(max-width:600px){html:not([data-pk-embed]) #tracker-main>.game-primary-nav{max-width:calc(100% - 70px)!important}.game-primary-nav button.active>span{font-size:8px}.ticker-wrap .ticker-content{font-size:10px!important}}
 @media(prefers-reduced-motion:reduce){.ticker-wrap .ticker-content{animation:none!important;transform:none!important}.game-log-ticker-copy[aria-hidden=true]{display:none}}
+/* Five touch targets must fit the inner phone frame, including its active label. */
+@media(max-width:600px){
+ html:not([data-pk-embed]) #tracker-main>.game-primary-nav{width:calc(100% - 8px)!important;max-width:320px!important;grid-template-columns:repeat(5,minmax(44px,1fr))!important;gap:0}
+ html:not([data-pk-embed]) .game-primary-nav button{min-width:44px;padding:3px 2px!important;gap:2px}
+ html:not([data-pk-embed]) .game-primary-nav button.active{flex-direction:column}
+ html:not([data-pk-embed]) .game-primary-nav button.active>span{font-size:8px;white-space:nowrap}
+}

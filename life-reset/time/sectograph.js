@@ -1,5 +1,5 @@
 import {companionMarkup,createCompanion} from './miss-minutes/companion.mjs?build=time-reactions-6';
-import {createTvaKit} from './tva-kit/kit.mjs?build=tva-composition-3';
+import {createTvaKit} from './tva-kit/kit.mjs?build=time-shell-7';
 import {activityPhase,activityReactions} from './activity-feedback.mjs?build=time-reactions-6';
 import {readDailySleep} from './notion-sleep.mjs?build=time-layer-9';
 import {activityPaths} from './activity-style.mjs?build=time-layer-9';
@@ -64,7 +64,7 @@ let screen = "main",
 let sources={google:[],notion:[],routine:[],calendars:[],googleConnected:false,status:'Đang đọc nguồn lịch…',loading:false,date:null,request:0};
 let sleepRecord={state:'loading'},sleepCache=new Map();
 const missMinutes=createCompanion({visible:timeSurfaceVisible,onInteract:node=>tvaKit.feedback('key',node)});
-const tvaKit=createTvaKit();
+const tvaKit=createTvaKit({visible:timeSurfaceVisible});
 let renderedTimeScope;
 let activityTimer,activitySnapshot=null;
 function timeFeedback(name,target){
@@ -647,12 +647,19 @@ async function loadSources({force=false,feedback=false}={}){
 }
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent)return;if(e.data?.type==='spider:open-app-settings')action('settings');if(e.data?.type==='spider:session-changed'){monthCache.clear();sleepCache.clear();sources.google=[];sources.routine=[];loadSources({force:true});}});
 let lastSourceRead=Date.now();
-function timeSurfaceVisible(){return document.visibilityState==='visible'&&(!window.frameElement||window.frameElement.getClientRects().length>0);}
+function timeSurfaceVisible(){return document.visibilityState==='visible'&&(!window.frameElement||(!window.frameElement.closest('[inert],[hidden]')&&window.frameElement.getClientRects().length>0));}
 function refreshVisibleSources(){if(timeSurfaceVisible()&&!sources.loading&&!draft&&!$('#editor')?.open&&Date.now()-lastSourceRead>30000){lastSourceRead=Date.now();loadSources();}}
 let sourceFocusTimer;
 function queueSourceRead(){clearTimeout(sourceFocusTimer);sourceFocusTimer=setTimeout(refreshVisibleSources,300);}
 window.addEventListener('focus',queueSourceRead);document.addEventListener('visibilitychange',queueSourceRead);
 document.addEventListener('visibilitychange',()=>updateActivityFeedback());
+// A CSS-hidden iframe remains document-visible. Pause on the actual shell state.
+if(window.frameElement){
+ const surfaceChanged=()=>{if(!timeSurfaceVisible())tvaKit.sfx.pause();updateActivityFeedback();};
+ const surfaceObserver=new MutationObserver(surfaceChanged);
+ for(let node=window.frameElement;node;node=node.parentElement)surfaceObserver.observe(node,{attributes:true,attributeFilter:['class','style','hidden','inert']});
+}
+window.addEventListener('pagehide',()=>{tvaKit.sfx.pause();clearTimeout(activityTimer);});
 const each = (q, fn) => document.querySelectorAll(q).forEach(fn);
 function bind() {
   each('[data-google-calendar]',b=>b.onchange=()=>{calendarConfig.selectionVersion=2;calendarConfig.calendarIds=[...document.querySelectorAll('[data-google-calendar]:checked')].map(c=>c.dataset.googleCalendar);localStorage.setItem('notionKingGoogleCalendar',JSON.stringify(calendarConfig));loadSources();});

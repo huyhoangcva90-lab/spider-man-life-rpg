@@ -29,3 +29,9 @@ test('muting stops active cues rather than leaving them queued for a later resum
 test('hiding the document stops active audio and hidden clicks cannot play',async()=>{
  const e=environment();let s;try{s=createSfx();s.configure({sound:true,volume:.12});const pending=s.play('scan'),ctx=e.contexts[0];ctx.release();await pending;e.doc.hidden=true;e.events.get('visibilitychange')();assert.equal(ctx.stops,1);assert.equal(await s.play('open'),false);}finally{s?.destroy();e.restore();}
 });
+test('CSS-hidden embedded surface cannot start audio after an asynchronous resume',async()=>{
+ const e=environment();let s,visible=true;try{s=createSfx({visible:()=>visible});s.configure({sound:true,volume:.12});const pending=s.play('open'),ctx=e.contexts[0];visible=false;s.pause();ctx.release();assert.equal(await pending,false);assert.equal(ctx.starts,0);assert.equal(await s.play('confirm'),false);}finally{s?.destroy();e.restore();}
+});
+test('leaving the embedded surface stops a currently playing cue',async()=>{
+ const e=environment();let s,visible=true;try{s=createSfx({visible:()=>visible});s.configure({sound:true,volume:.12});const pending=s.play('warning'),ctx=e.contexts[0];ctx.release();assert.equal(await pending,true);visible=false;s.pause();assert.equal(ctx.stops,1);assert.equal(await s.play('key'),false);}finally{s?.destroy();e.restore();}
+});
