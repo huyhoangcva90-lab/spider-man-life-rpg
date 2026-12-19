@@ -1,4 +1,4 @@
-import {createTvaKit} from './kit.mjs?build=tva-kit-2';import {cues} from './sound-bank.mjs?build=tva-kit-2';
+import {createTvaKit} from './kit.mjs?build=tva-composition-3';import {cues} from './sound-bank.mjs?build=tva-composition-3';
 const kit=createTvaKit(),terminal=document.querySelector('#terminal'),toggle=document.querySelector('#sound'),volume=document.querySelector('#volume');
 // Demo audio is independently opt-in even if the main Time screen has stored sound consent.
 kit.sfx.configure({sound:false,volume:.12});let enabled=false;

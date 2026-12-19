@@ -6,7 +6,7 @@ export const motions=Object.freeze({
  waiting:{row:6,frames:6,fps:4},running:{row:7,frames:6,fps:5},review:{row:8,frames:6,fps:4},
 });
 export function companionMarkup(){return '<button type="button" class="mm-companion" aria-label="Say hello to Miss Minutes" title="Miss Minutes · Say hello"><span class="mm-sprite" aria-hidden="true"></span><svg class="mm-fallback" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></button>';}
-export function createCompanion({visible=()=>!document.hidden}={}){
+export function createCompanion({visible=()=>!document.hidden,onInteract=()=>{}}={}){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),url=new URL('./spritesheet.webp',import.meta.url).href;
  let node,loaded=false,failed=false,loading,timer,frame=0,state='idle',base='idle',until=0,look=null,lastLoading=false;
  const stop=()=>{clearTimeout(timer);timer=null;};
@@ -17,11 +17,12 @@ export function createCompanion({visible=()=>!document.hidden}={}){
  function attach(target,{busy=false,unavailable=false}={}){
   node=target;stop();if(!node)return;
   base=busy?'running':unavailable?'failed':'idle';
+  node.dataset.status=busy?'loading':unavailable?'unavailable':'ready';
   if(!until)state=base;
   if(lastLoading&&!busy&&!unavailable)play('waving',{duration:1600});lastLoading=busy;
   node.title=busy?'Miss Minutes · Reading calendar':unavailable?'Miss Minutes · Calendar unavailable':'Miss Minutes · Say hello';
   if(loaded){node.classList.add('mm-ready');node.querySelector('.mm-sprite').style.backgroundImage=`url("${url}")`;}
-  node.onclick=()=>{void ensure();play('waving',{duration:1800});};
+  node.onclick=()=>{void ensure();play('waving',{duration:1800});onInteract(node);};
   node.onpointerenter=()=>play('jumping',{duration:1500});node.onfocus=()=>play('waving',{duration:1500});
   tick();
   if(!loading&&!loaded&&!failed){if('requestIdleCallback'in window)requestIdleCallback(()=>void ensure(),{timeout:1800});else setTimeout(()=>void ensure(),300);}

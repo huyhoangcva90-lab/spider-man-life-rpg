@@ -31,3 +31,7 @@ The retained direction is paper, tobacco and olive surfaces with restrained ambe
 Four focused audio tests cover initial silence, delayed browser resume, mute during resume, active-voice cancellation and hidden-document behavior. Browser checks at 330, 390 and 1280px cover Cancel, Save, preference restoration without startup audio, sound preview/mute, downloadable WAVs, unchanged clock center, all 24 numbers and zero Notion/Google writes.
 
 The research supports the visual direction and interaction constraints. It does not establish a pixel-accurate film recreation or a listening-panel quality judgment. A closer art pass should compare approved reference frames with real calendar data, while preserving the current layout. A future industrial-green variation should be reviewed separately instead of silently replacing the warm theme.
+
+## Subsequent composition approval
+
+The owner subsequently approved combining the TVA treatment, Miss Minutes and coordinated feedback in Time. The visual treatment is now the default for new profiles while saved appearance choices remain respected; sound remains opt-in. See `../../../docs/TVA_TIME_COMPOSITION.md` in the repository for the geometry and interaction verification. The original circle/agenda layout remains the baseline.

@@ -15,3 +15,42 @@
 .tva-options{display:grid;gap:16px}.tva-options label{display:flex;align-items:center;gap:12px;min-height:44px;font-size:15px}.tva-options input[type=checkbox]{width:22px;height:22px}.tva-options input[type=range]{min-height:44px;max-width:100%}.tva-options small{display:block;color:var(--muted);line-height:1.6}.tva-options a{text-decoration:underline}
 .tva-options a{display:block;min-height:44px;padding-block:10px}
 @media(prefers-reduced-motion:reduce){.tva-button:active{transform:none}}
+/* TVA instrument treatment. Geometry stays owned by the Sectograph layout. */
+:root[data-tva=true]{--surface:#f0e5c9;--ink:#283126;--muted:#555b49;--line:#b5a483;--soft:#dfd1ae;--accent:#865126;--tva-case:#343e30;--tva-amber:#c9833d}
+:root[data-tva=true] .sg-toolbar{background:linear-gradient(#414a39,#30392d);border-bottom:3px solid var(--tva-amber);box-shadow:inset 0 1px #fff2,0 2px 0 #1f281e}
+:root[data-tva=true] .sg-toolbar>button{border:1px solid #a49a7455;border-radius:4px;background:#17221642;box-shadow:inset 0 1px #fff2,0 2px 0 #1b251a}
+:root[data-tva=true] .sg-toolbar>button:active{background:#c9833d33;box-shadow:inset 0 1px 3px #1118}
+.tva-brand{display:none}
+:root[data-tva=true] .tva-brand{display:flex;flex-direction:column;gap:2px;margin-left:8px;color:#f4dfb1;font-family:ui-monospace,Consolas,monospace;line-height:1.2}
+.tva-brand strong{font-size:14px;letter-spacing:.12em}.tva-brand small{font-size:11px;font-weight:400;letter-spacing:.02em;color:#d8cfac}
+:root[data-tva=true] .sg-dial-pane{background:linear-gradient(135deg,#f6edd7,#e9dcba);box-shadow:inset 0 0 0 1px #fff8,inset -3px 0 0 #887c5522}
+:root[data-tva=true] .sg-clock-wrap{border-radius:50%;background:radial-gradient(circle,#f4eacf 63%,#dbccaa 70%,#f0e5c9 72%);box-shadow:0 0 0 1px #9d8f6d44,inset 0 0 0 3px #fbf3de55}
+:root[data-tva=true] .sg-caption:before{content:'TVA / TIME DIVISION';display:block;margin-bottom:4px;font:600 10px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.12em;color:#6c5234}
+:root[data-tva=true] .sg-caption small{font-size:11px}
+:root[data-tva=true] .round-button{border-radius:5px;background:linear-gradient(#936435,#74451f);border:1px solid #62411f;box-shadow:inset 0 1px #fff5,0 2px 0 #4c392430}
+:root[data-tva=true] .sg-hours{border-radius:4px;border-color:#938461;box-shadow:inset 0 1px #fff9,0 2px 0 #8e805433;font-family:ui-monospace,Consolas,monospace}
+:root[data-tva=true] .sg-date-bar{background:linear-gradient(#f4ead1,#e7dab9);border-bottom:1px solid #b6a37b;box-shadow:inset 0 1px #fff9}
+:root[data-tva=true] .sg-date-center input{font-family:ui-monospace,Consolas,monospace;font-weight:600;color:var(--ink)}
+:root[data-tva=true] .sg-event{box-shadow:inset 0 1px #ffffff55,inset 0 -1px #82734c33}
+:root[data-tva=true] .sg-event .event-copy strong{font-weight:600}
+:root[data-tva=true] .sg-event .initial{border-radius:4px;box-shadow:inset 0 1px #fff6}
+:root[data-tva=true] .sg-event-phase:not(:empty){border-radius:2px;border-color:#807348;font:600 11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.04em}
+:root[data-tva=true] #sg-event-detail{border:1px solid #9d895b;border-top:5px solid var(--tva-amber);border-radius:7px;box-shadow:0 16px 60px #10190f66,inset 0 0 0 3px #fff4}
+:root[data-tva=true] #sg-event-detail::backdrop{background:#1c291f99}
+:root[data-tva=true] .sg-event-detail-head{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+:root[data-tva=true] .sg-sleep-card{border-radius:7px;border-color:#857891;box-shadow:inset 0 1px #ffffff55,0 2px 0 #3f39522b}
+:root[data-tva=true] .mm-companion:after{content:'';position:absolute;right:-1px;bottom:5px;width:5px;height:5px;border:1px solid #f5dfa2;border-radius:50%;background:#8fa567;box-shadow:0 0 0 2px #202c1f}
+:root[data-tva=true] .mm-companion[data-status=loading]:after{background:#e6b565}
+:root[data-tva=true] .mm-companion[data-status=unavailable]:after{background:#d78665}
+:root[data-tva=true] .sg-dark .sg-dial-pane{background:linear-gradient(135deg,#303b2f,#232e25);box-shadow:inset 0 0 0 1px #a19a7044}
+:root[data-tva=true] .sg-dark .sg-clock-wrap{background:radial-gradient(circle,#28352b 63%,#46503a 70%,#273229 72%);box-shadow:0 0 0 1px #8b8a6155}
+:root[data-tva=true] .sg-dark .sg-caption:before{color:#d1b67e}
+:root[data-tva=true] .sg-dark .sg-date-bar{background:linear-gradient(#364030,#2a342a);border-color:#6d7354}
+@media(max-width:600px){:root[data-tva=true] .tva-brand{display:none}:root[data-tva=true] .sg-caption:before{font-size:9px;letter-spacing:.08em}}
+.sg-clock [data-hand]:focus-visible{outline:none;stroke:var(--ink);stroke-width:6;stroke-dasharray:none}
+:root[data-tva=true] .sg-date-center input{width:145px;height:31px}
+:root[data-tva=true] .sg-date-center small{line-height:16px}
+:root[data-tva=true] .sg-event-phase:not(:empty){font-size:12px;line-height:18px}
+.sg-preview-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;margin-inline:10px}
+:root[data-tva=true] .sg-preview-label[data-hint=true]{padding:4px 6px;border:1px solid #b7a67c;border-radius:3px;background:#f6ecd5;color:#443e29;font:600 10px/16px ui-monospace,Consolas,monospace;box-shadow:inset 0 1px #fff8}
+:root[data-tva=true] .sg-dark .sg-preview-label[data-hint=true]{background:#313e30;color:#f0dfb5;border-color:#8b8862}
