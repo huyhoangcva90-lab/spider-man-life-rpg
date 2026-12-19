@@ -25,3 +25,7 @@ Static scanlines belong only on demo terminal panels, never over activity labels
 Open More options → TVA appearance & sound. Both theme and sound default off. Save applies local preferences; Cancel changes nothing. AudioContext is not created on startup and persisted sound consent still requires a fresh user interaction before playback. Volume is capped at 30%. UI clicks can sound only after opt-in. Opening an actual event detail gets the opening effect. These interactions do not change Notion/Google records or imply a successful remote write.
 
 The library page is explicitly a preview with example data, separate from the live Time screen. It provides all cue/effect samples, downloads and reference links. Miss Minutes' fan-art conditions remain separate from the original CSS and synthesized audio.
+
+## Research review
+
+See [source-to-design decisions, skill review and verification](./RESEARCH.md). The sound controller also cancels pending/active cues on mute and stops audio when the document becomes hidden. The kit remains an interpretation, not a full film UI reconstruction.

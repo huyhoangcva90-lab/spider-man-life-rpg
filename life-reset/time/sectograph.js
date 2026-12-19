@@ -1,5 +1,5 @@
 import {companionMarkup,createCompanion} from './miss-minutes/companion.mjs?build=miss-minutes-1';
-import {createTvaKit} from './tva-kit/kit.mjs?build=tva-kit-1';
+import {createTvaKit} from './tva-kit/kit.mjs?build=tva-kit-2';
 import {readDailySleep} from './notion-sleep.mjs?build=time-layer-9';
 import {activityPaths} from './activity-style.mjs?build=time-layer-9';
 import { $, esc, icon, read, write, toast, dialog } from "./common.js?build=time-layer-9";
