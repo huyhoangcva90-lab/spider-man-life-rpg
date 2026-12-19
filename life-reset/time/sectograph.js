@@ -160,7 +160,8 @@ function clock() {
       if (e.a - end > 20 * 60000) {
         const mid = end + (e.a - end) / 2,
           p = point(angle(mid), 219);
-        content += `<text class="free-label" x="${p[0]}" y="${p[1]}">${fmt(e.a - end)}</text>`;
+        // Keep optional gap metadata clear of the side scrub controls.
+        if(Math.abs(Math.cos(angle(mid)))>.22)content += `<text class="free-label" x="${p[0]}" y="${p[1]}">${fmt(e.a - end)}</text>`;
       }
       end = Math.max(end, e.b);
     }

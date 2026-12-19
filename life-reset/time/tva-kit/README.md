@@ -37,3 +37,7 @@ The updated Time treatment combines warm paper/olive instrument surfaces, restra
 Miss Minutes reacts to greeting, event details and manual Google refresh results. A refresh confirmation sound is emitted only after the Google request actually completes successfully; partial/failing refreshes use the warning cue. Automatic initial reads remain silent.
 
 Use `../index.html?appearance=tva` or `?appearance=classic` for a per-page comparison. The URL overrides appearance without writing preferences; Save in TVA settings makes the current choice persistent.
+
+## Screenshot review
+
+[Before/after gallery](./review/index.html) covers seven viewport/content scenarios with controlled example data. The dial now adapts to short desktop height, protects the full Sleep card and uses a thinner rim with stronger dark-mode numerals. The gallery images are only loaded on that review page.

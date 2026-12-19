@@ -1,0 +1,373 @@
+[
+  {
+    "id": "desktop-short",
+    "label": "Desktop 1280 × 720",
+    "before": {
+      "scenario": "desktop-short",
+      "viewport": [
+        1280,
+        720
+      ],
+      "dialWidth": 570,
+      "sleepHeight": 24,
+      "sleepClient": 22,
+      "sleepContent": 46,
+      "sleepFits": false,
+      "sleepInsidePane": true,
+      "horizontalOverflow": false,
+      "hourLabels": 24,
+      "eventCount": 7,
+      "errors": [],
+      "writes": []
+    },
+    "after": {
+      "scenario": "desktop-short",
+      "gapControlOverlaps": 0,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dialWidth": 470,
+      "sleepHeight": 71.5,
+      "sleepClient": 70,
+      "sleepContent": 70,
+      "sleepFits": true,
+      "sleepInsidePane": true,
+      "horizontalOverflow": false,
+      "hourLabels": 24,
+      "eventCount": 7,
+      "errors": [],
+      "writes": []
+    },
+    "images": {
+      "before": {
+        "src": "./screens/before-desktop-short.png",
+        "width": 1280,
+        "height": 774
+      },
+      "after": {
+        "src": "./screens/after-desktop-short.png",
+        "width": 1280,
+        "height": 800
+      }
+    }
+  },
+  {
+    "id": "desktop-tall",
+    "label": "Desktop 1280 × 900",
+    "before": {
+      "scenario": "desktop-tall",
+      "viewport": [
+        1280,
+        900
+      ],
+      "dialWidth": 570,
+      "sleepHeight": 71.5,
+      "sleepClient": 70,
+      "sleepContent": 70,
+      "sleepFits": true,
+      "sleepInsidePane": true,
+      "horizontalOverflow": false,
+      "hourLabels": 24,
+      "eventCount": 7,
+      "errors": [],
+      "writes": []
+    },
+    "after": {
+      "scenario": "desktop-tall",
+      "gapControlOverlaps": 0,
+      "viewport": [
+        1280,
+        900
+      ],
+      "dialWidth": 570,
+      "sleepHeight": 71.5,
+      "sleepClient": 70,
+      "sleepContent": 70,
+      "sleepFits": true,
+      "sleepInsidePane": true,
+      "horizontalOverflow": false,
+      "hourLabels": 24,
+      "eventCount": 7,
+      "errors": [],
+      "writes": []
+    },
+    "images": {
+      "before": {
+        "src": "./screens/before-desktop-tall.png",
+        "width": 1280,
+        "height": 900
+      },
+      "after": {
+        "src": "./screens/after-desktop-tall.png",
+        "width": 1280,
+        "height": 900
+      }
+    }
+  },
+  {
+    "id": "mobile",
+    "label": "Mobile 390 × 844",
+    "before": {
+      "scenario": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "dialWidth": 260,
+      "sleepHeight": 61.09375,
+      "sleepClient": 59,
+      "sleepContent": 59,
+      "sleepFits": true,
+      "sleepInsidePane": true,
+      "horizontalOverflow": false,
+      "hourLabels": 24,
+      "eventCount": 7,
+      "errors": [],
+      "writes": []
+    },
+    "after": {
+      "scenario": "mobile",
+      "gapControlOverlaps": 0,
+      "viewport": [
+        390,
+        844
+      ],
+      "dialWidth": 260,
+      "sleepHeight": 61.09375,
+      "sleepClient": 59,
+      "sleepContent": 59,
+      "sleepFits": true,
+      "sleepInsidePane": true,
+      "horizontalOverflow": false,
+      "hourLabels": 24,
+      "eventCount": 7,
+      "errors": [],
+      "writes": []
+    },
+    "images": {
+      "before": {
+        "src": "./screens/before-mobile.png",
+        "width": 390,
+        "height": 1206
+      },
+      "after": {
+        "src": "./screens/after-mobile.png",
+        "width": 390,
+        "height": 1236
+      }
+    }
+  },
+  {
+    "id": "mobile-small",
+    "label": "Mobile 330 × 700",
+    "before": {
+      "scenario": "mobile-small",
+      "viewport": [
+        330,
+        700
+      ],
+      "dialWidth": 250.796875,
+      "sleepHeight": 61.09375,
+      "sleepClient": 59,
+      "sleepContent": 59,
+      "sleepFits": true,
+      "sleepInsidePane": true,
+      "horizontalOverflow": false,
+      "hourLabels": 24,
+      "eventCount": 7,
+      "errors": [],
+      "writes": []
+    },
+    "after": {
+      "scenario": "mobile-small",
+      "gapControlOverlaps": 0,
+      "viewport": [
+        330,
+        700
+      ],
+      "dialWidth": 250.796875,
+      "sleepHeight": 61.09375,
+      "sleepClient": 59,
+      "sleepContent": 59,
+      "sleepFits": true,
+      "sleepInsidePane": true,
+      "horizontalOverflow": false,
+      "hourLabels": 24,
+      "eventCount": 7,
+      "errors": [],
+      "writes": []
+    },
+    "images": {
+      "before": {
+        "src": "./screens/before-mobile-small.png",
+        "width": 330,
+        "height": 1214
+      },
+      "after": {
+        "src": "./screens/after-mobile-small.png",
+        "width": 330,
+        "height": 1247
+      }
+    }
+  },
+  {
+    "id": "tablet-short",
+    "label": "Tablet 820 × 500",
+    "before": {
+      "scenario": "tablet-short",
+      "viewport": [
+        820,
+        500
+      ],
+      "dialWidth": 357,
+      "sleepHeight": 52,
+      "sleepClient": 50,
+      "sleepContent": 60,
+      "sleepFits": false,
+      "sleepInsidePane": true,
+      "horizontalOverflow": false,
+      "hourLabels": 24,
+      "eventCount": 7,
+      "errors": [],
+      "writes": []
+    },
+    "after": {
+      "scenario": "tablet-short",
+      "gapControlOverlaps": 0,
+      "viewport": [
+        820,
+        500
+      ],
+      "dialWidth": 280,
+      "sleepHeight": 71.5,
+      "sleepClient": 70,
+      "sleepContent": 70,
+      "sleepFits": true,
+      "sleepInsidePane": true,
+      "horizontalOverflow": false,
+      "hourLabels": 24,
+      "eventCount": 7,
+      "errors": [],
+      "writes": []
+    },
+    "images": {
+      "before": {
+        "src": "./screens/before-tablet-short.png",
+        "width": 820,
+        "height": 774
+      },
+      "after": {
+        "src": "./screens/after-tablet-short.png",
+        "width": 820,
+        "height": 800
+      }
+    }
+  },
+  {
+    "id": "desktop-dark",
+    "label": "Desktop · Dark",
+    "before": {
+      "scenario": "desktop-dark",
+      "viewport": [
+        1280,
+        720
+      ],
+      "dialWidth": 570,
+      "sleepHeight": 24,
+      "sleepClient": 22,
+      "sleepContent": 46,
+      "sleepFits": false,
+      "sleepInsidePane": true,
+      "horizontalOverflow": false,
+      "hourLabels": 24,
+      "eventCount": 7,
+      "errors": [],
+      "writes": []
+    },
+    "after": {
+      "scenario": "desktop-dark",
+      "gapControlOverlaps": 0,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dialWidth": 470,
+      "sleepHeight": 71.5,
+      "sleepClient": 70,
+      "sleepContent": 70,
+      "sleepFits": true,
+      "sleepInsidePane": true,
+      "horizontalOverflow": false,
+      "hourLabels": 24,
+      "eventCount": 7,
+      "errors": [],
+      "writes": []
+    },
+    "images": {
+      "before": {
+        "src": "./screens/before-desktop-dark.png",
+        "width": 1280,
+        "height": 774
+      },
+      "after": {
+        "src": "./screens/after-desktop-dark.png",
+        "width": 1280,
+        "height": 800
+      }
+    }
+  },
+  {
+    "id": "mobile-empty",
+    "label": "Mobile · Empty day",
+    "before": {
+      "scenario": "mobile-empty",
+      "viewport": [
+        390,
+        844
+      ],
+      "dialWidth": 260,
+      "sleepHeight": 61.09375,
+      "sleepClient": 59,
+      "sleepContent": 59,
+      "sleepFits": true,
+      "sleepInsidePane": true,
+      "horizontalOverflow": false,
+      "hourLabels": 24,
+      "eventCount": 0,
+      "errors": [],
+      "writes": []
+    },
+    "after": {
+      "scenario": "mobile-empty",
+      "gapControlOverlaps": 0,
+      "viewport": [
+        390,
+        844
+      ],
+      "dialWidth": 260,
+      "sleepHeight": 61.09375,
+      "sleepClient": 59,
+      "sleepContent": 59,
+      "sleepFits": true,
+      "sleepInsidePane": true,
+      "horizontalOverflow": false,
+      "hourLabels": 24,
+      "eventCount": 0,
+      "errors": [],
+      "writes": []
+    },
+    "images": {
+      "before": {
+        "src": "./screens/before-mobile-empty.png",
+        "width": 390,
+        "height": 844
+      },
+      "after": {
+        "src": "./screens/after-mobile-empty.png",
+        "width": 390,
+        "height": 844
+      }
+    }
+  }
+]

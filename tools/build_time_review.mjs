@@ -1,0 +1,5 @@
+import fs from 'node:fs/promises';
+const root='life-reset/time/tva-kit/review';await fs.mkdir(root+'/screens',{recursive:true});
+const before=JSON.parse(await fs.readFile('output/time-review/before/metrics.json')),after=JSON.parse(await fs.readFile('output/time-review/after/metrics.json')),cases=[];
+const labels={'desktop-short':'Desktop 1280 × 720','desktop-tall':'Desktop 1280 × 900',mobile:'Mobile 390 × 844','mobile-small':'Mobile 330 × 700','tablet-short':'Tablet 820 × 500','desktop-dark':'Desktop · Dark','mobile-empty':'Mobile · Empty day'};
+for(const a of after){const b=before.find(x=>x.scenario===a.scenario),entry={id:a.scenario,label:labels[a.scenario],before:b,after:a,images:{}};for(const phase of ['before','after']){const filename=phase+'-'+a.scenario+'.png',bytes=await fs.readFile('output/time-review/'+phase+'/'+a.scenario+'.png');await fs.writeFile(root+'/screens/'+filename,bytes);entry.images[phase]={src:'./screens/'+filename,width:bytes.readUInt32BE(16),height:bytes.readUInt32BE(20)};}cases.push(entry);}await fs.writeFile(root+'/review.json',JSON.stringify(cases,null,2));
