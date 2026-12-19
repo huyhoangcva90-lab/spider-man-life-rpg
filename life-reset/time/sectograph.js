@@ -1,5 +1,6 @@
-import {companionMarkup,createCompanion} from './miss-minutes/companion.mjs?build=tva-composition-3';
+import {companionMarkup,createCompanion} from './miss-minutes/companion.mjs?build=time-reactions-6';
 import {createTvaKit} from './tva-kit/kit.mjs?build=tva-composition-3';
+import {activityPhase,activityReactions} from './activity-feedback.mjs?build=time-reactions-6';
 import {readDailySleep} from './notion-sleep.mjs?build=time-layer-9';
 import {activityPaths} from './activity-style.mjs?build=time-layer-9';
 import { $, esc, icon, read, write, toast, dialog } from "./common.js?build=time-layer-9";
@@ -65,10 +66,43 @@ let sleepRecord={state:'loading'},sleepCache=new Map();
 const missMinutes=createCompanion({visible:timeSurfaceVisible,onInteract:node=>tvaKit.feedback('key',node)});
 const tvaKit=createTvaKit();
 let renderedTimeScope;
+let activityTimer,activitySnapshot=null;
 function timeFeedback(name,target){
  const motion={open:'waiting',close:'review',key:'review',scan:'running',confirm:'waving',warning:'failed'}[name];
  if(motion)missMinutes.play(motion,{duration:name==='scan'?900:name==='confirm'?1700:1300});
  tvaKit.feedback(name,target);
+}
+function activityFeedback(phase,target){
+ const reaction=activityReactions[phase];
+ missMinutes.play(reaction.motion,{duration:2200});
+ tvaKit.feedback(reaction.cue,target);
+}
+function updateActivityFeedback({announce=false}={}){
+ clearTimeout(activityTimer);
+ if(!timeSurfaceVisible()){activitySnapshot=null;return;}
+ const now=Date.now(),today=key(new Date(now));
+ const events=expand(all(),stamp(today),stamp(today)+86400000).filter(e=>!e.routine&&!e.allDay&&e.b>e.a);
+ const current=events.filter(e=>e.a<=now&&now<e.b).sort((a,b)=>b.a-a.a||a.id.localeCompare(b.id))[0];
+ const next=events.filter(e=>e.a>now).sort((a,b)=>a.a-b.a)[0];
+ const eligible=screen==='main'&&s.date===today&&scrub===null&&!sources.loading&&sources.googleConnected;
+ const identity=current?`${current.id}:${current.a}`:'';
+ const detail=$('#sg-event-detail');
+ if(eligible){
+   const copy=$('.tva-operator-copy p');
+   if(copy)copy.textContent=current?'Active · '+current.name:next?'Next · '+next.name:'No more timed events today.';
+   if(announce&&activitySnapshot?.day===today&&activitySnapshot.identity!==identity&&!document.querySelector('dialog[open]')){
+     if(current)activityFeedback('active',$('.tva-operator'));
+     else if(activitySnapshot.identity)activityFeedback('ended',$('.tva-operator'));
+   }
+   activitySnapshot={day:today,identity};
+ }else if(!sources.loading)activitySnapshot=null;
+ if(detail.open)updateEventDetail({announce});
+ const boundaries=events.flatMap(e=>[e.a,e.b]);
+ if(detail.open&&detailedEvent){const t=times(detailedEvent);boundaries.push(t.start,t.end);}
+ const nextBoundary=Math.min(...boundaries.filter(t=>t>now));
+ if(Number.isFinite(nextBoundary)&&nextBoundary-now<=30000){
+   activityTimer=setTimeout(()=>{updateAgendaPhases();updateActivityFeedback({announce:true});if(screen==='main'&&scrub===null)refreshClock();},Math.max(20,nextBoundary-now+20));
+ }
 }
 let calendarConfig;try{calendarConfig=JSON.parse(localStorage.getItem('notionKingGoogleCalendar')||'{}');}catch{calendarConfig={};}
 const save = () => write(storage, s),
@@ -325,7 +359,7 @@ function begin(e) {
 }
 
 let detailedEvent;
-$('#sg-event-detail').addEventListener('close',()=>{const home=$('[data-companion-home]')||$('.sg-toolbar h1');const pet=$('.mm-companion',$('#sg-event-detail'));if(pet&&home)home.prepend(pet);timeFeedback('close');});
+$('#sg-event-detail').addEventListener('close',()=>{const home=$('[data-companion-home]')||$('.sg-toolbar h1');const pet=$('.mm-companion',$('#sg-event-detail'));if(pet&&home)home.prepend(pet);timeFeedback('close');updateActivityFeedback();});
 function showEventDetail(event){
  const detail=$('#sg-event-detail');
  detailedEvent=event;
@@ -342,9 +376,10 @@ function showEventDetail(event){
  updateEventDetail();
  if(tvaKit.options.theme){const pet=$('.mm-companion');if(pet)$('[data-companion-detail]',detail).prepend(pet);}
  if(!detail.open)detail.showModal();
- timeFeedback('open',detail);
+ activityFeedback(activityPhase(times(event)),detail);
+ updateActivityFeedback();
 }
-function updateEventDetail(){
+function updateEventDetail({announce=false}={}){
  const detail=$('#sg-event-detail');
  if(!detailedEvent||!detail.firstElementChild)return;
  const {start,end}=times(detailedEvent),now=Date.now(),duration=end-start;
@@ -353,6 +388,10 @@ function updateEventDetail(){
  $('.sg-detail-dial',detail).style.setProperty('--elapsed',progress+'%');
  $('[data-event-countdown]',detail).textContent=remaining?fmt(Math.ceil(remaining/60000)*60000):time(new Date(start));
  $('[data-event-phase]',detail).textContent=now<start?'Starts in':now<end?'Remaining':duration?'Ended · Duration':'Time';
+ const operator=$('[data-companion-detail]',detail),phase=activityPhase({start,end},now),previous=operator.dataset.phase;
+ operator.dataset.phase=phase;
+ $('small',operator).textContent=activityReactions[phase].label;
+ if(announce&&previous&&previous!==phase)activityFeedback(phase,detail);
 }
 function readDraft(form) {
   const f = new FormData(form);
@@ -552,6 +591,7 @@ function render() {
     if(pet)$('[data-companion-detail]',detail).prepend(pet);
   }
   updateAgendaPhases();
+  updateActivityFeedback();
   const scope=screen+':'+s.date+':'+key(month);
   if(scope!==renderedTimeScope){renderedTimeScope=scope;tvaKit.effect('open',$('.sg-main,.sg-settings,.sg-month'));}
 }
@@ -612,6 +652,7 @@ function refreshVisibleSources(){if(timeSurfaceVisible()&&!sources.loading&&!dra
 let sourceFocusTimer;
 function queueSourceRead(){clearTimeout(sourceFocusTimer);sourceFocusTimer=setTimeout(refreshVisibleSources,300);}
 window.addEventListener('focus',queueSourceRead);document.addEventListener('visibilitychange',queueSourceRead);
+document.addEventListener('visibilitychange',()=>updateActivityFeedback());
 const each = (q, fn) => document.querySelectorAll(q).forEach(fn);
 function bind() {
   each('[data-google-calendar]',b=>b.onchange=()=>{calendarConfig.selectionVersion=2;calendarConfig.calendarIds=[...document.querySelectorAll('[data-google-calendar]:checked')].map(c=>c.dataset.googleCalendar);localStorage.setItem('notionKingGoogleCalendar',JSON.stringify(calendarConfig));loadSources();});
@@ -979,7 +1020,7 @@ function action(a) {
 setInterval(() => {
   if(!timeSurfaceVisible())return;
   updateAgendaPhases();
-  if($('#sg-event-detail')?.open)updateEventDetail();
+  updateActivityFeedback({announce:true});
   if (
     screen === "main" &&
     !draft &&
