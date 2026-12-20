@@ -59,6 +59,8 @@ body:not(.quest) .group-title{padding:0;height:auto;min-height:42px;margin:5px 0
 .native-view-source{margin-top:24px;border-top:1px solid var(--line);padding-top:10px}.native-view-source p{font-size:10px;line-height:1.5;color:var(--muted)}
 
 .native-view-options[hidden]{display:none!important}
+/* Inside a short landscape frame, the date strip must scroll off the check area. */
+@media(max-height:400px){body:not(.quest) .strip{position:relative;top:auto}}
 
 /* Restored Quest composition uses the existing Life Reset cards and original Daily panel. */
 .quest-restored-layout .quest-restored-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
