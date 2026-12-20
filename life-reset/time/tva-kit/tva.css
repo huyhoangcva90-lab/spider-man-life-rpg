@@ -118,3 +118,8 @@
  .tva-operator{gap:8px;padding-inline:8px}
  .tva-operator-copy strong{font-size:20px}
 }
+.sg-toolbar-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:480px){
+ .sg-toolbar:has(>button[data-action=back])>button:is([data-action=calendars],[data-action=reset]){display:none}
+ .sg-toolbar:has(>button[data-action=back]) h1{flex:1;overflow:hidden}
+}

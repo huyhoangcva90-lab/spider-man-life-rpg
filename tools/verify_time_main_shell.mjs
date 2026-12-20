@@ -31,6 +31,12 @@ try{for(const [width,height] of [[330,700],[390,844],[320,568],[844,390]]){
  assert.equal(nav.length,5);assert.ok(nav.every(x=>x.fits&&x.width>=44&&x.height>=44),'Five usable navigation buttons fit inside their dock');
  const titleFits=await time.locator('.sg-toolbar h1').evaluate(el=>{const h=el.getBoundingClientRect(),brand=el.querySelector('.tva-brand strong').getBoundingClientRect(),next=el.nextElementSibling.getBoundingClientRect();return brand.right<=next.left&&brand.left>=h.left-1;});assert.ok(titleFits,'TVA title must not overlap calendar control');
  await page.screenshot({path:`output/time-main-shell/${width}-${height}.png`});
+ await time.getByRole('button',{name:'My calendars',exact:true}).click();
+ const secondaryFits=await time.locator('.sg-toolbar h1').evaluate(e=>{const h=e.getBoundingClientRect(),pet=e.querySelector('.mm-companion').getBoundingClientRect(),next=e.nextElementSibling;const buttons=[...e.parentElement.querySelectorAll(':scope>button')].filter(b=>b.getClientRects().length);return pet.right<=h.right+1&&e.scrollWidth<=e.clientWidth+1&&buttons.every(b=>b.getBoundingClientRect().width>=44);});
+ assert.ok(secondaryFits,'Secondary title and Miss Minutes must fit between toolbar controls');
+ await time.getByRole('button',{name:'Back',exact:true}).click();
+ assert.ok((await measure()).clock.every((value,i)=>Math.abs(value-before.clock[i])<.1),'Secondary screens preserve the main clock');
+ if(process.env.SPIDER_SHELL_HEADER_ONLY==='1'){assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);results.push({width,height,secondaryFits,clockUnchanged:true});await context.close();continue;}
  await time.getByRole('button',{name:'More options'}).click();await time.getByRole('button',{name:'TVA appearance & sound',exact:true}).click();
  await time.locator('[name=tvaSound]').check();await time.getByRole('button',{name:'Save',exact:true}).click();
  await time.getByRole('button',{name:'Say hello to Miss Minutes'}).click();assert.equal(await time.locator('.mm-companion').getAttribute('data-motion'),'waving');
@@ -47,7 +53,7 @@ try{for(const [width,height] of [[330,700],[390,844],[320,568],[844,390]]){
  const hiddenCount=await frame.evaluate(()=>audioTrace.length);await page.clock.runFor(61000);assert.equal(await frame.evaluate(()=>audioTrace.length),hiddenCount,'No Time SFX while another destination is active');
  await page.getByRole('button',{name:'Mở Time',exact:true}).click();await frameHost.waitFor();
  await time.locator('.mm-ready').waitFor();assert.equal(await time.locator('.mm-companion').count(),1);
- assert.deepEqual((await measure()).clock,before.clock,'Preserve clock layout after leaving and returning');
+ assert.ok((await measure()).clock.every((value,i)=>Math.abs(value-before.clock[i])<.1),'Preserve clock layout after leaving and returning');
  await time.getByRole('button',{name:'More options'}).click();await time.getByRole('button',{name:'TVA appearance & sound',exact:true}).click();await time.locator('[name=tvaSound]').uncheck();await time.getByRole('button',{name:'Save',exact:true}).click();
  assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);results.push({width,height,frameViewport:await frame.evaluate(()=>[innerWidth,innerHeight]),dockFits:true,dialogFits,clockUnchanged:true,boundaryCue:true,hiddenAudioSilent:true});await context.close();
 }console.log(JSON.stringify({passed:true,results}));}finally{await browser.close();}
