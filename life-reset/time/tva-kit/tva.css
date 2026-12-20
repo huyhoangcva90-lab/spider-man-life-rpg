@@ -122,4 +122,9 @@
 @media(max-width:480px){
  .sg-toolbar:has(>button[data-action=back])>button:is([data-action=calendars],[data-action=reset]){display:none}
  .sg-toolbar:has(>button[data-action=back]) h1{flex:1;overflow:hidden}
+ .sg-date-bar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;align-items:center}
+ .sg-date-center{width:100%;min-width:0;margin:0}
+ :root[data-tva=true] .sg-date-center input{width:min(145px,100%);min-width:0}
+ .sg-date-bar .round-button{width:44px;height:44px}
 }
+@media(max-width:300px){:root[data-tva=true] .sg-date-center input{font-size:12px;padding-inline:0}}
