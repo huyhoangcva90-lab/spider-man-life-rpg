@@ -16,6 +16,14 @@ test('Explicit samples stay separate, including completed and available samples'
  assert.equal(isQuestSample({description:'[SPIDER_QUEST_SAMPLE_V1:LAB]\nStudy'}),true);
  assert.equal(isQuestSample({title:'English test preparation'}),false);
 });
+test('Real Hermes assignments enter Today without being classified as samples',()=>{
+ const q=normalizeNotionPage({id:'1'.repeat(32),properties:{Quest:{title:[{plain_text:'Đọc chương sách hôm nay'}]},Type:{select:{name:'Daily'}},Status:{select:{name:'Active'}},Date:{date:{start:day}},'Quest Brief':{rich_text:[{plain_text:`[HERMES_DAILY_V1:${day}:${'2'.repeat(32)}]\nComplete the real source objective.`}]}}},'quests');
+ assert.equal(isQuestSample(q),false);assert.equal(questFlowBucket(q,day),'today');
+ assert.equal(questFlowBucket({...q,scheduledDate:'2026-12-22'},day),'upcoming');
+ assert.equal(questFlowBucket({...q,status:'Available'},day),'available');
+ for(const marker of ['[TEST]','[QA]','[SAMPLE]','[DEMO]'])assert.equal(questFlowBucket({...q,title:marker+' Example'},day),'samples');
+ assert.equal(questFlowBucket({...q,description:'[SPIDER_QUEST_SAMPLE_V1:LAB]\nExample'},day),'samples');
+});
 test('Overdue comes first and original Notion Date survives alongside Deadline',()=>{
  const rows=[{...active,id:'later',dueDate:day},{...active,id:'old',dueDate:'2026-12-20'}];
  assert.equal(rows.sort((a,b)=>compareQuestPriority(a,b,day))[0].id,'old');
