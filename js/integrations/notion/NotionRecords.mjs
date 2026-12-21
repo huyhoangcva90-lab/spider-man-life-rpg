@@ -81,6 +81,7 @@ export function normalizeNotionPage(page, kind) {
     rewardState: properties['Reward State']?.formula?.string?.trim() || null,
     xp: properties['Reward XP']?.number || 0,
     dueDate: properties.Deadline?.date?.start || properties.Date?.date?.start || null,
+    scheduledDate: properties.Date?.date?.start || null,
     description: text(properties['Quest Brief']),
     focusTarget: properties['Focus Target']?.number ?? null,
     streakTarget: properties['Streak Target']?.number ?? null,

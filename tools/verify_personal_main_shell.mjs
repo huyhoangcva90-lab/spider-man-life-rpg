@@ -34,7 +34,7 @@ try{for(const [width,height]of [[330,700],[390,844],[320,568],[844,390]]){
  await personal.getByRole('button',{name:'Chính',exact:true}).click();await personal.getByRole('button',{name:'Tất cả',exact:true}).click();
  for(const button of await personal.locator('[data-quest-complete]').all()){await button.scrollIntoViewIfNeeded();const b=await visibleHit(button);assert.ok(b.fits&&b.hit,'Every Quest action is reachable above the outer dock');}
  await personal.locator(`[data-quest-complete="${qid}"]`).click();await personal.locator('[name=amount]').waitFor();
- for(const button of await personal.locator('#quest-completion footer button').all()){const b=await visibleHit(button);assert.ok(b.fits&&b.hit,'Completion footer stays visible immediately after evidence loads');}
+ for(const button of await personal.locator('#detail footer button').all()){await button.scrollIntoViewIfNeeded();const b=await visibleHit(button);assert.ok(b.fits&&b.hit,'Inline progress actions remain reachable inside Quest details');}
  await personal.locator('[name=amount]').fill('10');await personal.locator('[name=focus]').check();assert.equal(await personal.getByRole('button',{name:'Complete',exact:true}).isEnabled(),true);
  await page.screenshot({path:`output/personal-main-shell/quest-sheet-${width}-${height}.png`});await personal.getByRole('button',{name:'Cancel',exact:true}).click();
  assert.equal(await frame().evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);

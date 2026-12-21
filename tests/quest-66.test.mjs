@@ -11,7 +11,7 @@ test('Sample markers stay out of visible briefs and missing targets never become
  assert.equal(quest66Art({imageUrl:'https://spider.huykl.id.vn/life-reset/assets/images/read_bg_men_2025.webp'}),'/life-reset/assets/peter-life-v3/default-card.webp');
 });
 test('All quest categories are visible by default and technical connection controls remain absent',()=>{
- const data={quests:[{id:'a',title:'Một việc chính',type:'Main',status:'Available'},{id:'b',title:'Việc mỗi ngày',type:'Daily',status:'Active'}]};
+ const data={quests:[{id:'a',title:'Một việc chính',type:'Main',status:'Active'},{id:'b',title:'Việc mỗi ngày',type:'Daily',status:'Active'}]};
  const html=quest66View({store:{data,busy:new Set(),writable:new Set(['quests']),connected:true},state:{bucket:'todo'},esc:s=>String(s??''),icon:()=>''});assert.match(html,/Một việc chính/);assert.match(html,/Việc mỗi ngày/);assert.doesNotMatch(html,/data-refresh|data-connect|66 ngày/);assert.doesNotMatch(html,/quest-row-progress/);assert.match(html,/quest-daily-card/);assert.match(html,/quest-restored-cards/);
 });
 

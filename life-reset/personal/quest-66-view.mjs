@@ -1,12 +1,13 @@
-import {questFocusView} from './quest-focus-view.mjs';
+import {questFocusView} from './quest-focus-view.mjs?build=quest-flow-11';
 import {questMetrics} from './quest-metrics.mjs';
 import {questBoardItems,safeQuestArt} from './quest-board.mjs?build=focus-5';
 import {dailyQuestGoals} from './quest-daily-view.mjs?build=focus-5';
 import {activityArt,questArtKey} from '../js/habit-art.mjs?build=focus-5';
+import {SAMPLE_MARKER,isQuestSample} from './quest-flow.mjs?build=quest-flow-11';
 const GROUPS=[['all','Tất cả'],['main','Main'],['side','Side'],['daily','Daily'],['npc','NPC'],['challenge','Thử thách']];
-const SAMPLE=/^\[SPIDER_QUEST_SAMPLE_V1:[A-Z]+\]\s*/;
+const SAMPLE=SAMPLE_MARKER;
 export const questBrief=q=>String(q.description||'').replace(SAMPLE,'');
-export const isSampleQuest=q=>SAMPLE.test(String(q.description||''));
+export const isSampleQuest=isQuestSample;
 export function quest66Category(q){return ({Main:'main',Side:'side',Daily:'daily',NPC:'npc',Challenge:'challenge'})[q.type]||'side';}
 export function quest66Bucket(q){return q.done?'done':q.status==='Locked'?'locked':q.status==='Failed'?'review':'todo';}
 export function quest66Art(q){
