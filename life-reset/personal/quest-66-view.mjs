@@ -1,4 +1,4 @@
-import {questFocusView} from './quest-focus-view.mjs?build=quest-flow-11';
+import {questFocusView} from './quest-focus-view.mjs?build=daily-goals-12';
 import {questMetrics} from './quest-metrics.mjs';
 import {questBoardItems,safeQuestArt} from './quest-board.mjs?build=focus-5';
 import {dailyQuestGoals} from './quest-daily-view.mjs?build=focus-5';
@@ -6,7 +6,10 @@ import {activityArt,questArtKey} from '../js/habit-art.mjs?build=focus-5';
 import {SAMPLE_MARKER,isQuestSample} from './quest-flow.mjs?build=quest-flow-11';
 const GROUPS=[['all','Tất cả'],['main','Main'],['side','Side'],['daily','Daily'],['npc','NPC'],['challenge','Thử thách']];
 const SAMPLE=SAMPLE_MARKER;
-export const questBrief=q=>String(q.description||'').replace(SAMPLE,'');
+export const questBrief=q=>String(q.description||'').replace(SAMPLE,'')
+ .replace(/\s*\[HERMES_DAILY_V1:\d{4}-\d{2}-\d{2}:[a-f0-9]{32}\]/gi,'')
+ .replace(/\s*Nguồn Habit:\s*[a-f0-9-]{32,36}\.\s*/gi,' ')
+ .replace(/\s*Planner hiện tại:\s*(?:[a-f0-9-]{32,36}\s*;?\s*)+\.\s*/gi,' ').trim();
 export const isSampleQuest=isQuestSample;
 export function quest66Category(q){return ({Main:'main',Side:'side',Daily:'daily',NPC:'npc',Challenge:'challenge'})[q.type]||'side';}
 export function quest66Bucket(q){return q.done?'done':q.status==='Locked'?'locked':q.status==='Failed'?'review':'todo';}

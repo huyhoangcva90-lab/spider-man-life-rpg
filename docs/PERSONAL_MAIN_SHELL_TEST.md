@@ -21,6 +21,12 @@ This is a functional QA completion, not a claim that the real-life study objecti
 
 Phone coverage is browser emulation, not physical Android/iOS keyboard or browser testing.
 
+## Readable Daily objectives
+
+The 2026-12-22 Daily clarification uses one existing-style Solo Leveling panel for Today, with the actual Quest objectives in rows. It does not repeat a full illustrated window six times. Source Habit descriptions and configured quotas are shown; unknown verification remains Pending. Completed-today Daily rows stay below active rows in the same board. Card titles/checks still open the existing Notion-backed detail form. Technical Hermes markers/record IDs remain in source data and are omitted from the readable brief.
+
+`tools/verify_daily_board.mjs` exercises six fixture objectives in the full main shell at 1280×900, 390×844, 330×700 and 320×568: one panel, source labels, unknown state, completed-row retention, action hit testing, detail objective names, Cancel closing the dialog and zero source writes. Existing partial/complete receipt tests and the four-size Habits/Quest shell test also pass. Fixture screenshots are not production completions.
+
 ## Today-first Quest flow
 
 - Quest opens Today: accepted Active records with no date or a date on/before today in Vietnam. Available, explicit Samples and future Upcoming work remain separate. Samples require the machine description marker or a bracketed TEST/QA/SAMPLE/DEMO title prefix.
