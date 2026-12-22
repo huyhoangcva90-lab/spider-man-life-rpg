@@ -8,14 +8,18 @@ The user selected 06:00 every day in Vietnam. Existing SSH alias: `workstation`;
 - Profile timezone: `Asia/Ho_Chi_Minh`
 - Originally configured first execution: 2026-12-14 06:00 +07:00 (not proof of a successful run)
 - Delivery: local job output only
-- Skills: `notion`, `huyklgl-notion-workspace`
+- Skills: `huyklgl-notion-workspace` (removed the missing `notion` reference on 2026-12-22)
 - Source instruction: [hermes-daily-quest.prompt.md](./hermes-daily-quest.prompt.md)
 
 Initial preflight verified the running profile's cron heartbeat, one enabled job and the next execution timestamp. The profile's private integration credential successfully read all six existing Quest rows; no quest was created by that read. That historical preflight does not establish current runtime health or successful execution.
 
 ## Current verification and Today contract
 
-On 2026-12-21, the existing `workstation` SSH alias resolved to 192.168.1.114 but port 22 timed out. Live cron status, execution history and the deployed prompt could not be read or updated. The prompt change in this repository is **prepared, not installed on Ubuntu**. Do not claim the 06:00 job has been repaired until the same job ID is edited and read back on the actual machine.
+On 2026-12-21 SSH timed out. On 2026-12-22 connectivity recovered: the same job ID was updated through the installed `cron edit --prompt` command. The saved prompt matched the source exactly (SHA-256 `d0d182311f4fd250b54657f0342d53a77df9ffe471f4d278adc04cc7139137e7`). One enabled job remains, local delivery, `0 6 * * *`; next execution at verification was 2026-12-23 06:00 +07:00. No second scheduler was installed.
+
+Triggered this same job once after the prompt update. Execution `8c20b38f44a9416990f6bca3c2404795` completed at 2026-12-22 14:29 +07:00. Its actual report: created 0, activated 0, reused 0; all 13 Habits skipped because there was no trustworthy current due schedule. Independent live query confirmed all 10 non-archived Habit Planner rows have End Date 2025-01-01 (9 Week, 1 Month), and there are no dated Hermes Quest instances. The schedule/prompt are installed; useful automatic assignments remain blocked by expired Planner data. Do not equate a completed agent run with successful Quest creation. Creating new Planner periods requires the owner's choice; historical dates were not extended.
+
+The run also reported the generic `notion` skill missing; removed that dead reference using the supported cron edit command. The existing `huyklgl-notion-workspace` skill remains attached and the run successfully read live Notion through the owner's existing integration. No secrets were changed.
 
 The live Notion query returned six active catalog records: five explicit samples/tests and one undated Available main quest. There were no dated Hermes assignments to repair or move into Today. No source records were changed.
 
