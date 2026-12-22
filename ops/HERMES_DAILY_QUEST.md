@@ -34,6 +34,20 @@ When SSH is reachable:
 
 The prompt requires current schemas and actual Habit Planner due decisions, one instance per due Habit, and duplicate checks by date/Hero/Habit plus a stable marker. It requires a readback after creation and stops on uncertain writes. It does not change HP/BP/EN, complete objectives, claim rewards, reset prior quests, modify schemas or send messages.
 
+## Renewed Planner periods — 2026-12-22
+
+The owner explicitly authorized new periods starting today with old frequency and history preserved. Created ten new instances dated 2026-12-22 → 2027-03-07, preserving the original 75-day duration and each source Frequency/Unit, with a source-page mention and stable SPIDER_PLANNER_PERIOD_V1 provenance marker. All ten old instances retain their original fields and date range.
+
+New relations use exact existing Habit names. English maps to Tiếng Anh but its original 0/week remains disabled. Straight and Gym both refer to the existing composite Straight & Gym Habit; identical 3/week quotas are never summed and Karen creates one Quest per actual Habit. Learn and Journal remain unlinked rather than guessing a source or creating extra Habits. Old notification/year-challenge instance relations were not copied into a new period.
+
+Added `Period Checks` and `Due Today` formulas without modifying the old lifetime `Check` formula. Current week/month/quarter is anchored to Start Date. Period Checks uses unique actual Daily dates in that window. Due Today compares checks with ceil(Frequency × elapsed days / days in the unit), while excluding archived, expired, unlinked, zero-frequency and checked-today periods. Example: an immediately completed 3/week target is due on offsets 0, 2 and 4; completing it early still uses the same three checks. This is quota pacing, not three invented fixed weekdays. The owner's Notion timezone and Hermes local date are Vietnam (+07:00).
+
+The installed prompt was updated and read back with SHA-256 `b705f58a950bd95a34f1168ed349655ed4ef4fdd9a3f3d66a83be4b91fa2a23e`. The next scheduled run remains 2026-12-23 06:00 +07:00. Independent preflight readback found seven Due Today planner rows for six unique real Habits. `tools/prepare_planner_renewal.mjs` creates a private backup and concrete plan only; it never creates pages. `tools/verify_planner_renewal.mjs` verifies originals, actual Quest assignment IDs and Today classification. `tests/planner-period.test.mjs` covers preserved quota, checked days and disabled periods.
+
+Execution `7153f8f7dbfd40fbbde5367bad7ec5bc` ran 14:49:38 → 14:52:51 +07:00 and created six real Daily assignments. Independent REST readback verified Date=today, Active, fixed Hero, one actual due Habit, original Repeat Frequency/Unit and exact Planner provenance on all six. One misspelled Planner ID in the Gym Quest brief was corrected to the actual source ID; no objective, reward or completion field was changed. Historical ten planners, five sample/test Quests, existing Quest fields, Habit/Daily history, all numeric Hero fields, battle instance and loadout matched the private preflight backup.
+
+In the deployed main web frame, Today displayed exactly the six confirmed Notion Quest IDs; Samples displayed the five original sample/test records separately, and Available remained one. Opened one real Daily detail and verified its Habit source and pending Habit evidence; did not attest or complete it. No layout or web implementation change was required. Private report: `output/planner-renewal-verification.json`.
+
 Status/history commands:
 
 ```sh
