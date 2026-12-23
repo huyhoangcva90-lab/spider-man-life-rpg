@@ -57,7 +57,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .sg-event[data-phase=current]{background:color-mix(in srgb,var(--color) 11%,var(--surface))}
 .sg-event[data-phase=next]{background:color-mix(in srgb,var(--color) 6%,var(--surface))}
 .sg-event-phase:not(:empty){display:inline-block;margin-inline-start:6px;padding:2px 4px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);font-weight:600}
-.sg-event[data-phase]:not([data-phase=""]) .duration-label{display:none}
 .sg-toolbar h1>.icon{width:30px;height:30px;stroke:#fff1de;stroke-width:1.65;fill:none;margin:auto}
 .sg-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sg-center-spider{fill:none;stroke:#fff0dc;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
@@ -74,7 +73,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .sg-sector-activity{fill:none;stroke:#fff7e6;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 
 /* Current event remains brighter than both elapsed and upcoming blocks. */
-.sg-event[data-phase=current]{background:color-mix(in srgb,var(--color) 28%,var(--surface))!important;outline:2px solid var(--color);filter:none}
+.sg-event[data-phase=current]{background:color-mix(in srgb,var(--color) 28%,var(--surface));outline:2px solid var(--color);filter:none}
 .sg-event.past .event-copy strong{text-decoration:none!important}
 
 .sg-clock .hour-label{font-size:20px;font-weight:600;fill:var(--ink)}

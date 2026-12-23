@@ -335,13 +335,6 @@ button {
   color: var(--muted);
   padding: 0 3px;
 }
-.sg-event .duration-label {
-  font-size: 10px;
-  color: var(--muted);
-  position: absolute;
-  right: 30px;
-  bottom: 11px;
-}
 .sg-fab {
   position: fixed;
   bottom: 22px;

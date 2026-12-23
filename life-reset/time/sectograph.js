@@ -250,8 +250,8 @@ function toolbar(title = "Spider Time") {
 }
 function operatorPanel(){
  if(!tvaKit.options.theme)return '';
- const status=sources.loading?'Reading your timeline…':sources.googleConnected?'Your timeline is ready.':'Let’s reconnect your calendar.';
- return `<aside class="tva-operator" aria-label="Miss Minutes calendar assistant"><div class="tva-operator-portrait" data-companion-home>${companionMarkup()}</div><div class="tva-operator-copy"><small>YOUR TIMEKEEPER</small><strong>Hey, y’all!</strong><p>${status}</p><span>Miss Minutes</span></div></aside>`;
+ const status=sources.loading?'Reading timeline…':sources.googleConnected?'Timeline synced':'Calendar unavailable';
+ return `<aside class="tva-operator" aria-label="Miss Minutes calendar assistant"><div class="tva-operator-portrait" data-companion-home>${companionMarkup()}</div><div class="tva-operator-copy"><strong>Miss Minutes</strong><p>${status}</p></div></aside>`;
 }
 function dayRange() {
   const a = stamp(s.date),
@@ -272,8 +272,9 @@ function agendaRow(event) {
   const range=event.allDay?"All day":`${time(new Date(event.a))} – ${time(new Date(event.b))}`;
   const eventId=esc(event.id);
   const initial=event.eventIcon?icon(event.eventIcon):esc(event.name[0]?.toUpperCase()||"E");
+  const name=event.eventIcon?event.name.replace(/^[\p{Extended_Pictographic}\p{Emoji_Modifier}\u200D\uFE0F]+\s*/u,"")||event.name:event.name;
   const timing=event.allDay?"":`data-starts-at="${event.a}" data-ends-at="${event.b}"`;
-  return `<article class="sg-event ${event.b<Date.now()?"past":""}" style="--color:${event.color}" data-agenda-event="${eventId}" ${timing}><span class="initial" aria-hidden="true">${initial}</span><button class="event-copy" data-event="${eventId}"><strong>${esc(event.name)}</strong><small>${range}<span class="sg-event-phase"></span></small></button><span class="event-more" aria-hidden="true">${icon("right")}</span><span class="duration-label">${event.allDay?"":fmt(event.b-event.a)}</span></article>`;
+  return `<article class="sg-event ${event.b<Date.now()?"past":""}" style="--color:${event.color}" data-agenda-event="${eventId}" ${timing}><span class="initial" aria-hidden="true">${initial}</span><button class="event-copy" data-event="${eventId}"><strong>${esc(name)}</strong><small class="sg-event-meta"><span class="sg-event-range">${range}</span><span class="sg-event-phase"></span></small></button><span class="event-more" aria-hidden="true">${icon("right")}</span></article>`;
 }
 function updateAgendaPhases(){
  const now=Date.now();
@@ -295,13 +296,13 @@ function agenda() {
   const events=expand(all(),a,b).filter(event=>event.a<b&&(event.b>a||(event.b===event.a&&event.a>=a)));
   const calendarEvents=events.filter(event=>!event.routine);
   const summary=sources.googleConnected&&!sources.loading
-    ? `${calendarEvents.length} events today · ${sources.status}`
+    ? `${calendarEvents.length} ${calendarEvents.length===1?'event':'events'} · Google Calendar`
     : sources.status;
   const empty=sources.loading?'Reading Google Calendar…':!sources.googleConnected?'Google Calendar unavailable.':
     !selectedGoogleIds().length?'All Google calendars are hidden.':'No Google events for this day.';
   const connect=sources.sessionRequired?'<button class="primary" data-action="session-connect">Use existing Gambit session</button>':
     sources.grantMissing?'<button class="primary" data-action="google-connect">Connect Google Calendar</button>':'';
-  return `${agendaDate()}<div class="sg-list">${calendarEvents.map(agendaRow).join('')||`<p class="sg-empty">${empty}</p>`}<p class="sg-info">${esc(summary)}${sources.routine.length?'<br>Routine · Notion':''}</p>${connect}</div>`;
+  return `${agendaDate()}<div class="sg-list">${calendarEvents.map(agendaRow).join('')||`<p class="sg-empty">${empty}</p>`}</div><div class="sg-agenda-source">${sources.googleConnected&&!sources.loading?`<p class="sg-info">${esc(summary)}</p>`:''}${connect}</div>${operatorPanel()}`;
 }
 function sleepSummary(){
  const recorded=sleepRecord.state==='recorded',start=recorded?Math.max(sleepRecord.a,+new Date(s.date+'T00:00:00')):0,
@@ -313,7 +314,7 @@ function main() {
   const d = new Date(s.date + "T12:00:00");
   return (
     toolbar() +
-    `<main class="sg-main"><section class="sg-dial-pane"><div class="sg-caption">${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}<small>${d.toLocaleDateString("en-US", { weekday: "long" })}</small></div><button class="round-button sg-month-button" data-action="month" aria-label="Open month calendar">${icon("calendar")}</button><div class="sg-clock-wrap" id="clock-wrap">${clock()}<button class="sg-scrub-left" data-action="scrub-prev" aria-label="Earlier time">${icon("left")}</button><button class="sg-scrub-right" data-action="scrub-next" aria-label="Later time">${icon("right")}</button></div><div class="sg-dial-controls"><div class="sg-range"><button class="sg-hours" data-action="hours" aria-label="Khoảng giờ trên đồng hồ">${s.mode}</button>${s.mode === 24 ? `<button class="sg-hours" data-action="full-day" aria-label="Hiện trọn ngày" aria-pressed="${s.settings.fullDay}">▣</button>` : ""}</div><span class="sg-preview-label" id="preview-label" role="status" aria-live="polite">${scrub !== null ? "Preview time · reset to return" : ""}</span><button class="round-button sg-reset" data-action="reset" aria-label="Return to now">${icon("reset")}</button></div>${sleepSummary()}</section><section class="sg-agenda-pane"><div class="sg-day-grip"></div>${operatorPanel()}${agenda()}</section></main>${draft ? editor() : ""}`
+    `<main class="sg-main"><section class="sg-dial-pane"><div class="sg-caption">${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}<small>${d.toLocaleDateString("en-US", { weekday: "long" })}</small></div><button class="round-button sg-month-button" data-action="month" aria-label="Open month calendar">${icon("calendar")}</button><div class="sg-clock-wrap" id="clock-wrap">${clock()}<button class="sg-scrub-left" data-action="scrub-prev" aria-label="Earlier time">${icon("left")}</button><button class="sg-scrub-right" data-action="scrub-next" aria-label="Later time">${icon("right")}</button></div><div class="sg-dial-controls"><div class="sg-range"><button class="sg-hours" data-action="hours" aria-label="Khoảng giờ trên đồng hồ">${s.mode}</button>${s.mode === 24 ? `<button class="sg-hours" data-action="full-day" aria-label="Hiện trọn ngày" aria-pressed="${s.settings.fullDay}">▣</button>` : ""}</div><span class="sg-preview-label" id="preview-label" role="status" aria-live="polite">${scrub !== null ? "Preview time · reset to return" : ""}</span><button class="round-button sg-reset" data-action="reset" aria-label="Return to now">${icon("reset")}</button></div>${sleepSummary()}</section><section class="sg-agenda-pane"><div class="sg-day-grip"></div>${agenda()}</section></main>${draft ? editor() : ""}`
   );
 }
 function editor() {
