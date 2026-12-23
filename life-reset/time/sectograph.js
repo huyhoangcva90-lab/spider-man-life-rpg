@@ -359,14 +359,18 @@ function editor() {
     )}</select></div><p class="editor-error" id="editor-error" role="alert"></p><p class="editor-note">${editing ? "Edits apply to this series. " : ""}Live preview is shown on the clock when it lies in the displayed range. Reminder selection is saved locally; notification delivery is not connected.</p></form></section>`;
 }
 function addCalendarEvent(){
- if(scrub!==null){window.open(googleCreateUrl(scrub),'_blank','noopener');return;}
+ if(scrub!==null){openCalendarEditor(scrub);return;}
  if(sources.loading){toast('Calendar is still loading.');return;}
  const [start,end]=dayRange(),now=Date.now();
  const earlier=end<=now;
  const from=earlier?start+8*3600000:Math.max(now,start+8*3600000);
  const proposed=firstFreeHour(expand(all(),start,end),from,end);
  if(proposed===null){toast('No free hour. Use the clock to pick a time.');return;}
- window.open(googleCreateUrl(proposed),'_blank','noopener');
+ openCalendarEditor(proposed);
+}
+function openCalendarEditor(start){
+ calendarReturnPending=true;
+ window.open(googleCreateUrl(start),'_blank','noopener');
 }
 function begin(e) {
  if(!e?.readOnly){addCalendarEvent();return;}
@@ -410,6 +414,7 @@ function showEventDetail(event){
   <p class="sg-detail-range">${esc(dates)} · ${esc(range)}</p>
   <div class="sg-detail-dial" style="--event-color:${event.color}"><div><strong data-event-countdown></strong><small data-event-phase></small></div></div>
   <div class="tva-detail-operator" data-companion-detail><span>MISS MINUTES<small>One moment at a time.</small></span></div><footer>${sourceLink(event.sourceUrl,'Open source event ↗')}</footer>`;
+ if(event.source==='Google Calendar')$('footer a',detail)?.addEventListener('click',()=>{calendarReturnPending=true;});
  updateEventDetail();
  if(tvaKit.options.theme){const pet=$('.mm-companion');if(pet)$('[data-companion-detail]',detail).prepend(pet);}
  if(!detail.open)detail.showModal();
@@ -648,7 +653,7 @@ function readRoutine(force) {
  }
  return routineCache.value;
 }
-async function loadSources({force=false,feedback=false}={}){
+async function loadSources({force=false,feedback=false,calendarOnly=false}={}){
  const request=++sources.request,scope=sourceKey(),day=screen==='month'?key(month):s.date,monthMode=screen==='month';
  if(sources.date!==scope){sources.google=[];sources.routine=[];sleepRecord={state:'loading'};}
  sources.date=scope;sources.loading=true;sources.sessionRequired=false;sources.grantMissing=false;sources.status='Reading Google Calendar…';
@@ -662,11 +667,11 @@ async function loadSources({force=false,feedback=false}={}){
   sources.routine=[];
   if(!draft&&!document.querySelector('dialog[open]'))render();
  });
- void updateRoutine();
- if(!monthMode){let cached=sleepCache.get(day);if(force||!cached||Date.now()-cached.at>180000){cached={at:Date.now(),value:readDailySleep(day)};sleepCache.set(day,cached);cached.value.catch(()=>{if(sleepCache.get(day)===cached)sleepCache.delete(day);});}void cached.value.then(value=>{if(request!==sources.request)return;sleepRecord=value;if(!draft&&!document.querySelector('dialog[open]'))render();}).catch(()=>{if(request!==sources.request)return;sleepRecord={state:'unavailable'};if(!draft&&!document.querySelector('dialog[open]'))render();});}
+ if(!calendarOnly)void updateRoutine();
+ if(!monthMode&&!calendarOnly){let cached=sleepCache.get(day);if(force||!cached||Date.now()-cached.at>180000){cached={at:Date.now(),value:readDailySleep(day)};sleepCache.set(day,cached);cached.value.catch(()=>{if(sleepCache.get(day)===cached)sleepCache.delete(day);});}void cached.value.then(value=>{if(request!==sources.request)return;sleepRecord=value;if(!draft&&!document.querySelector('dialog[open]'))render();}).catch(()=>{if(request!==sources.request)return;sleepRecord={state:'unavailable'};if(!draft&&!document.querySelector('dialog[open]'))render();});}
  let syncOkay=false;
  try{
-  const cacheKey=scope+JSON.stringify(calendarConfig),cached=monthMode&&!force?monthCache.get(cacheKey):null;
+  const cacheKey=scope+JSON.stringify(calendarConfig),cached=monthMode&&!force&&!calendarOnly?monthCache.get(cacheKey):null;
   const result=cached&&Date.now()-cached.at<300000?cached.value:await readGoogleCalendar({day,month:monthMode,config:calendarConfig,onProgress:({events,calendars})=>{
    if(request!==sources.request||sources.google.length)return;
    sources.googleConnected=true;sources.google=events;sources.calendars=calendars;
@@ -679,16 +684,33 @@ async function loadSources({force=false,feedback=false}={}){
   if(result.connected){calendarConfig={...calendarConfig,calendarIds:result.ids,selectionVersion:2};localStorage.setItem('notionKingGoogleCalendar',JSON.stringify(calendarConfig));if(monthMode&&!result.failed)monthCache.set(scope+JSON.stringify(calendarConfig),{at:Date.now(),value:result});}
   sources.status=result.connected?`${monthMode?result.events.length+' sự kiện trong tháng · ':''}Google Calendar · ${result.ids.length}/${result.calendars.length} calendars enabled${result.failed?' · Một số ngày chưa tải được, bấm Đồng bộ để thử lại':''}`:'Google Calendar chưa kết nối trong Gambit.';
  }catch(error){if(request!==sources.request)return;sources.googleConnected=false;sources.sessionRequired=error.code==='SESSION_REQUIRED';sources.status=error.message;}
- sources.loading=false;render();
+ sources.loading=false;
+ if(calendarOnly&&syncOkay&&detailedEvent?.readOnly&&$('#sg-event-detail').open&&!all().some(e=>e.id===detailedEvent.id))$('#sg-event-detail').close();
+ render();
+ if(returnObserved&&timeSurfaceVisible())queueSourceRead();
  if(feedback)timeFeedback(syncOkay?'confirm':'warning',$('.sg-toolbar'));
 }
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent)return;if(e.data?.type==='spider:open-app-settings')action('settings');if(e.data?.type==='spider:session-changed'){monthCache.clear();sleepCache.clear();sources.google=[];sources.routine=[];loadSources({force:true});}});
-let lastSourceRead=Date.now();
+let lastSourceRead=Date.now(),calendarReturnPending=false,returnObserved=false,sourceFocusTimer;
 function timeSurfaceVisible(){return document.visibilityState==='visible'&&(!window.frameElement||(!window.frameElement.closest('[inert],[hidden]')&&window.frameElement.getClientRects().length>0));}
-function refreshVisibleSources(){if(timeSurfaceVisible()&&!sources.loading&&!draft&&!$('#editor')?.open&&Date.now()-lastSourceRead>30000){lastSourceRead=Date.now();loadSources();}}
-let sourceFocusTimer;
-function queueSourceRead(){clearTimeout(sourceFocusTimer);sourceFocusTimer=setTimeout(refreshVisibleSources,300);}
-window.addEventListener('focus',queueSourceRead);document.addEventListener('visibilitychange',queueSourceRead);
+function refreshVisibleSources(){
+ if(!timeSurfaceVisible()||sources.loading||draft||$('#editor')?.open)return;
+ const returned=returnObserved||calendarReturnPending;
+ if(!returned&&Date.now()-lastSourceRead<=30000)return;
+ calendarReturnPending=false;returnObserved=false;lastSourceRead=Date.now();
+ void loadSources({calendarOnly:sources.date===sourceKey()});
+}
+function queueSourceRead(){clearTimeout(sourceFocusTimer);sourceFocusTimer=setTimeout(refreshVisibleSources,350);}
+function noteDeparture(){returnObserved=true;clearTimeout(sourceFocusTimer);}
+function handleCalendarVisibility(){if(document.hidden)noteDeparture();else queueSourceRead();}
+window.addEventListener('focus',queueSourceRead);
+window.addEventListener('blur',noteDeparture);
+window.addEventListener('pageshow',event=>{if(event.persisted)queueSourceRead();});
+document.addEventListener('visibilitychange',handleCalendarVisibility);
+if(window.frameElement){
+ parent.addEventListener('focus',queueSourceRead);
+ parent.addEventListener('blur',noteDeparture);
+}
 document.addEventListener('visibilitychange',()=>updateActivityFeedback());
 // A CSS-hidden iframe remains document-visible. Pause on the actual shell state.
 if(window.frameElement){
