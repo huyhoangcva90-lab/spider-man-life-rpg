@@ -211,8 +211,6 @@ button {
   height: 42px;
   width: 42px;
   border-radius: 50%;
-  background: #ddd;
-  color: #fff;
   font-size: 14px;
 }
 .sg-dial-controls .sg-reset {

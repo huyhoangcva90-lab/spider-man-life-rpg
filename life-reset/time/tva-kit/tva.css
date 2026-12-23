@@ -84,6 +84,8 @@
 :root[data-tva=true] .sg-clock .hour-hand{stroke:var(--tva-signal)}
 :root[data-tva=true] .sg-clock [data-hand]+circle{fill:var(--tva-signal)}
 :root[data-tva=true] .sg-clock .minute-hand{stroke:#ac7958}
+:root[data-tva=true] .sg-dial-controls .sg-hours{background:var(--tva-raised);color:var(--tva-text);border-color:#926648;box-shadow:none}
+:root[data-tva=true] .sg-dial-controls .sg-hours[aria-pressed=true]{background:#ffc283;color:#332014;border-color:#ffc283}
 :root[data-tva=true] .sg-clock .hour-label{fill:var(--ink);stroke:var(--surface)}
 :root[data-tva=true] .sg-clock .free-label{fill:var(--muted)}
 :root[data-tva=true] .sg-agenda-pane{
