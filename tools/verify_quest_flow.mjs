@@ -25,6 +25,7 @@ try{
  await page.getByRole('button',{name:'Browse available quests'}).waitFor();
  assert.equal(await page.locator('[data-quest-id]').count(),0);
  for(const [bucket,expected]of [['samples','[TEST] Sample'],['upcoming','Future real'],['available','Available real']]){
+  await page.locator('.quest-view-picker summary').click();
   await page.locator(`[data-bucket="${bucket}"]`).click();
   assert.deepEqual(await page.locator('.quest-name').allTextContents(),[expected]);
  }

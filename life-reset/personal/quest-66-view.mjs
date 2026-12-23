@@ -1,4 +1,4 @@
-import {questFocusView} from './quest-focus-view.mjs?build=daily-goals-12';
+import {questFocusView} from './quest-focus-view.mjs?build=quest-compact-13';
 import {questMetrics} from './quest-metrics.mjs';
 import {questBoardItems,safeQuestArt} from './quest-board.mjs?build=focus-5';
 import {dailyQuestGoals} from './quest-daily-view.mjs?build=focus-5';
