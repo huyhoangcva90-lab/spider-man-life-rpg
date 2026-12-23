@@ -32,6 +32,9 @@ body.quest .reset-app.quest-layout.quest-66-layout{--q-paper:#edf2ed;--q-red:#db
 .quest-66-card[data-status=Active]{border-color:#d49469}.quest-66-card[data-status=Locked] .quest-66-scene{filter:saturate(.45) brightness(.65)}.quest-66-card.is-complete .quest-66-scene{filter:saturate(.65)}
 .quest-66-layout .empty-state{min-height:215px;background:#182633;border:1px dashed #59676e;border-radius:5px;color:#c7ccbf}
 body.quest #detail{width:min(540px,calc(100vw - 24px));padding:0;border:2px solid #7d7a6c;border-radius:8px;background:#142331;color:#eee5ce;max-height:88dvh;overflow:auto}
+html:has(body.quest){color-scheme:dark;scrollbar-color:#507185 #0c1928}
+html:has(body.quest #detail[open]){overflow:hidden}
+body.quest #detail{scrollbar-color:#507185 #142331}
 .quest-66-detail-art{position:relative;aspect-ratio:1.8;overflow:hidden}.quest-66-detail-art img{width:100%;height:100%;object-fit:cover}.quest-66-detail-art:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent,#142331)}
 .quest-66-detail-close{position:absolute;right:10px;top:10px;z-index:2;width:38px;height:38px;border:1px solid #d2c6a2;background:#182633e6;color:#fff0d4;border-radius:5px;font-size:26px}
 .quest-66-detail-body{padding:0 22px 24px}.quest-66-detail-body h2{font:900 27px/1.18 Archivo,Arial,sans-serif;color:#fff0d4;margin:0 0 12px}.quest-66-detail-body p{font:400 14px/1.75 'Spider Personal',Arial,sans-serif;color:#c5cdc9;white-space:pre-line}

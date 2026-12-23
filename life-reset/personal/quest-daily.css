@@ -28,6 +28,7 @@ body.quest #detail.is-daily-quest{border-color:#72b9ce;border-radius:3px;backgro
 .daily-panel-art:has(img[src*="/quest-art-v2/"]) .daily-clock{inset:auto 10px 8px auto;transform:none;width:34px;height:34px}
 .daily-panel-art:has(img[src*="/quest-art-v2/"]) .daily-clock svg{width:21px;height:21px}
 .quest-daily-detail .quest-66-detail-close{min-width:44px;min-height:44px}
+.quest-daily-detail .daily-panel-art{order:1}
 
 .daily-panel-art .quest-66-scene[src$="/vintage_comic_book_suit_render.png"]{object-fit:contain;object-position:center top;height:350%;width:100%;top:8px;padding:0;background:radial-gradient(ellipse at 50% 15%,#3d4a67,#142335 45%);filter:none}
 .daily-panel-art:has(img[src$="/vintage_comic_book_suit_render.png"]) .daily-clock{left:auto;right:12px;top:auto;bottom:10px;transform:none;width:36px;height:36px}
