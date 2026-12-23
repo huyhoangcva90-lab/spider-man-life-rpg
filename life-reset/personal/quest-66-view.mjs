@@ -1,9 +1,9 @@
-import {questFocusView} from './quest-focus-view.mjs?build=quest-compact-13';
+import {questFocusView} from './quest-focus-view.mjs?build=quest-day-14';
 import {questMetrics} from './quest-metrics.mjs';
 import {questBoardItems,safeQuestArt} from './quest-board.mjs?build=focus-5';
 import {dailyQuestGoals} from './quest-daily-view.mjs?build=focus-5';
 import {activityArt,questArtKey} from '../js/habit-art.mjs?build=focus-5';
-import {SAMPLE_MARKER,isQuestSample} from './quest-flow.mjs?build=quest-flow-11';
+import {SAMPLE_MARKER,isQuestSample} from './quest-flow.mjs?build=quest-day-14';
 const GROUPS=[['all','Tất cả'],['main','Main'],['side','Side'],['daily','Daily'],['npc','NPC'],['challenge','Thử thách']];
 const SAMPLE=SAMPLE_MARKER;
 export const questBrief=q=>String(q.description||'').replace(SAMPLE,'')

@@ -1,12 +1,12 @@
-import {questFlowBucket} from './quest-flow.mjs?build=quest-flow-11';
+import {questFlowBucket} from './quest-flow.mjs?build=quest-day-14';
 import {questCompletion} from './quest-completion.mjs?build=quest-flow-11';
 import {habitHeatmap} from './habit-heatmap.mjs?build=quest-classic-7';
 import { helloRail, helloList, helloDetails } from './reference-views.mjs?build=quest-classic-7';
 import { SpiderPersonalStore, cleanId } from '../js/spider-personal-store.mjs?build=daily-1';
 import { vietnamDay } from '../js/personal-progress.mjs';
 import { HabitEditor } from './habit-editor.mjs';
-import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs?build=quest-compact-13';
-import {dailyQuestPanel} from './quest-daily-view.mjs?build=quest-compact-13';
+import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs?build=quest-day-14';
+import {dailyQuestPanel} from './quest-daily-view.mjs?build=quest-day-14';
 import {questEvidence} from './quest-evidence.mjs?build=quest-flow-11';
 import {linkGambitSession} from '../../js/integrations/GambitSessionLink.mjs';
 

@@ -1,8 +1,8 @@
 import {questMetrics} from './quest-metrics.mjs';
-import {dailyQuestPanel} from './quest-daily-view.mjs?build=quest-compact-13';
-import {dailyQuestBoard} from './quest-daily-board.mjs?build=quest-compact-13';
+import {dailyQuestPanel} from './quest-daily-view.mjs?build=quest-day-14';
+import {dailyQuestBoard} from './quest-daily-board.mjs?build=quest-day-14';
 import {habitArt} from '../js/habit-art.mjs';
-import {questFlowBucket,compareQuestPriority,isQuestSample} from './quest-flow.mjs?build=quest-flow-11';
+import {questFlowBucket,compareQuestPriority,isQuestSample} from './quest-flow.mjs?build=quest-day-14';
 const clean=id=>String(id||'').replace(/^notion_/,'').replaceAll('-','').toLowerCase();
 export function questLinkedArt(q,data,art){
  const linked=(data.habits||[]).filter(h=>(q.habitIds||[]).some(id=>clean(id)===clean(h.rawId||h.id)));
@@ -15,7 +15,7 @@ export function questFocusView({store,state,esc,icon,category,bucket,art}){
  const inBucket=q=>questFlowBucket(q,day)===selected;
  const list=all.filter(q=>inBucket(q)&&matching(q)).sort((a,b)=>compareQuestPriority(a,b,day));
  const categories=[['all','Tất cả'],['main','Chính'],['side','Phụ'],['daily','Hằng ngày'],['npc','NPC'],['challenge','Thử thách']].filter(([key])=>key==='all'||all.some(q=>inBucket(q)&&category(q)===key));
- const buckets=[['today','Today'],['available','Available'],['done','Done'],['samples','Samples'],...(['upcoming','locked','review'].filter(key=>all.some(q=>questFlowBucket(q,day)===key)).map(key=>[key,{upcoming:'Upcoming',locked:'Locked',review:'Review'}[key]]))];
+ const buckets=[['today','Today'],['available','Available'],['done','Done'],['samples','Samples'],...(['upcoming','past-daily','locked','review'].filter(key=>all.some(q=>questFlowBucket(q,day)===key)).map(key=>[key,{upcoming:'Upcoming','past-daily':'Past Daily',locked:'Locked',review:'Review'}[key]]))];
 
  const counts=new Map();
  for(const q of all){
@@ -30,7 +30,7 @@ export function questFocusView({store,state,esc,icon,category,bucket,art}){
    ${categories.length>1?`<nav aria-label="Loại nhiệm vụ">${categories.map(([key,label])=>`<button type="button" data-quest-group="${key}" aria-pressed="${group===key}">${label}</button>`).join('')}</nav>`:''}
   </div></details>`;
  const busy=q=>store.busy.has('quest:'+q.id.replaceAll('-',''));
- const action=(q,daily=false,compact=false)=>q.status==='Available'&&!q.done?`<button class="${daily?'daily-action':'quest-check quest-66-accept'}" data-quest-accept="${esc(q.id)}" aria-label="Accept ${esc(q.title)}" ${!store.writable.has('quests')||busy(q)?'disabled':''}>${icon('plus')}<span>Accept</span></button>`:`<button class="${daily?'daily-action':'quest-check quest-66-open'} ${q.done?'done':''}" ${q.status==='Active'&&!q.done?'data-quest-complete':'data-quest-detail'}="${esc(q.id)}" aria-label="${q.done?'Details':'Record progress'} ${esc(q.title)}" ${busy(q)?'disabled':''}>${icon('check')}${daily&&!compact?'<span>'+(q.done?'Details':'Complete')+'</span>':''}</button>`;
+ const action=(q,daily=false,compact=false)=>q.status==='Available'&&!q.done?`<button class="${daily?'daily-action':'quest-check quest-66-accept'}" data-quest-accept="${esc(q.id)}" aria-label="Accept ${esc(q.title)}" ${!store.writable.has('quests')||busy(q)?'disabled':''}>${icon('plus')}<span>Accept</span></button>`:`<button class="${daily?'daily-action':'quest-check quest-66-open'} ${q.done?'done':''}" ${selected!=='past-daily'&&q.status==='Active'&&!q.done?'data-quest-complete':'data-quest-detail'}="${esc(q.id)}" aria-label="${q.done||selected==='past-daily'?'Details':'Record progress'} ${esc(q.title)}" ${busy(q)?'disabled':''}>${icon('check')}${daily&&!compact?'<span>'+(q.done||selected==='past-daily'?'Details':'Complete')+'</span>':''}</button>`;
  const card=q=>{const m=questMetrics(q,store.data),image=questLinkedArt(q,store.data,art),status=q.done?'Completed':q.status||'Unknown';
   const meta=[m.repeat?{key:'refresh',label:m.repeat}:null,m.difficulty?{key:'stats',label:m.difficulty}:null,m.quantity?{key:'timer',label:m.quantity}:null].filter(Boolean);
   return `<article class="quest-art quest-card-wide quest-66-card ${q.done?'is-complete':''}" data-quest-id="${esc(q.id)}" data-status="${esc(q.status)}"><img class="quest-66-scene" src="${esc(image)}" data-quest-fallback="${esc(art({...q,imageUrl:null}))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div class="quest-66-shade"></div><div class="quest-66-badges">${m.streak!==null?`<span class="quest-streak">${icon('fire')}${m.streak}d</span>`:''}<span>${esc(status)}</span>${q.xp>0?`<b>+${q.xp} XP</b>`:''}</div><div class="quest-info"><button class="quest-name" data-quest-detail="${esc(q.id)}">${esc(q.title)}</button><div class="quest-meta">${meta.map(v=>`<span>${icon(v.key)}${esc(v.label)}</span>`).join('')}</div>${m.quantitative?`<progress class="quest-row-progress" aria-label="Quest progress" value="${Math.min(m.current,q.targetAmount)}" max="${q.targetAmount}"></progress>`:''}</div>${action(q)}</article>`;

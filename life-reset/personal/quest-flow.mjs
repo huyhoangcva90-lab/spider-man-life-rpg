@@ -15,6 +15,7 @@ export function questFlowBucket(q,today){
  if(q.status==='Failed')return 'review';
  if(q.status!=='Active')return 'review';
  const scheduled=localDay(q.scheduledDate)||localDay(q.dueDate);
+ if(q.type==='Daily'&&scheduled&&scheduled<today)return 'past-daily';
  return scheduled&&scheduled>today?'upcoming':'today';
 }
 export function compareQuestPriority(a,b,today){

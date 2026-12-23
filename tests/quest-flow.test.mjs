@@ -4,6 +4,13 @@ import {questFlowBucket,compareQuestPriority,isQuestSample} from '../life-reset/
 import {normalizeNotionPage} from '../js/integrations/notion/NotionRecords.mjs';
 import {quest66View} from '../life-reset/personal/quest-66-view.mjs';
 const day='2026-12-21',active={status:'Active',title:'Read'};
+test('Dated Daily assignments from yesterday do not duplicate today’s objectives',()=>{
+ const yesterday={...active,type:'Daily',scheduledDate:'2026-12-20'};
+ assert.equal(questFlowBucket(yesterday,day),'past-daily');
+ assert.equal(questFlowBucket({...yesterday,scheduledDate:day},day),'today');
+ assert.equal(questFlowBucket({...yesterday,done:true},day),'done');
+ assert.equal(questFlowBucket({...yesterday,type:'Main'},day),'today');
+});
 test('Today only includes accepted work due, overdue, or without a date',()=>{
  for(const q of [active,{...active,dueDate:day},{...active,dueDate:'2026-12-20'},{...active,scheduledDate:day,dueDate:'2026-12-25'}])assert.equal(questFlowBucket(q,day),'today');
  assert.equal(questFlowBucket({...active,scheduledDate:'2026-12-22'},day),'upcoming');
