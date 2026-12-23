@@ -13,7 +13,13 @@ let eventPresent=false,googleReads=0,notionReads=0;
 const page=await browser.newPage({viewport:{width:390,height:844},timezoneId:'Asia/Ho_Chi_Minh'});
 try{
  await page.clock.setFixedTime(new Date(date+'T14:12:00+07:00'));
- await page.addInitScript(()=>{window.open=url=>{document.body.dataset.openedCalendar=url;return null;};});
+ await page.addInitScript(()=>{
+  window.open=()=>({
+   opener:window,
+   get closed(){return document.body.dataset.calendarClosed==='true';},
+   location:{replace(url){document.body.dataset.openedCalendar=url;}}
+  });
+ });
  await page.route('**/*',route=>{
   const url=new URL(route.request().url()),send=json=>route.fulfill({json});
   if(url.origin!==base)return route.abort();
@@ -43,14 +49,14 @@ try{
   document.querySelector('[data-field-app-frame]').contentWindow.dispatchEvent(new Event('focus'));
  });
  eventPresent=true;
- await returnToTime();
+ await frame.locator('body').evaluate(body=>{body.dataset.calendarClosed='true';});
  const row=frame.locator('.sg-event').filter({hasText:qa});
  await row.waitFor();
  assert.match(await row.innerText(),/14:15 – 15:15/);
  eventPresent=false;
  await returnToTime();
  await row.waitFor({state:'hidden'});
- assert.equal(googleReads,initial.google+2,'Each return refreshes once even inside the ordinary focus debounce window');
+ assert.equal(googleReads,initial.google+2,'Closing the popup and returning by focus both refresh once');
  assert.equal(notionReads,initial.notion,'Returning from Calendar does not refetch Daily');
  assert.match(await frame.locator('link[href*="tva.css"]').getAttribute('href'),/time-copper-13/);
  console.log(JSON.stringify({passed:true,viewport:[390,844],createdEventAppears:true,deletedEventDisappears:true,calendarRefreshes:2}));

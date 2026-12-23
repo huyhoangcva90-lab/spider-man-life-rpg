@@ -369,8 +369,24 @@ function addCalendarEvent(){
  openCalendarEditor(proposed);
 }
 function openCalendarEditor(start){
+ if(!openCalendarTab(googleCreateUrl(start)))toast('Allow the Calendar tab to open.');
+}
+function openCalendarTab(url){
+ const calendar=window.open('about:blank','_blank');
+ if(!calendar)return false;
+ // Detach the opener before handing the blank tab to Google. The retained
+ // handle only checks whether the Calendar tab has closed.
+ calendar.opener=null;
+ calendar.location.replace(url);
  calendarReturnPending=true;
- window.open(googleCreateUrl(start),'_blank','noopener');
+ clearTimeout(calendarCloseTimer);
+ const expiresAt=Date.now()+10*60000;
+ const check=()=>{
+  if(calendar.closed){returnObserved=true;queueSourceRead();}
+  else if(Date.now()<expiresAt)calendarCloseTimer=setTimeout(check,750);
+ };
+ calendarCloseTimer=setTimeout(check,750);
+ return true;
 }
 function begin(e) {
  if(!e?.readOnly){addCalendarEvent();return;}
@@ -414,7 +430,10 @@ function showEventDetail(event){
   <p class="sg-detail-range">${esc(dates)} · ${esc(range)}</p>
   <div class="sg-detail-dial" style="--event-color:${event.color}"><div><strong data-event-countdown></strong><small data-event-phase></small></div></div>
   <div class="tva-detail-operator" data-companion-detail><span>MISS MINUTES<small>One moment at a time.</small></span></div><footer>${sourceLink(event.sourceUrl,'Open source event ↗')}</footer>`;
- if(event.source==='Google Calendar')$('footer a',detail)?.addEventListener('click',()=>{calendarReturnPending=true;});
+ if(event.source==='Google Calendar')$('footer a',detail)?.addEventListener('click',click=>{
+  if(click.altKey||click.ctrlKey||click.metaKey||click.shiftKey)return;
+  if(openCalendarTab(click.currentTarget.href))click.preventDefault();
+ });
  updateEventDetail();
  if(tvaKit.options.theme){const pet=$('.mm-companion');if(pet)$('[data-companion-detail]',detail).prepend(pet);}
  if(!detail.open)detail.showModal();
@@ -691,7 +710,7 @@ async function loadSources({force=false,feedback=false,calendarOnly=false}={}){
  if(feedback)timeFeedback(syncOkay?'confirm':'warning',$('.sg-toolbar'));
 }
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent)return;if(e.data?.type==='spider:open-app-settings')action('settings');if(e.data?.type==='spider:session-changed'){monthCache.clear();sleepCache.clear();sources.google=[];sources.routine=[];loadSources({force:true});}});
-let lastSourceRead=Date.now(),calendarReturnPending=false,returnObserved=false,sourceFocusTimer;
+let lastSourceRead=Date.now(),calendarReturnPending=false,returnObserved=false,sourceFocusTimer,calendarCloseTimer;
 function timeSurfaceVisible(){return document.visibilityState==='visible'&&(!window.frameElement||(!window.frameElement.closest('[inert],[hidden]')&&window.frameElement.getClientRects().length>0));}
 function refreshVisibleSources(){
  if(!timeSurfaceVisible()||sources.loading||draft||$('#editor')?.open)return;
@@ -718,7 +737,7 @@ if(window.frameElement){
  const surfaceObserver=new MutationObserver(surfaceChanged);
  for(let node=window.frameElement;node;node=node.parentElement)surfaceObserver.observe(node,{attributes:true,attributeFilter:['class','style','hidden','inert']});
 }
-window.addEventListener('pagehide',()=>{tvaKit.sfx.pause();clearTimeout(activityTimer);});
+window.addEventListener('pagehide',()=>{tvaKit.sfx.pause();clearTimeout(activityTimer);clearTimeout(calendarCloseTimer);clearTimeout(sourceFocusTimer);});
 const each = (q, fn) => document.querySelectorAll(q).forEach(fn);
 function bind() {
   each('[data-google-calendar]',b=>b.onchange=()=>{calendarConfig.selectionVersion=2;calendarConfig.calendarIds=[...document.querySelectorAll('[data-google-calendar]:checked')].map(c=>c.dataset.googleCalendar);localStorage.setItem('notionKingGoogleCalendar',JSON.stringify(calendarConfig));loadSources();});
