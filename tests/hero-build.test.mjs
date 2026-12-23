@@ -17,6 +17,18 @@ test('newly equipped live skills remain inspectable while the saved catalog is s
  l.p.view=()=>({profile:{'Skill Slot 1':['new']},skills:[{id:'new',Skill:'Live skill','Skill Type':'Active'}]});
  assert.equal(l.records()[0].Skill,'Live skill');assert.match(l.detail(),/Live skill/);
 });
+test('Skill cells show recognizable icons and use confirmed V4 resource fields',()=>{
+ const l=loadout();
+ l.catalog.skills[0]={...l.catalog.skills[0],Skill:'Spider Shock','Skill Type':'Active','V4 Cost Ready':true,'BP Cost':3,'Focus Cost':0,'Energy Cost':99,Cooldown:2};
+ l.render('SKILLS');
+ assert.match(l.deck(),/data-hero-icon="shock"/);
+ const cards=l.cards();
+ assert.match(cards,/data-hero-icon="shock"/);
+ assert.match(cards,/3 BP/);
+ assert.match(cards,/0 Focus/);
+ assert.doesNotMatch(cards,/99|EN cũ/);
+ assert.match(l.detail(),/data-hero-icon="shock"/);
+});
 test('equip writes only the requested relation after inspection and confirms the saved build',async()=>{
  const l=loadout();l.tab='SUITS';l.inspectIds.SUITS='next';let writes=0;const old=globalThis.fetch;
  globalThis.fetch=async(url,options={})=>{const write=options.method==='PATCH';if(write){writes++;assert.deepEqual(JSON.parse(options.body),{properties:{'Equipped Suit':{relation:[{id:'next'}]}}});}return {ok:true,json:async()=>({data:{id:'hero',properties:{'Equipped Suit':{type:'relation',relation:[{id:write?'next':'old'}]}}}})};};

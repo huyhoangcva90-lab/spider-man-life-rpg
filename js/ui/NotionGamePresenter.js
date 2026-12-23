@@ -1,6 +1,6 @@
 import {renderGameTicker} from './GameTicker.mjs';
 import {NotionCollections} from './NotionCollections.mjs?build=codex-1';
-import {heroCharacterScreen} from './HeroCharacterScreen.mjs?build=hero-character-1';
+import {heroCharacterScreen} from './HeroCharacterScreen.mjs?build=hero-icons-2';
 import { enemyHp } from '../game/NotionEnemyVitals.mjs';
 import { NotionArenaCanvas } from './NotionArenaCanvas.mjs?build=battle-flow-2';
 import { notionCombatVisual } from '../game/NotionCombatVisuals.mjs';
@@ -9,7 +9,7 @@ import { paintHeroPortrait } from './HeroPortrait.mjs';
 import {skillGroup} from '../game/SkillPresentation.mjs';
 import {heroVitals,newerGameSnapshot} from '../game/HeroVitals.mjs';
 import {CombatLogTracker,battleLogs} from '../game/CombatLogPlayback.mjs';
-import { HeroLoadout } from './HeroLoadout.js?v=hero-character-1';
+import { HeroLoadout } from './HeroLoadout.js?v=hero-icons-2';
 import { selectedGameView, linkedRecords, sameId } from '../integrations/notion/NotionGameAuthority.mjs?build=battle-flow-2';
 import { notionSkillAnimation } from '../game/NotionSkillAnimation.js';
 

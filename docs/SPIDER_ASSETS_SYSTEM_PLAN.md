@@ -32,3 +32,19 @@
 3. Rà giao diện Habit và Time trên điện thoại qua luồng hiện có. Đối chiếu streak, sự kiện Google, giờ ngủ qua nửa đêm và thao tác chuyển hoạt động.
 4. Rà Battle và Hero theo quan hệ thực trước khi bổ sung art: Mission → Map → Wave → mã quái, sau đó Balo và Thành tựu → bản ghi hoặc phần thưởng thật. Đối chiếu ảnh có sẵn với mã trước khi tạo ảnh mới.
 5. Lần tạo bộ tranh Quest mới trên Anti CLI trả lỗi máy chủ 503. Web hiện dùng tám tranh chọn từ nguồn dự án, trong đó có hai tranh Anti đã tạo trước đó. Lần tạo mới tiếp theo ưu tiên cảnh theo hoạt động còn thiếu, chọn tranh sau khi kiểm tra crop và độ đọc khi mở trên điện thoại.
+
+## Kế hoạch đánh giá trải nghiệm game
+
+Mục tiêu của đợt đánh giá là xem một lượt chơi từ lúc mở app đến lúc thấy tiến triển của Hero. Dùng web thật trong khung Spider ở 320, 390 và 1280 px. Chụp trạng thái trước và sau một thao tác chính. Dùng bản ghi QA có thể hoàn nguyên khi phải thử ghi thật. Giữ thống nhất nhãn menu tiếng Việt, nhãn thao tác và trạng thái tiếng Anh theo quy ước đã chốt.
+
+| Lượt kiểm tra | Kịch bản | Tiêu chí đạt |
+| --- | --- | --- |
+| Vào game | Mở app lần đầu và quay lại lần hai. Từ khung chính tìm việc hôm nay hoặc trận đang chơi. | Màn đầu cho thấy việc tiếp theo. Intro, khung điều hướng và ticker không che nút. Ghi thời gian từ khi mở đến khi nhìn thấy dữ liệu ở cả lần đầu và lần quay lại. |
+| Việc đời thực | Từ Today mở một Daily, ghi tiến độ, hoàn thành. Mở Habit để kiểm tra streak. Đối chiếu hoạt động kế tiếp trong Time. | Today hiện đúng các Daily được giao, Main và Side chỉ hiện khi có nội dung. Habit và Quest ghi đúng nguồn. Time đọc Google Calendar, ngủ từ Daily và giữ tên hoạt động rõ trên danh sách. |
+| Một trận thật | Mở trận đang chơi, chọn chiêu, xem đòn đánh, phản công và hiệu ứng. Qua wave và nhận thưởng khi đủ điều kiện. | Chi phí đọc được trước khi đánh. Sau đòn, icon trạng thái, số HP/BP và lượt tiếp theo khớp Notion. Có phản hồi khi đang lưu hoặc bị chặn, chỉ một biên nhận cho một hành động. |
+| Lên đồ và sưu tập | Từ Hero mở Skills, xem một ô đang dùng và một ô trống. Kiểm tra Balo, trang phục, huy hiệu và chi tiết vật phẩm. | Phân biệt rõ đang dùng, xem trước và khóa. Icon giúp nhận biết trong một lần nhìn. Tên chiêu hoặc vật phẩm dài vẫn đọc được. Phần thưởng xuất hiện ở đúng nơi sau khi ghi nhận. |
+| Trạng thái khó | Thử mạng chậm, phiên hết hạn, ngày chưa có dữ liệu, ảnh thiếu, tên dài và màn hẹp. | Có trạng thái tải dễ hiểu, không tạo số giả. Điều khiển chính có vùng bấm tối thiểu 44 px, không bị cắt và dùng được bằng bàn phím. |
+
+Mỗi vấn đề ghi kèm màn, bước lặp lại, ảnh, ảnh hưởng đến người chơi và dữ liệu đối chiếu nếu có. Chấm từng luồng theo bốn mục dễ tìm thao tác, dễ đọc, phản hồi đúng lúc và dữ liệu đáng tin. Dùng thang 0–2 cho từng mục, với 0 là bị chặn, 1 là dùng được nhưng còn vướng, 2 là đạt. Ưu tiên lỗi ghi sai hoặc che thao tác trước, rồi đến cách thể hiện chi phí, hiệu ứng và thưởng, sau cùng là tranh và âm thanh.
+
+Thứ tự sửa đề xuất là **khung dùng chung → một vòng Daily/Battle/Reward/Hero → chi tiết từng màn**. Chỉ bổ sung icon hoặc tài nguyên khi nó giúp người dùng phân biệt hành động, loại vật phẩm hoặc trạng thái. Mỗi đợt sửa có ảnh so sánh và một lần kiểm tra lại cùng kịch bản.

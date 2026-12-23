@@ -1,4 +1,5 @@
 /* Hero build UI: confirmed loadout, inspectable collection, explicit equip action. */
+.hero-glyph{display:inline-block;flex:0 0 auto;width:var(--hero-glyph-size,32px);height:var(--hero-glyph-size,32px);vertical-align:middle;background:url('../assets/spideytracker/hero-icons-anti-v1.webp') var(--hero-glyph-x) var(--hero-glyph-y)/400% 400% no-repeat;image-rendering:pixelated}
 .hero-equipped{padding:14px;border:1px solid #37637a;background:#102c40;margin-bottom:12px;min-width:0}
 .hero-build-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px}
 .hero-build-heading small{color:#80d3e6;font:700 10px 'Silkscreen',sans-serif}.hero-build-heading h3{margin:0;color:#f2c06b;font:700 15px 'Be Vietnam Pro',sans-serif}.hero-build-heading>span{color:#a7c3d4;font:400 11px 'Be Vietnam Pro',sans-serif}
@@ -82,4 +83,28 @@ body[data-game-section="HERO"] .hero-equipped-slots>button:focus-visible{outline
  body[data-game-section="HERO"] .notion-stat-grid>span:nth-child(-n+2){border-bottom:1px solid #31516a}
  body[data-game-section="HERO"] .hero-equipped-slots{grid-template-columns:repeat(2,minmax(0,1fr))}
  body[data-game-section="HERO"] .hero-equipped-slots>button{min-height:48px}
+}
+.hero-equipped-slots>button{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:6px}
+.hero-equipped-slots .hero-glyph{--hero-glyph-size:30px}
+.hero-deck-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hero-deck-group{display:block;min-width:0;margin:0;padding:6px;background:#0b1b2b;border:1px solid #35586e}
+.hero-deck-group>strong{display:block;margin:0 0 4px 2px}
+.hero-deck-cards{display:grid;gap:5px;padding:0}
+.hero-deck-card{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:6px;min-height:48px;width:100%;max-width:none;padding:5px;border-color:#827153}
+.hero-deck-card.is-empty{border-color:#466071;border-style:dashed;color:#b7c9cf}
+.hero-deck-card .hero-glyph,.hero-skill-row>.hero-glyph{--hero-glyph-size:34px;background-color:#0d1d2b;box-shadow:inset 0 0 0 1px #436279,0 2px 0 #07121c;border-radius:4px}
+.hero-deck-card .hero-deck-copy{display:grid;gap:3px;min-width:0}
+.hero-deck-card small{color:#a7c3d4;font-size:9px;overflow-wrap:anywhere}
+.hero-skill-categories button{min-height:44px}
+.hero-skill-row{grid-template-columns:34px minmax(0,1fr) auto;min-height:58px}
+.hero-skill-row .hero-skill-costs{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px}
+.hero-skill-costs>span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.hero-skill-costs .hero-glyph,.hero-build-preview dt .hero-glyph{--hero-glyph-size:15px}
+.hero-preview-symbol .hero-glyph{--hero-glyph-size:76px}
+.hero-loadout-symbol .hero-glyph{--hero-glyph-size:58px}
+@media(max-width:600px){
+ .hero-deck-card{grid-template-columns:28px minmax(0,1fr);gap:5px}
+ .hero-deck-card .hero-glyph{--hero-glyph-size:28px}
+ .hero-skill-row{column-gap:7px}
+ .hero-skill-row>b{grid-column:auto}
 }
