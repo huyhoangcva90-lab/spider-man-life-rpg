@@ -68,7 +68,7 @@
 :root[data-tva=true] .tva-brand strong{font:900 26px/.95 Georgia,serif;letter-spacing:-1px}
 :root[data-tva=true] .tva-brand small{font-size:9px;letter-spacing:.08em;color:#ead4a4}
 :root[data-tva=true] .sg-main{gap:14px;padding:14px 0 0;min-height:calc(100dvh - 86px);grid-template-columns:minmax(350px,1fr) minmax(300px,420px)}
-:root[data-tva=true] .sg-dial-pane{--surface:#2a362c;--ink:#f2e2b4;--muted:#c5c6a2;--line:#778266;--soft:#3d4937;--accent:#a46832;top:74px;height:calc(100dvh - 100px);min-height:480px;border:5px solid #393a2a;border-radius:16px;background:radial-gradient(ellipse at top,#3e4b37,#26332b 70%);box-shadow:0 0 0 1px #bd9460,inset 0 0 0 2px #77805c,inset 0 0 25px #0f1e16;padding:54px 18px 15px;justify-content:center}
+:root[data-tva=true] .sg-dial-pane{--surface:#2a362c;--ink:#f2e2b4;--muted:#c5c6a2;--line:#778266;--soft:#3d4937;--accent:#a46832;top:74px;height:auto;min-height:0;align-self:start;border:5px solid #393a2a;border-radius:16px;background:radial-gradient(ellipse at top,#3e4b37,#26332b 70%);box-shadow:0 0 0 1px #bd9460,inset 0 0 0 2px #77805c,inset 0 0 25px #0f1e16;padding:54px 18px 15px;justify-content:center}
 :root[data-tva=true] .sg-caption:before{content:'TEMPAD / DAY VIEW';color:#e7b872;letter-spacing:.13em}
 :root[data-tva=true] .sg-caption{left:18px;top:15px;color:#eeddba}
 :root[data-tva=true] .sg-month-button{top:14px;right:16px}
@@ -122,7 +122,8 @@
 :root[data-tva=true] .tva-detail-operator{display:flex;align-items:center;gap:12px;margin:14px 0;padding:8px 12px;background:#dba46422;border-block:1px solid var(--line)}
 .tva-detail-operator>span{font:700 11px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.1em}.tva-detail-operator small{display:block;letter-spacing:0;font:13px/1.5 system-ui}
 :root[data-tva=true] #sg-event-detail{border:6px solid #655139;outline:1px solid #bd9460;border-top:8px solid #bd7838;border-radius:12px}
-@media(min-width:761px){:root[data-tva=true] .sg-clock-wrap{width:min(100%,570px,max(260px,calc(100dvh - 300px)))}}
+@media(min-width:761px){:root[data-tva=true] .sg-clock-wrap{width:min(100%,570px,max(260px,calc(100dvh - 330px)))}}
+@media(max-height:670px){:root[data-tva=true] .sg-dial-pane{position:relative;top:auto}}
 @media(max-width:760px){
  :root[data-tva=true] #time-app{padding:7px;border-radius:14px}
  :root[data-tva=true] .sg-toolbar{gap:5px;padding-inline:6px;height:56px}

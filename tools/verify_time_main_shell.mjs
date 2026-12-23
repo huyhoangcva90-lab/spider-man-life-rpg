@@ -27,6 +27,13 @@ try{for(const [width,height] of [[330,700],[390,844],[320,568],[844,390]]){
  assert.ok(frame);assert.equal(await frame.evaluate(()=>audioCreated),0);
  const measure=()=>frame.evaluate(()=>{const clock=document.querySelector('.sg-clock-wrap').getBoundingClientRect(),pane=document.querySelector('.sg-dial-pane').getBoundingClientRect();return {clock:[clock.width,clock.height,clock.x-pane.x,clock.y-pane.y],hours:document.querySelectorAll('.hour-label').length,overflow:document.documentElement.scrollWidth>innerWidth,sleepFits:document.querySelector('.sg-sleep-card').scrollHeight<=document.querySelector('.sg-sleep-card').clientHeight+2};});
  const before=await measure();assert.equal(before.hours,24);assert.equal(before.overflow,false);assert.equal(before.sleepFits,true);
+ const controlsFit=await time.locator('.sg-dial-controls').evaluate(el=>{
+  const dial=el.previousElementSibling.getBoundingClientRect(),row=el.getBoundingClientRect();
+  return row.top>=dial.bottom&&[...el.querySelectorAll('button')].every(button=>{
+   const rect=button.getBoundingClientRect();return rect.left>=row.left&&rect.right<=row.right;
+  });
+ });
+ assert.ok(controlsFit,'Clock controls stay below the hour ring and inside the panel');
  const dateFits=await time.locator('.sg-date-bar').evaluate(el=>{const p=el.getBoundingClientRect();return [...el.querySelectorAll('button,input')].every(e=>{const r=e.getBoundingClientRect();return r.left>=p.left&&r.right<=p.right;});});assert.ok(dateFits,'Date field and both day arrows must fit the schedule screen');
  const nav=await page.locator('.game-primary-nav').evaluate(el=>{const p=el.getBoundingClientRect();return [...el.querySelectorAll('button')].map(b=>{const r=b.getBoundingClientRect();return {fits:r.left>=p.left-1&&r.right<=p.right+1,width:r.width,height:r.height};});});
  assert.equal(nav.length,5);assert.ok(nav.every(x=>x.fits&&x.width>=44&&x.height>=44),'Five usable navigation buttons fit inside their dock');

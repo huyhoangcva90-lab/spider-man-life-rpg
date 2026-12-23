@@ -1,6 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {activityStyle,activityPaths} from '../life-reset/time/activity-style.mjs';
 import {dailySleep,readDailySleep,previousSleepDay} from '../life-reset/time/notion-sleep.mjs';
+import {dialEventLanes,firstFreeHour} from '../life-reset/time/calendar-model.mjs';
 import {heatmapDates,habitHeatmap} from '../life-reset/personal/habit-heatmap.mjs';
 const day='2026-12-13';
 const sleep=(start,end)=>({id:'a'.repeat(32),properties:{Date:{date:{start:day}},'start (raw)':{date:{start}},'end (raw)':{date:{start:end}}}});
@@ -13,12 +14,27 @@ test('activity themes use instrument colors, Vietnamese names, and stable fallba
 test('sleep uses actual cross-midnight timestamps, not checkboxes or a stale older night',()=>{
  const p=sleep('2026-12-12T23:15:00+07:00','2026-12-13T06:45:00+07:00');const r=dailySleep([p],day);
  assert.equal(r.state,'recorded');assert.equal(r.b-r.a,7.5*3600000);assert.equal(previousSleepDay('2026-01-01'),'2025-12-31');
+ const yesterday=dailySleep([p],'2026-12-12');
+ assert.equal(yesterday.segments[0].start,yesterday.a);
+ assert.equal(yesterday.segments[0].end,Date.parse(day+'T00:00:00+07:00'));
+ assert.equal(r.segments[0].start,yesterday.segments[0].end);
+ assert.equal(r.segments[0].end,r.b);
  assert.equal(dailySleep([p],'2026-12-14').state,'missing');assert.equal(dailySleep([sleep(day,day)],day).state,'missing');
  assert.equal(dailySleep([sleep('2026-12-13T08:00:00+07:00','2026-12-13T06:00:00+07:00')],day).state,'missing');
  assert.equal(dailySleep([{properties:{'Sleep early':{checkbox:true}}}],day).state,'missing');
 });
-test('sleep reader is an authenticated read query scoped to yesterday and selected day',async()=>{
- let calls=0;await readDailySleep(day,async(url,opts)=>{calls++;assert.match(decodeURIComponent(url),/databases\/.*\/query/);assert.equal(opts.method,'POST');const body=JSON.parse(opts.body);assert.equal(body.filter.and[0].date.on_or_after,'2026-12-12');assert.equal(body.filter.and[1].date.on_or_before,day);return new Response(JSON.stringify({ok:true,data:{results:[],has_more:false}}));});assert.equal(calls,1);
+test('sleep query reads the adjacent Daily dates once to find either side of midnight',async()=>{
+ let calls=0;await readDailySleep(day,async(url,opts)=>{calls++;assert.match(decodeURIComponent(url),/databases\/.*\/query/);assert.equal(opts.method,'POST');const body=JSON.parse(opts.body);assert.equal(body.filter.and[0].date.on_or_after,'2026-12-12');assert.equal(body.filter.and[1].date.on_or_before,'2026-12-14');return new Response(JSON.stringify({ok:true,data:{results:[],has_more:false}}));});assert.equal(calls,1);
+});
+test('the dial separates simultaneous activities and restores a full band when clear',()=>{
+ const events=dialEventLanes([{id:'a',a:1,b:4},{id:'b',a:2,b:3},{id:'c',a:3,b:6},{id:'d',a:6,b:7}]);
+ assert.deepEqual(events.map(e=>[e.id,e.lane,e.laneCount]),[['a',0,2],['b',1,2],['c',1,2],['d',0,1]]);
+});
+test('auto-fill starts on a free quarter-hour and stays on the selected date',()=>{
+ const start=Date.parse(day+'T08:00:00+07:00'),minute=60000;
+ const events=[{a:start,b:start+67*minute},{a:start,b:start+8*60*minute,allDay:true}];
+ assert.equal(firstFreeHour(events,start,start+240*minute),start+75*minute);
+ assert.equal(firstFreeHour(events,start,start+110*minute),null);
 });
 test('conflicting raw sleep dates use exact Daily display clocks with provenance, without changing source',()=>{
  const p=sleep('2026-12-12T12:00:00+07:00','2026-12-13T21:00:00+07:00');p.properties.start={formula:{string:'05:00'}};p.properties.end={formula:{string:'14:00'}};

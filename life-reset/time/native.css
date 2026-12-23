@@ -190,47 +190,38 @@ button {
   stroke-width: 2;
   stroke-dasharray: 2 4;
 }
-.sg-scrub-left,
-.sg-scrub-right {
-  position: absolute;
-  top: 48%;
-  color: var(--accent);
-  padding: 6px;
-  z-index: 1;
-}
-.sg-scrub-left {
-  left: 0;
-}
-.sg-scrub-right {
-  right: 0;
-}
 .sg-dial-controls {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
   width: 100%;
-  margin-top: -12px;
-  padding: 0 8px;
+  margin-top: 8px;
+  padding: 0 4px;
 }
 .sg-range {
   display: flex;
-  gap: 9px;
+  gap: 5px;
   align-items: center;
 }
-.sg-hours {
-  height: 33px;
-  width: 33px;
+.sg-dial-controls .sg-hours {
+  display: grid;
+  place-items: center;
+  height: 42px;
+  width: 42px;
   border-radius: 50%;
   background: #ddd;
   color: #fff;
   font-size: 14px;
 }
-.sg-reset {
-  height: 34px;
-  width: 34px;
+.sg-dial-controls .sg-reset {
+  height: 42px;
+  width: 42px;
 }
-.sg-reset svg {
-  width: 22px;
+.sg-dial-controls svg {
+  width: 19px;
+  height: 19px;
 }
 .sg-preview-label {
   font-size: 10px;
@@ -737,9 +728,6 @@ button {
     right: 15px;
     width: 43px;
     height: 43px;
-  }
-  .sg-dial-controls {
-    margin-top: -11px;
   }
   .sg-date-bar {
     top: 56px;

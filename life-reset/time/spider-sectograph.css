@@ -60,8 +60,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .sg-toolbar h1>.icon{width:30px;height:30px;stroke:#fff1de;stroke-width:1.65;fill:none;margin:auto}
 .sg-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sg-center-spider{fill:none;stroke:#fff0dc;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
-.sg-sleep-moon{fill:none;stroke:#fff0c1;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .sg-sleep-orbit{opacity:.85;pointer-events:none}
+.sg-sleep-stack{display:grid;gap:5px;width:min(100%,460px);flex-shrink:0;margin-top:5px}
 .sg-sleep-card{position:relative;display:flex;align-items:center;gap:11px;overflow:hidden;margin:10px 12px 4px;padding:11px 13px;border:1px solid #a699c4;border-radius:12px;color:#ece5fa;background:radial-gradient(ellipse at 90% 0,#9a7cba77,transparent 60%),linear-gradient(125deg,#222b4b,#4a416e);box-shadow:inset 0 1px #ffffff1a}
 .sg-sleep-card:after{content:'✧ · ✦';position:absolute;right:15px;top:5px;letter-spacing:11px;color:#e4d7fa66;font-size:10px;pointer-events:none}
 .sg-sleep-card>.icon{color:#f1d8a0;width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5}
@@ -86,6 +86,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .sg-clock .hour-hand{pointer-events:none}
 /* Height-aware sizing: protect the sleep/readout content without changing layout. */
 .sg-sleep-card,.sg-dial-controls{flex-shrink:0}
+.sg-dial-pane .sg-preview-label{display:block;flex:none;width:calc(100% - 16px);min-height:18px;line-height:18px;margin:3px 8px 0}
+@media(max-width:290px){.sg-dial-controls :is(.sg-hours,.sg-reset){width:38px;height:38px}}
 @media(min-width:761px){.sg-clock-wrap{width:min(100%,570px,max(280px,calc(100dvh - 250px)))}}
 .sg-event .event-copy strong{font-size:14px;line-height:1.45}
 .sg-clock .hour-label{font-size:18px}

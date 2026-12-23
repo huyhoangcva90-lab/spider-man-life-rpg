@@ -1,7 +1,7 @@
 import {companionMarkup,createCompanion} from './miss-minutes/companion.mjs?build=time-reactions-6';
 import {createTvaKit} from './tva-kit/kit.mjs?build=time-shell-7';
 import {activityPhase,activityReactions} from './activity-feedback.mjs?build=time-reactions-6';
-import {readDailySleep} from './notion-sleep.mjs?build=time-layer-9';
+import {readDailySleep} from './notion-sleep.mjs?build=time-fit-11';
 import {activityPaths} from './activity-style.mjs?build=time-layer-9';
 import { $, esc, icon, read, write, toast, dialog } from "./common.js?build=time-layer-9";
 import {
@@ -13,8 +13,10 @@ import {
   unionMinutes,
   rollingRange,
   laneEvents,
+  dialEventLanes,
+  firstFreeHour,
   validEvent,
-} from "./calendar-model.mjs";
+} from "./calendar-model.mjs?build=time-fit-11";
 
 import {routineEvents,mergeEvents} from './spider-calendar-sources.mjs?build=time-layer-9';
 import {calendarDays,readGoogleCalendar,selectedCalendarIds,googleCreateUrl} from './google-calendar.mjs?build=time-layer-9';
@@ -149,20 +151,31 @@ function visibleEvents(from, to) {
   }
   return expand(events, from, to);
 }
+const eventDisplayName=event=>event.eventIcon
+  ?event.name.replace(/^[\p{Extended_Pictographic}\p{Emoji_Modifier}\u200D\uFE0F]+\s*/u,'')||event.name
+  :event.name;
 function clock() {
   const t = anchor(),
     [from, to] = rollingRange(t, s.mode, s.settings.fullDay),
     span = s.mode * 3600000,
-    visible = visibleEvents(from, to),
-    events = [...visible.filter(e=>!e.routine&&e.eventIcon==='sleep'),...laneEvents(visible.filter(e=>!e.routine&&e.eventIcon!=='sleep')),...visible.filter(e=>e.routine)],
+    visible = visibleEvents(from, to).filter(event=>!event.allDay),
+    startOfDay = stamp(s.date),
+    timed = visible.filter(event=>!event.routine).flatMap(event=>{
+      const sleep=event.eventIcon==='sleep';
+      const a=Math.max(from,event.a,sleep?startOfDay:-Infinity);
+      const b=Math.min(to,event.b,sleep?startOfDay+86400000:Infinity);
+      return b<a||sleep&&b===a?[]:[{...event,a,b}];
+    }),
+    bands = dialEventLanes(timed),
+    events = [...bands.filter(e=>e.eventIcon==='sleep'),...bands.filter(e=>e.eventIcon!=='sleep'),...visible.filter(e=>e.routine)],
     a = angle(t);
   let content = '<defs><linearGradient id="sleep-night" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#232c57"/><stop offset="1" stop-color="#8a72b4"/></linearGradient><pattern id="sleep-stars" width="26" height="29" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r=".8" fill="#fff2c4"/><path d="M19 17v4m-2-2h4" stroke="#ded4f4" stroke-width=".7"/></pattern></defs><circle cx="240" cy="240" r="203" fill="var(--surface)"/>';
   if(s.mode===24&&sleepRecord.state==='recorded'){
-    // Last night's tail belongs to this date; never wrap yesterday's bedtime
-    // around the dial and cover this afternoon's schedule.
-    const start=Math.max(sleepRecord.a,+new Date(s.date+'T00:00:00')),
-      end=Math.min(sleepRecord.b,+new Date(s.date+'T00:00:00')+86400000);
-    if(end>start){const a=angle(start),b=a+(end-start)/86400000*Math.PI*2,shape=arc(a,b,64,175,5),moon=point((a+b)/2,148);content+=`<g class="sg-sleep-orbit" role="img" aria-label="Giấc ngủ đã ghi trong Daily"><title>Giấc ngủ ${time(new Date(sleepRecord.a))}–${time(new Date(sleepRecord.b))} · Daily Notion</title><path transform="translate(240 240)" d="${shape}" fill="url(#sleep-night)"/><path transform="translate(240 240)" d="${shape}" fill="url(#sleep-stars)"/><g class="sg-sleep-moon" transform="translate(${moon[0]-10} ${moon[1]-10}) scale(.85)"><path d="${activityPaths.sleep}"/></g></g>`;}
+    for(const {start,end,a:bedtime,b:wakeup} of sleepRecord.segments){
+      const a=angle(start),b=a+(end-start)/86400000*Math.PI*2;
+      const shape=arc(a,b,64,175,5);
+      content+=`<g class="sg-sleep-orbit" role="img" aria-label="Giấc ngủ đã ghi trong Daily"><title>${sleepRange(start,end)} · Daily Notion · ${time(new Date(bedtime))}–${time(new Date(wakeup))}</title><path transform="translate(240 240)" d="${shape}" fill="url(#sleep-night)"/><path transform="translate(240 240)" d="${shape}" fill="url(#sleep-stars)"/></g>`;
+    }
   }
   if (s.settings.scales) {
     const count = s.mode >= 12 ? 60 : 48;
@@ -201,31 +214,37 @@ function clock() {
     }
   }
   for (const e of events) {
-    const sleep=e.eventIcon==='sleep',dayStart=+new Date(s.date+'T00:00:00'),
-      start = Math.max(from, e.a, sleep?dayStart:-Infinity),
-      end = Math.min(to, e.b, sleep?dayStart+86400000:Infinity);
-    if (end < start || sleep&&end===start) continue;
+    const start = Math.max(from, e.a), end = Math.min(to, e.b);
+    if (end < start) continue;
     const isCurrent=start<=Date.now()&&Date.now()<end,isPast=end<=Date.now();
     const startAngle = angle(start),
       endAngle = startAngle + ((end - start) / span) * Math.PI * 2,
       color = /^#[\da-f]{6}$/i.test(e.color) ? e.color : palette[0],
-      outer = e.routine ? 212 : e.allDay ? 212 : Math.max(95, 176 - Math.min(e.lane||0, 3) * 24),
-      inner = e.routine ? 206 : e.allDay ? 206 : 63;
+      band = 113 / (e.laneCount || 1),
+      outer = e.routine ? 212 : 176 - (e.lane||0) * band,
+      inner = e.routine ? 206 : outer - band + (e.laneCount>1?Math.min(3,band/5):0);
     if (end === start) {
-      const p1 = point(startAngle, 66),
-        p2 = point(startAngle, 176);
+      const p1 = point(startAngle, inner),
+        p2 = point(startAngle, outer);
       content += `<path d="M ${p1} L ${p2}" stroke="${color}" stroke-width="3" data-event="${e.id}" tabindex="0" role="button" aria-label="${esc(e.name)}"/>`;
       continue;
     }
     content += `<path class="sector ${isCurrent?'is-current':isPast?'is-past':'is-upcoming'}" transform="translate(240 240)" d="${arc(startAngle, endAngle, inner, outer)}" fill="${isPast?'#'+[1,3,5].map(i=>Math.round(parseInt(color.slice(i,i+2),16)*.5).toString(16).padStart(2,'0')).join(''):color}" opacity="${isCurrent?1:isPast?.85:s.settings.opacity}" data-event="${e.id}" tabindex="0" role="button" aria-label="Details ${esc(e.name)} ${e.start} to ${e.end}"><title>${esc(e.name)} ${e.date} ${e.start}–${e.end}</title></path>`;
-    if (!e.allDay && !e.routine && endAngle - startAngle > 0.14) {
+    if (!e.routine && endAngle - startAngle > 0.14) {
       const theta = (startAngle + endAngle) / 2,
         p = point(theta, (outer + inner) / 2),
         deg = ((theta * 180) / Math.PI) % 360,
         rotation = deg > 180 ? deg + 90 : deg - 90;
-      const maxChars=Math.max(4,Math.floor((outer-inner-(activityPaths[e.eventIcon]?44:12))/6)),name=e.name.length>maxChars?e.name.slice(0,maxChars-1)+'…':e.name;
-      eventLabels += `<text class="sector-text" transform="translate(${p}) rotate(${rotation})"><title>${esc(e.name)} ${e.start}–${e.end}</title>${esc(name)}</text>`;
-      if(endAngle-startAngle>.2&&activityPaths[e.eventIcon]){const spot=point(theta,outer-15);content+=`<g class="sg-sector-activity" transform="translate(${spot[0]-8} ${spot[1]-8}) scale(.67)"><path d="${activityPaths[e.eventIcon]}"/></g>`;}
+      const width=outer-inner, symbol=activityPaths[e.eventIcon];
+      const showSymbol=symbol&&endAngle-startAngle>.20&&width>=18;
+      const showName=width>=38&&(!showSymbol||width>=58);
+      if(showName){
+        const chars=Math.floor((width-(showSymbol?26:10))/6),title=eventDisplayName(e);
+        const text=title.length>chars?title.slice(0,chars-1)+'…':title;
+        const center=showSymbol?point(theta,(outer+inner)/2-8):p;
+        eventLabels+=`<text class="sector-text" transform="translate(${center}) rotate(${rotation})"><title>${esc(e.name)} ${e.start}–${e.end}</title>${esc(text)}</text>`;
+      }
+      if(showSymbol){const spot=showName?point(theta,outer-13):p;eventLabels+=`<g class="sg-sector-activity" transform="translate(${spot[0]-8} ${spot[1]-8}) scale(.67)"><path d="${symbol}"/></g>`;}
     }
   }
   // Labels paint after every sector, including long overnight Sleep events.
@@ -272,7 +291,7 @@ function agendaRow(event) {
   const range=event.allDay?"All day":`${time(new Date(event.a))} – ${time(new Date(event.b))}`;
   const eventId=esc(event.id);
   const initial=event.eventIcon?icon(event.eventIcon):esc(event.name[0]?.toUpperCase()||"E");
-  const name=event.eventIcon?event.name.replace(/^[\p{Extended_Pictographic}\p{Emoji_Modifier}\u200D\uFE0F]+\s*/u,"")||event.name:event.name;
+  const name=eventDisplayName(event);
   const timing=event.allDay?"":`data-starts-at="${event.a}" data-ends-at="${event.b}"`;
   return `<article class="sg-event ${event.b<Date.now()?"past":""}" style="--color:${event.color}" data-agenda-event="${eventId}" ${timing}><span class="initial" aria-hidden="true">${initial}</span><button class="event-copy" data-event="${eventId}"><strong>${esc(name)}</strong><small class="sg-event-meta"><span class="sg-event-range">${range}</span><span class="sg-event-phase"></span></small></button><span class="event-more" aria-hidden="true">${icon("right")}</span></article>`;
 }
@@ -304,17 +323,24 @@ function agenda() {
     sources.grantMissing?'<button class="primary" data-action="google-connect">Connect Google Calendar</button>':'';
   return `${agendaDate()}<div class="sg-list">${calendarEvents.map(agendaRow).join('')||`<p class="sg-empty">${empty}</p>`}</div><div class="sg-agenda-source">${sources.googleConnected&&!sources.loading?`<p class="sg-info">${esc(summary)}</p>`:''}${connect}</div>${operatorPanel()}`;
 }
+function sleepRange(start,end){
+ const endOfDay=Date.parse(s.date+'T00:00:00+07:00')+86400000;
+ const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'});
+ return clock.format(start)+' – '+(end===endOfDay?'24:00':clock.format(end));
+}
 function sleepSummary(){
- const recorded=sleepRecord.state==='recorded',start=recorded?Math.max(sleepRecord.a,+new Date(s.date+'T00:00:00')):0,
-   range=recorded?time(new Date(start))+' – '+time(new Date(sleepRecord.b)):'No sleep interval';
- const note=recorded?fmt(sleepRecord.b-start)+(start>sleepRecord.a?' today':'')+(sleepRecord.displayOnly?' · Daily display':' · Daily Notion'):sleepRecord.state==='loading'?'Reading Daily…':sleepRecord.state==='unavailable'?'Daily unavailable':'Add bedtime and wake time in Daily';
- return `<div class="sg-sleep-card" data-sleep-state="${sleepRecord.state}">${icon('sleep')}<div><small>${sleepRecord.displayOnly?'SLEEP · DAILY DISPLAY':s.date===key(new Date())?'LAST NIGHT':'PREVIOUS NIGHT'}</small><strong>${esc(range)}</strong><span>${esc(note)}</span></div>${sleepRecord.sourceUrl?sourceLink(sleepRecord.sourceUrl,'Daily ↗'):''}</div>`;
+ const cards=sleepRecord.state==='recorded'?sleepRecord.segments.map(segment=>{
+  const {start,end,a,b,displayOnly,sourceUrl}=segment;
+  return {label:b>end?'BEDTIME':s.date===key(new Date())?'LAST NIGHT':'PREVIOUS NIGHT',
+   range:sleepRange(start,end),note:fmt(end-start)+(start>a||end<b?' today':'')+(displayOnly?' · Daily display':' · Daily Notion'),sourceUrl};
+ }):[{label:'SLEEP',range:sleepRecord.state==='loading'?'Reading Daily…':sleepRecord.state==='unavailable'?'Daily unavailable':'No sleep interval',sourceUrl:sleepRecord.sourceUrl}];
+ return `<div class="sg-sleep-stack">${cards.map(card=>`<div class="sg-sleep-card" data-sleep-state="${sleepRecord.state}">${icon('sleep')}<div><small>${card.label}</small><strong>${esc(card.range)}</strong>${card.note?`<span>${esc(card.note)}</span>`:''}</div>${card.sourceUrl?sourceLink(card.sourceUrl,'Daily ↗'):''}</div>`).join('')}</div>`;
 }
 function main() {
   const d = new Date(s.date + "T12:00:00");
   return (
     toolbar() +
-    `<main class="sg-main"><section class="sg-dial-pane"><div class="sg-caption">${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}<small>${d.toLocaleDateString("en-US", { weekday: "long" })}</small></div><button class="round-button sg-month-button" data-action="month" aria-label="Open month calendar">${icon("calendar")}</button><div class="sg-clock-wrap" id="clock-wrap">${clock()}<button class="sg-scrub-left" data-action="scrub-prev" aria-label="Earlier time">${icon("left")}</button><button class="sg-scrub-right" data-action="scrub-next" aria-label="Later time">${icon("right")}</button></div><div class="sg-dial-controls"><div class="sg-range"><button class="sg-hours" data-action="hours" aria-label="Khoảng giờ trên đồng hồ">${s.mode}</button>${s.mode === 24 ? `<button class="sg-hours" data-action="full-day" aria-label="Hiện trọn ngày" aria-pressed="${s.settings.fullDay}">▣</button>` : ""}</div><span class="sg-preview-label" id="preview-label" role="status" aria-live="polite">${scrub !== null ? "Preview time · reset to return" : ""}</span><button class="round-button sg-reset" data-action="reset" aria-label="Return to now">${icon("reset")}</button></div>${sleepSummary()}</section><section class="sg-agenda-pane"><div class="sg-day-grip"></div>${agenda()}</section></main>${draft ? editor() : ""}`
+    `<main class="sg-main"><section class="sg-dial-pane"><div class="sg-caption">${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}<small>${d.toLocaleDateString("en-US", { weekday: "long" })}</small></div><button class="round-button sg-month-button" data-action="month" aria-label="Open month calendar">${icon("calendar")}</button><div class="sg-clock-wrap" id="clock-wrap">${clock()}</div><div class="sg-dial-controls"><div class="sg-range"><button class="sg-hours" data-action="hours" aria-label="Khoảng giờ trên đồng hồ">${s.mode}</button>${s.mode === 24 ? `<button class="sg-hours" data-action="full-day" aria-label="Hiện trọn ngày" aria-pressed="${s.settings.fullDay}">▣</button>` : ""}</div><div class="sg-range sg-scrub-controls"><button class="sg-hours" data-action="scrub-prev" aria-label="Earlier time">${icon("left")}</button><button class="sg-hours" data-action="scrub-next" aria-label="Later time">${icon("right")}</button><button class="round-button sg-reset" data-action="reset" aria-label="Return to now">${icon("reset")}</button></div></div><span class="sg-preview-label" id="preview-label" role="status" aria-live="polite">${scrub !== null ? "Preview time · reset to return" : ""}</span>${sleepSummary()}</section><section class="sg-agenda-pane"><div class="sg-day-grip"></div>${agenda()}</section></main>${draft ? editor() : ""}`
   );
 }
 function editor() {
@@ -332,8 +358,18 @@ function editor() {
       "",
     )}</select></div><p class="editor-error" id="editor-error" role="alert"></p><p class="editor-note">${editing ? "Edits apply to this series. " : ""}Live preview is shown on the clock when it lies in the displayed range. Reminder selection is saved locally; notification delivery is not connected.</p></form></section>`;
 }
+function addCalendarEvent(){
+ if(scrub!==null){window.open(googleCreateUrl(scrub),'_blank','noopener');return;}
+ if(sources.loading){toast('Calendar is still loading.');return;}
+ const [start,end]=dayRange(),now=Date.now();
+ const earlier=end<=now;
+ const from=earlier?start+8*3600000:Math.max(now,start+8*3600000);
+ const proposed=firstFreeHour(expand(all(),start,end),from,end);
+ if(proposed===null){toast('No free hour. Use the clock to pick a time.');return;}
+ window.open(googleCreateUrl(proposed),'_blank','noopener');
+}
 function begin(e) {
- if(!e?.readOnly){window.open(googleCreateUrl(anchor()),'_blank','noopener');return;}
+ if(!e?.readOnly){addCalendarEvent();return;}
   if(e?.readOnly){
     showEventDetail(e);
     return;
@@ -927,7 +963,7 @@ function action(a) {
     draft = null;
     return render();
   }
-  if (a === 'add') {window.open(googleCreateUrl(anchor()),'_blank','noopener');return;}
+  if (a === 'add') {addCalendarEvent();return;}
   if (a === "close-editor") {
     draft = null;
     editing = null;

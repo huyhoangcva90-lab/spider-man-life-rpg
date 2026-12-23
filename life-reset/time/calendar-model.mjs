@@ -99,6 +99,37 @@ export function laneEvents(events) {
     return { ...e, lane };
   });
 }
+// Independent time ranges reuse the full radius. Overlapping events get separate bands.
+export function dialEventLanes(events) {
+  const sorted = [...events].sort((a, b) => a.a - b.a || b.b - a.b);
+  const bands = [];
+  let group = [], end = -Infinity;
+  function flush() {
+    const lanes = laneEvents(group);
+    const count = lanes.reduce((n, event) => Math.max(n, event.lane + 1), 0);
+    bands.push(...lanes.map(event => ({ ...event, laneCount: count })));
+  }
+  for (const event of sorted) {
+    if (event.a >= end) {
+      flush();
+      group = [];
+    }
+    group.push(event);
+    end = Math.max(end, event.b);
+  }
+  flush();
+  return bands;
+}
+export function firstFreeHour(events, from, to) {
+  const step = 15 * 60000, duration = 60 * 60000;
+  let candidate = Math.ceil(from / step) * step;
+  for (const event of [...events].sort((a, b) => a.a - b.a)) {
+    if (event.allDay || event.routine || event.b <= candidate) continue;
+    if (candidate + duration <= event.a) break;
+    candidate = Math.ceil(event.b / step) * step;
+  }
+  return candidate + duration <= to ? candidate : null;
+}
 export function validEvent(e) {
   const { start, end } = times(e);
   return (
