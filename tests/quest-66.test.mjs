@@ -11,8 +11,24 @@ test('Sample markers stay out of visible briefs and missing targets never become
  assert.equal(quest66Art({imageUrl:'https://spider.huykl.id.vn/life-reset/assets/images/read_bg_men_2025.webp'}),'/life-reset/assets/quest-art-v2/queens-patrol.webp');
 });
 test('All quest categories are visible by default and technical connection controls remain absent',()=>{
- const data={quests:[{id:'a',title:'Một việc chính',type:'Main',status:'Active'},{id:'b',title:'Việc mỗi ngày',type:'Daily',status:'Active'}]};
- const html=quest66View({store:{data,busy:new Set(),writable:new Set(['quests']),connected:true},state:{bucket:'todo'},esc:s=>String(s??''),icon:()=>''});assert.match(html,/Một việc chính/);assert.match(html,/Việc mỗi ngày/);assert.doesNotMatch(html,/data-refresh|data-connect|66 ngày/);assert.doesNotMatch(html,/quest-row-progress/);assert.match(html,/quest-daily-card/);assert.match(html,/quest-restored-cards/);
+ const data={quests:[
+  {id:'a',title:'Một việc chính',type:'Main',status:'Active'},
+  {id:'b',title:'Việc mỗi ngày',type:'Daily',status:'Active'},
+  {id:'c',title:'Một việc phụ',type:'Side',status:'Active'},
+  {id:'d',title:'Việc từ NPC',type:'NPC',status:'Active'},
+  {id:'e',title:'Một thử thách',type:'Challenge',status:'Available'},
+  {id:'f',title:'[TEST] Việc mẫu',type:'Side',status:'Active'},
+ ]};
+ const args={store:{data,busy:new Set(),writable:new Set(['quests']),connected:true},esc:s=>String(s??''),icon:()=>''};
+ const today=quest66View({...args,state:{bucket:'todo'}});
+ assert.match(today,/Daily Quest[\s\S]*Việc mỗi ngày[\s\S]*Main Quest[\s\S]*Một việc chính[\s\S]*Side Quest[\s\S]*Việc từ NPC/);
+ assert.match(today,/data-quest-detail="a"/);
+ assert.doesNotMatch(today,/data-refresh|data-connect|data-quest-group|<img|Một thử thách|Việc mẫu/);
+ const available=quest66View({...args,state:{bucket:'available'}});
+ assert.match(available,/Side Quest[\s\S]*<img[\s\S]*Một thử thách/);
+ assert.match(available,/data-quest-accept="e"/);
+ assert.equal(data.quests[3].type,'NPC');
+ assert.equal(data.quests[4].type,'Challenge');
 });
 
 test('Quest scenes use dedicated activity art from one Peter pack and preserve custom external covers',()=>{

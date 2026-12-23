@@ -7,6 +7,12 @@ const title=s=>({type:'title',title:[{plain_text:s}]}),text=s=>({type:'rich_text
 const names=['Chăm da','Chọn trang phục','Ngủ sớm','Rà soát kinh tế','Tập thẳng lưng & gym','Yoga'];
 const habits=names.map((name,i)=>({id:(i+10).toString(16).repeat(32),properties:{Name:title(name),Description:text(i===2?'Ngủ sớm trước 10h30':'' )}}));
 const quests=names.map((name,i)=>({id:String(i+1).repeat(32),parent:{database_id:DB.quests},properties:{Quest:title(name+' — nhiệm vụ của Peter'),Type:select('Daily'),Status:select(i===5?'Complete':'Active'),Habits:relation(habits[i].id),'Habit Done':i===4?{type:'formula',formula:{string:'Not configured'}}:{type:'formula',formula:{boolean:i===5}},'Reward State':{type:'formula',formula:{string:i===5?'Claimed':'Unclaimed'}},Date:{type:'date',date:{start:day}},'Completed At':{type:'date',date:i===5?{start:day+'T09:00:00+07:00'}:null},'Repeat Frequency':{number:i===2?6:3},'Repeat Unit':select('Week'),'Quest Brief':text(`Mục tiêu: ${name}. Nguồn Habit: ${habits[i].id}. [HERMES_DAILY_V1:${day}:${habits[i].id}]`)}}));
+quests.push(...[
+ ['7','Main','Điều tra sự cố ở Queens — nhiệm vụ chính có tên dài'],
+ ['8','NPC','Giúp người dân ở FEAST']
+].map(([id,type,name])=>({id:id.repeat(32),parent:{database_id:DB.quests},properties:{
+ Quest:title(name),Type:select(type),Status:select('Active')
+}})));
 const results=[];await fs.mkdir('output/daily-board',{recursive:true});
 try{for(const [width,height]of [[1280,900],[390,844],[330,700],[320,568]]){
  const context=await browser.newContext({viewport:{width,height},timezoneId:'Asia/Ho_Chi_Minh'}),page=await context.newPage(),writes=[],errors=[];page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));
@@ -19,8 +25,12 @@ try{for(const [width,height]of [[1280,900],[390,844],[330,700],[320,568]]){
   return send({ok:true,connected:false,data:{results:[],has_more:false},items:[]});
  });
  await page.goto(base+'/?intro=0');await page.getByRole('button',{name:'NHIỆM VỤ',exact:true}).click();const f=page.frameLocator('.habit-app-frame');await f.locator('.daily-objective-row').nth(5).waitFor();
- assert.equal(await f.locator('.daily-objectives-board').count(),1);assert.equal(await f.locator('.daily-objectives-board img').count(),0);assert.equal(await f.getByRole('button',{name:'Samples'}).isVisible(),false);assert.equal(await f.locator('[data-quest-id]').count(),6);assert.equal(await f.locator('.daily-board-heading').count(),1);
- assert.equal(await f.locator('.daily-board-summary').innerText(),'1/6 Done');assert.equal(await f.locator('.daily-objective-row').last().getAttribute('data-quest-id'),quests[5].id);
+ const daily=f.locator('.daily-objectives-board');
+ assert.equal(await daily.count(),1);assert.equal(await daily.locator('img').count(),0);assert.equal(await f.getByRole('button',{name:'Samples'}).isVisible(),false);assert.equal(await daily.locator('[data-quest-id]').count(),6);assert.equal(await f.locator('.daily-board-heading').count(),1);
+ assert.equal(await f.locator('.daily-board-summary').innerText(),'1/6 Done');assert.equal(await daily.locator('.daily-objective-row').last().getAttribute('data-quest-id'),quests[5].id);
+ assert.match(await f.locator('[data-quest-track="main"]').innerText(),/Main Quest[\s\S]*Điều tra/);
+ assert.match(await f.locator('[data-quest-track="side"]').innerText(),/Side Quest[\s\S]*FEAST/);
+ assert.equal(await f.locator('.quest-tracks img').count(),0);
  assert.match(await f.locator('.daily-objective-list').innerText(),/Ngủ sớm trước 10h30/);assert.match(await f.locator('.daily-objective-list').innerText(),/Pending/);assert.doesNotMatch(await f.locator('.daily-objective-list').innerText(),/1 habit|HERMES|Nguồn Habit/);
  for(const b of await f.locator('[data-quest-complete]').all()){
   await b.scrollIntoViewIfNeeded();assert.ok(await b.evaluate(el=>{const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return r.x>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&el.contains(hit);}));
@@ -30,5 +40,5 @@ try{for(const [width,height]of [[1280,900],[390,844],[330,700],[320,568]]){
  assert.match(await f.locator('#detail .daily-goal-label').innerText(),/Ngủ sớm trước 10h30/);assert.doesNotMatch(await f.locator('#detail').innerText(),/HERMES_DAILY_V1|Nguồn Habit:/);
  await f.getByRole('button',{name:'Cancel',exact:true}).click();assert.equal(await f.locator('#detail[open]').count(),0,'Cancel closes inline Daily details');
  const frame=page.frames().find(f=>f.url().includes('/life-reset/personal/index.html'));assert.equal(await frame.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.deepEqual(writes,[]);assert.deepEqual(errors,[]);
- results.push({width,height,singlePanel:true,goals:6,realLabels:true,doneRetained:true,cancelWrites:0});await context.close();
+ results.push({width,height,singlePanel:true,goals:6,mainAndSide:true,realLabels:true,doneRetained:true,cancelWrites:0});await context.close();
 }console.log(JSON.stringify({passed:true,results}));}finally{await browser.close();}

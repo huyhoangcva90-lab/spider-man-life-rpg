@@ -4,7 +4,7 @@
 
 | Màn | Hiện ngay | Mở khi cần |
 | --- | --- | --- |
-| Quest | Việc hôm nay, tiến độ chung, số đo nếu mục tiêu định lượng được | Menu xem Available, Done, Past Daily và Samples. Chi tiết chứa điều kiện, tần suất, thưởng và nguồn Notion. |
+| Quest | Bảng Daily ở trên cùng. Main và Side đang làm hiện bên dưới theo danh sách. | Menu trạng thái hiện các mục có dữ liệu. Chi tiết chứa tranh, số đo, điều kiện, tần suất, thưởng và nguồn Notion. |
 | Habits | Tên Habit, trạng thái hôm nay và nút check | Planner, streak dài hạn, lưới lịch sử, chỉnh Habit. |
 | Time | Hoạt động hiện tại, hoạt động kế tiếp và đồng hồ | Lịch cả ngày, lịch Google, lớp giấc ngủ từ Daily. Tải âm thanh sau khi tương tác. |
 | Battle | Mục tiêu, HP, BP, Focus và các chiêu có thể dùng | Giải thích hiệu ứng và log từng lượt. Thay đổi tài nguyên hiển thị sau khi writer xác nhận. |
@@ -16,4 +16,19 @@
 4. **Rà nhận thưởng và nhật ký.** Đối chiếu UI, Quest, Hero và một biên nhận `Applied` theo cùng giao dịch. Luồng QA dùng bản ghi có thể hoàn nguyên, kiểm tra patch và đọc lại sau phục hồi. Ghi rõ Daily đến hạn hôm nay, bài cũ và mẫu trong tiêu chí kiểm tra.
 5. **Đo trước và sau mỗi đợt.** Ghi số request và thời điểm danh sách xuất hiện ở màn điện thoại. Kiểm tra nút không bị che, không tràn ngang, nguồn thật đọc đúng và thưởng xuất hiện khi có cấu hình. Chỉ triển khai từng màn sau khi đạt các kiểm tra này.
 
-Mốc đầu tiên đã xác định được từ web thật ngày 23/12/2026. Sáu Daily ngày 22/12 và sáu ngày 23/12 cùng xuất hiện trong Today. Phân loại theo ngày giao xử lý việc lặp trên giao diện và giữ lịch sử truy cập được qua Past Daily. Các phần còn lại là kế hoạch triển khai.
+## Quy tắc Quest và quyền ghi
+
+- **Daily** là mục tiêu định kỳ Karen/Hermes giao từ Habit Planner. Mỗi kỳ giữ bản ghi Quest riêng và đối chiếu Habit/Daily của ngày đó. Tần suất Planner vẫn phục vụ lịch lặp, streak dùng để hiển thị thành tích.
+- **Main** là mục tiêu chính hoặc nhiệm vụ chiến dịch. Một Quest có thể yêu cầu Habit, Task, Focus hoặc Battle Mission đã liên kết.
+- **Side** là việc phụ và mục tiêu tùy chọn. NPC và Challenge nằm dưới Side trên web, đồng thời giữ giá trị `Type` gốc trong Notion. Trạng thái Available, Done, Past Daily và Samples nằm ở menu trạng thái. Việc mẫu luôn nằm ngoài Today.
+- **Writer V4** kiểm tra điều kiện và lưu tiến độ hoặc hoàn thành vào Quest. Phần thưởng lấy từ cấu hình thật, có biên nhận `Applied` trên Game Log để đối chiếu và chống nhận trùng. Bảng Daily và danh sách Today mở chi tiết trước khi người dùng gửi cập nhật.
+- **Ánh xạ Battle** chọn quái bằng mã và quan hệ của Mission, chọn nền theo Map đã liên kết, rồi áp dụng HP, BP và hiệu ứng qua writer. EN theo tự động hóa trong Notion. Game Log lưu kết quả áp dụng và thay đổi tài nguyên, các hiệu ứng trình diễn thuộc về web.
+- **Time** đọc sự kiện Google qua kết nối Gambit và đọc giờ ngủ từ Notion Daily. Bố cục đồng hồ, lớp ngủ, Miss Minutes và SFX có thể kiểm thử riêng mà không ghi vào Calendar.
+
+## Tình trạng và thứ tự kiểm tra tiếp
+
+1. Quest Today từng hiển thị 12 dòng do lấy cả Daily hôm qua. Bộ lọc ngày Việt Nam đã sửa còn sáu dòng trong lần kiểm tra web thật ngày 23/12/2026. Phép thử Yoga hoàn thành với thưởng kiểm tra +1 XP đối chiếu khớp Quest, Hero và một biên nhận rồi hoàn nguyên.
+2. Kiểm tra định kỳ job Karen/Hermes 06:00 giờ Việt Nam và Planner: xem giờ chạy gần nhất, số Daily tạo theo ngày và bảo đảm mỗi nguồn chỉ sinh một bản ghi trong kỳ. Không dùng lại bản mẫu khi xác minh Today.
+3. Rà giao diện Habit và Time trên điện thoại qua luồng hiện có. Đối chiếu streak, sự kiện Google, giờ ngủ qua nửa đêm và thao tác chuyển hoạt động.
+4. Rà Battle và Hero theo quan hệ thực trước khi bổ sung art: Mission → Map → Wave → mã quái, sau đó Balo và Thành tựu → bản ghi hoặc phần thưởng thật. Đối chiếu ảnh có sẵn với mã trước khi tạo ảnh mới.
+5. Lần tạo bộ tranh Quest mới trên Anti CLI trả lỗi máy chủ 503. Web hiện dùng tám tranh chọn từ nguồn dự án, trong đó có hai tranh Anti đã tạo trước đó. Lần tạo mới tiếp theo ưu tiên cảnh theo hoạt động còn thiếu, chọn tranh sau khi kiểm tra crop và độ đọc khi mở trên điện thoại.

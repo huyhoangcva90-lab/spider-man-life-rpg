@@ -45,6 +45,13 @@ body.quest #detail{scrollbar-color:#507185 #142331}
 
 .quest-board-content{display:grid;gap:18px}
 .quest-board-content .daily-quest-section{margin-top:0}
+.quest-tracks{display:grid;align-content:start;gap:18px;min-width:0}
+.quest-track .daily-section-label{margin:0 0 7px}
+.quest-today-list{list-style:none;margin:0;padding:0 12px;border:1px solid #45677c;border-radius:3px;background:#112438}
+.quest-track-row+.quest-track-row{border-top:1px solid #82c1d333}
+.quest-track-row.is-complete :is(.daily-objective-button,.daily-objective-action){color:#b3ed9d}
+.quest-today-list .daily-objective-button{padding:5px 0}
+.quest-track[data-quest-track=main] .daily-section-label{color:#f1c987}
 .quest-66-layout .quest-66-card:not(.quest-daily-card){display:grid;grid-template-columns:minmax(0,1fr) 60px;grid-template-rows:minmax(88px,1fr) auto;min-height:200px;aspect-ratio:auto;background:#101c2c;border-color:#48667b;border-radius:4px}
 .quest-66-layout .quest-66-card:not(.quest-daily-card) .quest-66-scene,
 .quest-66-layout .quest-66-card:not(.quest-daily-card) .quest-66-shade{grid-area:1/1/2/-1;position:relative;margin:0;pointer-events:none}
@@ -100,8 +107,7 @@ body.quest #detail{scrollbar-color:#507185 #142331}
 @media(prefers-reduced-motion:reduce){.quest-quantity-track i{transition:none}}
 @media(min-width:900px){
  .quest-board-content.with-daily{grid-template-columns:minmax(0,355px) minmax(0,1fr);align-items:start}
- .quest-board-content.with-daily>.quest-grid{align-self:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:33px}
- .quest-board-content.with-daily>.quest-grid>.quest-66-card:only-child{grid-column:1/-1}
+ .quest-board-content.with-daily>.quest-tracks .quest-66-card:only-child{grid-column:1/-1}
  .quest-board-content.with-daily .quest-66-card.quest-daily-card{min-height:430px}
 }
 
