@@ -4,11 +4,11 @@ import {quest66Bucket,quest66Objectives,quest66Art,questBrief,isSampleQuest,ques
 import {questLinkedArt} from '../life-reset/personal/quest-focus-view.mjs';
 test('Quest 66 uses actual Notion objectives and statuses instead of cloned habit counters',()=>{
  const q=normalizeNotionPage({properties:{Quest:{title:[{plain_text:'Phòng lab'}]},'Focus Target':{number:25},'Streak Target':{number:0},'Focus Scene':{select:{name:'Peter Science Lab'}},Status:{select:{name:'Available'}}}},'quests');
- assert.equal(q.focusTarget,25);assert.deepEqual(quest66Objectives(q),[{icon:'timer',label:'25 min'}]);assert.equal(quest66Bucket(q),'todo');assert.equal(quest66Bucket({...q,status:'Locked'}),'locked');assert.equal(quest66Bucket({...q,done:true}),'done');assert.match(quest66Art(q),/peter-life-v3\/science_lab-card\.webp/);
+ assert.equal(q.focusTarget,25);assert.deepEqual(quest66Objectives(q),[{icon:'timer',label:'25 min'}]);assert.equal(quest66Bucket(q),'todo');assert.equal(quest66Bucket({...q,status:'Locked'}),'locked');assert.equal(quest66Bucket({...q,done:true}),'done');assert.match(quest66Art(q),/quest-art-v2\/science-lab\.webp/);
 });
 test('Sample markers stay out of visible briefs and missing targets never become invented progress',()=>{
  const q={description:'[SPIDER_QUEST_SAMPLE_V1:LAB]\nViệc cần làm'};assert.equal(isSampleQuest(q),true);assert.equal(questBrief(q),'Việc cần làm');assert.deepEqual(quest66Objectives(q),[]);
- assert.equal(quest66Art({imageUrl:'https://spider.huykl.id.vn/life-reset/assets/images/read_bg_men_2025.webp'}),'/life-reset/assets/peter-life-v3/default-card.webp');
+ assert.equal(quest66Art({imageUrl:'https://spider.huykl.id.vn/life-reset/assets/images/read_bg_men_2025.webp'}),'/life-reset/assets/quest-art-v2/queens-patrol.webp');
 });
 test('All quest categories are visible by default and technical connection controls remain absent',()=>{
  const data={quests:[{id:'a',title:'Một việc chính',type:'Main',status:'Active'},{id:'b',title:'Việc mỗi ngày',type:'Daily',status:'Active'}]};
@@ -22,7 +22,7 @@ test('Quest scenes use dedicated activity art from one Peter pack and preserve c
   {scene:'Rooftop Patrol',title:'Ca tuần tra đầu tiên ở Queens'}
  ];
  assert.equal(new Set(scenes.map(quest66Art)).size,6);
- assert.match(quest66Art(scenes[0]),/peter-life-v3\/language-card\.webp/);
+ assert.match(quest66Art(scenes[0]),/quest-art-v2\/esu-study\.webp/);
  const cover='https://files.example.org/quest.webp';
  assert.equal(quest66Art({...scenes[0],imageUrl:cover}),cover);
 });

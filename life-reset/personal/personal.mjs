@@ -1,12 +1,13 @@
-import {questFlowBucket} from './quest-flow.mjs?build=quest-day-14';
+import {questFlowBucket} from './quest-flow.mjs?build=quest-art-15';
 import {questCompletion} from './quest-completion.mjs?build=quest-flow-11';
 import {habitHeatmap} from './habit-heatmap.mjs?build=quest-classic-7';
 import { helloRail, helloList, helloDetails } from './reference-views.mjs?build=quest-classic-7';
 import { SpiderPersonalStore, cleanId } from '../js/spider-personal-store.mjs?build=daily-1';
 import { vietnamDay } from '../js/personal-progress.mjs';
 import { HabitEditor } from './habit-editor.mjs';
-import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs?build=quest-day-14';
-import {dailyQuestPanel} from './quest-daily-view.mjs?build=quest-day-14';
+import {quest66View,quest66Art,quest66Objectives,questBrief,isSampleQuest} from './quest-66-view.mjs?build=quest-art-15';
+import {questLinkedArt} from './quest-focus-view.mjs?build=quest-art-15';
+import {dailyQuestPanel} from './quest-daily-view.mjs?build=quest-art-15';
 import {questEvidence} from './quest-evidence.mjs?build=quest-flow-11';
 import {linkGambitSession} from '../../js/integrations/GambitSessionLink.mjs';
 
@@ -32,12 +33,13 @@ function openQuestDetail(id,error=''){
  const dialog=document.getElementById('detail'),objectives=quest66Objectives(q);
  const status=q.done?'Completed':q.status==='Active'?'Active':q.status==='Available'?'Available':q.status==='Locked'?'Locked':q.status==='Failed'?'Review':q.status||'';
  dialog.setAttribute('aria-label','Details '+(q.title||q.name));
+ const art=questLinkedArt(q,store.data,quest66Art);
  const daily=q.type==='Daily';dialog.classList.toggle('is-daily-quest',daily);
  const linked=[['habitIds','Habit'],['taskIds','Công việc'],['plannerIds','Habit Planner'],['missionIds','Mission']].flatMap(([key,label])=>(q[key]||[]).map((id,i)=>/^[a-f0-9-]{32,36}$/i.test(id)?safeLink('https://www.notion.so/'+id.replaceAll('-',''),label+' '+(i+1)+' ↗'):'')).join('');
  const editable=q.status==='Active'&&!q.done;
  const progress=editable?'<section class="quest-detail-progress" data-detail-progress aria-label="Quest progress"></section>':'';
  const actions=`${linked?`<div class="quest-linked-objectives"><p>Complete the linked objectives. Progress is verified against Notion.</p>${linked}</div>`:''}${progress}${questEvidence({q,esc,icon,daily,showObjectives:!editable})}<p class="error" role="alert"></p><div class="quest-66-detail-actions">${q.status==='Available'&&!q.done?`<button data-detail-accept ${!store.writable.has('quests')?'disabled':''}>Accept quest</button>`:''}${safeLink(q.sourceUrl,'Open Quest in Notion ↗')}</div>`;
- dialog.innerHTML=daily?`<div class="quest-daily-card quest-daily-detail"><button class="quest-66-detail-close" aria-label="Close details">×</button>${dailyQuestPanel({q,data:store.data,esc,icon,art:quest66Art(q),fallback:quest66Art({...q,imageUrl:null}),detail:true})}${questBrief(q)?`<div class="quest-66-detail-body"><p>${esc(questBrief(q))}</p></div>`:''}<div class="quest-66-detail-body">${actions}</div></div>`:`<div class="quest-66-detail-art"><img data-quest-fallback="${esc(quest66Art({...q,imageUrl:null}))}" src="${esc(quest66Art(q))}" alt=""><button class="quest-66-detail-close" aria-label="Close details">×</button></div><div class="quest-66-detail-body"><p>${esc(status)}${isSampleQuest(q)?' · Nhiệm vụ mẫu':''}</p><h2>${esc(q.title||q.name)}</h2>${questBrief(q)?`<p>${esc(questBrief(q))}</p>`:''}<div class="quest-66-objectives">${objectives.map(o=>`<span>${icon(o.icon)}${esc(o.label)}</span>`).join('')}</div>${actions}</div>`;
+ dialog.innerHTML=daily?`<div class="quest-daily-card quest-daily-detail"><button class="quest-66-detail-close" aria-label="Close details">×</button>${dailyQuestPanel({q,data:store.data,esc,icon,art,fallback:quest66Art({...q,imageUrl:null}),detail:true})}${questBrief(q)?`<div class="quest-66-detail-body"><p>${esc(questBrief(q))}</p></div>`:''}<div class="quest-66-detail-body">${actions}</div></div>`:`<div class="quest-66-detail-art"><img data-quest-fallback="${esc(quest66Art({...q,imageUrl:null}))}" src="${esc(art)}" referrerpolicy="no-referrer" decoding="async" alt=""><button class="quest-66-detail-close" aria-label="Close details">×</button></div><div class="quest-66-detail-body"><p>${esc(status)}${isSampleQuest(q)?' · Nhiệm vụ mẫu':''}</p><h2>${esc(q.title||q.name)}</h2>${questBrief(q)?`<p>${esc(questBrief(q))}</p>`:''}<div class="quest-66-objectives">${objectives.map(o=>`<span>${icon(o.icon)}${esc(o.label)}</span>`).join('')}</div>${actions}</div>`;
  dialog.querySelector('.quest-66-detail-close').onclick=()=>dialog.close();
  dialog.querySelector('.error').textContent=error;
  dialog.querySelector('[data-detail-accept]')?.addEventListener('click',async event=>{event.target.disabled=true;const saved=await store.acceptQuest(id);if(saved){state.bucket=questFlowBucket(store.data.quests.find(q=>q.id===id)||q,vietnamDay());state.questGroup=null;render();openQuestDetail(id);}else{dialog.querySelector('.error').textContent=store.status;event.target.disabled=!store.writable.has('quests');}});

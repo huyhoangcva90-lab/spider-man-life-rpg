@@ -1,4 +1,4 @@
-/* Daily uses the reference's quest window; illustrations remain the existing art. */
+/* Keep the Daily window readable with art in a separate strip. */
 .daily-quest-section{margin-top:26px}.daily-section-label{display:flex;align-items:center;gap:9px;color:#9fdded;margin-bottom:12px}.daily-section-label>svg{width:18px;height:18px}.daily-section-label h2{margin:0;font:700 15px/1.4 Archivo,Arial,sans-serif}
 .daily-quest-section .quest-grid:has(>.quest-daily-card:only-child){grid-template-columns:minmax(0,520px);justify-content:center}.daily-rewards{margin:10px 0 0;text-align:center;color:#f5d296;font:700 12px/1.4 Archivo,Arial,sans-serif}
 .quest-66-layout .quest-66-card.quest-daily-card,.quest-daily-card.quest-daily-detail{position:relative;isolation:isolate;display:flex;flex-direction:column;aspect-ratio:auto;height:auto;min-height:490px;padding:19px 20px 14px;overflow:hidden;border:1px solid #6cb6c9;border-radius:3px;background:linear-gradient(160deg,#091522,#172e44 65%,#203c51);color:#f1f6ef;box-shadow:inset 0 0 0 5px #0a1827,inset 0 0 0 6px #3a677777,0 4px 0 #050e15}
@@ -24,6 +24,10 @@ body.quest #detail.is-daily-quest{border-color:#72b9ce;border-radius:3px;backgro
 
 .daily-panel-art .quest-66-scene{filter:saturate(.92) brightness(.83)}
 .daily-panel-art:after{background:linear-gradient(#172e4488 0%,transparent 30%,#142b3fa8 100%)}
+.daily-panel-art:has(img[src*="/quest-art-v2/"]){flex:none;aspect-ratio:3/1}
+.daily-panel-art:has(img[src*="/quest-art-v2/"]) .daily-clock{inset:auto 10px 8px auto;transform:none;width:34px;height:34px}
+.daily-panel-art:has(img[src*="/quest-art-v2/"]) .daily-clock svg{width:21px;height:21px}
+.quest-daily-detail .quest-66-detail-close{min-width:44px;min-height:44px}
 
 .daily-panel-art .quest-66-scene[src$="/vintage_comic_book_suit_render.png"]{object-fit:contain;object-position:center top;height:350%;width:100%;top:8px;padding:0;background:radial-gradient(ellipse at 50% 15%,#3d4a67,#142335 45%);filter:none}
 .daily-panel-art:has(img[src$="/vintage_comic_book_suit_render.png"]) .daily-clock{left:auto;right:12px;top:auto;bottom:10px;transform:none;width:36px;height:36px}
