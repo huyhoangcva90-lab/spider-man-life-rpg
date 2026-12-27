@@ -7,9 +7,10 @@ import {createBattle,SKILLS,skillReason,beginSkill,resolveSkill,beginEnemyPhase,
 import {enemyPlan} from './choreography.mjs';
 import {installNativeNotion} from './native-notion.mjs';
 import {loadLinkedEncounter,subwayMissionId} from './linked-encounter.mjs';
-import {LiveNotionBattle,liveBattleView,liveSkillReason,liveEffectLabel,needsPatrolSetup,commandDeck} from './live-notion.mjs?build=cosmic-source-2';
+import {LiveNotionBattle,liveBattleView,liveSkillReason,liveGadgetReason,liveEffectLabel,needsPatrolSetup,expiredOngoingBattle,commandDeck} from './live-notion.mjs?build=expired-battle';
 import {cueIcon,impactKind,statusCap} from './battle-cues.mjs?build=status-cues-1';
-const $=id=>document.getElementById(id),S=2.3;let GROUND=345;
+import { TurnVfxOverlay } from '../js/game/TurnVfxOverlay.mjs';
+const $=id=>document.getElementById(id),S=2.3;let GROUND=345,turnVfx=null;
 const put=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
 export async function installNativeLab({game,getEnemies,setTarget,onModeChange}){
  const liveMode=new URLSearchParams(location.search).get('sandbox') !== '1';
@@ -56,30 +57,51 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  function showLiveReceipt(log){
   if(!v4History||!log)return;const summary=document.createElement('span'),link=document.createElement('a');
   const events=log.combat?.effectEvents||[],counters=log.combat?.counters||[];
-  summary.textContent=[Number.isFinite(log['Battle Point Δ'])?'BP '+log['Battle Point Δ']:null,...events.map(e=>e.name+(Number.isFinite(e.potency)?' '+e.potency:'')+(e.meter>0?' · '+e.meter+'/100':'')),counters.length?'Counter: '+counters.map(c=>c.outcome+' · '+c.damage+' HP').join(', '):log.combat?.skipped?.length?'Turn skipped: '+log.combat.skipped.map(e=>e.reason).join(', '):null,log['Effect Tick Damage']>0?'Effect tick: '+log['Effect Tick Damage']+' HP':null].filter(Boolean).join(' · ');
+  summary.textContent=[Number.isFinite(log['Battle Point Δ'])?'BP '+log['Battle Point Δ']:null,Number.isFinite(log['Energy Δ'])&&log['Energy Δ']!==0?'EN '+log['Energy Δ']:null,Number.isFinite(log['Gold Δ'])?'Gold +'+log['Gold Δ']:null,Number.isFinite(log['EXP Δ'])?'XP +'+log['EXP Δ']:null,...events.map(e=>e.name+(Number.isFinite(e.potency)?' '+e.potency:'')+(e.meter>0||e.maxMeter>0?' · '+e.meter+'/'+(e.maxMeter??100):'')),counters.length?'Counter: '+counters.map(c=>c.outcome+' · '+c.damage+' HP').join(', '):log.combat?.skipped?.length?'Turn skipped: '+log.combat.skipped.map(e=>e.reason).join(', '):null,log['Effect Tick Damage']>0?'Effect tick: '+log['Effect Tick Damage']+' HP':null].filter(Boolean).join(' · ');
   link.href=log.sourceUrl||'https://www.notion.so/'+String(log.id).replaceAll('-','');link.target='_blank';link.rel='noopener';link.textContent='Confirmed Game Log ↗';v4History.replaceChildren(summary,link);
  }
  if(v4Controls){
   v4Controls.className='v4-controls';
-  v4Controls.innerHTML='<div class="v4-hero-effects" aria-label="Hiệu ứng đang có trên Spider"></div>';
+  v4Controls.innerHTML=`<div class="v4-hero-effects" aria-label="Hiệu ứng đang có trên Spider"></div>
+   <button type="button" data-v4="close-expired" hidden>Đóng trận qua ngày</button>
+   <div data-daily-reset hidden><label>Giấc ngủ
+    <select aria-label="Chất lượng giấc ngủ">
+     <option value="">Chọn chất lượng</option><option value="poor">Kém · 8 EN</option><option value="average">Vừa · 9 EN</option><option value="good">Tốt · 10 EN</option>
+    </select></label><button type="button" data-v4="daily-reset">Nhận EN hôm nay</button></div>
+   <div data-energy-exchange hidden><label>EN cần đổi <input aria-label="EN cần đổi" type="number" min="1" step="1" value="1"></label>
+    <button type="button" data-v4="convert">Đổi sang BP</button></div>`;
   document.querySelector('.battle-prompt').append(v4Controls);
   for(const button of v4Controls.querySelectorAll('button'))button.onclick=()=>sendBattleControl(button.dataset.v4);
+  v4Controls.querySelector('[data-daily-reset] select').onchange=()=>renderLiveBattle();
+  v4Controls.querySelector('[data-energy-exchange] input').oninput=()=>renderLiveBattle();
  }
  async function sendBattleControl(action){
   if(!liveData||liveBusy||playing||enemyAction||liveClient?.pending)return;
   liveBusy=true;renderLiveBattle();
   try{
-   if(action==='patrol'&&needsPatrolSetup(liveData))await liveClient.control('initialize');
-   const receipt=await liveClient.control(action==='patrol'?'start':action);showLiveReceipt(receipt);showMessage('Saved to Notion.');
+   if(['patrol','convert'].includes(action)&&needsPatrolSetup(liveData))await liveClient.control('initialize');
+   const receipt=action==='daily-reset'?await liveClient.resetDailyEnergy(v4Controls.querySelector('[data-daily-reset] select').value):
+    await liveClient.control(action==='patrol'?'start':action,action==='convert'?v4Controls.querySelector('[data-energy-exchange] input').valueAsNumber:undefined);
+   showLiveReceipt(receipt);showMessage('Đã xác nhận trên Notion.');
    if(action==='wait'){queueCounters(receipt);playNextCounter();}
+  }catch(error){showMessage(error.message);}finally{liveBusy=false;renderLiveBattle();}
+ }
+ async function sendLiveGadget(gadget){
+  if(!liveData||liveBusy||playing||enemyAction||liveClient?.pending||liveGadgetReason(liveData,gadget))return;
+  liveBusy=true;renderLiveBattle();
+  try{
+   const receipt=await liveClient.useGadget(gadget,battle.enemies[battle.target]?.rawId);
+   showLiveReceipt(receipt);showMessage('Đã dùng Gadget.');
   }catch(error){showMessage(error.message);}finally{liveBusy=false;renderLiveBattle();}
  }
  const getTarget=()=>battle.target;
  const arena=canvas.parentElement;
+ turnVfx=arena?new TurnVfxOverlay(arena):null;
  const locationLabel=arena.querySelector('.location');
  const mapBackdrop=document.createElement('img');
  const commandInfo=document.createElement('p');
  const progressBattle=document.createElement('button');
+ const missionRewardButton=document.createElement('button');
  const questLink=document.createElement('a');
  if(liveMode){
   mapBackdrop.className='notion-arena-background';mapBackdrop.alt='';mapBackdrop.hidden=true;
@@ -92,8 +114,9 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   };
   commandInfo.className='battle-command-info';commandInfo.setAttribute('role','status');
   document.querySelector('.battle-loadout').append(commandInfo);
-  const actions=document.createElement('div');actions.className='scene-actions';actions.append(progressBattle,questLink);
+  const actions=document.createElement('div');actions.className='scene-actions';actions.append(progressBattle,missionRewardButton,questLink);
   progressBattle.type='button';progressBattle.onclick=()=>sendBattleControl(liveData?.runtime?.nextWave?'next-wave':'patrol');
+  missionRewardButton.type='button';missionRewardButton.onclick=()=>sendBattleControl('claim-mission');
   questLink.href='/?game=QUESTS';questLink.target='_top';questLink.textContent='Về Quest';
   $('result').append(actions);
  }
@@ -374,6 +397,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    button.onclick=()=>{
     showDetails();
     if(button.getAttribute('aria-disabled')==='true')return;
+    if(gadget){void sendLiveGadget(gadget);return;}
     const move=moves.find(candidate=>candidate.id===skill?.visual?.key);
     if(move)useMove({...move,notionSkillId:skill.id});
    };
@@ -384,20 +408,29 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  function renderLiveBattle(){
   if(!liveData)return;
   const hero=battle.hero,finite=value=>Number.isFinite(value)?value:'—';put('hero-hp',finite(hero.hp)+' / '+finite(hero.maxHp));put('hero-energy',finite(hero.energy)+' / '+finite(hero.maxEnergy));put('hero-bp',finite(hero.bp));$('hero-hp-bar').style.width=(hero.maxHp>0?hero.hp/hero.maxHp*100:0)+'%';put('round',String(battle.round));
-  put('phase',battle.result==='victory'?'CHIẾN THẮNG':battle.result==='defeat'?'THẤT BẠI':liveBusy?'ĐANG GỬI CHIÊU':'CHỌN CHIÊU');
-  put('turn-tip',!liveData.writerKnown?'Viewing encounter. Connect Gambit to confirm access.':liveData.writerEnabled?'Skill và kết quả được xác nhận trong Notion.':'Bộ xử lý V4 đang tắt trong Notion · chưa thể áp dụng chiêu.');
+  const expired=expiredOngoingBattle(liveData);
+  put('phase',battle.result==='victory'?'CHIẾN THẮNG':battle.result==='defeat'?'THẤT BẠI':liveBusy?'ĐANG XỬ LÝ':expired?'TRẬN ĐÃ QUA NGÀY':'CHỌN CHIÊU');
+  put('turn-tip',expired?'Đóng trận cũ để bắt đầu lượt tuần tra mới.':!liveData.writerKnown?'Viewing encounter. Connect Gambit to confirm access.':liveData.writerEnabled?'Skill và kết quả được xác nhận trong Notion.':'Bộ xử lý V4 đang tắt trong Notion · chưa thể áp dụng chiêu.');
   if(liveConnect)liveConnect.hidden=liveData.writerKnown;
   const p=liveData.profile,locked=liveBusy||playing||!!enemyAction||!!liveClient?.pending;
   effectChips(v4Controls.querySelector('.v4-hero-effects'),hero.effects);
-  for(const button of v4Controls.querySelectorAll('button')){button.hidden=p['Battle Status']!=='Ongoing'||!liveData.writerEnabled;button.disabled=locked;}
+  const closeButton=v4Controls.querySelector('[data-v4="close-expired"]');
+  closeButton.hidden=!expired;closeButton.disabled=locked;
+  const resources=liveData.dailyEnergy,needsReset=!!resources&&resources.day!==resources.resetDay,ongoing=p['Battle Status']==='Ongoing';
+  const reset=v4Controls.querySelector('[data-daily-reset]'),sleep=reset.querySelector('select');
+  reset.hidden=!needsReset||ongoing||!liveData.writerKnown;
+  sleep.disabled=locked;reset.querySelector('button').disabled=locked||!sleep.value;
+  const exchange=v4Controls.querySelector('[data-energy-exchange]'),amount=exchange.querySelector('input');
+  exchange.hidden=needsReset||ongoing||!liveData.writerKnown||!!liveData.runtime?.nextWave||!(hero.energy>=1);
+  amount.max=Math.floor(hero.energy);amount.disabled=locked;
+  exchange.querySelector('button').disabled=locked||!Number.isSafeInteger(amount.valueAsNumber)||amount.valueAsNumber<1||amount.valueAsNumber>hero.energy;
   [...$('native-actions').children].forEach((button,index)=>{
    const {skill,gadget,slot}=loadout[index],label=button.querySelector('small');
-   const reason=skill?liveSkillReason(p,hero,skill):gadget?gadget.Status==='Locked'?'Gadget đang khóa':'Chưa có lệnh gadget trên web':'Not equipped';
+   const reason=skill?(expired?'Trận đã qua ngày.':liveSkillReason(p,hero,skill)):gadget?liveGadgetReason(liveData,gadget):'Not equipped';
    button.dataset.reason=reason||'';
    button.setAttribute('aria-disabled',String(locked||!!reason||!!battle.result||hero.hp<=0));
    if(gadget){
-    const uses=Number.isFinite(gadget['V4 Uses Left'])?gadget['V4 Uses Left']:'—';
-    label.textContent=(gadget.Status==='Locked'?'Khóa · ':'')+uses+(Number.isFinite(gadget.Charges)?' / '+gadget.Charges:'');
+    label.textContent=reason||`Còn ${gadget['Stock']} · ${liveData.dailyEnergy.gadgetUses}/2 đã dùng`;
    }else if(slot==='ultimate'){
     const focus=button.querySelector('progress'),threshold=skill?.['Focus Cost'];
     focus.max=threshold>0?threshold:100;
@@ -411,8 +444,12 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   const ready=!battle.result&&p['Battle Status']!=='Ongoing';
   $('result').hidden=(!finished&&!ready)||liveBusy;
   progressBattle.hidden=false;
-  progressBattle.disabled=locked||hero.hp<=0||!liveData.writerKnown;
+  progressBattle.disabled=locked||needsReset||hero.hp<=0||!liveData.writerKnown;
   progressBattle.textContent=liveData.runtime?.nextWave?'Next wave '+liveData.runtime.nextWave:finished?'Patrol again':'Patrol';
+  const reward=liveData.runtime?.missionReward;
+  missionRewardButton.hidden=!finished||!reward?.amounts||['Claimed','Pending'].includes(reward.status);
+  missionRewardButton.disabled=locked;
+  if(!missionRewardButton.hidden)missionRewardButton.textContent=`Nhận ${reward.amounts.gold} Gold + ${reward.amounts.xp} XP · ${reward.mode}`;
   questLink.hidden=!finished;
   put('result-title',finished?(battle.result==='victory'?'CHIẾN THẮNG':'SPIDER BỊ HẠ'):(liveData.mission?.Encounter||'TUẦN TRA'));
   put('result-copy',finished?(liveData.runtime?.nextWave?'Đợt tiếp theo đã có trong Mission.':'Kết quả đã lưu vào Notion.'):(liveData.map?.Map||''));
@@ -428,11 +465,11 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    loadEnemyImage(enemy.idle?.path).catch(()=>{enemy.idle=null;})
   ]));
   liveData=next;battle={hero:next.hero,enemies:next.enemies,target:Math.max(0,next.enemies.findIndex(enemy=>enemy.rawId===oldId)),round:next.round,phase:'player',result:next.result};
-  loadout=commandDeck(next.profile,next.skills,next.gadgets);
+  loadout=commandDeck(next.profile,next.skills,next.gadgets,next.runtime?.formSkillIds);
   const key=next.map?.['Map Key'];arena.dataset.linkedMap=['rooftop','subway','lab'].includes(key)?key:'rooftop';locationLabel.textContent=next.map?.Map||next.map?.District||'LIVE BATTLE';
   const pixelBackground=next.map?.['Battle Pixel Background'];
   const background=pixelBackground||next.map?.['Battle Background'];
-  if(typeof background==='string'&&background.startsWith('https://')){
+  if(typeof background==='string'&&(background.startsWith('https://')||background.startsWith('/assets/'))){
    if(mapBackdrop.getAttribute('src')!==background){mapBackdrop.hidden=false;arena.setAttribute('data-notion-background','');arena.toggleAttribute('data-pixel-background',!!pixelBackground);mapBackdrop.src=background;}
   }else{mapBackdrop.hidden=true;mapBackdrop.removeAttribute('src');arena.removeAttribute('data-notion-background');arena.removeAttribute('data-pixel-background');}
   document.body.dataset.liveNotion='ready';showMessage(liveClient.pending?'An operation is awaiting confirmation.':!next.writerKnown?'Use your Gambit session to enable skills.':next.writerEnabled?'Select a target, then use a skill.':'Live encounter loaded. Enable the writer to apply skills.');renderLiveMoves();
@@ -470,6 +507,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   if(events.length){
    showMessage(events.map(event=>battle.enemies[event.target].name+' −'+event.damage+' HP'+(event.defeated?' · bị hạ':'')).join(' · '));
    impact(events.map(event=>({text:'−'+event.damage,x:foeX(event.target)})));
+   for(const ev of events){const fxKind=selected.kind==='web'||selected.kind==='pull'?'web':selected.kind==='special'?'lightning':ev.damage>=35?'crit':'slash';turnVfx?.play(fxKind,foeX(ev.target)/canvas.width,0.68);}
   }else{
    showMessage(selected.name+' · chuẩn bị né đòn tiếp theo');
    impact([{text:'SPIDER-SENSE!',x:245}]);
@@ -479,7 +517,8 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  function finishAction(){if(liveMode){playing=false;liveImpact=null;playNextCounter();return;}resolveAction();action=null;playing=false;if(battle.result){finishBattle();return;}beginEnemyPhase(battle);enemyQueue=battle.enemies[battle.target]?.hp>0?[battle.target]:[];nextEnemy();}
  function finishBattle(){playing=false;enemyAction=null;$('result').hidden=false;put('result-title',battle.result==='victory'?'CHIẾN THẮNG':'SPIDER BỊ HẠ');put('result-copy','Trận thử kết thúc sau '+battle.round+' lượt · HP Spider '+battle.hero.hp+'/'+battle.hero.maxHp);showMessage(battle.result==='victory'?'Đã hạ toàn bộ đối thủ.':'Spider-Man hết HP.');renderBattle();}
  function nextEnemy(){const index=enemyQueue.shift();if(index===undefined){enemyAction=null;nextPlayerTurn(battle);setTarget(battle.target);elapsed=0;showMessage('Turn '+battle.round+' · choose action tiếp theo.');renderMoves();renderBattle();return;}const enemy=battle.enemies[index],meta=game.enemies[enemy.id],plan=enemyPlan(meta,enemy.id,battle.round);enemyAction={index,plan,elapsed:0,resolved:false,result:null};if(enemy.bound>0||enemy.airborne>1){enemyAction.result=enemyTurn(battle,index);enemyAction.resolved=true;enemyAction.plan.duration=.65;showMessage(enemy.name+' bỏ lượt.');}else showMessage(enemy.name+' đang tấn công.');renderBattle();}
- function resolveEnemy(){if(!enemyAction||enemyAction.resolved)return;enemyAction.result=enemyTurn(battle,enemyAction.index);enemyAction.resolved=true;const enemy=battle.enemies[enemyAction.index],result=enemyAction.result;showMessage(result.evaded?'Spider-Man né đòn của '+enemy.name:enemy.name+' gây '+(result.damage||0)+' sát thương.');impact([{text:result.evaded?'DODGE!':'−'+(result.damage||0),x:245}],'enemy');renderBattle();}
+ function resolveEnemy(){if(!enemyAction||enemyAction.resolved)return;enemyAction.result=enemyTurn(battle,enemyAction.index);enemyAction.resolved=true;const enemy=battle.enemies[enemyAction.index],result=enemyAction.result;showMessage(result.evaded?'Spider-Man né đòn của '+enemy.name:enemy.name+' gây '+(result.damage||0)+' sát thương.');impact([{text:result.evaded?'DODGE!':'−'+(result.damage||0),x:245}],'enemy');
+  turnVfx?.play(result.evaded?'shield':'hit',245/canvas.width,0.68);renderBattle();}
  const groups=[['all','Tất cả'],['basic','Combo / cận chiến'],['web','Webbings / Web-Pull'],['air','Trên không'],['defense','Né / đu tơ'],['special','Web Shooters']];
  const foeX=i=>liveMode&&canvas.clientWidth<500?(battle.enemies.length===1?590:battle.enemies.length===2?475+i*230:415+i*165):(battle.enemies.length===1?825:battle.enemies.length===2?700+i*285:650+i*220);
  const reactionTail=Math.max(...Object.values(game.enemies).map(a=>sequenceDuration(a,['Downbounce','Downgetup'])))+1.4;
@@ -521,6 +560,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   const knockedDown=['Kd','Kdfall','Downbounce','Down'].includes(clip);
   ctx.save();
   ctx.translate(x,y);
+  if(flip)ctx.scale(-1,1);
   if(knockedDown)ctx.rotate(-.38);
   else if(clip.startsWith('Attack'))ctx.rotate(-Math.sin(Math.min(1,age/.28)*Math.PI)*.14);
   if(clip==='Hitstun'){
