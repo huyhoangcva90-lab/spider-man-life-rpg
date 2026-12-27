@@ -1,7 +1,7 @@
 {
   "metadata": {
     "source": "Notion",
-    "syncedAt": "2026-10-18T09:43:55.837Z",
+    "syncedAt": "2026-12-27T07:15:34.534Z",
     "mapsSyncedAt": "2026-12-13T12:53:58.766Z"
   },
   "suits": [
@@ -2630,34 +2630,477 @@
   ],
   "maps": [
     {
-      "id": "3f7d7876-36c6-8107-a607-f4a97272d4a5",
-      "sourceUrl": "https://www.notion.so/3f7d787636c68107a607f4a97272d4a5",
-      "Weather": "INTERIOR // ALERT",
-      "Map Key": "lab",
-      "District": "OSCORP LAB",
-      "Map": "Oscorp Lab"
+      "id": "434d7876-36c6-81e4-9007-c10cddf10f41",
+      "sourceUrl": "https://www.notion.so/434d787636c681e49007c10cddf10f41",
+      "Weather": "TRỜI QUANG · ĐÊM",
+      "Map Key": "harlow-relay",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/a7ac4acf-cc2d-40f0-8e7a-ca2cb7588c62/dai-tiep-song-harlow.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=0d65faa086aef113940aa7110c6ff983750d49cbe6c97c0a57c3dfe8e4132d81&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=696bd950a825bd12&x-notion-source=api",
+      "District": "HARLOW RIDGE",
+      "Map": "Đài tiếp sóng Harlow"
     },
     {
-      "id": "3f7d7876-36c6-8178-8e5b-e15cf5b2fde6",
-      "sourceUrl": "https://www.notion.so/3f7d787636c681788e5be15cf5b2fde6",
-      "Weather": "UNDERGROUND // NEON",
-      "Map Key": "subway",
-      "District": "NEW YORK SUBWAY",
-      "Map": "Subway Underground"
+      "id": "434d7876-36c6-817b-b8b3-d90adaf7dde2",
+      "sourceUrl": "https://www.notion.so/434d787636c6817bb8b3d90adaf7dde2",
+      "Weather": "HOÀNG HÔN",
+      "Map Key": "east-river-ferry",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/376af2a2-e28c-4e5b-bafc-0f2659bdddbc/ben-pha-east-river.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=3562123dd61f57a034c1a1c5065985fb467596782589fd86cb19ef28aa481cf6&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=234ed4daffe3eda9&x-notion-source=api",
+      "District": "EAST RIVER",
+      "Map": "Bến phà East River"
     },
     {
-      "id": "3f7d7876-36c6-81ce-b91b-c576612416be",
-      "sourceUrl": "https://www.notion.so/3f7d787636c681ceb91bc576612416be",
-      "Weather": "NIGHT // LIGHT RAIN",
-      "Map Key": "rooftop",
-      "District": "MANHATTAN ROOFTOP",
-      "Map": "Manhattan Rooftop"
+      "id": "401d7876-36c6-810d-8f88-c545b64ef55b",
+      "sourceUrl": "https://www.notion.so/401d787636c6810d8f88c545b64ef55b",
+      "Weather": "HUNTERS // BASE",
+      "Map Key": "atlas-kraven-hunter-base",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/c9d3cb45-ef89-4282-b35a-2a3825ef429a/kraven-hunter-base.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=f8a6e32989a37760eac3ade4135c998762786dad82c1e49a5b368f0fd9f7c5bf&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=48429d6681e14335&x-notion-source=api",
+      "District": "NEW YORK / VARIOUS",
+      "Map": "Kraven Hunter Base"
+    },
+    {
+      "id": "401d7876-36c6-8115-9755-db05349829ed",
+      "sourceUrl": "https://www.notion.so/401d787636c681159755db05349829ed",
+      "Weather": "HOME // SUBURBAN",
+      "Map Key": "atlas-peter-parker-s-house",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/eb7125cc-6441-4266-b651-3b0eb4cfe7a9/peter-parker-s-house.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=e9b2010df9a1833ccedeedab7933dc01ceb2d3936b1dad8923eba53082558b85&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=ab178f4622aa9a3b&x-notion-source=api",
+      "District": "ASTORIA / QUEENS",
+      "Map": "Peter Parker's House"
+    },
+    {
+      "id": "401d7876-36c6-8116-b710-ea69cfb04927",
+      "sourceUrl": "https://www.notion.so/401d787636c68116b710ea69cfb04927",
+      "Weather": "INDUSTRIAL // SECURITY",
+      "Map Key": "atlas-roxxon-energy-plant",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/5ae94dfe-773b-454f-9879-5f74599efc2b/roxxon-energy-plant.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=6ce076fd9dad2f539778257a334ffcf70f260232653db0757dfb7ef5c3582df4&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=2de77eb4a40ccbde&x-notion-source=api",
+      "District": "HELL'S KITCHEN",
+      "Map": "Roxxon Energy Plant"
+    },
+    {
+      "id": "401d7876-36c6-8130-b2a8-d947a14ea368",
+      "sourceUrl": "https://www.notion.so/401d787636c68130b2a8d947a14ea368",
+      "Weather": "NEIGHBORHOOD // SHOP",
+      "Map Key": "atlas-teo-s-bodega",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/feffeac8-0a4b-443c-8a77-1fe28d22cb38/teo-s-bodega.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=9d8df4219df5311db2b720980199e01c20ec3199cb4dbb48308ec21a843e9b15&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=cbc2ce82c5e771a4&x-notion-source=api",
+      "District": "HARLEM",
+      "Map": "Teo's Bodega"
+    },
+    {
+      "id": "401d7876-36c6-8156-8bc8-ce0f03e0a53a",
+      "sourceUrl": "https://www.notion.so/401d787636c681568bc8ce0f03e0a53a",
+      "Weather": "SKYSCRAPER // HERO HQ",
+      "Map Key": "atlas-avengers-tower",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/8440bc51-b8a0-43f3-a5cc-5a48fbb87655/avengers-tower.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=35be6872cc816647144b701efcc2bd296f2c4767f42b3f6a7a16eaa379ca5eac&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=ee99f1cf22acc207&x-notion-source=api",
+      "District": "UPPER EAST SIDE",
+      "Map": "Avengers Tower"
+    },
+    {
+      "id": "401d7876-36c6-816c-aabc-f33ce207a732",
+      "sourceUrl": "https://www.notion.so/401d787636c6816caabcf33ce207a732",
+      "Weather": "X-MEN // SCHOOL",
+      "Map Key": "atlas-xavier-s-school",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/46d886de-c895-4734-8770-9dd5ad5b18e8/xavier-s-school.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=07e7beef559bdd85280950e80fc2aa4217b30f322ed71e41e6f5ba6f12b2f9a0&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=fcfe278325b07b0c&x-notion-source=api",
+      "District": "WESTCHESTER",
+      "Map": "Xavier's School"
+    },
+    {
+      "id": "401d7876-36c6-8172-8006-cf6422e8b485",
+      "sourceUrl": "https://www.notion.so/401d787636c681728006cf6422e8b485",
+      "Weather": "EMF // SCIENCE",
+      "Map Key": "atlas-emily-may-foundation",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/2c67ce82-bbbb-4b08-b9a0-f476b5ee4795/emily-may-foundation.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=10cdcbda39176ca59372accc19ec34ae3e1c6153beb89c0c71ea6b3e56a19e5d&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=e220586db4d934c7&x-notion-source=api",
+      "District": "ASTORIA",
+      "Map": "Emily-May Foundation"
+    },
+    {
+      "id": "401d7876-36c6-818c-8b45-fb2f57e8de74",
+      "sourceUrl": "https://www.notion.so/401d787636c6818c8b45fb2f57e8de74",
+      "Weather": "AMUSEMENT PARK // NIGHT",
+      "Map Key": "atlas-coney-island-amusement-park",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/0d5de9bb-7d1a-4e15-8bca-0d1772f79233/coney-island-amusement-park.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=fdc86ad381586ffd85feae1d6024666f2c3b0156467b6506430146765201f77e&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=c4aa27af3933cca8&x-notion-source=api",
+      "District": "CONEY ISLAND / BROOKLYN",
+      "Map": "Coney Island Amusement Park"
+    },
+    {
+      "id": "401d7876-36c6-8191-8d1d-f71b8c09b2b2",
+      "sourceUrl": "https://www.notion.so/401d787636c681918d1df71b8c09b2b2",
+      "Weather": "SCHOOL // NOSTALGIA",
+      "Map Key": "atlas-midtown-high-school",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/4c460a94-e78e-4da5-9b36-25f432f0c1e6/midtown-high-school.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=2ebbfa1fd74cb82aa043efc4bfe86aa7a954750e9a5c85ec7e2a2c26f95bdf4e&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=943ddb612f5427c5&x-notion-source=api",
+      "District": "QUEENS",
+      "Map": "Midtown High School"
+    },
+    {
+      "id": "401d7876-36c6-8198-8d14-f841173336b7",
+      "sourceUrl": "https://www.notion.so/401d787636c681988d14f841173336b7",
+      "Weather": "LAB // REPTILE",
+      "Map Key": "atlas-dr-connors-laboratory",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/1746d063-355b-43b7-ada3-9a93ee057e5f/dr-connors-laboratory.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=6266d5eeee76037c3b54b42dfa882c7dc9c1fec13a33a0c482afac0932db4202&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=4cef0a29bf76e623&x-notion-source=api",
+      "District": "NEW YORK",
+      "Map": "Dr. Connors' Laboratory"
+    },
+    {
+      "id": "401d7876-36c6-819a-9c14-c0dbe23a3257",
+      "sourceUrl": "https://www.notion.so/401d787636c6819a9c14c0dbe23a3257",
+      "Weather": "FANTASTIC FOUR // HQ",
+      "Map Key": "atlas-baxter-building",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/bdd5af48-ecb6-48b9-8866-b634b59c72dd/baxter-building.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=f2805069a802fefc4b06af69f3dfcff367d4e8ef161ee9b64eaa72388290cbc2&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=eb16cde30e78032d&x-notion-source=api",
+      "District": "MANHATTAN",
+      "Map": "Baxter Building"
+    },
+    {
+      "id": "401d7876-36c6-819a-ab7d-d9800488ea7b",
+      "sourceUrl": "https://www.notion.so/401d787636c6819aab7dd9800488ea7b",
+      "Weather": "MYSTIC // SANCTUM",
+      "Map Key": "atlas-sanctum-sanctorum",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/19aebb78-d754-4f26-8c7d-54bb6df46a13/sanctum-sanctorum.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=8cac36ccdc7fe08d9df4ed9ba207267b748def5cab5024df069390d917a232cb&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=71d4bccdc2f03aea&x-notion-source=api",
+      "District": "GREENWICH",
+      "Map": "Sanctum Sanctorum"
+    },
+    {
+      "id": "401d7876-36c6-81c0-9b92-fa544e10967f",
+      "sourceUrl": "https://www.notion.so/401d787636c681c09b92fa544e10967f",
+      "Weather": "SYMBIOTE // HIVE",
+      "Map Key": "atlas-symbiote-nest",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/a827ee36-14dc-4186-bd0c-153925a949b5/symbiote-nest.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=611f97f5bd763675e680b1137f2c57519bd48a5350d7c08d6f89c034b5d7f7e0&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=a41a0f98f44fee41&x-notion-source=api",
+      "District": "NEW YORK / VARIOUS",
+      "Map": "Symbiote Nest"
+    },
+    {
+      "id": "401d7876-36c6-81c3-9f81-ce2b543b3f47",
+      "sourceUrl": "https://www.notion.so/401d787636c681c39f81ce2b543b3f47",
+      "Weather": "UNDERGROUND // TECH",
+      "Map Key": "atlas-underground-hideout",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/ac0d75f2-b238-4df3-9a4a-c9b932ff123c/underground-hideout.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=d419e061b0f94e5178fd26ab511276c74cf4b1d294d68b158a1e3187d48257d4&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=be4a00beac312482&x-notion-source=api",
+      "District": "NEW YORK",
+      "Map": "Underground Hideout"
+    },
+    {
+      "id": "401d7876-36c6-81c4-a36f-d747c9b0fb7c",
+      "sourceUrl": "https://www.notion.so/401d787636c681c4a36fd747c9b0fb7c",
+      "Weather": "CITY // SANDSTORM",
+      "Map Key": "atlas-sandman-battle-site",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/dccb6090-f684-496e-85b9-517076b5926c/sandman-battle-site.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=21c0f2f0a1bb77c5d125775a00f3d84163bc80f017023a23f56077a9d16b6606&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=0448eb53a1047254&x-notion-source=api",
+      "District": "MIDTOWN / NEW YORK",
+      "Map": "Sandman Battle Site"
+    },
+    {
+      "id": "401d7876-36c6-81c4-bb99-f09536199f6b",
+      "sourceUrl": "https://www.notion.so/401d787636c681c4bb99f09536199f6b",
+      "Weather": "HOME // WINTER",
+      "Map Key": "atlas-morales-family-apartment",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/b6eeb0ad-7827-4854-873f-05759e51961f/morales-family-apartment.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=1acb4ef709bf46a968fd5bdc5d0e78c31bfc60d1e7bd4495b6d681c432203eab&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=3740f5e743a582bb&x-notion-source=api",
+      "District": "HARLEM",
+      "Map": "Morales Family Apartment"
+    },
+    {
+      "id": "401d7876-36c6-81c9-9e62-f495706eeda0",
+      "sourceUrl": "https://www.notion.so/401d787636c681c99e62f495706eeda0",
+      "Weather": "CORPORATE // WINTER",
+      "Map Key": "atlas-roxxon-plaza",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/6aa2e20b-e696-41da-ad68-eaf50d23db53/roxxon-plaza.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=107a4ce620a7cfe43e694c48f704407a11ec9b1980e4a71e9004713aa6cddf11&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=4f849a0bd80f0190&x-notion-source=api",
+      "District": "HARLEM",
+      "Map": "Roxxon Plaza"
+    },
+    {
+      "id": "401d7876-36c6-81ca-bc84-f566fd64421e",
+      "sourceUrl": "https://www.notion.so/401d787636c681cabc84f566fd64421e",
+      "Weather": "SCHOOL // CAMPUS",
+      "Map Key": "atlas-brooklyn-visions-academy",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/05b2f74d-59bc-42d8-a015-8145dc3da34d/brooklyn-visions-academy.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=874ca53fd9cd2b91a7722da40026e67bf9d86829b0e2fd31fff6f8f21f68ea19&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=c6eac48582d5b806&x-notion-source=api",
+      "District": "DOWNTOWN BROOKLYN",
+      "Map": "Brooklyn Visions Academy"
+    },
+    {
+      "id": "401d7876-36c6-81cd-8a4e-c05a4e3d8b47",
+      "sourceUrl": "https://www.notion.so/401d787636c681cd8a4ec05a4e3d8b47",
+      "Weather": "CONSTRUCTION // NIGHT",
+      "Map Key": "atlas-fisk-construction-site",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/e98c255f-233f-4ab5-a3e1-b6727fdf6afb/fisk-construction-site.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=060a58e3a4f0a898d5e63de5a73137aaa4989c7f14d18cce09c7dcb101655b39&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=98eb1fdc3c77baf8&x-notion-source=api",
+      "District": "HELL'S KITCHEN",
+      "Map": "Fisk Construction Site"
+    },
+    {
+      "id": "401d7876-36c6-81db-8e06-ff73681e7fa0",
+      "sourceUrl": "https://www.notion.so/401d787636c681db8e06ff73681e7fa0",
+      "Weather": "THEATER // ABANDONED",
+      "Map Key": "atlas-gem-theater",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/aa8a4bb8-2e9e-49f9-9913-a24780317fce/gem-theater.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=8e1dbbbbc3d879efa53b7382ee50f99d8427e774847838746dfae844a9c07d40&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=be964aa9797fb1a0&x-notion-source=api",
+      "District": "UPPER EAST SIDE",
+      "Map": "Gem Theater"
+    },
+    {
+      "id": "401d7876-36c6-81e2-a729-f117363d9c64",
+      "sourceUrl": "https://www.notion.so/401d787636c681e2a729f117363d9c64",
+      "Weather": "LAB // INVENTION",
+      "Map Key": "atlas-horizon-labs",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/af76146e-dfa2-4c52-89a7-d8a41d25d59b/horizon-labs.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=585da823c2e335eb539996ca5d58d585475174b78d4e75973d2dfde03cca0ee0&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=fe3f77e0bac398b5&x-notion-source=api",
+      "District": "NEW YORK",
+      "Map": "Horizon Labs"
+    },
+    {
+      "id": "401d7876-36c6-81e3-8dd4-fc4ed99a42c5",
+      "sourceUrl": "https://www.notion.so/401d787636c681e38dd4fc4ed99a42c5",
+      "Weather": "ASYLUM // SECURITY",
+      "Map Key": "atlas-ravencroft-institute",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/b76639fc-f3df-401f-9b8a-23f15557481a/ravencroft-institute.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=5a522af5e624bc9885557f55cd6e4c1c78dcf7bdf23b1f2b2107dc2f7eadc4ac&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=2d707929059604a8&x-notion-source=api",
+      "District": "NEW YORK STATE",
+      "Map": "Ravencroft Institute"
+    },
+    {
+      "id": "401d7876-36c6-81e8-9770-e6beb39b18ef",
+      "sourceUrl": "https://www.notion.so/401d787636c681e89770e6beb39b18ef",
+      "Weather": "MUSEUM // TECH",
+      "Map Key": "atlas-oscorp-science-center",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/c66e53db-c168-4a42-a66c-5f8695697866/oscorp-science-center.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=cc20a3eab0c653527d39a94612576ce4d275aa433acf297ce93421161e3f6a07&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=a3a49ecf11eec4f4&x-notion-source=api",
+      "District": "UPPER WEST SIDE",
+      "Map": "Oscorp Science Center"
+    },
+    {
+      "id": "401d7876-36c6-81f0-b829-fcfdb75e7e58",
+      "sourceUrl": "https://www.notion.so/401d787636c681f0b829fcfdb75e7e58",
+      "Weather": "REACTOR // INTERIOR",
+      "Map Key": "atlas-roxxon-reactor-facility",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/c310ec25-707c-44ee-950c-6915a7d1b139/roxxon-reactor-facility.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=4c9b698923c6eae690fb11d82a718fc34e66c43144ac32e876386520c0235631&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=6fd790f3dc986865&x-notion-source=api",
+      "District": "CHINATOWN",
+      "Map": "Roxxon Reactor Facility"
+    },
+    {
+      "id": "401d7876-36c6-81f7-ac12-f243e5664f96",
+      "sourceUrl": "https://www.notion.so/401d787636c681f7ac12f243e5664f96",
+      "Weather": "ILLUSION // ARCADE",
+      "Map Key": "atlas-mysterium-challenge-arena",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/6e33e239-b6f7-4899-8f72-2d2c4077bcd2/mysterium-challenge-arena.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=4c98882d146e5720e6a744fd4a8c731dff26dcd6eb59f0eaf83e280d111c8178&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=5270d861feaa04d2&x-notion-source=api",
+      "District": "NEW YORK / ILLUSION",
+      "Map": "Mysterium Challenge Arena"
+    },
+    {
+      "id": "401d7876-36c6-8103-ab01-d492bcc3f0ec",
+      "sourceUrl": "https://www.notion.so/401d787636c68103ab01d492bcc3f0ec",
+      "Weather": "NYC // EXPANSION",
+      "Map Key": "atlas-new-york-district-downtown-queens",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/239c37a6-f7d5-455c-9aad-65d6b25d1574/new-york-district-downtown-queens.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=09998a2b2fc8c4b0e1ba607e867f84763a8b766181c28830294ed244b72b1974&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=1b1587b29e913127&x-notion-source=api",
+      "District": "DOWNTOWN QUEENS",
+      "Map": "New York District — Downtown Queens"
+    },
+    {
+      "id": "401d7876-36c6-8105-b57f-e771238302d5",
+      "sourceUrl": "https://www.notion.so/401d787636c68105b57fe771238302d5",
+      "Weather": "NYC // EXPANSION",
+      "Map Key": "atlas-new-york-district-little-odessa",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/7f31109f-3d55-46a9-a7cb-a08c2f1d04ae/new-york-district-little-odessa.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=7c5e1cd3996c0dfe60de4478170ec8335d7fe592c5c56f1d9fe3657ec964e610&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=1a440960662e7b69&x-notion-source=api",
+      "District": "LITTLE ODESSA",
+      "Map": "New York District — Little Odessa"
+    },
+    {
+      "id": "401d7876-36c6-8110-8500-e6fb75b7c088",
+      "sourceUrl": "https://www.notion.so/401d787636c681108500e6fb75b7c088",
+      "Weather": "NYC // OPEN WORLD",
+      "Map Key": "atlas-new-york-district-midtown-manhattan",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/0fa2dde0-4cbd-4949-b62f-3117bfe54178/new-york-district-midtown-manhattan.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=de540a63206a9a20efa7c95916d8c2260f599548a87014026e54f80600b5325a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=d133120d7f074446&x-notion-source=api",
+      "District": "MIDTOWN",
+      "Map": "New York District — Midtown Manhattan"
+    },
+    {
+      "id": "401d7876-36c6-8121-9ff8-e8e1f34afe5d",
+      "sourceUrl": "https://www.notion.so/401d787636c681219ff8e8e1f34afe5d",
+      "Weather": "NYC // OPEN WORLD",
+      "Map Key": "atlas-new-york-district-hell-s-kitchen",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/62fd8a03-55c2-49f7-b876-e1b50832bbeb/new-york-district-hell-s-kitchen.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=370702c81f9b84c6d46f40646694e1c9754d01fa4b95455a935168203284d634&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=5ff3cf93a770d12b&x-notion-source=api",
+      "District": "HELL'S KITCHEN",
+      "Map": "New York District — Hell's Kitchen"
+    },
+    {
+      "id": "401d7876-36c6-8123-9824-c2f951855a75",
+      "sourceUrl": "https://www.notion.so/401d787636c681239824c2f951855a75",
+      "Weather": "CAMPUS // DAY",
+      "Map Key": "atlas-empire-state-university",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/c65adfd9-d45b-4d8e-ac76-b8c718ebfdd2/empire-state-university.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=ed71e364d77fbdfa137a9eae2fe4a43b24b46dd39a8f2c4d4196edf3beae5800&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=9103d40705e6d7b3&x-notion-source=api",
+      "District": "GREENWICH",
+      "Map": "Empire State University"
+    },
+    {
+      "id": "401d7876-36c6-8126-b3ed-db1787399f7f",
+      "sourceUrl": "https://www.notion.so/401d787636c68126b3eddb1787399f7f",
+      "Weather": "CITY // PUBLIC",
+      "Map Key": "atlas-new-york-city-hall",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/780465f6-7ac1-406d-b4db-2881c433eaa7/new-york-city-hall.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=64be4a7fcd15d76825d12a281129be602d2fbff4b352f51aa0418a39ccf04fbe&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=35baa71e6242500c&x-notion-source=api",
+      "District": "FINANCIAL DISTRICT",
+      "Map": "New York City Hall"
+    },
+    {
+      "id": "401d7876-36c6-8129-b994-d1b8e5e9cc11",
+      "sourceUrl": "https://www.notion.so/401d787636c68129b994d1b8e5e9cc11",
+      "Weather": "NYC // EXPANSION",
+      "Map Key": "atlas-new-york-district-astoria",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/ca7fe5ab-1d99-4691-9314-738e686dcbf1/new-york-district-astoria.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=81bdc0aae3780a6cd93e0e74c35a8eed32cef31cefe2fa3288b943fc5292f9b1&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=4e8624645ab585a3&x-notion-source=api",
+      "District": "ASTORIA",
+      "Map": "New York District — Astoria"
+    },
+    {
+      "id": "401d7876-36c6-8138-848d-ff1c3203914a",
+      "sourceUrl": "https://www.notion.so/401d787636c68138848dff1c3203914a",
+      "Weather": "NYC // EXPANSION",
+      "Map Key": "atlas-new-york-district-downtown-brooklyn",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/ade4ef8b-27cf-4c20-9df6-ff2ea2b35799/new-york-district-downtown-brooklyn.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=b90e2d54773f4f6ae59f20659f7a275935855534eef3137766c8d77ef9513f67&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=8131204915795a21&x-notion-source=api",
+      "District": "DOWNTOWN BROOKLYN",
+      "Map": "New York District — Downtown Brooklyn"
+    },
+    {
+      "id": "401d7876-36c6-8156-98b3-e5aa5112e9e5",
+      "sourceUrl": "https://www.notion.so/401d787636c6815698b3e5aa5112e9e5",
+      "Weather": "NYC // OPEN WORLD",
+      "Map Key": "atlas-new-york-district-harlem",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/23b423c0-0467-4f30-81e7-abc03a02dffb/new-york-district-harlem.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=526bf5b55695f36cf75fb728bc9fc342016cad936e5f299c3a5ee72dc02f92b2&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=ae64e5c736e1817d&x-notion-source=api",
+      "District": "HARLEM",
+      "Map": "New York District — Harlem"
+    },
+    {
+      "id": "401d7876-36c6-8163-9622-d6cf88942b89",
+      "sourceUrl": "https://www.notion.so/401d787636c681639622d6cf88942b89",
+      "Weather": "NYC // OPEN WORLD",
+      "Map Key": "atlas-new-york-district-greenwich",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/a3f39173-e763-4163-a8fc-c19cc172b718/new-york-district-greenwich.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=85c2be624d46ea53a1edaf280d5183f822a35b4e23d7bc2e3200dade43739977&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=c7294ed0ba00fa0b&x-notion-source=api",
+      "District": "GREENWICH",
+      "Map": "New York District — Greenwich"
+    },
+    {
+      "id": "401d7876-36c6-8168-a745-e3def11e4407",
+      "sourceUrl": "https://www.notion.so/401d787636c68168a745e3def11e4407",
+      "Weather": "PRISON // HIGH SECURITY",
+      "Map Key": "atlas-the-raft",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/6cdcb50f-2824-42f7-a9c8-d4e4fdfe82db/the-raft.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=74a932189585e2cecadeb0683e87ca2a8cf2fcac0e5d0a1313b4dff3694dac34&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=eeb97df7dcaad328&x-notion-source=api",
+      "District": "EAST RIVER",
+      "Map": "The Raft"
+    },
+    {
+      "id": "401d7876-36c6-8179-9ea8-fd3626f11b6b",
+      "sourceUrl": "https://www.notion.so/401d787636c681799ea8fd3626f11b6b",
+      "Weather": "CORPORATE // HIGH-RISE",
+      "Map Key": "atlas-oscorp-tower",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/f3eb4bc7-0301-4331-a38e-f1f96816d080/oscorp-tower.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=d5feeca2e220ec0db075e3a0ecfd5f29a3e0a4743c8d7295eb3f3f0cb6e612b7&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=e2b841428731ad96&x-notion-source=api",
+      "District": "MIDTOWN",
+      "Map": "Oscorp Tower"
+    },
+    {
+      "id": "401d7876-36c6-818c-910f-dc4dfd5a7903",
+      "sourceUrl": "https://www.notion.so/401d787636c6818c910fdc4dfd5a7903",
+      "Weather": "STATION // INTERIOR",
+      "Map Key": "atlas-grand-central-terminal",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/f34733c8-4e79-48bf-8ce3-dac1ad081f6d/grand-central-terminal.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=a730d69a43e9d33b3b1d68913f48a7f8ace4a841f78228c0b534e61909b56120&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=f2adf0fa689978a7&x-notion-source=api",
+      "District": "MIDTOWN",
+      "Map": "Grand Central Terminal"
+    },
+    {
+      "id": "401d7876-36c6-8195-abb1-e0260be509af",
+      "sourceUrl": "https://www.notion.so/401d787636c68195abb1e0260be509af",
+      "Weather": "NYC // OPEN WORLD",
+      "Map Key": "atlas-new-york-district-upper-west-side",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/5530444d-937d-4157-93dd-cbb9b3abb07b/new-york-district-upper-west-side.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=dfba5b475d0b933074945c0d46cd4cfea0addb641fd5cc912670f0622f15c048&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=e3a02f3d04e67f35&x-notion-source=api",
+      "District": "UPPER WEST SIDE",
+      "Map": "New York District — Upper West Side"
+    },
+    {
+      "id": "401d7876-36c6-8198-979b-ca5ffd7d2c4e",
+      "sourceUrl": "https://www.notion.so/401d787636c68198979bca5ffd7d2c4e",
+      "Weather": "SHELTER // CIVILIAN",
+      "Map Key": "atlas-f-e-a-s-t-shelter",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/9c4232d6-7969-4373-b3aa-7244f761cfb8/f-e-a-s-t-shelter.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=6effdd089246ed16e079544892e9f466af891e46c71f8e0667ce4bab8c14624a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=35f352a83ee92ef0&x-notion-source=api",
+      "District": "CHINATOWN",
+      "Map": "F.E.A.S.T. Shelter"
+    },
+    {
+      "id": "401d7876-36c6-8198-bc48-df653cb3fd94",
+      "sourceUrl": "https://www.notion.so/401d787636c68198bc48df653cb3fd94",
+      "Weather": "HIGH-RISE // INTERIOR",
+      "Map Key": "atlas-fisk-tower",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/036c113e-fd34-4529-991e-2cfcbb78090a/fisk-tower.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=a6fe112cc4f932ab2a09db812806d8f4f02b0e453651c47706f66f2811f50daf&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=c0b29bf06ecb0ea9&x-notion-source=api",
+      "District": "HELL'S KITCHEN",
+      "Map": "Fisk Tower"
+    },
+    {
+      "id": "401d7876-36c6-81af-8fc5-cfaa21612764",
+      "sourceUrl": "https://www.notion.so/401d787636c681af8fc5cfaa21612764",
+      "Weather": "CITY // NEWSROOM",
+      "Map Key": "atlas-daily-bugle-headquarters",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/fe49fd26-5cd0-424e-9cf2-5b8088ddfb5c/daily-bugle-headquarters.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=e94e231b9ad81821f1d7599337268fef5ccacb05d3db6752fee639c14b0c9920&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=958daf65da6ee91b&x-notion-source=api",
+      "District": "MIDTOWN",
+      "Map": "Daily Bugle Headquarters"
+    },
+    {
+      "id": "401d7876-36c6-81b5-a8d4-f907c63e85f9",
+      "sourceUrl": "https://www.notion.so/401d787636c681b5a8d4f907c63e85f9",
+      "Weather": "LAB // SCIENCE",
+      "Map Key": "atlas-octavius-industries-laboratory",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/167e0b19-df24-4ed4-bf87-037298740d17/octavius-industries-laboratory.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=8f05ec4a9bf97dee4df8b009d457182d1548ddab8394e4042d3d81996e307c10&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=2052b440c03aae25&x-notion-source=api",
+      "District": "GREENWICH",
+      "Map": "Octavius Industries Laboratory"
+    },
+    {
+      "id": "401d7876-36c6-81b6-828b-eaca110cfa96",
+      "sourceUrl": "https://www.notion.so/401d787636c681b6828beaca110cfa96",
+      "Weather": "NYC // OPEN WORLD",
+      "Map Key": "atlas-new-york-district-upper-east-side",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/67bc1fdc-8bfe-419b-9eed-54bdf0271820/new-york-district-upper-east-side.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=a615fdde2a32156a4e887689cbb7b220ffbe69fb5404d08e72b8d41b0ee6cf32&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=68bc9ce95e44e1ed&x-notion-source=api",
+      "District": "UPPER EAST SIDE",
+      "Map": "New York District — Upper East Side"
+    },
+    {
+      "id": "401d7876-36c6-81b6-9d5d-e3309858fe45",
+      "sourceUrl": "https://www.notion.so/401d787636c681b69d5de3309858fe45",
+      "Weather": "NYC // OPEN WORLD",
+      "Map Key": "atlas-new-york-district-central-park",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/a37cb708-307a-45d6-8524-db07c07ad68f/new-york-district-central-park.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=5f84ec768f210d78323a350ced68f02ba9516db214c1bb7490590beb3f3ee1cc&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=973e53e52983d8f9&x-notion-source=api",
+      "District": "CENTRAL PARK",
+      "Map": "New York District — Central Park"
+    },
+    {
+      "id": "401d7876-36c6-81c7-9b10-d43c67ced277",
+      "sourceUrl": "https://www.notion.so/401d787636c681c79b10d43c67ced277",
+      "Weather": "CITY // NEON",
+      "Map Key": "atlas-times-square",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/c1128494-e938-4c1c-908e-71fbe34120f4/times-square.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=2b088c16055fab86dd9d0de0c477f091e19dd9a449d8a572363b8c8192ae0c6c&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=1bd7a40c7c804712&x-notion-source=api",
+      "District": "MIDTOWN",
+      "Map": "Times Square"
+    },
+    {
+      "id": "401d7876-36c6-81d6-9107-f407e36add5a",
+      "sourceUrl": "https://www.notion.so/401d787636c681d69107f407e36add5a",
+      "Weather": "NYC // OPEN WORLD",
+      "Map Key": "atlas-new-york-district-chinatown",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/3b32f386-581c-440a-94a2-1e9345ed0581/new-york-district-chinatown.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=617f95689f3367ab67981600f74eec937781086366cea7ab3c7ab6f2e37213c2&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=700d2a9450acc0de&x-notion-source=api",
+      "District": "CHINATOWN",
+      "Map": "New York District — Chinatown"
+    },
+    {
+      "id": "401d7876-36c6-81d7-8804-cca6477e218e",
+      "sourceUrl": "https://www.notion.so/401d787636c681d78804cca6477e218e",
+      "Weather": "NYC // OPEN WORLD",
+      "Map Key": "atlas-new-york-district-financial-district",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/f7817ed1-b50b-4236-99f6-6d2bdb753b52/new-york-district-financial-district.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071533Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=f8176fe03b44ac886107f99321fb453da8546ffc81c50c00cff06fcd58e3549e&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=6c87337880f83255&x-notion-source=api",
+      "District": "FINANCIAL DISTRICT",
+      "Map": "New York District — Financial District"
+    },
+    {
+      "id": "401d7876-36c6-81d9-9ae5-d2a04a0039c9",
+      "sourceUrl": "https://www.notion.so/401d787636c681d99ae5d2a04a0039c9",
+      "Weather": "NYC // EXPANSION",
+      "Map Key": "atlas-new-york-district-williamsburg",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/636ad51d-0d36-48bf-a925-e7a37344446d/new-york-district-williamsburg.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071534Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=bfa9d36037ae3817e6f6cb7c04b383fd47012d32aacec2f3086883c372d4d069&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=dbab7c504b88c166&x-notion-source=api",
+      "District": "WILLIAMSBURG",
+      "Map": "New York District — Williamsburg"
+    },
+    {
+      "id": "401d7876-36c6-81f8-a74a-c87be4f4a068",
+      "sourceUrl": "https://www.notion.so/401d787636c681f8a74ac87be4f4a068",
+      "Weather": "DARKNESS // ILLUSION",
+      "Map Key": "atlas-mister-negative-s-inner-sanctum",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/4dcfa8c4-0d08-4d60-992a-781399a1b5ff/mister-negative-s-inner-sanctum.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071534Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=9237235bff904cec7fb76aaa9ade821dc6e1bfaf8d58dcf425c8fad2460e7ab3&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=e99e9d94f8d6c211&x-notion-source=api",
+      "District": "NEW YORK / DREAMSCAPE",
+      "Map": "Mister Negative's Inner Sanctum"
     },
     {
       "id": "401d7876-36c6-8109-b33e-e2c162c76b99",
       "sourceUrl": "https://www.notion.so/401d787636c68109b33ee2c162c76b99",
       "Weather": "COSMIC // GOLDEN CITY",
-      "Battle Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-07-asgard.webp",
       "Map Key": "cosmic-07-asgard",
       "Battle Pixel Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-07-asgard.webp",
       "District": "ASGARD",
@@ -2667,7 +3110,6 @@
       "id": "401d7876-36c6-812a-bc3c-c0c32dc238d1",
       "sourceUrl": "https://www.notion.so/401d787636c6812abc3cc0c32dc238d1",
       "Weather": "LUNAR // LOW GRAVITY",
-      "Battle Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-06-blue-area-of-the-moon.webp",
       "Map Key": "cosmic-06-blue-area-of-the-moon",
       "Battle Pixel Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-06-blue-area-of-the-moon.webp",
       "District": "BLUE AREA OF THE MOON",
@@ -2677,7 +3119,6 @@
       "id": "401d7876-36c6-812c-ad50-e7a409981553",
       "sourceUrl": "https://www.notion.so/401d787636c6812cad50e7a409981553",
       "Weather": "CITY // VIBRANIUM",
-      "Battle Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-05-wakanda.webp",
       "Map Key": "cosmic-05-wakanda",
       "Battle Pixel Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-05-wakanda.webp",
       "District": "WAKANDA / BIRNIN ZANA",
@@ -2687,7 +3128,6 @@
       "id": "401d7876-36c6-8136-8f10-f3cc2ddeb228",
       "sourceUrl": "https://www.notion.so/401d787636c681368f10f3cc2ddeb228",
       "Weather": "NEGATIVE ZONE // CITADEL",
-      "Battle Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-14-arthros-citadel.webp",
       "Map Key": "cosmic-14-arthros-citadel",
       "Battle Pixel Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-14-arthros-citadel.webp",
       "District": "ARTHROS CITADEL",
@@ -2697,7 +3137,6 @@
       "id": "401d7876-36c6-813e-9c2f-f66d2615124b",
       "sourceUrl": "https://www.notion.so/401d787636c6813e9c2ff66d2615124b",
       "Weather": "SKY // SECURITY ALERT",
-      "Battle Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-03-helicarrier.webp",
       "Map Key": "cosmic-03-helicarrier",
       "Battle Pixel Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-03-helicarrier.webp",
       "District": "S.H.I.E.L.D. HELICARRIER",
@@ -2707,7 +3146,6 @@
       "id": "401d7876-36c6-8146-b834-d3de392ab37b",
       "sourceUrl": "https://www.notion.so/401d787636c68146b834d3de392ab37b",
       "Weather": "FOUNDRY // SENTINELS",
-      "Battle Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-02-genosha.webp",
       "Map Key": "cosmic-02-genosha",
       "Battle Pixel Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-02-genosha.webp",
       "District": "GENOSHA",
@@ -2717,7 +3155,6 @@
       "id": "401d7876-36c6-816d-a63a-ccf403ca3387",
       "sourceUrl": "https://www.notion.so/401d787636c6816da63accf403ca3387",
       "Weather": "SYMBIOTE // DARK",
-      "Battle Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-09-klyntar.webp",
       "Map Key": "cosmic-09-klyntar",
       "Battle Pixel Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-09-klyntar.webp",
       "District": "KLYNTAR",
@@ -2727,7 +3164,6 @@
       "id": "401d7876-36c6-819c-a6b5-ca75d9aea67f",
       "sourceUrl": "https://www.notion.so/401d787636c6819ca6b5ca75d9aea67f",
       "Weather": "HIVE // ORGANIC",
-      "Battle Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-13-heteropteron.webp",
       "Map Key": "cosmic-13-heteropteron",
       "Battle Pixel Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-13-heteropteron.webp",
       "District": "HETEROPTERON",
@@ -2737,7 +3173,6 @@
       "id": "401d7876-36c6-819d-b9a0-eede5839b20e",
       "sourceUrl": "https://www.notion.so/401d787636c6819db9a0eede5839b20e",
       "Weather": "NIGHT // FINAL BATTLE",
-      "Battle Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-15-nyc-rooftops.webp",
       "Map Key": "cosmic-15-nyc-rooftops",
       "Battle Pixel Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-15-nyc-rooftops.webp",
       "District": "NYC ROOFTOPS",
@@ -2747,7 +3182,6 @@
       "id": "401d7876-36c6-81a5-bf55-dd4c015043de",
       "sourceUrl": "https://www.notion.so/401d787636c681a5bf55dd4c015043de",
       "Weather": "KREE // FUTURISTIC",
-      "Battle Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-10-hala.webp",
       "Map Key": "cosmic-10-hala",
       "Battle Pixel Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-10-hala.webp",
       "District": "HALA / KREE",
@@ -2757,7 +3191,6 @@
       "id": "401d7876-36c6-81ac-85f5-c1205e0707a3",
       "sourceUrl": "https://www.notion.so/401d787636c681ac85f5c1205e0707a3",
       "Weather": "SPACE // WARSHIP",
-      "Battle Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-11-sanctuary-ii.webp",
       "Map Key": "cosmic-11-sanctuary-ii",
       "Battle Pixel Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-11-sanctuary-ii.webp",
       "District": "SANCTUARY II",
@@ -2767,7 +3200,6 @@
       "id": "401d7876-36c6-81b2-bad4-fb9b3fab5e61",
       "sourceUrl": "https://www.notion.so/401d787636c681b2bad4fb9b3fab5e61",
       "Weather": "JUNGLE // PREHISTORIC",
-      "Battle Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-04-savage-land.webp",
       "Map Key": "cosmic-04-savage-land",
       "Battle Pixel Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-04-savage-land.webp",
       "District": "SAVAGE LAND",
@@ -2777,7 +3209,6 @@
       "id": "401d7876-36c6-81f7-8b47-e30e7a747aec",
       "sourceUrl": "https://www.notion.so/401d787636c681f78b47e30e7a747aec",
       "Weather": "COSMIC // FORTRESS",
-      "Battle Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-12-fort-galactus.webp",
       "Map Key": "cosmic-12-fort-galactus",
       "Battle Pixel Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-12-fort-galactus.webp",
       "District": "FORT GALACTUS",
@@ -2787,7 +3218,6 @@
       "id": "401d7876-36c6-81fd-a5a9-da6542d42459",
       "sourceUrl": "https://www.notion.so/401d787636c681fda5a9da6542d42459",
       "Weather": "LAB // CONTAINMENT",
-      "Battle Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-08-destromundo.webp",
       "Map Key": "cosmic-08-destromundo",
       "Battle Pixel Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-08-destromundo.webp",
       "District": "DESTROMUNDO",
@@ -2797,7 +3227,6 @@
       "id": "401d7876-36c6-812c-b5cb-fb318c79a5e3",
       "sourceUrl": "https://www.notion.so/401d787636c6812cb5cbfb318c79a5e3",
       "Weather": "SPACE // TRAINING DECK",
-      "Battle Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-00-nova-cruiser.webp",
       "Map Key": "cosmic-00-nova-cruiser",
       "Battle Pixel Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-00-nova-cruiser.webp",
       "District": "NOVA CORPS / DEEP SPACE",
@@ -2807,11 +3236,37 @@
       "id": "401d7876-36c6-816d-8346-c41942310145",
       "sourceUrl": "https://www.notion.so/401d787636c6816d8346c41942310145",
       "Weather": "CITY // INVASION",
-      "Battle Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-01-nyc.webp",
       "Map Key": "cosmic-01-nyc",
       "Battle Pixel Background": "https://spider.huykl.id.vn/assets/battle-maps/cosmic-original/cosmic-01-nyc.webp",
       "District": "NEW YORK CITY",
       "Map": "New York City — Road to Annihilation"
+    },
+    {
+      "id": "3f7d7876-36c6-8107-a607-f4a97272d4a5",
+      "sourceUrl": "https://www.notion.so/3f7d787636c68107a607f4a97272d4a5",
+      "Weather": "INTERIOR // ALERT",
+      "Map Key": "lab",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/552dcb04-203b-4718-9113-ab5ce3938a40/oscorp-lab.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071534Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=57338f7c2dc3874482258d1836b8d662a9f7b6636f1be53dc6a238945a116411&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=882ca382e04a924e&x-notion-source=api",
+      "District": "OSCORP LAB",
+      "Map": "Oscorp Lab"
+    },
+    {
+      "id": "3f7d7876-36c6-8178-8e5b-e15cf5b2fde6",
+      "sourceUrl": "https://www.notion.so/3f7d787636c681788e5be15cf5b2fde6",
+      "Weather": "UNDERGROUND // NEON",
+      "Map Key": "subway",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/1a3b5e69-11da-4a4f-a567-1732c058ab4a/subway-underground.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071534Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=a78156c0716c24ed97d6c6aa64ed52cae3b235236c23c7c190d9915dd8c104ed&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=f49dd0cde09e6749&x-notion-source=api",
+      "District": "NEW YORK SUBWAY",
+      "Map": "Subway Underground"
+    },
+    {
+      "id": "3f7d7876-36c6-81ce-b91b-c576612416be",
+      "sourceUrl": "https://www.notion.so/3f7d787636c681ceb91bc576612416be",
+      "Weather": "NIGHT // LIGHT RAIN",
+      "Map Key": "rooftop",
+      "Battle Pixel Background": "https://prod-files-secure.s3.us-west-2.amazonaws.com/c67d7876-36c6-81e2-9916-000306be67cf/be7d00bd-3bc9-44ff-9982-35d5624e6060/manhattan-rooftop.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4662OIFYXID%2F20261227%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261227T071534Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJHMEUCIH5vY7fRlilq1UYOD4ZWzBTwwPhNrMq0kFUK7U6IpS4DAiEAqLNgNQ%2Bvuz2mhTRNIbz1F%2BPM66SYbGZ91hnMDZhs6GQqlwQImv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgw2Mzc0MjMxODM4MDUiDOkgPiXTlDjJMFIuwSrrA6ushnL%2FGz9xvB45sNHTozNOCUUXcB%2F2sQ7bJHVcpt4kxTfDN34pMONjLRSq0peyGjNxnI7tREK5ROuaTIGoBRZ538SIOCE1W8Ql%2FiTvPU%2BnXmjW5uqlLFHOAQE6%2BT%2FCip%2Fs%2BoUTzPfcg%2FAd3y0dIuAvaY60WwtRKvLsoxYBcXRREVjDfdFuqvfEScgjIYmCl%2BYe6vMylK92XQfHEiOwKGDl0vayc5f%2F9k6uLyNLcPqUl8WRn821G01%2FsucIAYvZLZF4E6Mq%2B%2FXVK43K%2FFFVSL3ML6dpyVB9qxAY8GIgcy4drRCqnfMeOZv6K4xXM%2FY%2BUi1CBiTIcxkkMPE4i%2F4287WUHTAtI1o0p5DB3hz9U4z8jNQzgE6sSQeshQpy2Mn%2BXIzePN6fEfpJKm%2F6zfTl2cGx8Vv8VjnDPGwqA2go8n98rTc65K45znM29oMhtXFz89CQdZmT3imwbJstOxXSxueGLMlrUuJxmBsGlsPjtsk6Z25J6vZH7AEo%2FDuT0y5psyJ1RnVLEbiWnZvRWgAF%2Ff%2FNk8iptvnxcjWSUn7S48lDIkvh3JTlg%2Bbrk9jEzwLAsPTLc9ifIizKmcWBJoNbP5WPh1mqUiHflirlu%2FI8EzyiRe4qLQij5DBqqPH6nXtTCNYt8j8ysRKRkuYpMJPbwdkGOpYBhiPNrV8rCjJx9cJnk6dhpr9xBxrMA5KXmoK6GHA59H4MbZ2jgdkweX1to9u0851LERwtUUqN4HZNNK%2Fxcp7gEznVrd%2Bz%2FzX9aeUv6vObLgKu1ODQfrHBaoSikBiMQ7giR7jDk5b%2FUlARfo4plEQOCHmo4eSmOnBMJWr2IPpPIKTcv2873uv2qWfM4hAnXiS3dtaXWH5R&X-Amz-Signature=85391f7a677b005a509b53c4daa1a5fa43b9252fae279f26ce8c09e451608469&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=2d58dc49ff79b115&x-notion-source=api",
+      "District": "MANHATTAN ROOFTOP",
+      "Map": "Manhattan Rooftop"
     }
   ],
   "badges": [

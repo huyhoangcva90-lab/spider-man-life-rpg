@@ -12,7 +12,7 @@ export function resolveEnemyAsset(records, { pageId, actorCode, name }) {
     throw Error(`${name}: mã nhân vật ${code} trỏ tới nhiều sprite khác nhau.`);
   }
   const record = byPage || coded[0];
-  if (record?.sprite && !/^\/assets\/(?:sprites\/minions|notion-actors)\/[a-zA-Z0-9_.-]+\.(?:png|webp|svg)$/.test(record.sprite)) {
+  if (record?.sprite && !/^\/assets\/(?:sprites\/(?:minions|generated-idle)|notion-actors)\/[a-zA-Z0-9_.-]+\.(?:png|webp|svg)$/.test(record.sprite)) {
     throw Error(`${name}: đường dẫn sprite không hợp lệ.`);
   }
   const idle=record?.animated;
