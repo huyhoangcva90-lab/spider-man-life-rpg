@@ -29,4 +29,28 @@
   --spider-body-font: 'Spider Vietnam', 'Be Vietnam Pro', sans-serif;
   --spider-label-font: 'Silkscreen', monospace;
   --spider-display-font: 'Press Start 2P', 'Silkscreen', monospace;
+  --spider-surface-glass: rgba(7, 13, 24, 0.78);
+  --spider-border-subtle: rgba(130, 195, 255, 0.28);
+  --spider-state-loading: #54b6d0;
+  --spider-state-error: #f0645c;
+  --spider-state-empty: #a7c0c9;
+  --spider-state-offline: #f2c06b;
 }
+
+.spider-state-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--spider-border-subtle);
+  background: var(--spider-surface-glass);
+  color: var(--spider-paper);
+  font-family: var(--spider-body-font);
+  font-size: 12px;
+}
+
+.spider-state-banner[data-state="error"] { border-color: var(--spider-state-error); color: #ffd2d7; }
+.spider-state-banner[data-state="offline"] { border-color: var(--spider-state-offline); color: #ffe7b8; }
+.spider-state-banner[data-state="loading"] { border-color: var(--spider-state-loading); }
+.spider-state-banner[data-state="empty"] { border-style: dashed; color: var(--spider-state-empty); }

@@ -3,7 +3,7 @@
  * Powered by vendored GSAP 3.15.1 (/vendor/gsap/index.js).
  */
 
-import { gsap } from '/vendor/gsap/index.js';
+import { gsap } from '../../vendor/gsap/index.js';
 
 function reducedMotion() {
   return Boolean(

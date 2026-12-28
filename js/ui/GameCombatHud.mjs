@@ -119,7 +119,7 @@ export class GameCombatHud {
     return box;
   }
 
-  render({ profile = {}, vitals = {}, selectedEnemy = null, runtime = null } = {}) {
+  render({ profile = {}, vitals = {}, selectedEnemy = null, enemies = [], gadgets = [], logs = [], runtime = null } = {}) {
     const heroHud = this.ensureHeroStrip();
     const rt = runtime || parseRuntimeSnapshot(profile);
     const hpPct = Number.isFinite(vitals.percent) ? Math.max(0, Math.min(100, vitals.percent)) : 0;
@@ -130,9 +130,20 @@ export class GameCombatHud {
     const focus = profile.Focus;
     const barrier = profile.Barrier ?? rt?.hero?.barrier;
     const heroEffects = rt?.hero?.effects || [];
+    const turnQueue = [
+      { label: profile.Hero || 'SPIDER', active: !vitals.ko, dead: !!vitals.ko, side: 'hero' },
+      ...enemies.slice(0, 3).map((foe) => {
+        const hp = Number(foe['Current HP'] ?? foe.HP ?? foe.hp);
+        return { label: foe.Boss || foe.name || 'Enemy', active: false, dead: Number.isFinite(hp) && hp <= 0, side: 'enemy' };
+      })
+    ];
 
     if (heroHud) {
       heroHud.innerHTML = `
+        <div class="combat-hud__turn-order" aria-label="Thứ tự lượt">
+          <small>TURN ${num(profile['Combat Turn'], '1')}</small>
+          ${turnQueue.map((unit) => `<span class="combat-hud__turn-chip combat-hud__turn-chip--${unit.side} ${unit.active ? 'is-active' : ''} ${unit.dead ? 'is-dead' : ''}">${esc(unit.label)}</span>`).join('')}
+        </div>
         <div class="combat-hud__vitals">
           <div class="combat-hud__bar combat-hud__bar--hp ${hpPct <= 30 ? 'is-low' : ''}">
             <div class="combat-hud__bar-head"><span>HP</span><strong>${vitals.known ? `${num(vitals.hp)} / ${num(vitals.max)}` : '—'}</strong></div>
@@ -151,6 +162,8 @@ export class GameCombatHud {
         <div class="combat-hud__effects" aria-label="Buff và Debuff của Hero">
           ${renderEffectPills(heroEffects, 'Không có Buff / Debuff')}
         </div>
+        ${gadgets.length ? `<div class="combat-hud__gadgets" aria-label="Gadget đang trang bị">${gadgets.slice(0, 2).map((g) => `<span class="combat-hud__gadget-chip">${esc(g.Gadget || g.Name || 'Gadget')} <em>×${num(g.Stock, '0')}</em></span>`).join('')}</div>` : ''}
+        ${logs.length ? `<details class="combat-hud__log"><summary>Nhật ký (${logs.length})</summary><ul>${logs.slice(0, 4).map((l) => `<li>${esc(l.Outcome || l['Resolution Status'] || 'Log')}${Number.isFinite(l['Direct Damage']) ? ` · ${l['Direct Damage']} DMG` : ''}</li>`).join('')}</ul></details>` : ''}
       `;
     }
 

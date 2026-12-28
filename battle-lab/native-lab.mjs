@@ -82,7 +82,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    <div data-energy-exchange hidden><label>EN cần đổi <input aria-label="EN cần đổi" type="number" min="1" step="1" value="1"></label>
     <button type="button" data-v4="convert">Đổi sang BP</button></div>`;
   document.querySelector('.battle-prompt').append(v4Controls);
-  for(const button of v4Controls.querySelectorAll('button'))button.onclick=()=>void liveClient?.refresh({fresh:true}).catch(e=>showMessage(e.message));
+  for(const button of v4Controls.querySelectorAll('button'))button.onclick=()=>void sendBattleControl(button.dataset.v4);
   v4Controls.querySelector('[data-daily-reset] select').onchange=()=>renderLiveBattle();
   v4Controls.querySelector('[data-energy-exchange] input').oninput=()=>renderLiveBattle();
  }

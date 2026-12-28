@@ -338,7 +338,10 @@ export class ActionRpgController {
         fetch('./data/backpacks.json').then(r => r.json()),
         fetch('./data/badges.json').then(r => r.json()),
         fetch('./data/gadgets.json').then(r => r.json()),
-        fetch('/api/personal-state', { cache: 'no-store' }).then(r => r.json()),
+        fetch('/api/notion-session', { cache: 'no-store', credentials: 'same-origin' })
+          .then(r => (r.ok ? r.json() : null))
+          .then(session => (session?.connected ? fetch('/api/personal-state', { cache: 'no-store', credentials: 'same-origin' }).then(r => (r.ok ? r.json() : null)) : null))
+          .catch(() => null),
         fetch('./data/skill_icons.json').then(r => r.json()),
         fetch('./data/effect_icons.json').then(r => r.json()),
         fetch('./data/skills.json').then(r => r.json()),

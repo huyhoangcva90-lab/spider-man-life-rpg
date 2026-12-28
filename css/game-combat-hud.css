@@ -191,3 +191,125 @@
   color: #ffd166;
   font-weight: 700;
 }
+
+.hud-combat-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-combat-pills em {
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #cfe4ff;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  background: rgba(15, 24, 42, 0.72);
+}
+
+.hud-combat-pills em b {
+  color: #ffd166;
+  margin-left: 3px;
+}
+
+.combat-floating-dmg {
+  position: absolute;
+  z-index: 20;
+  transform: translate(-50%, -50%);
+  font-weight: 800;
+  font-size: 16px;
+  color: #ffffff;
+  text-shadow: 0 2px 0 #09111e, 0 0 8px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+  animation: combat-float-up 880ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.combat-floating-dmg--crit {
+  font-size: 20px;
+  color: #ffd166;
+}
+
+.combat-floating-dmg--heal {
+  color: #72f1b8;
+}
+
+@keyframes combat-float-up {
+  0% { opacity: 0; transform: translate(-50%, -20%) scale(0.8); }
+  20% { opacity: 1; transform: translate(-50%, -60%) scale(1.15); }
+  100% { opacity: 0; transform: translate(-50%, -150%) scale(1); }
+}
+
+.combat-hud__turn-order {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.combat-hud__turn-order small {
+  font-size: 9px;
+  font-weight: 700;
+  color: #8bb9f0;
+  letter-spacing: 0.08em;
+  margin-right: 2px;
+}
+
+.combat-hud__turn-chip {
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 24, 42, 0.85);
+  color: #cfe4ff;
+}
+
+.combat-hud__turn-chip.is-active {
+  border-color: #ffd166;
+  color: #ffd166;
+}
+
+.combat-hud__turn-chip.is-dead {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.combat-hud__gadgets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.combat-hud__gadget-chip {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(114, 241, 184, 0.35);
+  background: rgba(15, 36, 32, 0.72);
+  color: #b7ffdf;
+}
+
+.combat-hud__gadget-chip em {
+  font-style: normal;
+  color: #ffd166;
+}
+
+.combat-hud__log {
+  pointer-events: auto;
+  font-size: 10px;
+  color: #cfe4ff;
+}
+
+.combat-hud__log summary {
+  cursor: pointer;
+  color: #8bb9f0;
+  font-weight: 600;
+}
+
+.combat-hud__log ul {
+  margin: 4px 0 0;
+  padding-left: 14px;
+  max-height: 72px;
+  overflow-y: auto;
+}

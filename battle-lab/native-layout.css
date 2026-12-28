@@ -40,7 +40,8 @@ body[data-mode=native] #native-actions button:nth-child(6){grid-column:3;grid-ro
 body[data-mode=native] #native-actions button:nth-child(7){grid-column:4;grid-row:1/span 2;background:linear-gradient(150deg,#63384a,#362a47);border-color:#af6d72}
 body[data-mode=native] #native-actions button:nth-child(7)[aria-pressed=true]{border-color:#f6cf85;background:linear-gradient(150deg,#865064,#4b3654)}
 body[data-mode=native] #native-actions button[data-slot=gadget]{background:#1d4649;border-color:#548e8b}
-body[data-mode=native] #native-actions .action-index{position:absolute;left:10px;top:12px;display:grid;place-items:center;width:24px;height:24px;border-radius:6px;border:1px solid #679da7;color:#9fd3d3;font:700 10px monospace}
+body[data-mode=native] #native-actions .action-index{position:absolute;left:10px;top:12px;display:grid;place-items:center;width:24px;height:24px;border-radius:6px;border:1px solid #679da7;color:#9fd3d3;font:700 10px monospace;overflow:hidden}
+body[data-mode=native] #native-actions .action-index img{width:100%;height:100%;object-fit:contain;display:block}
 body[data-mode=native] #native-actions button[data-slot=ultimate] .action-index{width:28px;border-color:#d5a37d;color:#ffd5a9;font-size:8px}
 body[data-mode=native] #native-actions strong{font-size:clamp(11px,1.1vw,14px);line-height:1.2}
 body[data-mode=native] #native-actions small{margin-top:5px;font-size:10px;line-height:1.3;color:#b6d0d5}

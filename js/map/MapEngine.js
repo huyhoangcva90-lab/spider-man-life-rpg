@@ -55,7 +55,20 @@ export class MapEngine {
 
       this.map.on('error', (e) => {
         console.warn('[MapEngine] MapLibre error (network/tiles):', e);
-        this.showOfflineGridNotice();
+        if (!this.isLoaded && !this.hasFallenBackToOsm && this.currentProvider !== 'OSM_RASTER') {
+          this.hasFallenBackToOsm = true;
+          this.currentProvider = 'OSM_RASTER';
+          const fallback = MapProviderConfig.getProviderConfig('OSM_RASTER');
+          try {
+            this.map.setStyle(fallback.styleUrl);
+            return;
+          } catch {
+            // Fall through to offline notice if fallback style also fails
+          }
+        }
+        if (!this.isLoaded) {
+          this.showOfflineGridNotice();
+        }
       });
 
       // MAP MODE is navigation-only. A background tap must not create or assign data.

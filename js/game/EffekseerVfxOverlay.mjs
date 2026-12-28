@@ -12,7 +12,7 @@ const WORLD_HEIGHT = 24;
 
 export const EFFEKSEER_SKILL_MAP = Object.freeze({
   impact: { path: `${RESOURCE_BASE}/02_Tktk03/ToonHit.efkefc`, scale: 1.35, speed: 1.2 },
-  hit: { path: `${RESOURCE_BASE}/03_Hanmado01/Effect/hit_hanmado_0409.efkefc`, scale: 1.25, speed: 1.25 },
+  hit: { path: `${RESOURCE_BASE}/02_Tktk03/ToonHit.efkefc`, scale: 1.25, speed: 1.25 },
   crit: { path: `${RESOURCE_BASE}/00_Basic/Simple_Turbulence_Fireworks.efkefc`, scale: 1.15, speed: 1.3 },
   kick: { path: `${RESOURCE_BASE}/02_Tktk03/ToonHit.efkefc`, scale: 1.4, speed: 1.25 },
   launch: { path: `${RESOURCE_BASE}/00_Version16/ForceFieldTornado.efkefc`, scale: 0.9, speed: 1.35 },

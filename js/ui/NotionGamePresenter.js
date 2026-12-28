@@ -125,6 +125,8 @@ export class NotionGamePresenter {
     this.ui.text('hud-xp-text', n(p.Exp));
     this.ui.text('hud-hp-text', vitals.known?`${n(vitals.hp)} / ${n(vitals.max)}`:'ĐANG ĐỌC HP');
     this.ui.text('hud-web-text', `${n(p.Energy)} / ${n(p['Max Energy'])}`);
+    this.ui.text('hud-bp-text', n(p['Battle Point']));
+    this.ui.text('hud-focus-text', n(p.Focus));
     this.ui.width('hud-hp-fill', vitals.percent);
     this.ui.width('hud-web-fill', p['Max Energy'] > 0 ? p.Energy / p['Max Energy'] * 100 : 0);
     this.ui.width('hud-xp-fill', 0); // Notion supplied XP; no invented next-level threshold.
@@ -146,7 +148,15 @@ export class NotionGamePresenter {
     const runtimeSnapshot = parseRuntimeSnapshot(p);
     const selectedEnemy = view.enemies.find((foe) => sameId(foe.id, this.selectedEnemyId)) || view.enemies[0] || null;
     this.combatHud ??= new GameCombatHud(root);
-    this.combatHud.render({ profile: p, vitals, selectedEnemy, runtime: runtimeSnapshot });
+    this.combatHud.render({
+      profile: p,
+      vitals,
+      selectedEnemy,
+      enemies: view.enemies,
+      gadgets: view.gadgets || [],
+      logs: battleLogs(this.data?.logs || [], p['Battle ID']),
+      runtime: runtimeSnapshot
+    });
     const footer = root.querySelector('.ultimate-meter');
     if (footer) footer.innerHTML = `<span class="notion-status-dot ${this.mode === 'live' ? 'is-live' : ''}"></span><span>${e(this.sourceNote())}</span><button type="button" data-notion-history>NHẬT KÝ</button><button type="button" data-notion-refresh ${this.inFlight?'disabled':''}>${this.inFlight?'ĐANG ĐỌC…':'ĐỒNG BỘ'}</button>${link(HERO_URL, 'HERO NOTION')}`;
     root.querySelector('[data-notion-refresh]')?.addEventListener('click', () => void this.refresh({force:true}));
