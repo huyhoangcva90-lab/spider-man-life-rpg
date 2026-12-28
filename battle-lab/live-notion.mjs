@@ -5,6 +5,10 @@ import {combatResolution} from '../js/game/CombatLogPlayback.mjs';
 import {resolveEnemyAsset} from './enemy-asset-resolver.mjs';
 import {linkGambitSession} from '../js/integrations/GambitSessionLink.mjs';
 const KEY='spider_live_battle_request_v1';
+function enemyEffects(enemy){
+ const effects=enemy?.effects||[];
+ return enemy?.breakMax>0?[...effects,{name:'Break',meter:enemy.breakMeter,maxMeter:enemy.breakMax}]:effects;
+}
 function publishedProxy(url, expected){
  try{
   const file=new URL(url);
@@ -27,17 +31,22 @@ export function liveBattleView(data,registry){
  const view=selectedGameView(data),p=view.profile;
  if(!Number.isFinite(p.HP)||!Number.isFinite(p['Max HP']))throw Error('Chưa xác nhận được HP Hero trong Notion.');
  const runtime=data.runtime?.battleId===p['Battle ID']?data.runtime:null;
- return {profile:p,runtime,hero:{hp:p.HP,maxHp:p['Max HP'],energy:p.Energy,maxEnergy:p['Max Energy'],bp:p['Battle Point'],focus:p.Focus,cooldowns:runtime?.hero?.cooldowns||{},effects:runtime?.hero?.effects||[]},round:p['Combat Turn']??0,
-  skills:view.skills.filter(skill=>!['Passive','Modifier','Formula','Keystone'].includes(skill['Skill Type'])).map(skill=>({...skill,visual:notionCombatVisual(skill)})),
-  enemies:view.enemies.map(enemy=>{const {sprite,idle,code=enemy.Boss||''}=enemyArt(enemy,registry);return {id:/AIMRifle|Gunner/i.test(code)?'aim':/Venom/i.test(code)?'venom':'bug',rawId:enemy.id,name:enemy.Boss,maxHp:enemy['Max HP'],hp:enemyHp(enemy),effects:runtime?.enemies?.find(e=>e.id===enemy.id)?.effects||[],bound:0,airborne:0,live:true,idle,sprite};}),
+  const budget=data.dailyEnergy?.day===data.dailyEnergy?.resetDay?data.dailyEnergy?.budget:null;
+  return {profile:p,runtime,dailyEnergy:data.dailyEnergy,hero:{hp:p.HP,maxHp:p['Max HP'],energy:p.Energy,maxEnergy:budget??p['Max Energy'],bp:p['Battle Point'],focus:p.Focus,cooldowns:runtime?.hero?.cooldowns||{},effects:runtime?.hero?.effects||[]},round:p['Combat Turn']??0,
+  skills:[...view.skills,...linkedRecords(data.skills,runtime?.formSkillIds).filter(skill=>!view.skills.some(base=>base.id===skill.id))].filter(skill=>!['Passive','Modifier','Formula','Keystone'].includes(skill['Skill Type'])).map(skill=>({...skill,visual:notionCombatVisual(skill)})),
+  enemies:view.enemies.map(enemy=>{const {sprite,idle,code=enemy.Boss||''}=enemyArt(enemy,registry);return {id:/AIMRifle|Gunner/i.test(code)?'aim':/Venom/i.test(code)?'venom':'bug',rawId:enemy.id,name:enemy.Boss,maxHp:enemy['Max HP'],hp:enemyHp(enemy),effects:enemyEffects(runtime?.enemies?.find(e=>e.id===enemy.id)),bound:0,airborne:0,live:true,idle,sprite};}),
   gadgets:[1,2].map(slot=>linkedRecords(data.gadgets,p[`Gadgets Slot ${slot}`])[0]||null),
   map:view.map,mission:view.missions.length===1?view.missions[0]:null,result:p['Battle Status']==='Victory'?'victory':p['Battle Status']==='Defeat'?'defeat':null,
-  writerKnown:typeof p['V4 Engine Enabled']==='boolean',writerEnabled:p['V4 Engine Enabled']===true};
+  writerKnown:typeof p['Engine Enabled']==='boolean',writerEnabled:p['Engine Enabled']===true};
 }
-export function commandDeck(profile, skills, gadgets){
- const ultimate=skills.find(skill=>skill['Skill Type']==='Ultimate')||null;
+export function commandDeck(profile, skills, gadgets, formSkillIds=[]){
+ const formSkills=linkedRecords(skills,formSkillIds).filter(skill=>skill.visual);
+ const ultimate=formSkills.find(skill=>skill['Skill Type']==='Ultimate')||skills.find(skill=>skill['Skill Type']==='Ultimate')||null;
  const regular=skills.filter(skill=>skill['Skill Type']!=='Ultimate');
- const assigned=[1,2,3,4].map(slot=>linkedRecords(regular,profile[`Skill Slot ${slot}`])[0]||null);
+ const special=formSkills.filter(skill=>skill['Skill Type']!=='Ultimate').slice(0,4);
+ const base=[1,2,3,4].map(slot=>linkedRecords(regular,profile[`Skill Slot ${slot}`])[0]||null);
+ const assigned=special.length?[...special,...base.filter(skill=>skill&&!special.includes(skill))].slice(0,4):base;
+ while(assigned.length<4)assigned.push(null);
  const extras=regular.filter(skill=>!assigned.includes(skill));
  return [
   ...assigned.map((skill,index)=>({slot:'skill',index:index+1,skill:skill||extras.shift()||null})),
@@ -46,23 +55,48 @@ export function commandDeck(profile, skills, gadgets){
  ];
 }
 export function liveSkillReason(profile,hero,skill){
- if(profile['V4 Engine Enabled']!==true)return 'Chuẩn bị V4 trước.';
+ if(profile['Engine Enabled']!==true)return 'Chuẩn bị V4 trước.';
  if(profile['Battle Status']!=='Ongoing')return 'Vào trận trước.';
- if(skill?.['V4 Cost Ready']===false)return 'Chiêu chưa cấu hình V4.';
+ if(skill?.['Cost Ready']===false)return 'Chiêu chưa cấu hình V4.';
  if(!skill?.visual)return 'Chưa liên kết hoạt ảnh.';
  if((hero.cooldowns?.[skill.id]||0)>0)return 'Hồi chiêu · '+hero.cooldowns[skill.id]+' lượt';
  if(Number.isFinite(skill['BP Cost'])&&hero.bp<skill['BP Cost'])return 'Thiếu BP.';
  if(Number.isFinite(skill['Focus Cost'])&&hero.focus<skill['Focus Cost'])return 'Thiếu Focus.';
  return null;
 }
-export const liveEffectLabel=effects=>(effects||[]).map(e=>e.name+(e.remaining>0?' '+e.remaining+' lượt':'')+(e.meter>0?' · '+e.meter+'/100':'')+(e.stacks>1?' ×'+e.stacks:'')).join(' · ');
+export function liveGadgetReason(view,gadget){
+ if(view.profile['Battle Status']!=='Ongoing'||!view.writerEnabled)return 'Vào trận trước.';
+ if(gadget['Rules Ready']!==true||gadget['Gadget Use']!=='Active'||gadget['Off-turn']!==true)return 'Gadget chưa cấu hình V4.';
+ if(!(gadget['Stock']>0))return 'Không còn Gadget.';
+ if(!Number.isInteger(view.dailyEnergy?.gadgetUses))return 'Chưa reset Gadget hôm nay.';
+ if(view.dailyEnergy.gadgetUses>=2)return 'Đã dùng 2 Gadget hôm nay.';
+ const cooldown=view.hero.cooldowns?.['gadget:'+gadget.id]??0;
+ if(cooldown>0)return 'Hồi Gadget · '+cooldown+' lượt';
+ return null;
+}
+export const liveEffectLabel=effects=>(effects||[]).map(e=>e.name+(e.remaining>0?' '+e.remaining+' lượt':'')+(e.meter>0||e.maxMeter>0?' · '+e.meter+'/'+(e.maxMeter??100):'')+(e.stacks>1?' ×'+e.stacks:'')).join(' · ');
+export function expiredOngoingBattle(view,now=Date.now()){
+ const day=new Date(now+7*3600000).toISOString().slice(0,10);
+ return view.writerEnabled&&view.profile['Battle Status']==='Ongoing'&&
+  /^\d{4}-\d{2}-\d{2}$/.test(view.runtime?.day??'')&&view.runtime.day<day;
+}
 export function needsPatrolSetup(view,now=Date.now()){
  const day=new Date(now+7*3600000).toISOString().slice(0,10);
  return view.profile['Battle Status']!=='Ready'||!view.writerEnabled||!view.runtime||view.runtime.closed||view.runtime.day!==day;
 }
 export class LiveNotionBattle{
  constructor({onState,onMessage,onApplied,fetcher=globalThis.fetch.bind(globalThis),storage=localStorage}={}){this.onState=onState;this.onMessage=onMessage;this.onApplied=onApplied;this.fetcher=fetcher;this.storage=storage;this.pending=null;try{const value=JSON.parse(storage.getItem(KEY)||'null');if(/^[a-f0-9-]{36}$/i.test(value?.input?.actionId||''))this.pending=value;}catch{}this.loading=null;}
- async json(url,options){const response=await this.fetcher(url,{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(30000),...options});const body=await response.json();if(!response.ok||!body.ok)throw Object.assign(Error(body.error||'Chưa xác nhận được Notion.'),{status:response.status,accepted:body.accepted});return body;}
+ async json(url,options){
+  const response=await this.fetcher(url,{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(30000),...options});
+  const text=await response.text();
+  let body=null;
+  try{body=text?JSON.parse(text):null;}catch{body=null;}
+  if(!response.ok||!body?.ok){
+   const fallback=response.status===404?'API Battle chưa sẵn sàng trên máy chủ này (HTTP 404).':'Chưa xác nhận được Notion.';
+   throw Object.assign(Error(body?.error||fallback),{status:response.status,accepted:body?.accepted});
+  }
+  return body;
+ }
  async connect(){if(!await linkGambitSession({interactive:true}))throw Error('Chưa nối được phiên. Mở Gambit bằng tài khoản đang dùng rồi thử lại.');await this.refresh({fresh:true});if(parent!==window)parent.postMessage({type:'spider:battle-connected'},location.origin);}
  async init(){
   try{const session=await this.json('/api/notion-session');if(!session.connected)await linkGambitSession();}catch{await linkGambitSession();}
@@ -81,12 +115,18 @@ export class LiveNotionBattle{
  remember(value){this.storage.setItem(KEY,JSON.stringify(value));this.pending=value;}
  async use(skillId,targetId){
   if(this.pending)throw Error('Có chiêu chưa xác nhận. Chờ kết quả hoặc kiểm tra Game Log trong Notion.');
-  const p=this.data?.profile;if(p?.['V4 Engine Enabled']!==true)throw Error('Bộ xử lý chiến đấu Notion đang tắt. Chưa gửi chiêu; HP được giữ nguyên.');
+  const p=this.data?.profile;if(p?.['Engine Enabled']!==true)throw Error('Bộ xử lý chiến đấu Notion đang tắt. Chưa gửi chiêu; HP được giữ nguyên.');
   const skill=this.data.skills?.find(skill=>skill.id===skillId);
   const input={actionId:crypto.randomUUID(),skillId,targetId:skill?.Target==='Self'?p.id:targetId,battleId:p['Battle ID'],turn:p['Combat Turn']};
   return this.send(input);
  }
- async control(action,amount){return this.send({action,actionId:crypto.randomUUID(),...(['wait','next-wave'].includes(action)?{battleId:this.data.profile['Battle ID'],turn:this.data.profile['Combat Turn']}:{}),...(amount!==undefined?{amount}:{})});}
+ async control(action,amount){return this.send({action,actionId:crypto.randomUUID(),...(['wait','next-wave','close-expired','claim-mission'].includes(action)?{battleId:this.data.profile['Battle ID'],turn:this.data.profile['Combat Turn']}:{}),...(amount!==undefined?{amount}:{})});}
+ async resetDailyEnergy(sleep){return this.send({action:'daily-reset',actionId:crypto.randomUUID(),day:this.data?.dailyEnergy?.day,sleep});}
+ async useGadget(gadget,targetId){
+  const p=this.data.profile;
+  return this.send({action:'use-gadget',actionId:crypto.randomUUID(),gadgetId:gadget.id,
+   targetId:gadget['Combat Target']==='Self'?p.id:targetId,battleId:p['Battle ID'],turn:p['Combat Turn']});
+ }
  async send(input){
   if(this.pending)throw Error('Còn một lệnh chưa được xác nhận.');
   this.remember({input,writer:'v4'});this.busy=true;

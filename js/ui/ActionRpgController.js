@@ -84,6 +84,7 @@ export class ActionRpgController {
       this.notionConnection = 'connected';
       void this.homePersonalStore?.refresh();
       document.querySelector('.habit-app-frame')?.contentWindow?.postMessage({type:'spider:session-changed'},location.origin);
+      document.querySelector('.battle-lab-home__frame')?.contentWindow?.postMessage({type:'spider:session-changed'},location.origin);
       const field = document.querySelector('[data-field-app-frame]');
       if (field) field.src = field.src;
       void this.checkNotionSession();
@@ -185,7 +186,11 @@ export class ActionRpgController {
       this.engine.commit({ ownerCleanStart: true });
       localStorage.setItem('spidey_owner_clean_start_v2', new Date().toISOString());
     }
-    document.querySelectorAll('[data-game-section]').forEach((button) => button.addEventListener('click', () => button.dataset.primaryApp ? this.openEmbeddedFieldApp(button.dataset.primaryApp) : this.selectSection(button.dataset.gameSection)));
+    document.querySelectorAll('[data-game-section]').forEach((button) => button.addEventListener('click', () => {
+      if (button.dataset.primaryTab) this.pendingTab = button.dataset.primaryTab;
+      if (button.dataset.primaryApp) this.openEmbeddedFieldApp(button.dataset.primaryApp);
+      else this.selectSection(button.dataset.gameSection);
+    }));
     document.querySelectorAll('[data-combat-action]').forEach((button) => button.addEventListener('click', () => this.runAction(button.dataset.combatAction)));
     document.getElementById('game-panel-close')?.addEventListener('click', () => this.selectSection(this.panelSection === 'HOME' ? 'ARENA' : 'HOME'));
     document.getElementById('game-panel-backdrop')?.addEventListener('click', (event) => { if (event.target.id === 'game-panel-backdrop') this.closePanel(); });
@@ -793,10 +798,11 @@ export class ActionRpgController {
       HERO: 'PROFILE',
       HABITS: 'APP',
       FIELD: 'SYSTEMS',
-      ARCHIVE: 'BACKPACKS',
+      ARCHIVE: this.pendingTab || 'BACKPACKS',
       CHRONICLE: 'RHYTHM',
       SETTINGS: 'GAME'
     };
+    this.pendingTab = null;
     return map[section] || 'TODO';
   }
 
@@ -833,7 +839,7 @@ export class ActionRpgController {
       HERO: this.notionPresenter ? ['PROFILE', 'SUITS', 'SKILLS', 'MAPS', 'BADGES'] : ['PROFILE', 'SUITS', 'ROSTER', 'SKILLS', 'GADGETS', 'MAPS', 'BADGES'],
       HABITS: ['APP'],
       FIELD: ['SYSTEMS', 'TIME', 'GYM', 'PLACES', 'JOURNAL', 'ENEMIES'],
-      ARCHIVE: ['BACKPACKS', 'INVENTORY', 'SPIDERVERSE', 'SUITS', 'GADGETS', 'BADGES', 'BESTIARY'],
+      ARCHIVE: ['BACKPACKS', 'INVENTORY', 'SHOP', 'SKILLTREE', 'SPIDERVERSE', 'SUITS', 'GADGETS', 'BADGES', 'BESTIARY'],
       CHRONICLE: ['RHYTHM', 'JOURNAL', 'GYM'],
       SETTINGS: this.notionPresenter ? ['GAME'] : ['GAME', 'SAVE']
     };
@@ -1300,7 +1306,7 @@ export class ActionRpgController {
       return `<div class="quest-source-banner"><span>WEB TECH</span><strong>GADGET LOADOUT // NOTION</strong><small>Gadget được lưu ở Hero Profile, tối đa hai món.</small></div><div class="pixel-card-grid">${this.notionGadgets.map((gadget) => { const equipped = profile?.['Equipped Gadgets']?.includes(gadget.id); const unlocked = gadget.Status === 'Unlocked' || gadget.Status === 'Equipped'; return `<article class="pixel-game-card"><div class="pixel-card-header"><span class="pixel-tag">${this.escapeHtml(gadget.Category || 'GADGET')}</span><span class="pixel-tag">${this.escapeHtml(gadget.Status || 'LOCKED')}</span></div>${gadget.Image ? `<img class="notion-badge-icon" src="${this.escapeHtml(gadget.Image)}" alt="" loading="lazy">` : ''}<h3 class="pixel-card-title">${this.escapeHtml(gadget.Gadget)}</h3><p class="pixel-card-desc">${this.escapeHtml(gadget['Gameplay Effect'] || gadget.Description || '')}</p><button class="pixel-action-btn" data-equip-gadget="${gadget.id}" ${!profile || !unlocked ? 'disabled' : ''}>${equipped ? 'THÁO GADGET' : unlocked ? 'TRANG BỊ' : 'CHƯA MỞ KHÓA'}</button></article>`; }).join('') || '<p class="pixel-card-desc">Đang tải Spider Gadgets từ Notion.</p>'}</div>`;
     }
     if (this.panelTab === 'ROSTER') {
-      return `<div class="quest-source-banner"><span>SPIDER-VERSE</span><strong>CHỌN COMPANION // NOTION</strong><small>Companion được lưu ở Hero Profile.</small></div><div class="pixel-card-grid">${this.notionSpiderVerse.map((spider) => { const selected = profile?.Companion?.includes(spider.id); return `<article class="pixel-game-card"><div class="pixel-card-header"><span class="pixel-tag">${this.escapeHtml(spider.Tier || 'SPIDER')}</span></div>${spider.Image ? `<img class="notion-badge-icon" src="${this.escapeHtml(spider.Image)}" alt="" loading="lazy">` : ''}<h3 class="pixel-card-title">${this.escapeHtml(spider.Spider)}</h3><p class="pixel-card-desc">${this.escapeHtml(spider.Quote || '')}</p><button class="pixel-action-btn" data-equip-companion="${spider.id}" ${selected || !profile ? 'disabled' : ''}>${selected ? 'ĐANG ĐỒNG HÀNH' : 'CHỌN COMPANION'}</button></article>`; }).join('') || '<p class="pixel-card-desc">Đang tải Spider-Verse từ Notion.</p>'}</div>`;
+      return `<div class="quest-source-banner"><span>SPIDER-VERSE</span><strong>HỒ SƠ SPIDER-VERSE</strong></div><div class="pixel-card-grid">${this.notionSpiderVerse.map((spider) => { const selected = profile?.['Spider Support']?.includes(spider.id); return `<article class="pixel-game-card"><div class="pixel-card-header"><span class="pixel-tag">${this.escapeHtml(spider.Tier || 'SPIDER')}</span></div>${spider.Image ? `<img class="notion-badge-icon" src="${this.escapeHtml(spider.Image)}" alt="" loading="lazy">` : ''}<h3 class="pixel-card-title">${this.escapeHtml(spider.Spider)}</h3><p class="pixel-card-desc">${this.escapeHtml(spider.Quote || '')}</p>${selected?'<small>Đang hỗ trợ</small>':''}</article>`; }).join('') || '<p class="pixel-card-desc">Đang tải Spider-Verse từ Notion.</p>'}</div>`;
     }
     const equippedSuitId = profile?.['Equipped Suit']?.[0];
     const currentVariant = profile ? (this.suits.find((item) => item.id === equippedSuitId)?.Suit || '') : (this.engine.data.hero.variant || 'Advanced Suit 2.0');
@@ -2113,6 +2119,7 @@ export class ActionRpgController {
         if (!response.ok || !payload.ok) throw new Error(payload.error || `Kết nối HTTP ${response.status}`);
         this.notionConnection = 'connected';
         this.notionError = '';
+        window.dispatchEvent(new Event('spider:session-linked'));
         await this.syncLiveFromNotion();
       } catch (error) {
         this.notionError = error.message;
@@ -2305,19 +2312,6 @@ export class ActionRpgController {
         profile['Equipped Gadgets'] = next;
         this.toast('GADGET LOADOUT // ĐÃ LƯU NOTION');
       } catch (error) { this.toast(`CHƯA TRANG BỊ: ${error.message}`); }
-      this.renderPanel();
-    }));
-
-    content.querySelectorAll('[data-equip-companion]').forEach((btn) => btn.addEventListener('click', async () => {
-      const profile = this.notionHeroProfile;
-      if (!profile?.id) return;
-      const companionId = btn.dataset.equipCompanion;
-      btn.disabled = true;
-      try {
-        await this.patchNotionPage(profile.id, { Companion: { relation: [{ id: companionId }] } });
-        profile.Companion = [companionId];
-        this.toast('COMPANION // ĐÃ LƯU NOTION');
-      } catch (error) { this.toast(`CHƯA CHỌN COMPANION: ${error.message}`); }
       this.renderPanel();
     }));
 

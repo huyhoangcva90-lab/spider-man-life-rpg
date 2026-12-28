@@ -7,7 +7,7 @@ const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 const SETTINGS={SUITS:['suits','Suit','Equipped Suit'],SKILLS:['skills','Skill',null],MAPS:['maps','Map','Current Map'],BADGES:['badges','Medal','🎖️ Badges & Medals']};
 function skillStats(record){
   if(!record||skillGroup(record)==='passive')return [];
-  const fields=record['V4 Cost Ready']===true
+  const fields=record['Cost Ready']===true
     ?[['BP','BP Cost','power'],['Focus','Focus Cost','focus']]
     :[['EN cũ','Energy Cost','energy']];
   return [...fields,['CD','Cooldown','utility']].filter(([,key])=>Number.isFinite(record[key]));
@@ -52,7 +52,7 @@ export class HeroLoadout {
   symbol(record){return this.tab==='SKILLS'?heroSkillGlyph(record):heroPanelGlyph(this.tab);}
   skillAvailability(record){
     if(skillGroup(record)==='passive')return 'Nội tại / bổ trợ.';
-    if(record['V4 Cost Ready']!==true)return 'Chưa xác nhận chi phí V4.';
+    if(record['Cost Ready']!==true)return 'Chưa xác nhận chi phí V4.';
     const profile=this.profile(),bp=profile['Battle Point'],focus=profile.Focus;
     if(this.p.mode!=='live'||!Number.isFinite(bp)||!Number.isFinite(focus))return 'Đang chờ chỉ số Hero từ Notion.';
     return `${bp} BP · ${focus} Focus hiện có`;
@@ -118,7 +118,7 @@ export class HeroLoadout {
     host.querySelector('[data-loadout-refresh]')?.addEventListener('click',()=>this.refresh());
     host.querySelector('[data-loadout-auth]')?.addEventListener('submit',async event=>{
       event.preventDefault();const form=event.currentTarget,button=form.querySelector('button');button.disabled=true;
-      try{const r=await fetch('/api/notion-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accessCode:form.elements.accessCode.value})});form.reset();if(!r.ok)throw Error();this.message='Đã mở quyền lưu vào Notion.';await this.refresh();}
+      try{const r=await fetch('/api/notion-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accessCode:form.elements.accessCode.value})});form.reset();if(!r.ok)throw Error();this.message='Đã mở quyền lưu vào Notion.';window.dispatchEvent(new Event('spider:session-linked'));await this.refresh();}
       catch{this.message='Chưa mở được quyền lưu. Kiểm tra mật khẩu truy cập và kết nối mạng.';this.redraw();}finally{button.disabled=false;}
     });this.bindCards(host);
   }

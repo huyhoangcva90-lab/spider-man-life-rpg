@@ -1,6 +1,6 @@
 /* Compact navigation stays clear of the four corner objects and ticker frame. */
 :root{--mission-dock-height:58px}
-html:not([data-pk-embed]) #tracker-main>.game-primary-nav{width:max-content!important;max-width:calc(100% - 100px)!important;grid-template-columns:repeat(5,auto)!important;gap:3px;bottom:7px!important;min-height:44px;padding:3px!important;border:1px solid #547b8a;background:#081925ed}
+html:not([data-pk-embed]) #tracker-main>.game-primary-nav{width:max-content!important;max-width:calc(100% - 100px)!important;grid-template-columns:repeat(6,auto)!important;gap:3px;bottom:7px!important;min-height:44px;padding:3px!important;border:1px solid #547b8a;background:#081925ed}
 html:not([data-pk-embed]) .game-primary-nav button{min-width:44px;min-height:44px!important;padding:7px 10px!important;display:flex;align-items:center;justify-content:center;gap:7px;border:0!important;box-shadow:none!important;background:transparent!important;color:#aac3cc;transform:none!important;font:600 10px/1.2 'Be Vietnam Pro',sans-serif!important}
 html:not([data-pk-embed]) .game-primary-nav button svg{margin:0!important;width:21px;height:21px;flex:none}
 html:not([data-pk-embed]) .game-primary-nav button>span{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -15,8 +15,43 @@ html:not([data-pk-embed]) .game-primary-nav button.active>span{display:block;pos
 @media(prefers-reduced-motion:reduce){.ticker-wrap .ticker-content{animation:none!important;transform:none!important}.game-log-ticker-copy[aria-hidden=true]{display:none}}
 /* Five touch targets must fit the inner phone frame, including its active label. */
 @media(max-width:600px){
- html:not([data-pk-embed]) #tracker-main>.game-primary-nav{width:calc(100% - 8px)!important;max-width:320px!important;grid-template-columns:repeat(5,minmax(44px,1fr))!important;gap:0}
+ html:not([data-pk-embed]) #tracker-main>.game-primary-nav{width:calc(100% - 8px)!important;max-width:340px!important;grid-template-columns:repeat(6,minmax(44px,1fr))!important;gap:0}
  html:not([data-pk-embed]) .game-primary-nav button{min-width:44px;padding:3px 2px!important;gap:2px}
  html:not([data-pk-embed]) .game-primary-nav button.active{flex-direction:column}
  html:not([data-pk-embed]) .game-primary-nav button.active>span{font-size:8px;white-space:nowrap}
+}
+/* PC: float the 5 compact icons vertically to the left of Spider-Man without shifting the Battle screen. */
+@media(min-width:769px){
+ html:not([data-pk-embed]) body:not([data-game-mode="MAP"]) #tracker-main>.game-primary-nav{
+  left:14px!important;right:auto!important;top:48%!important;bottom:auto!important;
+  transform:translateY(-50%)!important;display:flex!important;flex-direction:column;align-items:center;gap:4px;
+  width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;min-height:0;
+  padding:4px!important;border-radius:6px;background:#081925d9!important;z-index:85!important;
+ }
+ html:not([data-pk-embed]) body[data-game-mode="MAP"] #tracker-main>.game-primary-nav{display:none!important}
+ html:not([data-pk-embed]) .game-primary-nav button{
+  position:relative;width:34px;min-width:34px;height:34px;min-height:34px!important;padding:0!important;border-radius:4px;
+ }
+ html:not([data-pk-embed]) .game-primary-nav button svg{width:18px;height:18px}
+ html:not([data-pk-embed]) .game-primary-nav__arena{translate:0!important;transform:none!important}
+ html:not([data-pk-embed]) .game-primary-nav button.active{
+  background:#203d4c!important;box-shadow:inset 3px 0 #df7663!important;color:#fff0da;
+ }
+ html:not([data-pk-embed]) .game-primary-nav button>span{
+  position:absolute!important;left:calc(100% + 8px);top:50%;transform:translateY(-50%);
+  width:auto!important;height:auto!important;overflow:visible!important;clip-path:none!important;
+  padding:4px 8px;border:1px solid #547b8a;border-radius:4px;background:#081925f5;color:#fff0da;
+  font:600 10px/1.2 'Be Vietnam Pro',sans-serif;white-space:nowrap;pointer-events:none;
+  opacity:0;transition:opacity .12s ease;z-index:96;
+ }
+ html:not([data-pk-embed]) .game-primary-nav button:hover>span,
+ html:not([data-pk-embed]) .game-primary-nav button:focus-visible>span{opacity:1}
+ html:not([data-pk-embed]) body[data-game-mode="ARENA"]:not([data-game-section]) #action-rpg-screen.battle-lab-home{
+  bottom:8px!important;
+ }
+ html:not([data-pk-embed]) body[data-game-section] #game-panel-backdrop,
+ html:not([data-pk-embed]) body[data-game-section]:has(.habit-app-frame) #game-panel-backdrop,
+ html:not([data-pk-embed]) body[data-field-immersive="true"] #game-panel-backdrop{
+  bottom:8px!important;
+ }
 }
