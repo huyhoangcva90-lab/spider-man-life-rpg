@@ -16,7 +16,7 @@ export const FIELD_APPS = Object.freeze({
   someday: { title: 'Ambient Focus' }
 });
 
-const FIELD_BASE = 'https://gambit-d9b.pages.dev/field';
+const FIELD_BASE = './field';
 // Preserve information-heavy app layouts; Spider still owns the outer frame.
 const ORIGINAL_PRESENTATION = new Set(['finance', 'timetable', 'journal', 'english']);
 export function fieldAppTheme(id) {
@@ -25,7 +25,7 @@ export function fieldAppTheme(id) {
 
 export function fieldAppUrl(id) {
   if (!FIELD_APPS[id]) return null;
-  if (id === 'animations') return 'https://spider.huykl.id.vn/battle-lab/clip-library.html';
+  if (id === 'animations') return './battle-lab/clip-library.html';
   return `${FIELD_BASE}/${id === 'launcher' ? 'index.html' : `apps/${id}/index.html`}`;
 }
 

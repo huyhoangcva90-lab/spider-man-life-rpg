@@ -9,53 +9,7 @@
       ]
     }
   ],
-  "redirects": [
-    {
-      "source": "/gambit",
-      "destination": "https://gambit-d9b.pages.dev/field/",
-      "permanent": false
-    },
-    {
-      "source": "/gambit/",
-      "destination": "https://gambit-d9b.pages.dev/field/",
-      "permanent": false
-    },
-    {
-      "source": "/gambit/index.html",
-      "destination": "https://gambit-d9b.pages.dev/field/",
-      "permanent": false
-    },
-    {
-      "source": "/gambit/apps/:path*",
-      "destination": "https://gambit-d9b.pages.dev/field/apps/:path*",
-      "permanent": false
-    },
-    {
-      "source": "/gambit/assets/:path*",
-      "destination": "https://gambit-d9b.pages.dev/field/assets/:path*",
-      "permanent": false
-    },
-    {
-      "source": "/field",
-      "destination": "https://gambit-d9b.pages.dev/field/",
-      "permanent": false
-    },
-    {
-      "source": "/field/",
-      "destination": "https://gambit-d9b.pages.dev/field/",
-      "permanent": false
-    },
-    {
-      "source": "/field/:path*",
-      "destination": "https://gambit-d9b.pages.dev/field/:path*",
-      "permanent": false
-    },
-    {
-      "source": "/field-view/:asset*",
-      "destination": "https://gambit-d9b.pages.dev/field/:asset*",
-      "permanent": false
-    }
-  ],
+  "redirects": [],
   "rewrites": [
     { "source": "/api/quest", "destination": "/api/quest.mjs" },
     {
