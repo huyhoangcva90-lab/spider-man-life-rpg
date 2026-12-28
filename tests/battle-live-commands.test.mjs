@@ -64,6 +64,6 @@ test('LiveNotionBattle.init reads state only and never sends prepare or replays 
  }});
  await client.init();
  clearInterval(client.timer);
- assert.deepEqual(calls.map(c=>c.method),['GET','GET']);
+ assert.deepEqual(calls.map(c=>c.method),['GET']);
  assert.equal(calls.some(c=>c.url.includes('operation=')),false);
 });

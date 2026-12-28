@@ -99,8 +99,13 @@ export class LiveNotionBattle{
  }
  async connect(){if(!await linkGambitSession({interactive:true}))throw Error('Chưa nối được phiên. Mở Gambit bằng tài khoản đang dùng rồi thử lại.');await this.refresh({fresh:true});if(parent!==window)parent.postMessage({type:'spider:battle-connected'},location.origin);}
  async init(){
-  try{const session=await this.json('/api/notion-session');if(!session.connected)await linkGambitSession();}catch{await linkGambitSession();}
-  await this.refresh();
+  try{
+   await this.refresh();
+  }catch(error){
+   const linked=await linkGambitSession().catch(()=>false);
+   if(!linked)throw error;
+   await this.refresh();
+  }
   this.timer=setInterval(()=>{if(!document.hidden&&!this.busy)void this.refresh().catch(error=>this.onMessage(error.message));},20000);
  }
  async refresh({fresh=false}={}){if(this.loading){if(!fresh)return this.loading;await this.loading.catch(()=>{});}this.loading=(async()=>{const result=await this.json('/api/battle'+(fresh?'?fresh=1':''));this.data=result.data;
