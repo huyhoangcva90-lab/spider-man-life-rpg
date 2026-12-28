@@ -230,21 +230,21 @@ function clock() {
       continue;
     }
     content += `<path class="sector ${isCurrent?'is-current':isPast?'is-past':'is-upcoming'}" transform="translate(240 240)" d="${arc(startAngle, endAngle, inner, outer)}" fill="${isPast?'#'+[1,3,5].map(i=>Math.round(parseInt(color.slice(i,i+2),16)*.5).toString(16).padStart(2,'0')).join(''):color}" opacity="${isCurrent?1:isPast?.85:s.settings.opacity}" data-event="${e.id}" tabindex="0" role="button" aria-label="Details ${esc(e.name)} ${e.start} to ${e.end}"><title>${esc(e.name)} ${e.date} ${e.start}–${e.end}</title></path>`;
-    if (!e.routine && endAngle - startAngle > 0.14) {
+    if (!e.routine && endAngle - startAngle > 0.10) {
       const theta = (startAngle + endAngle) / 2,
         p = point(theta, (outer + inner) / 2),
         deg = ((theta * 180) / Math.PI) % 360,
         rotation = deg > 180 ? deg + 90 : deg - 90;
       const width=outer-inner, symbol=activityPaths[e.eventIcon];
       const showSymbol=symbol&&endAngle-startAngle>.20&&width>=18;
-      const showName=width>=38&&(!showSymbol||width>=58);
+      const showName=width>=28&&(!showSymbol||width>=46);
       if(showName){
-        const chars=Math.floor((width-(showSymbol?26:10))/6),title=eventDisplayName(e);
+        const chars=Math.max(12,Math.floor((width-(showSymbol?18:6))/5.1)),title=eventDisplayName(e);
         const text=title.length>chars?title.slice(0,chars-1)+'…':title;
-        const center=showSymbol?point(theta,(outer+inner)/2-8):p;
+        const center=showSymbol?point(theta,(outer+inner)/2-6):p;
         eventLabels+=`<text class="sector-text" transform="translate(${center}) rotate(${rotation})"><title>${esc(e.name)} ${e.start}–${e.end}</title>${esc(text)}</text>`;
       }
-      if(showSymbol){const spot=showName?point(theta,outer-13):p;eventLabels+=`<g class="sg-sector-activity" transform="translate(${spot[0]-8} ${spot[1]-8}) scale(.67)"><path d="${symbol}"/></g>`;}
+      if(showSymbol){const spot=showName?point(theta,outer-12):p;eventLabels+=`<g class="sg-sector-activity" transform="translate(${spot[0]-8} ${spot[1]-8}) scale(.67)"><path d="${symbol}"/></g>`;}
     }
   }
   // Labels paint after every sector, including long overnight Sleep events.
@@ -265,7 +265,7 @@ function clock() {
 }
 function toolbar(title = "Spider Time") {
   const operatorInPanel=screen==='main'&&tvaKit.options.theme;
-  return `<header class="sg-toolbar"><button data-action="${screen === "main" ? "drawer" : "back"}" aria-label="${screen === "main" ? "Open navigation menu" : "Back"}">${icon(screen === "main" ? "tasks" : "left")}</button><h1>${operatorInPanel?'':companionMarkup()}${title==='Spider Time'?`<span class="tva-brand" aria-hidden="true"><strong>TVA</strong><small>TIME VARIANCE AUTHORITY</small></span><span class="sg-visually-hidden">Spider Time</span>`:`<span class="sg-toolbar-title">${esc(title)}</span>`}</h1><button data-action="calendars" aria-label="My calendars">${icon("calendar")}</button><button data-action="${screen==="main"?"add":"reset"}" aria-label="${screen==="main"?"Thêm sự kiện":"Về giờ hiện tại"}">${icon(screen==="main"?"plus":"reset")}</button><button data-action="more" aria-label="More options">⋮</button></header>`;
+  return `<header class="sg-toolbar"><button data-action="${screen === "main" ? "spider-home" : "back"}" aria-label="${screen === "main" ? "Về trang gốc" : "Back"}">${icon("left")}</button><h1>${operatorInPanel?'':companionMarkup()}${title==='Spider Time'?`<span class="tva-brand" aria-hidden="true"><strong>TVA</strong><small>TIME VARIANCE AUTHORITY</small></span><span class="sg-visually-hidden">Spider Time</span>`:`<span class="sg-toolbar-title">${esc(title)}</span>`}</h1><button data-action="calendars" aria-label="My calendars">${icon("calendar")}</button><button data-action="${screen==="main"?"add":"reset"}" aria-label="${screen==="main"?"Thêm sự kiện":"Về giờ hiện tại"}">${icon(screen==="main"?"plus":"reset")}</button><button data-action="more" aria-label="More options">⋮</button></header>`;
 }
 function operatorPanel(){
  if(!tvaKit.options.theme)return '';
@@ -340,7 +340,7 @@ function main() {
   const d = new Date(s.date + "T12:00:00");
   return (
     toolbar() +
-    `<main class="sg-main"><section class="sg-dial-pane"><div class="sg-caption">${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}<small>${d.toLocaleDateString("en-US", { weekday: "long" })}</small></div><button class="round-button sg-month-button" data-action="month" aria-label="Open month calendar">${icon("calendar")}</button><div class="sg-clock-wrap" id="clock-wrap">${clock()}</div><div class="sg-dial-controls"><div class="sg-range"><button class="sg-hours" data-action="hours" aria-label="Khoảng giờ trên đồng hồ">${s.mode}</button>${s.mode === 24 ? `<button class="sg-hours" data-action="full-day" aria-label="Hiện trọn ngày" aria-pressed="${s.settings.fullDay}">▣</button>` : ""}</div><div class="sg-range sg-scrub-controls"><button class="sg-hours" data-action="scrub-prev" aria-label="Earlier time">${icon("left")}</button><button class="sg-hours" data-action="scrub-next" aria-label="Later time">${icon("right")}</button><button class="round-button sg-reset" data-action="reset" aria-label="Return to now">${icon("reset")}</button></div></div><span class="sg-preview-label" id="preview-label" role="status" aria-live="polite">${scrub !== null ? "Preview time · reset to return" : ""}</span>${sleepSummary()}</section><section class="sg-agenda-pane"><div class="sg-day-grip"></div>${agenda()}</section></main>${draft ? editor() : ""}`
+    `<main class="sg-main"><section class="sg-dial-pane"><div class="sg-caption">${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}<small>${d.toLocaleDateString("en-US", { weekday: "long" })}</small></div><button class="round-button sg-month-button" data-action="month" aria-label="Open month calendar">${icon("calendar")}</button><div class="sg-clock-wrap" id="clock-wrap">${clock()}</div><div class="sg-dial-controls"><div class="sg-range"><button class="sg-hours" data-action="hours" aria-label="Khoảng giờ trên đồng hồ">${s.mode}</button>${s.mode === 24 ? `<button class="sg-hours" data-action="full-day" aria-label="Hiện trọn ngày" aria-pressed="${s.settings.fullDay}">▣</button>` : ""}</div><div class="sg-range sg-scrub-controls"><button class="sg-hours" data-action="scrub-prev" aria-label="Earlier time">${icon("left")}</button><button class="sg-hours" data-action="scrub-next" aria-label="Later time">${icon("right")}</button><button class="round-button sg-reset" data-action="reset" aria-label="Return to now">${icon("reset")}</button></div></div><span class="sg-preview-label" id="preview-label" role="status" aria-live="polite">${scrub !== null ? "Preview time · reset to return" : ""}</span></section><section class="sg-agenda-pane"><div class="sg-day-grip"></div>${agenda()}</section></main>${draft ? editor() : ""}`
   );
 }
 function editor() {
@@ -483,6 +483,18 @@ function refreshClock() {
         scrub !== null ? "Preview time · reset to return" : "";
   }
 }
+function showMissMinutesEvent(event){
+ const copy=$('.tva-operator-copy p');
+ if(!copy||!event)return;
+ const now=Date.now();
+ const phase=event.a<=now&&now<event.b?'Đang diễn ra':event.b<=now?'Đã qua':'Sắp tới';
+ const range=event.allDay?'Cả ngày':`${event.start}–${event.end}`;
+ const extra=event.location?` · ${event.location}`:'';
+ copy.textContent=`${phase} · ${range} · ${eventDisplayName(event)}${extra}`;
+}
+function clearMissMinutesEvent(){
+ updateActivityFeedback();
+}
 function bindClock() {
   document.querySelectorAll(".sg-clock [data-event]").forEach((el) => {
     const open = () => {
@@ -490,8 +502,8 @@ function bindClock() {
       if (e) begin(e);
     };
     el.onclick = open;
-    const hint=()=>{const event=all().find(e=>e.id===el.dataset.event);if(!event)return;const label=$('#preview-label');if(label){label.textContent=event.start+'–'+event.end+' · '+event.name;label.title=label.textContent;label.dataset.hint='true';}document.querySelectorAll('[data-agenda-event]').forEach(row=>row.classList.toggle('is-dial-selected',row.dataset.agendaEvent===event.id));};
-    el.onpointerenter=hint;el.onfocus=hint;el.onpointerleave=()=>{const label=$('#preview-label');if(label){label.textContent=scrub!==null?'Preview time · reset to return':'';label.title='';delete label.dataset.hint;}document.querySelectorAll('.is-dial-selected').forEach(row=>row.classList.remove('is-dial-selected'));};el.onblur=el.onpointerleave;
+    const hint=()=>{const event=all().find(e=>e.id===el.dataset.event);if(!event)return;const label=$('#preview-label');if(label){label.textContent=event.start+'–'+event.end+' · '+event.name;label.title=label.textContent;label.dataset.hint='true';}showMissMinutesEvent(event);document.querySelectorAll('[data-agenda-event]').forEach(row=>row.classList.toggle('is-dial-selected',row.dataset.agendaEvent===event.id));};
+    el.onpointerenter=hint;el.onfocus=hint;el.onpointerleave=()=>{const label=$('#preview-label');if(label){label.textContent=scrub!==null?'Preview time · reset to return':'';label.title='';delete label.dataset.hint;}clearMissMinutesEvent();document.querySelectorAll('.is-dial-selected').forEach(row=>row.classList.remove('is-dial-selected'));};el.onblur=el.onpointerleave;
     el.onkeydown = (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -644,6 +656,16 @@ function render() {
     }[screen]() +
     `<dialog id="editor"></dialog><dialog class="sg-drawer" id="nav-drawer"></dialog>`;
   bind();
+  document.querySelectorAll('.sg-agenda-pane [data-agenda-event]').forEach((row) => {
+    const show = () => {
+      const event = all().find((e) => e.id === row.dataset.agendaEvent);
+      if (event) showMissMinutesEvent(event);
+    };
+    row.onpointerenter = show;
+    row.onfocusin = show;
+    row.onpointerleave = clearMissMinutesEvent;
+    row.onfocusout = clearMissMinutesEvent;
+  });
   missMinutes.attach($('.mm-companion'),{busy:sources.loading,unavailable:!sources.loading&&!sources.googleConnected});
   const detail=$('#sg-event-detail');
   if(detail.open&&tvaKit.options.theme){
@@ -984,7 +1006,7 @@ function action(a) {
     dialog('TVA appearance & sound',`<div class="tva-options"><label><input type="checkbox" name="tvaTheme" ${prefs.theme?'checked':''}>TVA colors & subtle effects</label><label><input type="checkbox" name="tvaSound" ${prefs.sound?'checked':''}>Interface sounds</label><label>Volume <input type="range" name="tvaVolume" min="0" max="30" value="${Math.round(prefs.volume*100)}"></label><small>Sounds start after you interact. No background music.</small><a href="./tva-kit/index.html" target="_blank" rel="noopener">Explore the TVA design & sound library ↗</a></div>`,fd=>{tvaKit.configure({theme:fd.has('tvaTheme'),sound:fd.has('tvaSound'),volume:Number(fd.get('tvaVolume'))/100});render();});return;
   }
   timeFeedback(a==='source-refresh'?'scan':a==='close-editor'?'close':'key');
-  if(a==='spider-home'){parent.postMessage({type:'spider:gambit-home'},location.origin);return;}
+  if(a==='spider-home'){if(parent!==window)parent.postMessage({type:'spider:gambit-home'},location.origin);else location.href='../../index.html';return;}
   if(a==='source-refresh')return loadSources({force:true,feedback:true});
   if(a==='session-connect'){void linkGambitSession({interactive:true}).then(ok=>{if(ok)loadSources({force:true});else toast('Mở Gambit bằng phiên đang dùng rồi thử lại.');});return;}
   if(a==='google-connect'){window.open('/api/google/start','_blank','noopener');return;}

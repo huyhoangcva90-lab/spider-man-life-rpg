@@ -22,7 +22,7 @@ html:not([data-pk-embed]) .game-primary-nav button.active>span{display:block;pos
 }
 /* PC: float the 5 compact icons vertically to the left of Spider-Man without shifting the Battle screen. */
 @media(min-width:769px){
- html:not([data-pk-embed]) body:not([data-game-mode="MAP"]) #tracker-main>.game-primary-nav{
+ html:not([data-pk-embed]) body:not([data-game-mode="MAP"]):not([data-field-immersive="true"]) #tracker-main>.game-primary-nav{
   left:14px!important;right:auto!important;top:48%!important;bottom:auto!important;
   transform:translateY(-50%)!important;display:flex!important;flex-direction:column;align-items:center;gap:4px;
   width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;min-height:0;
