@@ -66,6 +66,7 @@ export class EffekseerVfxOverlay {
       width: '100%',
       height: '100%',
       pointerEvents: 'none',
+      mixBlendMode: 'screen',
       zIndex: '13'
     });
 
