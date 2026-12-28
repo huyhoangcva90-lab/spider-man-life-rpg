@@ -9,9 +9,70 @@ body[data-live-notion] {
 body[data-live-notion][data-mode=native] .hud {
   position: relative;
   z-index: 1;
-  padding: 10px clamp(10px,2.3vw,30px);
-  border-bottom: 2px solid #395878;
-  background: linear-gradient(105deg,#252d49,var(--arena-ink) 68%);
+  padding: 10px clamp(10px,2.3vw,26px);
+  border-bottom: 3px solid #040914;
+  box-shadow: inset 0 -1px 0 #5386af;
+  background: linear-gradient(180deg,#1d2d4e 0%,#0c1528 100%);
+}
+body[data-live-notion] .hud-hero-block {
+  display: grid !important;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: center;
+  gap: 6px 12px;
+}
+body[data-live-notion] .hud-portrait {
+  grid-row: 1 / span 2;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #040914;
+  box-shadow: inset 0 0 0 2px #ffd25a, 2px 3px 0 #040914;
+  background: radial-gradient(circle at 50% 35%, #2a4673, #0b1426);
+}
+body[data-live-notion] .hud-portrait img {
+  width: 38px;
+  height: 38px;
+  image-rendering: pixelated;
+}
+body[data-live-notion] .hud-hero-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+body[data-live-notion] .hud-hero-meta strong {
+  color: #ffd866;
+  font: 700 18px/1.1 'Silkscreen',monospace;
+  text-shadow: 2px 2px 0 #040914;
+}
+body[data-live-notion] .hud-hero-meta span {
+  font-size: 11px;
+  color: #9dc5de;
+}
+body[data-live-notion] .hud .round {
+  border: 2px solid #040914;
+  box-shadow: inset 0 0 0 1px #ffd25a88, 3px 3px 0 #040914;
+  background: #0d182d;
+}
+body[data-live-notion] .hud .round b {
+  color: #ffd866;
+  text-shadow: 2px 2px 0 #040914;
+}
+body[data-live-notion] #native-actions > button {
+  border: 2px solid #040914 !important;
+  box-shadow: inset 0 1px 0 #ffffff2e, 3px 3px 0 #040914 !important;
+  border-radius: 3px !important;
+}
+body[data-live-notion] #native-actions > button[aria-pressed=true] {
+  box-shadow: inset 0 0 0 2px #ffd866, 3px 3px 0 #040914 !important;
+}
+body[data-live-notion] #native-actions button .action-index img {
+  width: 28px;
+  height: 28px;
+  image-rendering: pixelated;
+  border: 1px solid #040914;
+  background: #091324;
 }
 
 body[data-live-notion] .hud > div:first-child > strong {
