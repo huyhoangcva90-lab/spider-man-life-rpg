@@ -1,5 +1,5 @@
 const SEEN_KEY = 'spider_opening_v1';
-export const OPENING_DURATION = 2700;
+export const OPENING_DURATION = 2250;
 
 export function shouldPlayOpening({ search = '', embedded = false, reducedMotion = false, seen = false } = {}) {
   const query = new URLSearchParams(search);
@@ -100,49 +100,90 @@ export async function playOpening({ document: doc = document, window: win = wind
       if (stopped) return;
       const t = (now - start) / 1000;
       if (!authRequired && t >= OPENING_DURATION / 1000) return finish();
-      const w = win.innerWidth, h = win.innerHeight, dpr = Math.min(win.devicePixelRatio || 1, 1.5);
+      const w = win.innerWidth, h = win.innerHeight, dpr = Math.min(win.devicePixelRatio || 1, 2);
       if (canvas.width !== Math.round(w*dpr) || canvas.height !== Math.round(h*dpr)) {
         canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr);
       }
       ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h); ctx.imageSmoothingEnabled = false;
-      const landing = Math.min(t / .95, 1), ease = 1 - (1-landing)**3;
-      const x = w*.5, scale = w<600?1.5:2, sw=actor.width/77, sh=actor.height;
-      const y = -sh*scale + ((authRequired ? h*.24 : h*.38)+sh*scale)*ease;
-      if (authRequired || t < 1.45) {
-        ctx.strokeStyle = '#dceef4'; ctx.lineWidth = 2;
-        ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,y-sh*scale/2+4);ctx.stroke();
-        const frame=Math.min(76,Math.floor(t*12));
-        ctx.drawImage(actor,frame*sw,0,sw,sh,x-sw*scale/2,y-sh*scale/2,sw*scale,sh*scale);
-      }
-      if (t > 1.22) {
-        const shot = Math.min((t-1.22)/.32,1), cx=w*.5, cy=h*.47;
-        ctx.strokeStyle='#edf8fa';ctx.lineWidth=2+shot*2;
-        ctx.beginPath();ctx.moveTo(x+25,y);ctx.lineTo(cx,cy);ctx.stroke();
-        const radius = 5+shot**3*Math.hypot(w,h)*.7;
-        ctx.save();ctx.translate(cx,cy);ctx.globalAlpha=authRequired?0.45:(t>2?Math.max(0,1-(t-2)/.65):1);
-        for(let spoke=0;spoke<10;spoke++){
-          const angle=spoke*Math.PI/5;
-          ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(angle)*radius,Math.sin(angle)*radius);ctx.stroke();
-        }
-        for(let ring=1;ring<=5;ring++){
-          const r=radius*ring/5;
-          ctx.beginPath();
-          for(let spoke=0;spoke<=10;spoke++){
-            const a=spoke*Math.PI/5, px=Math.cos(a)*r,py=Math.sin(a)*r;
-            if(!spoke)ctx.moveTo(px,py);
-            else {const mid=a-Math.PI/10;ctx.quadraticCurveTo(Math.cos(mid)*r*.7,Math.sin(mid)*r*.7,px,py);}
-          }
-          ctx.stroke();
-        }
+      const landing = Math.min(t / .88, 1);
+      const easeOutBack = 1 + 1.15 * (landing - 1)**3 + 0.15 * (landing - 1)**2;
+      const targetY = authRequired ? h * .24 : h * .40;
+      const scale = w < 600 ? 2 : 3, sw = actor.width / 77, sh = actor.height;
+      const zipUp = !authRequired && t > 1.25 ? Math.min((t - 1.25) / .42, 1) : 0;
+      const zipEase = zipUp * zipUp * zipUp;
+      const sway = Math.sin(t * 5.2) * (1 - landing) * 5;
+      const x = Math.round(w * .5 + sway);
+      const baseY = -sh * scale + (targetY + sh * scale) * easeOutBack;
+      const y = baseY - zipEase * (targetY + sh * scale * 1.2);
+      const spiderAlpha = zipUp > 0 ? Math.max(0, 1 - zipUp * 1.15) : 1;
+
+      if (spiderAlpha > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = spiderAlpha;
+        // Subtle spotlight behind Spider-Man on the dark backdrop
+        const glow = ctx.createRadialGradient(x, y, 8, x, y, sh * scale * 1.45);
+        glow.addColorStop(0, 'rgba(84, 182, 208, 0.18)');
+        glow.addColorStop(0.55, 'rgba(240, 100, 92, 0.07)');
+        glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(x, y, sh * scale * 1.45, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crisp silk web strand with soft rim
+        const lineTopY = 0;
+        const lineEndY = Math.max(0, y - sh * scale * .42);
+        ctx.strokeStyle = 'rgba(130, 210, 232, 0.35)';
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(x, lineTopY); ctx.lineTo(x, lineEndY); ctx.stroke();
+        ctx.strokeStyle = '#eef8fb';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(x, lineTopY); ctx.lineTo(x, lineEndY); ctx.stroke();
+
+        const frame = Math.min(76, Math.floor(t * 14));
+        ctx.drawImage(actor, frame * sw, 0, sw, sh, Math.round(x - sw * scale / 2), Math.round(y - sh * scale / 2), sw * scale, sh * scale);
         ctx.restore();
       }
-      if (authRequired && t >= 1.5 && loginForm.hidden) {
+
+      if (t > 1.05) {
+        const shot = Math.min((t - 1.05) / .38, 1);
+        const shotEase = 1 - (1 - shot)**3;
+        const cx = w * .5, cy = authRequired ? h * .45 : h * .46;
+        const webAlpha = authRequired ? 0.32 * shotEase : (t > 1.48 ? Math.max(0, 1 - (t - 1.48) / .55) : 0.75 * shotEase);
+        if (webAlpha > 0.01) {
+          const radius = 12 + shotEase * Math.hypot(w, h) * .62;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.globalAlpha = webAlpha;
+          ctx.strokeStyle = 'rgba(220, 242, 248, 0.78)';
+          ctx.lineWidth = 1.4;
+          for (let spoke = 0; spoke < 12; spoke++) {
+            const angle = spoke * Math.PI / 6;
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius); ctx.stroke();
+          }
+          for (let ring = 1; ring <= 4; ring++) {
+            const r = radius * ring / 4;
+            ctx.beginPath();
+            for (let spoke = 0; spoke <= 12; spoke++) {
+              const a = spoke * Math.PI / 6, px = Math.cos(a) * r, py = Math.sin(a) * r;
+              if (!spoke) ctx.moveTo(px, py);
+              else { const mid = a - Math.PI / 12; ctx.quadraticCurveTo(Math.cos(mid) * r * .82, Math.sin(mid) * r * .82, px, py); }
+            }
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+      if (authRequired && t >= 1.35 && loginForm.hidden) {
         loginForm.hidden = false;
         loginForm.querySelector('input')?.focus();
       }
-      dialog.style.setProperty('--opening-cover', String(authRequired ? 0.96 : (t>1.65?Math.max(0,1-(t-1.65)/.65):1)));
-      dialog.dataset.phase = t<1?'swing':t<1.54?'shoot':'reveal';
-      if (!authRequired || t < 1.65) raf=win.requestAnimationFrame(paint);
+      const revealP = !authRequired && t > 1.48 ? Math.min((t - 1.48) / .72, 1) : 0;
+      const revealEase = 1 - (1 - revealP)**3;
+      dialog.style.setProperty('--opening-cover', String(authRequired ? 0.96 : (1 - revealEase)));
+      dialog.style.setProperty('--opening-zoom', String(1 + revealEase * 0.04));
+      dialog.dataset.phase = t < 0.95 ? 'swing' : t < 1.48 ? 'shoot' : 'reveal';
+      if (!authRequired || t < 1.55) raf = win.requestAnimationFrame(paint);
     }
     raf=win.requestAnimationFrame(paint);
   } catch { finish(); } // A decorative intro can never prevent entry to the app.
