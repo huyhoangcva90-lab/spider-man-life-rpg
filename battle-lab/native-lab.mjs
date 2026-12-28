@@ -10,7 +10,8 @@ import {loadLinkedEncounter,subwayMissionId} from './linked-encounter.mjs';
 import {LiveNotionBattle,liveBattleView,liveSkillReason,liveGadgetReason,liveEffectLabel,needsPatrolSetup,expiredOngoingBattle,commandDeck} from './live-notion.mjs?build=focus-9';
 import {cueIcon,impactKind,statusCap,effectTooltip} from './battle-cues.mjs?build=status-cues-1';
 import { TurnVfxOverlay } from '../js/game/TurnVfxOverlay.mjs';
-const $=id=>document.getElementById(id),S=2.3;let GROUND=345,turnVfx=null;
+import { EffekseerVfxOverlay } from '../js/game/EffekseerVfxOverlay.mjs';
+const $=id=>document.getElementById(id),S=2.3;let GROUND=345,turnVfx=null,effekseerVfx=null;
 const put=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
 export async function installNativeLab({game,getEnemies,setTarget,onModeChange}){
  let liveMode=new URLSearchParams(location.search).get('sandbox') !== '1';
@@ -106,6 +107,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  const getTarget=()=>battle.target;
  const arena=canvas.parentElement;
  turnVfx=arena?new TurnVfxOverlay(arena):null;
+ effekseerVfx=arena?new EffekseerVfxOverlay(arena):null;
  const locationLabel=arena.querySelector('.location');
  const mapBackdrop=document.createElement('img');
  const commandInfo=document.createElement('p');
@@ -601,7 +603,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
      if(foe.breakMeter>=(foe.breakMax||100)){foe.breakMeter=0;addFx('Explosion',1);addFx('Vulnerable',2);foe.hp=Math.max(0,foe.hp-15);}
     }
    }
-   for(const ev of events){const fxKind=selected.kind==='web'||selected.kind==='pull'?'web':selected.kind==='special'?'lightning':ev.damage>=35?'crit':'slash';turnVfx?.play(fxKind,foeX(ev.target)/canvas.width,0.68);}
+   for(const ev of events){const fxKind=selected.kind==='web'||selected.kind==='pull'?'web':selected.kind==='special'?'lightning':ev.damage>=35?'crit':'slash';turnVfx?.play(fxKind,foeX(ev.target)/canvas.width,0.68);void effekseerVfx?.play(fxKind,foeX(ev.target)/canvas.width,0.64);}
   }else{
    battle.hero.bp=Math.min(battle.hero.maxBp||10,(battle.hero.bp||0)+2);
    battle.hero.effects=[...(battle.hero.effects||[]).filter(e=>e.name!=='Spider-Sense'&&e.name!=='Barrier'),{name:'Spider-Sense',remaining:2},{name:'Barrier',remaining:2}];
@@ -619,7 +621,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  }
  function nextEnemy(){const index=enemyQueue.shift();if(index===undefined){enemyAction=null;nextPlayerTurn(battle);tickLocalEffects();setTarget(battle.target);elapsed=0;showMessage('Lượt '+battle.round+' · chọn mục tiêu và chiêu tiếp theo.');renderMoves();renderBattle();return;}const enemy=battle.enemies[index],meta=game.enemies[enemy.id],plan=enemyPlan(meta,enemy.id,battle.round);enemyAction={index,plan,elapsed:0,resolved:false,result:null};if(enemy.bound>0||enemy.airborne>1){enemyAction.result=enemyTurn(battle,index);enemyAction.resolved=true;enemyAction.plan.duration=.65;showMessage(enemy.name+' bỏ lượt.');}else showMessage(enemy.name+' đang tấn công.');renderBattle();}
  function resolveEnemy(){if(!enemyAction||enemyAction.resolved)return;enemyAction.result=enemyTurn(battle,enemyAction.index);enemyAction.resolved=true;const enemy=battle.enemies[enemyAction.index],result=enemyAction.result;showMessage(result.evaded?'Spider-Man né đòn của '+enemy.name:enemy.name+' gây '+(result.damage||0)+' sát thương.');impact([{text:result.evaded?'DODGE!':'−'+(result.damage||0),x:245}],'enemy');
-  turnVfx?.play(result.evaded?'shield':'hit',245/canvas.width,0.68);renderBattle();}
+  turnVfx?.play(result.evaded?'shield':'hit',245/canvas.width,0.68);void effekseerVfx?.play(result.evaded?'shield':'hit',245/canvas.width,0.64);renderBattle();}
  const groups=[['all','Tất cả'],['basic','Combo / cận chiến'],['web','Webbings / Web-Pull'],['air','Trên không'],['defense','Né / đu tơ'],['special','Web Shooters']];
  const foeX=i=>liveMode&&canvas.clientWidth<500?(battle.enemies.length===1?590:battle.enemies.length===2?475+i*230:415+i*165):(battle.enemies.length===1?825:battle.enemies.length===2?700+i*285:650+i*220);
  const reactionTail=Math.max(...Object.values(game.enemies).map(a=>sequenceDuration(a,['Downbounce','Downgetup'])))+1.4;
