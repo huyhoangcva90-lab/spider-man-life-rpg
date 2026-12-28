@@ -40,7 +40,7 @@ test('Field apps stay embedded and Habit opens the HelloHabit section', () => {
       assert.equal(opened.at(-1), app === 'habits' ? 'HABITS' : app==='todo'?'QUESTS':'FIELD');
       assert.equal(controller.fieldAppId, ['habits','todo'].includes(app) ? null : app);
     }
-    assert.equal(fieldAppUrl('launcher'), 'https://gambit-d9b.pages.dev/field/index.html');
+    assert.equal(fieldAppUrl('launcher'), './field/index.html');
     assert.equal(fieldAppUrl('unknown'), null);
   assert.equal(personalFieldDestination('habits'), 'HABITS');
   assert.equal(personalFieldDestination('todo'), 'QUESTS');
@@ -67,11 +67,11 @@ test('main menu offers one Habit and one Quest entry', () => {
   } finally { if (previous === undefined) delete globalThis.window; else globalThis.window = previous; }
 });
 
-test('Spider Systems offers one Quest and one Habit entry without the duplicate tracker', () => {
+test('Spider Systems excludes Time, Todo, Quest, and Habit which have dedicated sections', () => {
   const html=ActionRpgController.prototype.renderSpiderSystems.call({});
-  assert.equal((html.match(/data-open-system-section="QUESTS"/g)||[]).length,1);
-  assert.equal((html.match(/data-open-system-section="HABITS"/g)||[]).length,1);
-  assert.doesNotMatch(html,/HABIT TRACKER|LIFE RESET 66|field-tools\/apps\/todo\/index.html/);
+  assert.equal((html.match(/data-open-system-section="QUESTS"/g)||[]).length,0);
+  assert.equal((html.match(/data-open-system-section="HABITS"/g)||[]).length,0);
+  assert.doesNotMatch(html,/TIME TABLE|HABIT TRACKER|LIFE RESET 66|field-tools\/apps\/todo\/index\.html/);
 });
 
 test('Life OS bookmarks redirect to the single launcher or the requested canonical app', () => {
