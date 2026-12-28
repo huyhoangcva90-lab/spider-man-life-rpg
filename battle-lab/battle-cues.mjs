@@ -15,6 +15,7 @@ const statusArt = {
   'Freeze': ['ice','M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 4l3 3 3-3M9 20l3-3 3 3M5 9l1 4-4 1M19 9l-1 4 4 1'],
   'Frozen': ['ice','M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 4l3 3 3-3M9 20l3-3 3 3'],
   'Chill': ['ice','M12 3v18M5 8l14 8M19 8 5 16'],
+  'Chilled': ['ice','M12 3v18M5 8l14 8M19 8 5 16'],
   'Break': ['burst','m12 2 2.4 5.5 6-.8-3.8 4.8 4.2 4.4-5.9-1.1L12 22l-2.9-5.2-5.9 1.1 4.2-4.4L3.6 6.7l6 .8Z'],
   'Burst': ['burst','m12 2 2.4 5.5 6-.8-3.8 4.8 4.2 4.4-5.9-1.1L12 22l-2.9-5.2-5.9 1.1 4.2-4.4L3.6 6.7l6 .8Z'],
   'Explosion': ['burst','m12 2 2.4 5.5 6-.8-3.8 4.8 4.2 4.4-5.9-1.1L12 22l-2.9-5.2-5.9 1.1 4.2-4.4L3.6 6.7l6 .8Z'],
@@ -48,7 +49,7 @@ const statusNames={
  'Webbed':'DÍNH TƠ','Web Buildup':'TÍCH TƠ','Shock':'ĐIỆN GIẬT','Stun':'CHOÁNG',
  'Burn':'BỎNG','Bleed':'CHẢY MÁU','Poison':'TRÚNG ĐỘC','Regeneration':'HỒI PHỤC',
  'Barrier':'LÁ CHẮN','Guarded':'PHÒNG THỦ','Spider-Sense':'GIÁC QUAN NHỆN','Smoke':'MÀN KHÓI','Airborne':'HẤT TUNG',
- 'Freeze':'ĐÓNG BĂNG','Frozen':'ĐÓNG BĂNG','Chill':'BĂNG GIÁ','Break':'NỔ','Burst':'NỔ','Explosion':'NỔ',
+ 'Freeze':'ĐÓNG BĂNG','Frozen':'ĐÓNG BĂNG','Chill':'TÍCH BĂNG','Chilled':'BĂNG GIÁ','Break':'NỔ','Burst':'NỔ','Explosion':'NỔ',
  'Vulnerable':'YẾU ĐIỂM','Exposed':'LỘ SƠ HỞ','Marked':'ĐÁNH DẤU','Corrosion':'ĂN MÒN','Weaken':'SUY YẾU','Rage':'CUỒNG NỘ'
 };
 
@@ -74,8 +75,8 @@ const statusDescriptions={
  'Smoke':'Giảm độ chính xác của đòn đánh tới.',
  'Airborne':'Đang bị hất tung trên không.',
  'Freeze':'Đóng băng · khóa hoặc làm chậm lượt đánh.',
- 'Frozen':'Đóng băng · khóa hoặc làm chậm lượt đánh.',
- 'Chill':'Băng giá · giảm tốc & tích tụ Đóng Băng.',
+ 'Frozen':'Đòn trực tiếp gây sát thương kế tiếp chắc chắn trúng chí mạng.',
+ 'Chill':'Đủ ngưỡng sẽ tạo Băng Giá hoặc Đóng Băng.',
  'Break':'Phá giáp · đủ 100% sẽ kích Nổ.',
  'Burst':'Kích nổ sát thương diện rộng.',
  'Explosion':'Nổ phá giáp · gây thêm sát thương & Yếu Điểm.',
@@ -90,6 +91,11 @@ const statusDescriptions={
 export function effectTooltip(effect){
  const name=statusNames[effect?.name]||effect?.name||'';
  const parts=[name];
+ if(effect?.name==='Frozen'&&(typeof effect.skipPending==='boolean'||typeof effect.critPending==='boolean')){
+  if(effect.skipPending)parts.push('Bỏ 1 hành động');
+  if(effect.critPending)parts.push(statusDescriptions.Frozen);
+  return parts.join(' · ');
+ }
  if(effect?.remaining>0)parts.push(`Còn ${effect.remaining} lượt`);
  if(effect?.stacks>1)parts.push(`×${effect.stacks} tầng`);
  if(effect?.meter>0)parts.push(`${effect.meter}/${effect.maxMeter??100}`);

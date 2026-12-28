@@ -187,15 +187,15 @@ export class NotionGamePresenter {
     this.ui.text('arena-turn-value',`${n(p['Combat Turn']??enemy?.['Combat Turn'])}${Number.isFinite(p['Current Wave'])?' · ĐỢT '+p['Current Wave']:''}`);
     this.ui.text('enemy-hp-text', `${n(enemyHp(enemy))} / ${n(enemy?.['Max HP'])}`);
     this.ui.width('enemy-hp-fill', enemy?.['Max HP'] > 0 ? enemyHp(enemy) / enemy['Max HP'] * 100 : 0);
-    const log = battleLogs(this.data?.logs||[],p['Battle ID']).find(log=>log['V4 Mode']!=='QA');
+    const log = battleLogs(this.data?.logs||[],p['Battle ID']).find(log=>log['Mode']!=='QA');
     const result=combatLogView(log,this.view().enemies);
     const pendingText=({rejected:'YÊU CẦU BỊ TỪ CHỐI',error:'KẾT QUẢ CẦN ĐỐI CHIẾU',waiting:'CHƯA XÁC NHẬN KẾT QUẢ'})[result.resolution];
     this.ui.text('combat-log-line',log?(result.pending?pendingText:result.outcome+(result.damage!==null?' · '+result.damage+' DMG':'')+(result.targets.length?' · '+result.targets.map(target=>target.Boss).join(', '):'')):'Chưa có kết quả đòn đánh từ Notion.');
   }
 
   missionContent(){
-    const view=this.view(),mission=view.missions[0],brief=missionBrief(mission,view.enemies);
-    return '<small>MISSION // '+e(mission?.Status||'CHƯA CHỌN')+'</small><h3>'+e(mission?.Encounter||'Chưa chọn mission trong Hero')+'</h3>'+(brief.waves.length?'<ol class="notion-wave-list">'+brief.waves.map(wave=>'<li><strong>'+e(wave.label)+'</strong><span>'+e(wave.text)+'</span></li>').join('')+'</ol>':'<p>Chưa có cấu hình đợt trong mission.</p>')+(brief.mismatch?'<p class="notion-source-warning">Nhóm quái đang chọn trong Hero khác nhóm của mission này. Kiểm tra hai quan hệ trên Notion trước khi đánh.</p>':'')+'<p class="hero-preview-note">Các đợt là kế hoạch trong mission; chưa có dữ liệu xác nhận đợt hiện tại. Chọn quái trên web chỉ đổi phần xem.</p>'+(mission?link(mission.sourceUrl,'MỞ MISSION'):link(HERO_URL,'CHỌN MISSION TRONG HERO'));
+    const view=this.view(),mission=view.missions[0],brief=missionBrief(mission,this.data?.enemies,view.enemies);
+    return '<small>MISSION // '+e(mission?.Status||'CHƯA CHỌN')+'</small><h3>'+e(mission?.Encounter||'Chưa chọn mission trong Hero')+'</h3>'+(brief.waves.length?'<ol class="notion-wave-list">'+brief.waves.map(wave=>'<li><strong>'+e(wave.label)+'</strong><span>'+e(wave.text)+'</span></li>').join('')+'</ol>':'<p>Chưa có cấu hình đợt trong mission.</p>')+(brief.mismatch?'<p class="notion-source-warning">Nhóm quái đang chọn trong Hero khác nhóm của mission này. Kiểm tra hai quan hệ trên Notion trước khi đánh.</p>':'')+(mission?link(mission.sourceUrl,'MỞ MISSION'):link(HERO_URL,'CHỌN MISSION TRONG HERO'));
   }
   showMissionDetail(){
     let detail=document.getElementById('notion-mission-detail');if(!detail){detail=document.createElement('aside');detail.id='notion-mission-detail';detail.className='notion-skill-detail notion-mission-detail';document.getElementById('action-rpg-screen').appendChild(detail);}
@@ -329,10 +329,12 @@ export class NotionGamePresenter {
 
   renderMissions() {
     const v = this.view();
-    return `<div class="notion-view-banner"><div><strong>MISSION ĐÃ CHỌN TRONG HERO</strong><p>Địch và từng wave giữ nguyên theo dữ liệu Notion.</p></div>${link(HERO_URL, 'CHỌN MISSION')}</div>${v.missions.map((mission) => {
+    return `<div class="notion-view-banner"><div><strong>MISSION ĐÃ CHỌN TRONG HERO</strong><p>Thực hiện và lưu trong Notion; app chỉ hiển thị trận, wave và thưởng dự kiến.</p></div>${link(HERO_URL, 'MỞ HERO TRONG NOTION')}</div>${v.missions.map((mission) => {
       const enemies = linkedRecords(this.data.enemies, mission['Bosses & Minions']);
-      const mismatch = v.enemies.some((enemy) => !enemies.some((record) => sameId(record.id, enemy.id)));
-      return `<article class="notion-record-card notion-mission-card"><small>${e(mission.Status)}</small><h3>${e(mission.Encounter)}</h3><p>Địch liên kết: ${e(enemies.map((enemy) => enemy.Boss).join(', ') || 'Chưa chọn')}</p>${mismatch ? '<p class="notion-source-warning">Mục tiêu trong Hero đang khác nhóm địch liên kết của Mission. Kiểm tra lựa chọn trên Notion.</p>' : ''}<ol>${['Turn 1 (Wave 1)', 'Turn 2 (Wave 2)', 'Turn 3 (Boss / Climax)', 'Turn 4 (Bonus / Phase 2)'].filter((key) => mission[key]).map((key) => `<li><b>${e(key)}</b><p>${e(mission[key])}</p></li>`).join('')}</ol>${link(mission.sourceUrl, 'XEM MISSION NOTION')}</article>`;
+      const brief=missionBrief(mission,this.data.enemies,v.enemies);
+      const mapName=linkedRecords(this.data.maps, mission['Arena Map']).map(m=>m.Map).filter(Boolean).join(', ');
+      const rewardText=Number.isFinite(mission['Reward XP'])||Number.isFinite(mission['Reward Gold'])?[Number.isFinite(mission['Reward XP'])?`${mission['Reward XP']} EXP`:null,Number.isFinite(mission['Reward Gold'])?`${mission['Reward Gold']} Gold`:null].filter(Boolean).join(' · '):'';
+      return `<article class="notion-record-card notion-mission-card"><small>${e(mission.Status)}</small><h3>${e(mission.Encounter)}</h3>${mapName?`<p>Bản đồ: ${e(mapName)}</p>`:''}<p>Địch liên kết: ${e(enemies.map((enemy) => enemy.Boss).join(', ') || 'Chưa chọn')}</p>${rewardText?`<p>Thưởng dự kiến: ${e(rewardText)}</p>`:''}${brief.mismatch ? '<p class="notion-source-warning">Mục tiêu trong Hero đang khác nhóm địch liên kết của Mission. Kiểm tra lựa chọn trên Notion.</p>' : ''}<ol>${brief.waves.map(wave=>`<li><b>${e(wave.label)}</b><p>${e(wave.text)}</p></li>`).join('')}</ol>${link(mission.sourceUrl, 'MỞ MISSION TRONG NOTION')}</article>`;
     }).join('') || '<p>Chưa có Mission trong Hero.</p>'}`;
   }
 

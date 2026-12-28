@@ -19,7 +19,7 @@ test('newly equipped live skills remain inspectable while the saved catalog is s
 });
 test('Skill cells show recognizable icons and use confirmed V4 resource fields',()=>{
  const l=loadout();
- l.catalog.skills[0]={...l.catalog.skills[0],Skill:'Spider Shock','Skill Type':'Active','V4 Cost Ready':true,'BP Cost':3,'Focus Cost':0,'Energy Cost':99,Cooldown:2};
+ l.catalog.skills[0]={...l.catalog.skills[0],Skill:'Spider Shock','Skill Type':'Active','Cost Ready':true,'BP Cost':3,'Focus Cost':0,'Energy Cost':99,Cooldown:2};
  l.render('SKILLS');
  assert.match(l.deck(),/data-hero-icon="shock"/);
  const cards=l.cards();
@@ -29,8 +29,9 @@ test('Skill cells show recognizable icons and use confirmed V4 resource fields',
  assert.doesNotMatch(cards,/99|EN cũ/);
  assert.match(l.detail(),/data-hero-icon="shock"/);
 });
-test('equip writes only the requested relation after inspection and confirms the saved build',async()=>{
- const l=loadout();l.tab='SUITS';l.inspectIds.SUITS='next';let writes=0;const old=globalThis.fetch;
- globalThis.fetch=async(url,options={})=>{const write=options.method==='PATCH';if(write){writes++;assert.deepEqual(JSON.parse(options.body),{properties:{'Equipped Suit':{relation:[{id:'next'}]}}});}return {ok:true,json:async()=>({data:{id:'hero',properties:{'Equipped Suit':{type:'relation',relation:[{id:write?'next':'old'}]}}}})};};
- try{await l.choose('next');assert.equal(writes,1);assert.deepEqual(l.profile()['Equipped Suit'],['next']);assert.match(l.message,/Đã lưu lựa chọn/);}finally{globalThis.fetch=old;}
+test('changing a build links to Hero in Notion even with a connected session',()=>{
+ const l=loadout();l.tab='SUITS';l.inspectIds.SUITS='next';
+ assert.match(l.detail(),/<a[^>]*href="https:\/\/www.notion.so\/3d2d787636c68160915ecd84c823577f"[^>]*>ĐỔI BUILD TRONG NOTION/);
+ assert.doesNotMatch(l.detail(),/data-loadout-choose/);
+ assert.deepEqual(l.profile()['Equipped Suit'],['old']);
 });

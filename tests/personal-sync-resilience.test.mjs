@@ -17,7 +17,7 @@ test('a mutation during an old read queues a fresh read after it, without restor
 });
 test('a full cache does not turn a confirmed live read into an offline failure',async()=>{
  const store=new SpiderPersonalStore({storage:{getItem:()=>null,setItem:()=>{throw new Error('QuotaExceededError');}},sessionReader:async()=>({connected:true}),fetcher:async url=>response(url.includes(DB.habits)?[habit()]:[])});
- await store.refresh();assert.equal(store.connected,true);assert.equal(store.data.habits.length,1);assert.ok(store.writable.has('habits'));assert.match(store.status,/Notion đã cập nhật/);
+ await store.refresh();assert.equal(store.connected,true);assert.equal(store.data.habits.length,1);assert.ok(store.writable.has('habits'));assert.match(store.status,/^Notion updated/);assert.match(store.status,/Chưa lưu được bản ngoại tuyến/);
 });
 test('malformed cached collection types do not crash the personal views',()=>{
  const store=new SpiderPersonalStore({storage:{getItem:key=>key===PERSONAL_CACHE_KEY?JSON.stringify({habits:'wrong',tasks:{},activeQuests:null,habitPlans:[null],quests:4}):null,setItem:()=>{}}});

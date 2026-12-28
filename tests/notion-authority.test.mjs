@@ -4,6 +4,7 @@ import { publicGameRecord, selectedGameView, skillIds, logFingerprint } from '..
 import { notionSkillAnimation } from '../js/game/NotionSkillAnimation.js';
 import { PhaseOneGameEngine } from '../js/game/PhaseOneGameEngine.js';
 import { readNotionGameState } from '../server/notion-game-reader.mjs';
+import { missionBrief } from '../js/game/GamePresentation.mjs';
 import gameStateHandler from '../api/game-state.mjs';
 
 test('public game projection preserves formula values and zeros while excluding private and unapproved fields', () => {
@@ -69,4 +70,28 @@ test('the public display endpoint rejects mutation requests', async () => {
   await gameStateHandler({ method: 'POST', query: { path: '/v1/search' } }, { status(value) { code = value; return this; }, json(value) { body = value; } });
   assert.equal(code, 405);
   assert.equal(body.ok, false);
+});
+
+test('mission briefs load and label enemies linked only from later Notion waves', async () => {
+  const relation = (...ids) => ({ type: 'relation', relation: ids.map(id => ({ id })) });
+  const title = name => ({ type: 'title', title: [{ plain_text: name }] });
+  const records = {
+    hero: { '🚨 Missions': relation('mission'), '👹 Bosses & Minion': relation('first') },
+    mission: { Encounter: title('Patrol'), 'Bosses & Minions': relation('first'),
+      'Wave 1': relation('first'), 'Wave 6': relation('boss'),
+      'Turn 1 (Wave 1)': { type:'rich_text', rich_text:[{ plain_text:'Old draft' }] } },
+    first: { Boss: title('Drone') },
+    boss: { Boss: title('Master Mold') }
+  };
+  const data = await readNotionGameState('test-token', { fetcher: async url => {
+    if (url.endsWith('/query')) return Response.json({ results: [] });
+    const id=url.split('/').at(-1), properties=id==='3d2d7876-36c6-8160-915e-cd84c823577f'?records.hero:records[id];
+    assert.ok(properties, `Unexpected Notion page ${id}`);
+    return Response.json({ id, properties });
+  } });
+  const view = selectedGameView(data);
+  assert.deepEqual(view.enemies.map(enemy => enemy.Boss), ['Drone']);
+  assert.deepEqual(missionBrief(view.missions[0], data.enemies, view.enemies), {
+    waves: [{ label:'ĐỢT 1', text:'Drone' }, { label:'ĐỢT 6', text:'Master Mold' }], mismatch:false
+  });
 });

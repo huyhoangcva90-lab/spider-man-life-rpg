@@ -108,3 +108,8 @@ body[data-game-section="HERO"] .hero-equipped-slots>button:focus-visible{outline
  .hero-skill-row{column-gap:7px}
  .hero-skill-row>b{grid-column:auto}
 }
+.hero-build-preview > a.hero-equip-action {
+  justify-content: center;
+  color: #102635;
+  text-decoration: none;
+}

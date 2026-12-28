@@ -101,13 +101,7 @@ export class LiveNotionBattle{
  async init(){
   try{const session=await this.json('/api/notion-session');if(!session.connected)await linkGambitSession();}catch{await linkGambitSession();}
   await this.refresh();
-  const equipped=selectedGameView(this.data).skills;
-  if(equipped.some(skill=>!notionCombatVisual(skill))){
-   void this.json('/api/battle',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'prepare'})}).catch(error=>this.onMessage(error.message));
-  }
   this.timer=setInterval(()=>{if(!document.hidden&&!this.busy)void this.refresh().catch(error=>this.onMessage(error.message));},20000);
-  if(this.pending?.writer==='v4')void this.waitForOperation(this.pending.input.actionId).catch(error=>this.onMessage(error.message));
-  else if(this.pending?.logId)void this.waitForResult(this.pending.logId).catch(error=>this.onMessage(error.message));
  }
  async refresh({fresh=false}={}){if(this.loading){if(!fresh)return this.loading;await this.loading.catch(()=>{});}this.loading=(async()=>{const result=await this.json('/api/battle'+(fresh?'?fresh=1':''));this.data=result.data;
    if(this.pending?.input){const input=this.pending.input,key=this.pending.writer==='v4'?`combat-v4:${input.actionId}`:`combat:${input.battleId}:${input.actionId}`,log=(result.data.logs||[]).find(log=>log.id===this.pending.logId||log['Source Event Key']===key);if(log){const state=combatResolution(log);if(['applied','rejected'].includes(state)){this.storage.removeItem(KEY);this.pending=null;}else if(!this.pending.logId)this.remember({...this.pending,logId:log.id});}}

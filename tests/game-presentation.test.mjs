@@ -7,7 +7,8 @@ import {notionSkillAnimation} from '../js/game/NotionSkillAnimation.js';
 test('real Notion slots sort numerically and missing records remain visible without inventing slots',()=>{
  const groups=skillLoadout({'Skill Slot 10':['lost'],'Skill Slot 2':['abc-def'],'Spider Suits':['ignored']},[{id:'abcdef',Skill:'Kick'}]);
  assert.deepEqual(groups.map(group=>group.slot),['Skill Slot 2','Skill Slot 10']);assert.equal(groups[0].items[0].record.Skill,'Kick');assert.equal(groups[1].items[0].record,null);
- const loadout=new HeroLoadout({view:()=>({profile:{'Skill Slot 10':['lost']}})});loadout.tab='SKILLS';loadout.catalog={skills:[]};assert.match(loadout.deck(),/Bản ghi chưa tải/);assert.match(loadout.deck(),/1 chiêu · 1 ô Notion/);
+ const loadout=new HeroLoadout({view:()=>({profile:{'Skill Slot 10':['lost']}})});loadout.tab='SKILLS';loadout.catalog={skills:[]};
+ const deck=loadout.deck();assert.match(deck,/Bản ghi chưa tải/);assert.match(deck,/<span>1 chiêu<\/span>/);assert.match(deck,/<strong>Ô 10<\/strong>/);
 });
 test('mission plan uses existing waves and flags a different active enemy without switching it',()=>{
  const mission={'Turn 2 (Wave 2)':'3 minions','Bosses & Minions':['abc-def']};const enemy={id:'abcdef'};

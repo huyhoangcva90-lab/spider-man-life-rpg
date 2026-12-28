@@ -2,7 +2,7 @@ import {cleanId} from '../integrations/notion/NotionGameAuthority.mjs';
 
 // Only committed live outcomes may drive combat playback. QA and failures are not hits.
 export function combatResolution(log={}){
- if(String(log['V4 Mode']||'').toLowerCase()==='qa')return 'qa';
+ if(String(log['Mode']||'').toLowerCase()==='qa')return 'qa';
  const status=String(log['Resolution Status']||'').trim().toLowerCase();
  if(['applied','resolved'].includes(status))return 'applied';
  if(status==='rejected')return 'rejected';

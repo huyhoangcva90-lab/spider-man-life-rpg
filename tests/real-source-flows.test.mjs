@@ -31,7 +31,7 @@ test('Google partial failure is reported, never replaced by fabricated/local eve
 });
 test('Time create action points to real Google editor at selected time',()=>{
  const url=new URL(googleCreateUrl('2026-12-11T09:00:00+07:00'));assert.equal(url.hostname,'calendar.google.com');assert.equal(url.searchParams.get('dates'),'20261211T020000Z/20261211T030000Z');
- const source=fs.readFileSync(new URL('../life-reset/time/sectograph.js',import.meta.url),'utf8');assert.doesNotMatch(source,/queryAllNotionPages|connectNotion|ROUTINE_DATABASE|mergeEvents\(s.events/);assert.match(source,/window.open\(googleCreateUrl/);
+ const source=fs.readFileSync(new URL('../life-reset/time/sectograph.js',import.meta.url),'utf8');assert.doesNotMatch(source,/queryAllNotionPages|connectNotion|ROUTINE_DATABASE|mergeEvents\(s.events/);assert.match(source,/openCalendarTab\(googleCreateUrl\(start\)\)/);assert.match(source,/calendar\.location\.replace\(url\)/);
 });
 test('Quest reconnects existing session and reads Quest DB rather than displaying Habit as Quest',async()=>{
  let reads=0,links=0;

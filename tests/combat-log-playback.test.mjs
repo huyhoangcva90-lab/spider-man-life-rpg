@@ -7,7 +7,7 @@ const row=(id,status='Applied',n=1,extra={})=>({id,'Resolution Status':status,cr
 test('Draft, failures, QA and unknown resolutions cannot produce a confirmed hit',()=>{
  for(const status of ['Draft','Pending','Queued','Processing','Rejected','Error','Reconcile','', 'something new'])assert.equal(combatLogView({'Resolution Status':status,'Direct Damage':999}).pending,true);
  for(const status of ['Applied','Resolved'])assert.equal(combatLogView({'Resolution Status':status}).pending,false);
- assert.equal(combatResolution(row('qa','Applied',1,{'V4 Mode':'QA'})),'qa');assert.equal(combatLogView({'V4 Mode':'QA','Resolution Status':'Applied'}).pending,true);
+ assert.equal(combatResolution(row('qa','Applied',1,{'Mode':'QA'})),'qa');assert.equal(combatLogView({'Mode':'QA','Resolution Status':'Applied'}).pending,true);
 });
 test('First load never replays history; new committed logs play in chronological order once',()=>{
  const tracker=new CombatLogTracker(),old=row('old'),a=row('a','Applied',2),b=row('b','Applied',3);
@@ -25,7 +25,7 @@ test('Newly exposed older rows and other battles never replay into the current b
 });
 test('Multiple changes after a skipped/offline poll are caught up without animating rejected or QA rows',()=>{
  const tracker=new CombatLogTracker();tracker.update([row('old')]);
- const logs=[row('qa','Applied',6,{'V4 Mode':'QA'}),row('failed','Error',5),row('reject','Rejected',4),row('b','Applied',3),row('a','Resolved',2)];
+ const logs=[row('qa','Applied',6,{'Mode':'QA'}),row('failed','Error',5),row('reject','Rejected',4),row('b','Applied',3),row('a','Resolved',2)];
  assert.deepEqual(tracker.update(logs).map(r=>r.id),['a','b']);assert.deepEqual(tracker.update(logs),[]);
 });
 test('Boss damage stays separate from hero damage and unknown damage is not invented',()=>{
@@ -33,7 +33,7 @@ test('Boss damage stays separate from hero damage and unknown damage is not inve
 });
 test('The reader requests a bounded history and retains source timestamps and replay state',async()=>{
  let query;
- const data=await readNotionGameState('fixture',{fetcher:async(url,options)=>{assert.ok(options.signal);if(url.endsWith('/query')){query=JSON.parse(options.body);return Response.json({results:[{id:'log',created_time:'2026-12-11T01:00:00Z',properties:{'Resolution Status':{type:'select',select:{name:'Applied'}},'V4 Mode':{type:'select',select:{name:'QA'}}}}],has_more:true});}return Response.json({id:'hero',properties:{'Battle ID':{type:'formula',formula:{string:'battle-id'}},'Battle Status':{type:'select',select:{name:'Ongoing'}},'Battle Point':{type:'number',number:0},'V4 Engine Enabled':{type:'checkbox',checkbox:false}}});}});
- assert.equal(query.page_size,30);assert.ok(query.filter.and.some(f=>f.property==='Battle ID'&&f.rich_text?.equals==='battle-id'));assert.equal(data.logs[0].createdAt,'2026-12-11T01:00:00Z');assert.equal(data.logs[0]['V4 Mode'],'QA');assert.equal(data.metadata.logsWindowTruncated,true);assert.equal(data.profile['Battle Point'],0);assert.equal(data.profile['V4 Engine Enabled'],false);
+ const data=await readNotionGameState('fixture',{fetcher:async(url,options)=>{assert.ok(options.signal);if(url.endsWith('/query')){query=JSON.parse(options.body);return Response.json({results:[{id:'log',created_time:'2026-12-11T01:00:00Z',properties:{'Resolution Status':{type:'select',select:{name:'Applied'}},'Mode':{type:'select',select:{name:'QA'}}}}],has_more:true});}return Response.json({id:'hero',properties:{'Battle ID':{type:'formula',formula:{string:'battle-id'}},'Battle Status':{type:'select',select:{name:'Ongoing'}},'Battle Point':{type:'number',number:0},'Engine Enabled':{type:'checkbox',checkbox:false}}});}});
+ assert.equal(query.page_size,30);assert.ok(query.filter.and.some(f=>f.property==='Battle ID'&&f.rich_text?.equals==='battle-id'));assert.equal(data.logs[0].createdAt,'2026-12-11T01:00:00Z');assert.equal(data.logs[0]['Mode'],'QA');assert.equal(data.metadata.logsWindowTruncated,true);assert.equal(data.profile['Battle Point'],0);assert.equal(data.profile['Engine Enabled'],false);
  const projected=projectFieldGame(data);assert.equal(projected.logs[0].createdAt,data.logs[0].createdAt);assert.equal(projected.metadata.logsWindowTruncated,true);
 });

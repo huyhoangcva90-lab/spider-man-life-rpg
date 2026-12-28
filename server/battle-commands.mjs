@@ -19,7 +19,7 @@ export function battleClient(request){
 }
 export async function readBattle(request){
  const data=await readNotionGameState('owner-session',{fetcher:(url,options)=>request(new URL(url).pathname+new URL(url).search,options)});
- return {data,writerEnabled:data.profile['V4 Engine Enabled']===true};
+ return {data,writerEnabled:data.profile['Engine Enabled']===true};
 }
 export async function readBattleReceipt(id,request){
  if(!/^[a-f0-9-]{32,36}$/i.test(id||''))throw fail('Mã lệnh không hợp lệ.',400);
@@ -37,7 +37,7 @@ export async function prepareBattleSkills(request){
   for(const [name,key,effect,type]of LAB_BINDINGS){
    const matched=rows.find(p=>publicGameRecord(p,'skills').Skill===name)||rows.find(p=>publicGameRecord(p,'skills')['Animation Key']===key);
    if(matched){const skill=publicGameRecord(matched,'skills');if(!skill['Animation Key'])await call('/v1/pages/'+matched.id,'PATCH',{properties:{'Animation Key':rich(key),'Animation Effect':rich(effect),'Animation Source':rich('cosmic-native-v1')}});continue;}
-   const page=await call('/v1/pages','POST',{parent:{database_id:NOTION_GAME_DATABASES.combatSkills},properties:{Skill:{title:[{text:{content:name}}]},'Skill Type':{select:{name:type}},'Source Type':{select:{name:'Spider'}},'Animation Key':rich(key),'Animation Effect':rich(effect),'Animation Source':rich('cosmic-native-v1'),'V4 Cost Ready':{checkbox:false},Description:rich('Định nghĩa hoạt ảnh Battle Lab. Chưa cấu hình chi phí và luật chiến đấu; không dùng chỉ số trận thử.')}});
+   const page=await call('/v1/pages','POST',{parent:{database_id:NOTION_GAME_DATABASES.combatSkills},properties:{Skill:{title:[{text:{content:name}}]},'Skill Type':{select:{name:type}},'Source Type':{select:{name:'Spider'}},'Animation Key':rich(key),'Animation Effect':rich(effect),'Animation Source':rich('cosmic-native-v1'),'Cost Ready':{checkbox:false},Description:rich('Định nghĩa hoạt ảnh Battle Lab. Chưa cấu hình chi phí và luật chiến đấu; không dùng chỉ số trận thử.')}});
    if(!page.id)throw fail('Chưa xác nhận được chiêu mới.');rows.push(page);created.push(page.id);
   }
   return {created};
@@ -50,8 +50,8 @@ export async function submitBattleCommand(input,request){
   const key=`combat:${input.battleId}:${input.actionId}`,payload=JSON.stringify({actionId:input.actionId,battleId:input.battleId,heroId:HERO_PAGE_ID,skillId:input.skillId,targetId:input.targetId,turn:input.turn});
   const existing=await call('/v1/databases/'+GAME_LOG_DATABASE_ID+'/query','POST',{page_size:2,filter:{property:'Source Event Key',rich_text:{equals:key}}});
   if(existing.results?.length>1||existing.has_more)throw fail('Lệnh trùng cần đối chiếu; chưa gửi thêm.');
-  if(existing.results?.length){const page=existing.results[0],stored=(page.properties?.['V4 Payload']?.rich_text||[]).map(t=>t.plain_text||t.text?.content||'').join('');if(stored!==payload)throw fail('Mã lệnh đã dùng cho một thao tác khác.');return {log:publicGameRecord(page,'logs'),replayed:true};}
-  if(hero.archived||hero.in_trash||profile['V4 Engine Enabled']!==true)throw fail('Bộ xử lý chiến đấu V4 trong Notion đang tắt. Chưa gửi chiêu và chưa đổi HP.');
+  if(existing.results?.length){const page=existing.results[0],stored=(page.properties?.['Payload']?.rich_text||[]).map(t=>t.plain_text||t.text?.content||'').join('');if(stored!==payload)throw fail('Mã lệnh đã dùng cho một thao tác khác.');return {log:publicGameRecord(page,'logs'),replayed:true};}
+  if(hero.archived||hero.in_trash||profile['Engine Enabled']!==true)throw fail('Bộ xử lý chiến đấu V4 trong Notion đang tắt. Chưa gửi chiêu và chưa đổi HP.');
   if(profile['Battle Status']!=='Ongoing'||!Number.isFinite(profile.HP)||profile.HP<=0)throw fail('Hero chưa có trận đang diễn ra hoặc đã hết HP.');
   if(profile['Battle ID']!==input.battleId||profile['Combat Turn']!==input.turn)throw fail('Trận hoặc lượt đã đổi. Đang đọc lại Notion.');
   if(!skillIds(profile).some(id=>sameId(id,input.skillId)))throw fail('Chiêu chưa nằm trong các ô chiêu của Hero.');
@@ -67,7 +67,7 @@ export async function submitBattleCommand(input,request){
   const pending=await call('/v1/databases/'+GAME_LOG_DATABASE_ID+'/query','POST',{page_size:1,filter:{and:[{property:'Hero',relation:{contains:HERO_PAGE_ID}},{property:'Battle ID',rich_text:{equals:input.battleId}},{or:[{property:'Resolution Status',select:{equals:'Draft'}},{property:'Resolution Status',select:{equals:'Processing'}},{property:'Resolution Status',select:{equals:'Error'}}]}]}});
   if(pending.results?.length)throw fail('Có lệnh đang xử lý hoặc cần đối chiếu. Chưa gửi thêm chiêu.');
   const schema=await call('/v1/databases/'+GAME_LOG_DATABASE_ID),title=Object.entries(schema.properties||{}).find(([,p])=>p.type==='title')?.[0];if(!title)throw fail('Chưa xác nhận được cấu trúc Game Log.');
-  const page=await call('/v1/pages','POST',{parent:{database_id:GAME_LOG_DATABASE_ID},properties:{[title]:{title:[{text:{content:'Battle · '+skill.Skill}}]},Hero:{relation:[{id:HERO_PAGE_ID}]},'Combat Skill':{relation:[{id:input.skillId}]},'👹 Bosses & Minion':{relation:self?[]:[{id:input.targetId}]},'Battle ID':rich(input.battleId),'Source Event Key':rich(key),'V4 Payload':rich(payload),'V4 Mode':{select:{name:'Live'}},'Event Key':{select:{name:'Skill Used'}},'Resolution Status':{select:{name:'Draft'}},Turn:{number:input.turn}}});
+  const page=await call('/v1/pages','POST',{parent:{database_id:GAME_LOG_DATABASE_ID},properties:{[title]:{title:[{text:{content:'Battle · '+skill.Skill}}]},Hero:{relation:[{id:HERO_PAGE_ID}]},'Combat Skill':{relation:[{id:input.skillId}]},'👹 Bosses & Minion':{relation:self?[]:[{id:input.targetId}]},'Battle ID':rich(input.battleId),'Source Event Key':rich(key),'Payload':rich(payload),'Mode':{select:{name:'Live'}},'Event Key':{select:{name:'Skill Used'}},'Resolution Status':{select:{name:'Draft'}},Turn:{number:input.turn}}});
   const confirmed=await call('/v1/pages/'+page.id);
   if(!sameId(confirmed.id,page.id))throw fail('Đã gửi chiêu nhưng chưa xác nhận được yêu cầu.');
   return {log:publicGameRecord(confirmed,'logs'),replayed:false};

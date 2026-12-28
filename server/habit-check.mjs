@@ -1,4 +1,4 @@
-import { DAILY_DATABASE_ID } from '../js/integrations/notion/NotionHabitHistory.mjs';
+import { DAILY_DATABASE_ID, parseHabitStreak } from '../js/integrations/notion/NotionHabitHistory.mjs';
 import { NOTION_GAME_DATABASES } from '../js/integrations/notion/NotionRecords.mjs';
 import { vietnamDay } from '../js/core/GameDay.mjs';
 export { vietnamDay };
@@ -74,7 +74,9 @@ export async function writeHabitCheck(input, request, now = new Date()) {
       // Do not re-edit an unchanged checkbox: upstream automations may react to edits.
       const confirmed = latest.properties?.Today?.checkbox === input.checked ? latest
         : await call('/v1/pages/' + id, 'PATCH', { properties: { Today: { checkbox: input.checked } } });
-      return { checked: input.checked, day, dailyId: daily?.id || null, editedAt: confirmed.last_edited_time || null };
+      const streak = confirmed.properties?.Streak?.formula;
+      const streakDays = parseHabitStreak(streak?.number ?? streak?.string).current;
+      return { checked: input.checked, day, dailyId: daily?.id || null, editedAt: confirmed.last_edited_time || null, streakDays };
     } catch (error) { error.partial = true; throw error; }
   });
 }

@@ -1,6 +1,6 @@
 export function gameTickerLines(data={}){
  const skills=new Map((data.skills||[]).map(s=>[String(s.id).replaceAll('-',''),s.Skill||s.Name]));
- return (data.logs||[]).filter(log=>log['Resolution Status']==='Applied'&&log['V4 Mode']!=='QA').slice(0,5).map(log=>{
+ return (data.logs||[]).filter(log=>log['Resolution Status']==='Applied'&&log['Mode']!=='QA').slice(0,5).map(log=>{
   const ids=log['Combat Skill']||[],skill=skills.get(String(ids[0]||'').replaceAll('-',''));
   const details=[skill||log.Event||'Battle resolved'];
   for(const [field,label]of [['Enemy HP Δ','Enemy HP'],['HP Δ','HP'],['Battle Point Δ','BP'],['EXP Δ','XP'],['Gold Δ','Gold']]){const n=log[field];if(Number.isFinite(n)&&n!==0)details.push(label+' '+(n>0?'+':'')+n);}

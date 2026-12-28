@@ -1,5 +1,7 @@
 import { parseHabitStreak } from './NotionHabitHistory.mjs';
 
+export const TECH_SCALING_NODE='3e2d787636c68117adc9e0a405ac1079';
+
 export const NOTION_GAME_DATABASES = {
   masterCalendar: '272d787636c681d9ae35d494508b25d0',
   habits: '272d787636c681a29bf8e4d5e588e173',
@@ -8,7 +10,10 @@ export const NOTION_GAME_DATABASES = {
   arenaMaps: '2d74dc2af9b74b19b55d0d61172abc4b',
   suits: '81960105f430405990f3d3c88916d1a8',
   gadgets: 'e70aff2a0a0b4492bc4631e2753045f3',
+  shop: 'af8d787636c68356bc358109eacafedc',
+  inventory: '432d787636c681c792f3dbb8bc59cf33',
   combatSkills: '48d57df26e7540d4bf7c74ab40957ec2',
+  skillTree: 'f9994d7a584d45b38fa993f3e9551c85',
   badges: 'a9cdb33816314ddfac39c23ba5a095df',
   spiderVerse: '58e3e157b3c14328bb3b8fa706138cd8',
   activeQuests: 'aaad787636c682b1a61b0119fca3398b',
@@ -92,6 +97,9 @@ export function normalizeNotionPage(page, kind) {
     objectiveChecks: Object.fromEntries([['focus','Focus Done'],['habit','Habit Done'],['task','Task Done'],['planner','Planner Done'],['mission','Mission Done']].map(([key,name])=>[key,questFormulaFlag(properties[name])])),
     cityActivityIds: notionValue(properties['City Activity']) || [],
     collectibleIds: notionValue(properties['Collectible Reward']) || [],
+    unlockMapIds: notionValue(properties['Arena Maps']) || [],
+    unlockFormIds: notionValue(properties['Spider-Verse']) || [],
+    unlockSuitIds: notionValue(properties['Spider Suits']) || [],
     gameLogIds: notionValue(properties['Game Logs']) || [],
     plannerIds: notionValue(properties['Habit Planner']) || [], missionIds: notionValue(properties.Mission) || [],
     taskIds: notionValue(properties.Tasks) || [], habitIds: notionValue(properties.Habits) || []

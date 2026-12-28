@@ -7,7 +7,7 @@ export const GAME_LOG_LAYOUT = {
         "Log Kind",
         "Resolution Status",
         "Recorded At",
-        "V4 Mode"
+        "Mode"
       ]
     },
     {
@@ -50,15 +50,15 @@ export const GAME_LOG_LAYOUT = {
               "visibility": "hide_if_empty"
             },
             {
-              "property": "V4 Habit",
+              "property": "Habit",
               "visibility": "hide_if_empty"
             },
             {
-              "property": "V4 Task",
+              "property": "Task",
               "visibility": "hide_if_empty"
             },
             {
-              "property": "V4 Goal",
+              "property": "Goal",
               "visibility": "hide_if_empty"
             },
             {
@@ -110,7 +110,7 @@ export const GAME_LOG_LAYOUT = {
               "visibility": "hide_if_empty"
             },
             {
-              "property": "Arena Map V4",
+              "property": "Arena Map",
               "visibility": "hide_if_empty"
             }
           ]
@@ -277,11 +277,11 @@ export const GAME_LOG_LAYOUT = {
               "visibility": "hide_if_empty"
             },
             {
-              "property": "V4 Request Check",
+              "property": "Request Check",
               "visibility": "hide_if_empty"
             },
             {
-              "property": "V4 Error",
+              "property": "Error",
               "visibility": "hide_if_empty"
             }
           ]
@@ -290,15 +290,15 @@ export const GAME_LOG_LAYOUT = {
           "name": "Dữ liệu kỹ thuật bất biến",
           "properties": [
             {
-              "property": "V4 Payload",
+              "property": "Payload",
               "visibility": "hide_if_empty"
             },
             {
-              "property": "V4 Before",
+              "property": "Before",
               "visibility": "hide_if_empty"
             },
             {
-              "property": "V4 After",
+              "property": "After",
               "visibility": "hide_if_empty"
             },
             {

@@ -14,7 +14,7 @@ export class ActionRpgController {
     this.sound = soundController;
     this.mapEngine = mapEngine;
     this.notionPresenter = engine.notionAuthority ? new NotionGamePresenter(this) : null;
-    this.homePersonalStore = new SpiderPersonalStore({ onChange: () => this.renderHomeNotionPreview() });
+    this.homePersonalStore = new SpiderPersonalStore({ readOnly: !!this.notionPresenter, onChange: () => this.renderHomeNotionPreview() });
     this.panelSection = 'QUESTS';
     this.panelTab = 'TODO';
     this.introPlayed = false;
@@ -289,11 +289,11 @@ export class ActionRpgController {
   }
 
   canWriteNotion(kind) {
-    return this.notionConnection === 'connected' && this.notionLiveKinds.has(kind);
+    return !this.notionPresenter && this.notionConnection === 'connected' && this.notionLiveKinds.has(kind);
   }
 
   canUseData(kind) {
-    return this.canWriteNotion(kind) || this.notionConnection !== 'connected';
+    return !this.notionPresenter && (this.canWriteNotion(kind) || this.notionConnection !== 'connected');
   }
 
   saveLocalData() {
@@ -1996,6 +1996,7 @@ export class ActionRpgController {
   }
 
   async patchNotionPage(pageId, properties) {
+    if (this.notionPresenter) throw new Error('Mở bản ghi trong Notion để thay đổi.');
     if (this.notionConnection !== 'connected') throw new Error('Kết nối Notion trước khi lưu.');
     const response = await fetch(`/api/notion?path=${encodeURIComponent(`/v1/pages/${pageId}`)}`, {
       method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ properties })
@@ -2006,6 +2007,7 @@ export class ActionRpgController {
   }
 
   async createNotionPage(databaseId, properties, children = []) {
+    if (this.notionPresenter) throw new Error('Mở Notion để thêm bản ghi.');
     if (this.notionConnection !== 'connected') throw new Error('Kết nối Notion trước khi lưu.');
     const response = await fetch(`/api/notion?path=${encodeURIComponent('/v1/pages')}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -2149,6 +2151,7 @@ export class ActionRpgController {
       this.render();
     });
     content.querySelector('#btn-send-pending-notion')?.addEventListener('click', async () => {
+      if (this.notionPresenter) return;
       const pending = readPendingNotionWrites().filter(item => item.kind !== 'habits').length + (localStorage.getItem('spidey_notion_profile_pending') ? 1 : 0);
       if (!pending && readPendingNotionWrites().some(item => item.kind === 'habits')) {
         this.toast('HABIT CŨ THIẾU NGÀY: MỞ HABIT ĐỂ KIỂM TRA, KHÔNG TỰ GỬI');

@@ -12,11 +12,12 @@ export const cleanId = value => String(value||'').replace(/^notion_/,'').replace
 
 // Shared with the previous Life 66 screen: caches are observations, never write authority.
 export class SpiderPersonalStore {
-  constructor({fetcher=globalThis.fetch.bind(globalThis),storage=globalThis.localStorage,onChange=()=>{},onSaved=()=>{},sessionReader,view,linkSession=()=>typeof window!=='undefined'?linkGambitSession():Promise.resolve(false)}={}) {
+  constructor({fetcher=globalThis.fetch.bind(globalThis),storage=globalThis.localStorage,onChange=()=>{},onSaved=()=>{},sessionReader,view,readOnly=false,linkSession=()=>typeof window!=='undefined'?linkGambitSession():Promise.resolve(false)}={}) {
     this.fetcher=fetcher; this.storage=storage; this.onChange=onChange; this.onSaved=onSaved;
     this.sessionReader=sessionReader||createSessionReader(fetcher);
     this.linkSession=linkSession;
     this.view=view;
+    this.readOnly=readOnly;
     this.busy=new Set(); this.writable=new Set(); this.connected=false; this.loading=false;
     this.revision=0; this.request=0; this.status='Checking Notion session…'; this.data=read(storage,PERSONAL_CACHE_KEY);
     for(const kind of ['habits','tasks','activeQuests','habitPlans','quests'])this.data[kind]=Array.isArray(this.data[kind])?this.data[kind].filter(item=>item&&typeof item==='object'&&!Array.isArray(item)):[];
@@ -27,7 +28,7 @@ export class SpiderPersonalStore {
   days(habit){return recordedHabitDays(habit,this.data.remoteHabitHistory,read(this.storage,LEGACY_STATE_KEY).notionHistory);}
   checked(habit,day=vietnamDay()){return this.days(habit).includes(day);}
   quests(){return [...this.data.tasks.map(q=>({...q,kind:'masterCalendar'})),...this.data.activeQuests.map(q=>({...q,kind:'activeQuests',date:q.dueDate}))];}
-  pending(){return pendingHabitActions(this.storage);}
+  pending(){return this.readOnly?[]:pendingHabitActions(this.storage);}
   refresh({force=false}={}){
     if(this.inFlight){if(force||this.inFlightRevision!==this.revision)this.refreshAfterFlight=true;return this.inFlight;}
     this.inFlight=(async()=>{do{this.refreshAfterFlight=false;this.inFlightRevision=this.revision;await this.readCycle();}while(this.refreshAfterFlight);})().finally(()=>{this.inFlight=null;this.inFlightRevision=null;});
@@ -71,6 +72,7 @@ export class SpiderPersonalStore {
   }
   async connect(accessCode){const r=await this.fetcher('/api/notion-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accessCode})});if(!r.ok)throw Error('Chưa mở được kết nối. Kiểm tra mật khẩu Gambit đang dùng.');await this.refresh();}
   async setHabit(habit,checked){
+    if(this.readOnly)return false;
     const id=habit.rawId||habit.id, key='habit:'+cleanId(id);if(this.busy.has(key)||!this.writable.has('habits'))return false;
     this.busy.add(key);this.revision++;this.notify();let saved=false;
     try {
@@ -87,7 +89,7 @@ export class SpiderPersonalStore {
     finally{this.busy.delete(key);if(saved)await this.refresh();else this.notify();}return saved;
   }
   async setQuest(quest,checked){
-    if(quest.kind==='quests')return false; // Done is a Notion formula, never a writable checkbox.
+    if(this.readOnly||quest.kind==='quests')return false;
     const key='quest:'+cleanId(quest.id);if(this.busy.has(key)||!this.writable.has(quest.kind))return false;
     this.busy.add(key);this.revision++;this.notify();let saved=false;
     try{
@@ -105,6 +107,7 @@ export class SpiderPersonalStore {
   }
   async retryHabits(){for(const a of this.pending().filter(a=>a.status==='pending')){const h=this.data.habits.find(h=>cleanId(h.rawId)===cleanId(a.habitId));if(h)await this.setHabit(h,a.checked);}}
   async acceptQuest(id){
+    if(this.readOnly)return false;
     const q=this.data.quests.find(q=>q.id===id),key='quest:'+cleanId(id);
     if(!q||q.done||q.status!=='Available'||!this.writable.has('quests')||this.busy.has(key))return false;
     this.busy.add(key);this.revision++;this.notify();let saved=false;
