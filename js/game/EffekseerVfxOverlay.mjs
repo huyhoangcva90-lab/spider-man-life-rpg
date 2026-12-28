@@ -11,10 +11,10 @@ const RESOURCE_BASE = '/vendor/effekseer/Resources';
 const WORLD_HEIGHT = 24;
 
 export const EFFEKSEER_SKILL_MAP = Object.freeze({
-  impact: { path: `${RESOURCE_BASE}/02_Tktk03/ToonHit.efkefc`, scale: 1.35, speed: 1.2 },
-  hit: { path: `${RESOURCE_BASE}/02_Tktk03/ToonHit.efkefc`, scale: 1.25, speed: 1.25 },
+  impact: { path: `${RESOURCE_BASE}/00_Basic/Simple_Ribbon_Sword.efkefc`, scale: 1.25, speed: 1.25 },
+  hit: { path: `${RESOURCE_BASE}/00_Basic/Simple_Turbulence_Particles.efkefc`, scale: 1.2, speed: 1.25 },
   crit: { path: `${RESOURCE_BASE}/00_Basic/Simple_Turbulence_Fireworks.efkefc`, scale: 1.15, speed: 1.3 },
-  kick: { path: `${RESOURCE_BASE}/02_Tktk03/ToonHit.efkefc`, scale: 1.4, speed: 1.25 },
+  kick: { path: `${RESOURCE_BASE}/00_Basic/Simple_Ribbon_Sword.efkefc`, scale: 1.3, speed: 1.3 },
   launch: { path: `${RESOURCE_BASE}/00_Version16/ForceFieldTornado.efkefc`, scale: 0.9, speed: 1.35 },
   barrage: { path: `${RESOURCE_BASE}/00_Basic/Simple_Ribbon_Sword.efkefc`, scale: 1.2, speed: 1.4 },
   slash: { path: `${RESOURCE_BASE}/00_Basic/Simple_Ribbon_Sword.efkefc`, scale: 1.15, speed: 1.3 },
@@ -115,8 +115,8 @@ export class EffekseerVfxOverlay {
     if (!this.contextPromise) {
       this.contextPromise = (async () => {
         const gl =
-          this.canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true }) ||
-          this.canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true });
+          this.canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: false, antialias: true }) ||
+          this.canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: true });
         if (!gl) throw new Error('WebGL unavailable for EffekseerVfxOverlay');
         this.gl = gl;
         const api = await ensureEffekseerRuntime();
