@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T07:15:33.785Z",
+  "generatedAt": "2026-12-28T02:59:54.172Z",
   "records": [
     {
       "pageId": "3f5d787636c68109a40ee6c3514c768f",
@@ -3573,11 +3573,10 @@
       "actorCodeSource": null,
       "name": "Symbiote — Grabber",
       "role": "Melee",
-      "sprite": "/assets/sprites/minions/Symbiote_Grabber.png",
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/sprites/generated-idle/symbiote-grabber.png",
+      "sourceKind": "generated-idle",
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Grabber.png",
-      "hasIdlePose": false,
+      "hasIdlePose": true,
       "status": "local-sprite"
     },
     {
@@ -3670,12 +3669,11 @@
       "actorCodeSource": null,
       "name": "Red Hulk — Thaddeus Ross",
       "role": "Brute",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/sprites/generated-idle/red-hulk-thaddeus-ross.png",
+      "sourceKind": "generated-idle",
       "notionImage": "https://static.marvelsnap.pro/art/RedHulk.webp",
-      "hasIdlePose": false,
-      "status": "portrait-only"
+      "hasIdlePose": true,
+      "status": "local-sprite"
     },
     {
       "pageId": "3cbd787636c681228114f90fb07fa707",
@@ -3791,11 +3789,10 @@
       "actorCodeSource": null,
       "name": "Symbiote — Brute",
       "role": "Brute",
-      "sprite": "/assets/sprites/minions/Symbiote_Brute.png",
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/sprites/generated-idle/symbiote-brute.png",
+      "sourceKind": "generated-idle",
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Brute.png",
-      "hasIdlePose": false,
+      "hasIdlePose": true,
       "status": "local-sprite"
     },
     {
@@ -3804,11 +3801,10 @@
       "actorCodeSource": null,
       "name": "Symbiote — Grunt",
       "role": "Swarm",
-      "sprite": "/assets/sprites/minions/Symbiote_Grunt.png",
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/sprites/generated-idle/symbiote-grunt.png",
+      "sourceKind": "generated-idle",
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Grunt.png",
-      "hasIdlePose": false,
+      "hasIdlePose": true,
       "status": "local-sprite"
     },
     {
@@ -3949,11 +3945,10 @@
       "actorCodeSource": null,
       "name": "Symbiote — Behemoth",
       "role": "Melee",
-      "sprite": "/assets/sprites/minions/Symbiote_Behemoth.png",
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/sprites/generated-idle/symbiote-behemoth.png",
+      "sourceKind": "generated-idle",
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Symbiote_Behemoth.png",
-      "hasIdlePose": false,
+      "hasIdlePose": true,
       "status": "local-sprite"
     },
     {
@@ -3974,11 +3969,10 @@
       "actorCodeSource": null,
       "name": "Skrull Soldier",
       "role": "Melee",
-      "sprite": "/assets/sprites/minions/Skrull_Soldier.png",
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/sprites/generated-idle/skrull-soldier.png",
+      "sourceKind": "generated-idle",
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/assets/sprites/minions/Skrull_Soldier.png",
-      "hasIdlePose": false,
+      "hasIdlePose": true,
       "status": "local-sprite"
     },
     {
@@ -4047,12 +4041,11 @@
       "actorCodeSource": null,
       "name": "Doctor Doom — Victor von Doom",
       "role": "Caster",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/sprites/generated-idle/doctor-doom-victor-von-doom.png",
+      "sourceKind": "generated-idle",
       "notionImage": "https://static.marvelsnap.pro/art/DrDoom.webp",
-      "hasIdlePose": false,
-      "status": "portrait-only"
+      "hasIdlePose": true,
+      "status": "local-sprite"
     },
     {
       "pageId": "3cbd787636c68116b2a8d3b76ca9a729",
@@ -4256,12 +4249,11 @@
       "actorCodeSource": null,
       "name": "Molten Man — Mark Raxton",
       "role": "Caster",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/sprites/generated-idle/molten-man-mark-raxton.png",
+      "sourceKind": "generated-idle",
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/molten_man___mark_raxton.jpg",
-      "hasIdlePose": false,
-      "status": "portrait-only"
+      "hasIdlePose": true,
+      "status": "local-sprite"
     },
     {
       "pageId": "3cbd787636c68160a7baf87fd5b8ff02",
@@ -4302,12 +4294,11 @@
       "actorCodeSource": null,
       "name": "Loki Laufeyson",
       "role": "Caster",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/sprites/generated-idle/loki-laufeyson.png",
+      "sourceKind": "generated-idle",
       "notionImage": "https://static.marvelsnap.pro/art/Loki.webp",
-      "hasIdlePose": false,
-      "status": "portrait-only"
+      "hasIdlePose": true,
+      "status": "local-sprite"
     },
     {
       "pageId": "3cbd787636c68171875ee593229154e7",
@@ -4327,12 +4318,11 @@
       "actorCodeSource": null,
       "name": "Shriek — Frances Barrison",
       "role": "Caster",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/sprites/generated-idle/shriek-frances-barrison.png",
+      "sourceKind": "generated-idle",
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/shriek___frances_barrison.jpg",
-      "hasIdlePose": false,
-      "status": "portrait-only"
+      "hasIdlePose": true,
+      "status": "local-sprite"
     },
     {
       "pageId": "3cbd787636c68174a514e739ca2cd9ff",
@@ -4364,12 +4354,11 @@
       "actorCodeSource": null,
       "name": "Green Goblin — Norman Osborn",
       "role": "Flying",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/sprites/generated-idle/green-goblin-norman-osborn.png",
+      "sourceKind": "generated-idle",
       "notionImage": "https://static.marvelsnap.pro/art/GreenGoblin.webp",
-      "hasIdlePose": false,
-      "status": "portrait-only"
+      "hasIdlePose": true,
+      "status": "local-sprite"
     },
     {
       "pageId": "3cbd787636c6817fa3c9c2ca4b129f6a",
@@ -4507,12 +4496,11 @@
       "actorCodeSource": null,
       "name": "Killmonger — Erik Killmonger",
       "role": "Assassin",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/sprites/generated-idle/killmonger-erik-killmonger.png",
+      "sourceKind": "generated-idle",
       "notionImage": "https://static.marvelsnap.pro/art/Killmonger.webp",
-      "hasIdlePose": false,
-      "status": "portrait-only"
+      "hasIdlePose": true,
+      "status": "local-sprite"
     },
     {
       "pageId": "3cbd787636c6819ea958cd8cb97447a6",
@@ -4682,11 +4670,10 @@
       "actorCodeSource": null,
       "name": "Ultron",
       "role": "Summoner",
-      "sprite": "/assets/sprites/minions/Ultron.png",
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/sprites/generated-idle/ultron.png",
+      "sourceKind": "generated-idle",
       "notionImage": "https://static.marvelsnap.pro/art/Ultron.webp",
-      "hasIdlePose": false,
+      "hasIdlePose": true,
       "status": "local-sprite"
     },
     {
@@ -4743,12 +4730,11 @@
       "actorCodeSource": null,
       "name": "High Evolutionary",
       "role": "Support",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/sprites/generated-idle/high-evolutionary.png",
+      "sourceKind": "generated-idle",
       "notionImage": "https://static.marvelsnap.pro/art/HighEvolutionary.webp",
-      "hasIdlePose": false,
-      "status": "portrait-only"
+      "hasIdlePose": true,
+      "status": "local-sprite"
     },
     {
       "pageId": "3cbd787636c681e38973fbb300ea0d09",
@@ -4793,12 +4779,11 @@
       "actorCodeSource": null,
       "name": "Kraven the Hunter — Sergei Kravinoff",
       "role": "Assassin",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/sprites/generated-idle/kraven-the-hunter-sergei-kravinoff.png",
+      "sourceKind": "generated-idle",
       "notionImage": "https://static.marvelsnap.pro/art/Kraven.webp",
-      "hasIdlePose": false,
-      "status": "portrait-only"
+      "hasIdlePose": true,
+      "status": "local-sprite"
     },
     {
       "pageId": "3cbd787636c681f5a863c96dd2f321fa",
@@ -4889,12 +4874,11 @@
       "actorCodeSource": null,
       "name": "Maestro",
       "role": "Brute",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/sprites/generated-idle/maestro.png",
+      "sourceKind": "generated-idle",
       "notionImage": "https://raw.githubusercontent.com/huyhoangcva90-lab/spider-man-life-rpg/master/cards_custom_snap/bosses/maestro.jpg",
-      "hasIdlePose": false,
-      "status": "portrait-only"
+      "hasIdlePose": true,
+      "status": "local-sprite"
     },
     {
       "pageId": "3cbd787636c681fdbfecf83075f18e39",
@@ -4902,12 +4886,11 @@
       "actorCodeSource": null,
       "name": "Super-Skrull — Kl’rt",
       "role": "Caster",
-      "sprite": null,
-      "sourceKind": "existing-asset",
-      "animated": null,
+      "sprite": "/assets/sprites/generated-idle/super-skrull-kl-rt.png",
+      "sourceKind": "generated-idle",
       "notionImage": "https://static.marvelsnap.pro/art/SuperSkrull.webp",
-      "hasIdlePose": false,
-      "status": "portrait-only"
+      "hasIdlePose": true,
+      "status": "local-sprite"
     },
     {
       "pageId": "3cbd787636c681ffa87ccc6cd3794864",
