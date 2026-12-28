@@ -12,6 +12,7 @@ import {CombatLogTracker,battleLogs} from '../game/CombatLogPlayback.mjs';
 import { HeroLoadout } from './HeroLoadout.js?v=hero-icons-2';
 import { selectedGameView, linkedRecords, sameId } from '../integrations/notion/NotionGameAuthority.mjs?build=battle-flow-2';
 import { notionSkillAnimation } from '../game/NotionSkillAnimation.js';
+import { TurnActionAnimator } from '../game/TurnActionAnimator.mjs';
 
 const HERO_URL = 'https://www.notion.so/3d2d787636c68160915ecd84c823577f';
 const e = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -300,7 +301,12 @@ export class NotionGamePresenter {
     if(target&&impact)stage.appendChild(effect);
     stage.dataset.notionEffect = visual.effect;
     this.ui.sound.playGameSfx(/web|trap/i.test(visual.effect) ? 'WEB_SHOOT' : visual.effect === 'barrage' ? 'ULTIMATE' : 'PUNCH_LIGHT');
-    await this.ui.heroAnimation.play(visual.clip);
+    this.turnAnimator ??= new TurnActionAnimator(stage);
+    const heroNode = stage.querySelector('.action-fighter--hero');
+    await Promise.all([
+      this.ui.heroAnimation.play(visual.clip),
+      this.turnAnimator.animateHeroSkill({ stage, heroEl: heroNode, targetEl: target, effect: visual.effect, impact })
+    ]);
     effect.remove();
     if (token !== this.previewToken) return;
     delete stage.dataset.notionEffect;
