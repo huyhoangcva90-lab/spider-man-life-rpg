@@ -133,8 +133,6 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   refreshNotionBtn.type='button';refreshNotionBtn.textContent='Làm mới từ Notion';
   refreshNotionBtn.onclick=async()=>{if(liveBusy)return;liveBusy=true;renderLiveBattle();try{await liveClient.refresh({fresh:true});showMessage('Đã đồng bộ dữ liệu từ Notion.');}catch(err){showMessage(err.message);}finally{liveBusy=false;renderLiveBattle();}};
 
-  progressBattle.type='button';progressBattle.onclick=()=>sendBattleControl(liveData?.runtime?.nextWave?'next-wave':'patrol');
-  missionRewardButton.type='button';missionRewardButton.onclick=()=>sendBattleControl('claim-mission');
   questLink.href='/?game=QUESTS';questLink.target='_top';questLink.textContent='Về Quest';
   $('result').append(actions);
  }
