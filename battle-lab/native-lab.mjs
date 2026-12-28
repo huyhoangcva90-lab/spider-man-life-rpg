@@ -7,7 +7,7 @@ import {createBattle,SKILLS,skillReason,beginSkill,resolveSkill,beginEnemyPhase,
 import {enemyPlan} from './choreography.mjs';
 import {installNativeNotion} from './native-notion.mjs';
 import {loadLinkedEncounter,subwayMissionId} from './linked-encounter.mjs';
-import {LiveNotionBattle,liveBattleView,liveSkillReason,liveGadgetReason,liveEffectLabel,needsPatrolSetup,expiredOngoingBattle,commandDeck} from './live-notion.mjs?build=expired-battle';
+import {LiveNotionBattle,liveBattleView,liveSkillReason,liveGadgetReason,liveEffectLabel,needsPatrolSetup,expiredOngoingBattle,commandDeck} from './live-notion.mjs?build=focus-9';
 import {cueIcon,impactKind,statusCap,effectTooltip} from './battle-cues.mjs?build=status-cues-1';
 import { TurnVfxOverlay } from '../js/game/TurnVfxOverlay.mjs';
 const $=id=>document.getElementById(id),S=2.3;let GROUND=345,turnVfx=null;
@@ -23,7 +23,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  arena.style.setProperty('--scene-left',((canvas.clientWidth-width)/2)+'px');arena.style.setProperty('--scene-top',((canvas.clientHeight-height)/2)+'px');arena.style.setProperty('--arena-background-height',(((canvas.clientHeight-height)/2+GROUND*scale)*700/512)+'px');arena.style.setProperty('--scene-width',width+'px');arena.style.setProperty('--scene-height',height+'px');
  }
  new ResizeObserver(alignScene).observe(canvas);alignScene();
- await Promise.all([game.hero,...Object.values(game.enemies),...Object.values(game.fx)].map(async a=>{const img=new Image();img.src=a.texture;await img.decode();images[a.texture]=img;}));
+ const imagesReady=Promise.all([game.hero,...Object.values(game.enemies),...Object.values(game.fx)].map(async a=>{try{const img=new Image();img.src=a.texture;await img.decode();images[a.texture]=img;}catch{}}));
  let selected=moves.find(m=>m.id==='native-combo'),timeline=makeTimeline(game.hero,selected),elapsed=0,playing=false,last=0,clock=0,filter='all',defense=null;
  let loadout=[
   {id:'native-combo',rule:'kick',slot:'skill',label:'Combo 4 đòn',hint:'Chuỗi cận chiến',icon:'../assets/spideytracker/icons/skill_swing_kick.png'},
@@ -534,7 +534,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   put('result-copy',finished?'Kết quả đã đồng bộ từ Notion. Mở Notion để chuyển wave hoặc nhận thưởng.':((liveData.map?.Map?liveData.map.Map+' · ':'')+'Thao tác trận thực hiện trong Notion.'));
  }
  async function applyLiveState(data){
-  const registry=await registryReady;const next=liveBattleView(data,registry),oldId=battle.enemies[battle.target]?.rawId;
+  const [registry]=await Promise.all([registryReady,imagesReady]);const next=liveBattleView(data,registry),oldId=battle.enemies[battle.target]?.rawId;
   async function loadEnemyImage(path){
    if(!path||path==='missing'||images[path])return;
    const image=new Image();image.src=path;await image.decode();images[path]=image;
@@ -756,5 +756,5 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    if(sandboxButton)sandboxButton.hidden=false;
    showMessage(error.message);
   });
- }else installNativeNotion();requestAnimationFrame(tick);
+ }else{await imagesReady;installNativeNotion();}requestAnimationFrame(tick);
 }
