@@ -30,9 +30,17 @@ export async function playOpening({ document: doc = document, window: win = wind
   dialog.setAttribute('aria-label', 'Người Nhện mở màn');
   dialog.innerHTML = `<canvas aria-hidden="true"></canvas>
     <form class="spider-opening__login" hidden>
-      <small>SPIDER TRACKER // THIẾT BỊ MỚI</small>
-      <strong>Nhập mật khẩu để vào trận Notion</strong>
-      <input type="password" name="accessCode" autocomplete="current-password" placeholder="Mật khẩu truy cập…" required />
+      <div class="spider-opening__badge">
+        <img src="./assets/spideytracker/favicon.png" alt="" width="34" height="34" />
+        <div>
+          <small>PARKER OS // THIẾT BỊ MỚI</small>
+          <strong>Xác thực vào trận Notion</strong>
+        </div>
+      </div>
+      <label class="spider-opening__field">
+        <span>MÃ TRUY CẬP</span>
+        <input type="password" name="accessCode" autocomplete="current-password" placeholder="Nhập mật khẩu…" required />
+      </label>
       <p class="spider-opening__login-msg" role="status"></p>
       <div class="spider-opening__login-actions">
         <button type="submit">MỞ KHÓA &amp; VÀO TRẬN</button>
@@ -79,6 +87,9 @@ export async function playOpening({ document: doc = document, window: win = wind
         finish();
       } catch (error) {
         loginMsg.textContent = error.message;
+        loginForm.classList.remove('is-error');
+        void loginForm.offsetWidth;
+        loginForm.classList.add('is-error');
         submit.disabled = false;
       }
     };
