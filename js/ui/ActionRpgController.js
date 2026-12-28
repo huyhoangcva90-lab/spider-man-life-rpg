@@ -159,6 +159,11 @@ export class ActionRpgController {
       if (event.data?.type === 'spider:gambit-open' && FIELD_APPS[event.data.id] && event.data.id !== 'launcher') this.openEmbeddedFieldApp(event.data.id);
       if (event.data?.type === 'spider:field-ready') document.querySelector('.spider-field-app-loading')?.setAttribute('hidden','');
       if (event.data?.type === 'spider:gambit-home') this.closeEmbeddedFieldApp();
+      if (event.data?.type === 'spider:time-summary' && event.data.summary) {
+        this.timeSummary = event.data.summary;
+        try { localStorage.setItem('spider_time_ticker_v1', JSON.stringify(event.data.summary)); } catch {}
+        this.notionPresenter?.refreshTicker?.();
+      }
       if (event.data?.type === 'spider:notion-status') {
         const auto=['todo','habits'].includes(document.querySelector('[data-field-app]')?.dataset.fieldApp);
         const labels = { connected:auto?'Phiên Notion đã mở · tự cập nhật 30 giây':'Phiên dữ liệu đã mở', locked:'Mở kết nối riêng', unconfigured:'Chưa cấu hình kết nối', error:'Kết nối cần kiểm tra' };

@@ -92,6 +92,9 @@ function updateActivityFeedback({announce=false}={}){
  if(eligible){
    const copy=$('.tva-operator-copy p');
    if(copy)copy.textContent=current?'Active · '+current.name:next?'Next · '+next.name:'No more timed events today.';
+   const summary={day:today,current:current?{name:eventDisplayName(current),start:current.start,end:current.end,b:current.b}:null,next:next?{name:eventDisplayName(next),start:next.start,end:next.end,a:next.a}:null};
+   try{localStorage.setItem('spider_time_ticker_v1',JSON.stringify(summary));}catch{}
+   if(parent!==window)parent.postMessage({type:'spider:time-summary',summary},location.origin);
    if(announce&&activitySnapshot?.day===today&&activitySnapshot.identity!==identity&&!document.querySelector('dialog[open]')){
      if(current)activityFeedback('active',$('.tva-operator'));
      else if(activitySnapshot.identity)activityFeedback('ended',$('.tva-operator'));

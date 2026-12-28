@@ -75,11 +75,20 @@ export class NotionGamePresenter {
     try { await this.inFlight; } finally { this.inFlight = null;const button=globalThis.document?.querySelector('[data-notion-refresh]');if(button){button.disabled=false;button.textContent='ĐỒNG BỘ';} }
   }
 
+  refreshTicker() {
+    renderGameTicker(this.data || {}, {
+      live: this.mode === 'live',
+      activeQuests: this.ui?.notionActiveQuests || [],
+      tasks: this.ui?.notionTasks || [],
+      timeSummary: this.ui?.timeSummary || null
+    });
+  }
+
   apply(data, mode) {
     const previous = this.data,previousMode=this.mode;
     if(mode==='live'&&previousMode==='live'&&Date.parse(data.metadata?.syncedAt)<Date.parse(previous?.metadata?.syncedAt))return;
     if(previous?.profile?.['Battle ID']!==data.profile?.['Battle ID']){this.playbackQueue=[];this.nativeArena?.finishAction();}
-    this.data = data;renderGameTicker(data,{live:mode==='live'});
+    this.data = data;this.refreshTicker();
     this.mode = mode;
     if(mode==='live'){this.vitalsConfirmed=true;try{localStorage.setItem('spidey_public_game_cache_v1',JSON.stringify(data));}catch{}}
     if(mode==='live'&&!this.loadout.busy&&Date.parse(data.metadata?.syncedAt)>=this.loadout.ownedProfileAt)this.loadout.ownedProfile=null;
