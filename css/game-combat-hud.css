@@ -1,0 +1,193 @@
+/* GameCombatHud — Combat HUD overlay for HP, BP, Focus, Barrier, Buffs, Debuffs & Cooldowns */
+
+.combat-hud-overlay {
+  position: absolute;
+  left: 12px;
+  top: 42px;
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: min(340px, calc(100% - 24px));
+  padding: 8px 10px;
+  border: 1px solid rgba(130, 195, 255, 0.28);
+  border-radius: 6px;
+  background: rgba(7, 13, 24, 0.78);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.combat-hud__vitals {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.combat-hud__bar {
+  min-width: 108px;
+  flex: 1 1 110px;
+}
+
+.combat-hud__bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #cfe4ff;
+  margin-bottom: 3px;
+}
+
+.combat-hud__bar-head strong {
+  font-size: 11px;
+  color: #ffffff;
+}
+
+.combat-hud__bar::after {
+  content: "";
+  display: block;
+}
+
+.combat-hud__bar > i {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  transition: width 220ms ease;
+}
+
+.combat-hud__bar--hp {
+  background: rgba(255, 65, 85, 0.16);
+  padding: 3px 5px;
+  border-radius: 4px;
+}
+
+.combat-hud__bar--hp > i {
+  background: linear-gradient(90deg, #ff4757, #ff6b81);
+}
+
+.combat-hud__bar--hp.is-low > i {
+  background: linear-gradient(90deg, #ff1e38, #ffa502);
+}
+
+.combat-hud__bar--en {
+  background: rgba(46, 213, 255, 0.14);
+  padding: 3px 5px;
+  border-radius: 4px;
+}
+
+.combat-hud__bar--en > i {
+  background: linear-gradient(90deg, #1e90ff, #54d8ff);
+}
+
+.combat-hud__counters {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.combat-hud__stat {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 38px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 24, 42, 0.9);
+  line-height: 1.1;
+}
+
+.combat-hud__stat small {
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: #9cb3d1;
+}
+
+.combat-hud__stat strong {
+  font-size: 12px;
+  color: #ffffff;
+}
+
+.combat-hud__stat--bp {
+  border-color: rgba(255, 196, 61, 0.5);
+  background: rgba(66, 44, 10, 0.65);
+}
+
+.combat-hud__stat--bp strong {
+  color: #ffd166;
+}
+
+.combat-hud__stat--focus {
+  border-color: rgba(84, 216, 255, 0.45);
+}
+
+.combat-hud__stat--barrier {
+  border-color: rgba(114, 241, 184, 0.5);
+  background: rgba(16, 64, 48, 0.65);
+}
+
+.combat-hud__effects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.combat-hud__empty {
+  font-size: 10px;
+  color: rgba(190, 208, 232, 0.65);
+}
+
+.combat-hud__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.combat-hud__pill em {
+  font-style: normal;
+  opacity: 0.85;
+  font-size: 9px;
+}
+
+.combat-hud__pill--buff {
+  color: #b7ffdf;
+  background: rgba(18, 122, 84, 0.55);
+  border: 1px solid rgba(114, 241, 184, 0.55);
+}
+
+.combat-hud__pill--debuff {
+  color: #ffd2d7;
+  background: rgba(145, 28, 46, 0.6);
+  border: 1px solid rgba(255, 107, 129, 0.55);
+}
+
+.combat-hud-enemy-effects {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 0;
+}
+
+.combat-hud__enemy-label {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: #9cb3d1;
+}
+
+.combat-action-bar [data-notion-skill].is-on-cooldown {
+  opacity: 0.62;
+  border-color: rgba(255, 179, 71, 0.45);
+}
+
+.combat-action-bar [data-notion-skill] .skill-cd-badge {
+  color: #ffd166;
+  font-weight: 700;
+}

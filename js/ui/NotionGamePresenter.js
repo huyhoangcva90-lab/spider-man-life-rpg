@@ -13,6 +13,7 @@ import { HeroLoadout } from './HeroLoadout.js?v=hero-icons-2';
 import { selectedGameView, linkedRecords, sameId } from '../integrations/notion/NotionGameAuthority.mjs?build=battle-flow-2';
 import { notionSkillAnimation } from '../game/NotionSkillAnimation.js';
 import { TurnActionAnimator } from '../game/TurnActionAnimator.mjs';
+import { GameCombatHud, parseRuntimeSnapshot, skillCooldownValue, formatSkillCosts } from './GameCombatHud.mjs';
 
 const HERO_URL = 'https://www.notion.so/3d2d787636c68160915ecd84c823577f';
 const e = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -142,6 +143,10 @@ export class NotionGamePresenter {
     if(this.ui.panelSection==='HERO')this.loadout.updateLiveNote(document.getElementById('game-panel-content'));
     this.renderEnemies(view.enemies);
     this.renderSkillBar(view.skills);
+    const runtimeSnapshot = parseRuntimeSnapshot(p);
+    const selectedEnemy = view.enemies.find((foe) => sameId(foe.id, this.selectedEnemyId)) || view.enemies[0] || null;
+    this.combatHud ??= new GameCombatHud(root);
+    this.combatHud.render({ profile: p, vitals, selectedEnemy, runtime: runtimeSnapshot });
     const footer = root.querySelector('.ultimate-meter');
     if (footer) footer.innerHTML = `<span class="notion-status-dot ${this.mode === 'live' ? 'is-live' : ''}"></span><span>${e(this.sourceNote())}</span><button type="button" data-notion-history>NHẬT KÝ</button><button type="button" data-notion-refresh ${this.inFlight?'disabled':''}>${this.inFlight?'ĐANG ĐỌC…':'ĐỒNG BỘ'}</button>${link(HERO_URL, 'HERO NOTION')}`;
     root.querySelector('[data-notion-refresh]')?.addEventListener('click', () => void this.refresh({force:true}));
@@ -220,7 +225,13 @@ export class NotionGamePresenter {
     bar.style.setProperty('--selected-skill-count', String(Math.max(1, skills.length)));
     const passive=skills.filter(skill=>skillGroup(skill)==='passive'),active=skills.filter(skill=>skillGroup(skill)!=='passive');
     const focused=document.activeElement?.dataset?.notionSkill;
-    const action=skill=>'<button type="button" data-notion-skill="'+e(skill.id)+'" class="'+(skillGroup(skill)==='ultimate'?'combat-action--ultimate':'')+'" aria-label="Xem thử '+e(skill.Skill)+'" title="Xem hoạt ảnh · không thay đổi HP hoặc tài nguyên"><svg aria-hidden="true"><use href="#'+(/web/i.test(skill.Skill)?'icon-web-map':skillGroup(skill)==='ultimate'?'icon-bolt':'icon-arena')+'"></use></svg><strong>'+e(skill.Skill)+'</strong><small>XEM THỬ</small></button>';
+    const rtCooldowns = parseRuntimeSnapshot(this.view().profile)?.hero?.cooldowns || {};
+    const action=skill=>{
+      const cd=skillCooldownValue(skill,rtCooldowns);
+      const costs=formatSkillCosts(skill);
+      const badge=cd>0?`<span class="skill-cd-badge">CD ${cd}</span>`:(costs||'XEM THỬ');
+      return '<button type="button" data-notion-skill="'+e(skill.id)+'" class="'+(skillGroup(skill)==='ultimate'?'combat-action--ultimate':'')+(cd>0?' is-on-cooldown':'')+'" aria-label="Xem thử '+e(skill.Skill)+'" title="Xem hoạt ảnh · không thay đổi HP hoặc tài nguyên"><svg aria-hidden="true"><use href="#'+(/web/i.test(skill.Skill)?'icon-web-map':skillGroup(skill)==='ultimate'?'icon-bolt':'icon-arena')+'"></use></svg><strong>'+e(skill.Skill)+'</strong><small>'+badge+'</small></button>';
+    };
     bar.innerHTML='<p class="notion-playback-note"><strong>THỬ CHIÊU</strong><span data-combat-playback-status role="status">Xem hoạt ảnh · không đổi HP/BP</span></p><div class="notion-active-skills" aria-label="Xem thử chiêu chủ động và Ultimate">'+(active.map(action).join('')||'<p>Chưa chọn chiêu chủ động trong Notion.</p>')+'</div>'+(passive.length?'<div class="notion-passive-skills"><span>NỘI TẠI / BỔ TRỢ</span>'+passive.map(skill=>'<button type="button" data-notion-skill="'+e(skill.id)+'">'+e(skill.Skill)+'</button>').join('')+'</div>':'');
     bar.querySelectorAll('[data-notion-skill]').forEach((button) => button.addEventListener('click', () => {
       const skill=skills.find(s=>sameId(s.id,button.dataset.notionSkill));
