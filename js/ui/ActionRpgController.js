@@ -821,7 +821,7 @@ export class ActionRpgController {
       QUESTS: 'QUESTS',
       HERO: 'HERO // LOADOUT',
       HABITS: 'SPIDER LIFE // HABITS',
-      FIELD: 'SPIDER OS // FIELD SYSTEMS',
+      FIELD: 'GAMBIT // FIELD APPS',
       ARCHIVE: 'BỘ SƯU TẬP',
       CHRONICLE: 'PETER PARKER CHRONICLE'
     };
@@ -834,7 +834,7 @@ export class ActionRpgController {
       QUESTS: ['APP'],
       HERO: this.notionPresenter ? ['PROFILE', 'SUITS', 'SKILLS', 'MAPS', 'BADGES'] : ['PROFILE', 'SUITS', 'ROSTER', 'SKILLS', 'GADGETS', 'MAPS', 'BADGES'],
       HABITS: ['APP'],
-      FIELD: ['SYSTEMS', 'TIME', 'GYM', 'PLACES', 'JOURNAL', 'ENEMIES'],
+      FIELD: ['SYSTEMS', 'PLACES', 'GYM', 'JOURNAL'],
       ARCHIVE: ['BACKPACKS', 'INVENTORY', 'SHOP', 'SKILLTREE', 'SPIDERVERSE', 'SUITS', 'GADGETS', 'BADGES', 'BESTIARY'],
       CHRONICLE: ['RHYTHM', 'JOURNAL', 'GYM']
     };
@@ -996,6 +996,7 @@ export class ActionRpgController {
 
   closeEmbeddedFieldApp() {
     if (this.panelSection !== 'FIELD' || !this.fieldAppId) return this.returnToHome();
+    if (this.fieldAppId === 'timetable') return this.returnToHome();
     this.fieldAppId = null;
     this.panelTab = 'SYSTEMS';
     this.renderPanel({ resetScroll:true });
@@ -1007,7 +1008,7 @@ export class ActionRpgController {
     const tabApps = { TIME:'timetable', GYM:'gym', JOURNAL:'journal' };
     const appId = this.panelTab === 'SYSTEMS' ? this.fieldAppId : tabApps[this.panelTab];
     if (FIELD_APPS[appId]) return renderFieldApp(appId);
-    if (this.panelTab === 'SYSTEMS') return renderFieldApp('launcher');
+    if (this.panelTab === 'SYSTEMS') return this.renderSpiderSystems();
     if (this.panelTab === 'PLACES') return `<section class="place-command-card"><div><small>SPIDER FIELD // PLACES</small><strong>SỔ ĐỊA ĐIỂM & ĐIỀU HƯỚNG</strong><p>Lưu địa chỉ theo danh mục, tìm kiếm trên bản đồ và mở chỉ đường bằng Google Maps hoặc Apple Maps. Nút chia sẻ trong hồ sơ địa điểm có thể gửi link sang điện thoại.</p></div><button class="pixel-action-btn pixel-action-btn--blue" data-open-map-system>MỞ PLACE MAP</button></section>`;
     if (this.panelTab === 'ENEMIES' || this.panelTab === 'BESTIARY' || this.panelTab === 'BACKPACKS') {
       const originalTab = this.panelTab;
@@ -1040,21 +1041,18 @@ export class ActionRpgController {
     const apps = [
       { id: '01', icon: 'icon-compass', name: 'PLACE MAP', meta: 'ADDRESS BOOK · ROUTES', source: 'LOCAL + NOTION', tone: 'blue', map: true, desc: 'Quản lý địa chỉ theo danh mục, mở chỉ đường và gửi link sang điện thoại.' },
       { id: '02', icon: 'icon-clock', name: 'NHỊP SINH HỌC', meta: 'ROUTINE · GIỜ VÀNG', source: 'GAMBIT CLOUD', tone: 'green', href: './field/apps/routine/index.html', desc: 'Sắp xếp các chuỗi hoạt động cho từng thời điểm trong ngày.' },
-      { id: '03', icon: 'icon-clock', name: 'TIME TABLE', meta: '24H CITY CLOCK', source: 'NOTION', tone: 'gold', href: './field/apps/timetable/index.html', desc: 'Xem lịch, khung giờ và nhiệm vụ trong ngày.' },
-      { id: '04', icon: 'icon-arena', name: 'GYM OS', meta: 'WORKOUT · HEVY OS', source: 'NOTION', tone: 'red', href: './field/apps/gym/index.html', desc: 'Quản lý bài tập, giáo án và lịch sử luyện tập.' },
-      { id: '05', icon: 'icon-bolt', name: 'DOPAMINE MENU', meta: 'SPIDER-SENSE PICK', source: 'GAMBIT CLOUD', tone: 'red', href: './field/apps/dopamine/index.html', desc: 'Chọn hoạt động giúp nạp lại năng lượng và đổi tâm trạng.' },
-      { id: '06', icon: 'icon-database', name: 'PARKER FINANCE', meta: 'VELA CASH FLOW', source: 'GAMBIT APP', tone: 'green', href: './field/apps/finance/index.html', desc: 'Theo dõi thu chi, ngân sách và kế hoạch tài chính.' },
-      { id: '07', icon: 'icon-missions', name: 'QUEST', meta: 'ACTIVE QUESTS', source: 'NOTION', tone: 'red', section: 'QUESTS', tab: 'APP', desc: 'Xem và hoàn thành Quest trong Notion.' },
-      { id: '08', icon: 'icon-spider', name: 'HABIT', meta: 'DAILY HABITS', source: 'NOTION', tone: 'green', section: 'HABITS', tab: 'APP', desc: 'Check-in thói quen từ Notion và xem lịch sử.' },
-      { id: '09', icon: 'icon-book', name: 'ENGLISH 32', meta: 'GRAMMAR · FLASHCARDS', source: 'GAMBIT APP', tone: 'blue', href: './field/apps/english/index.html', desc: 'Học ngữ pháp, ôn flashcard và tra cứu từ vựng.' },
-      { id: '10', icon: 'icon-book', name: 'PARKER JOURNAL', meta: 'FIELD NOTES', source: 'NOTION', tone: 'blue', href: './field/apps/journal/index.html', desc: 'Ghi chép suy nghĩ, trải nghiệm và bài học mỗi ngày.' },
-      { id: '11', icon: 'icon-dice', name: 'ORACLE', meta: 'REFLECTION CARDS', source: 'GAMBIT APP', tone: 'violet', href: './field/apps/oracle/index.html', desc: 'Rút bài và dành thời gian tự chiêm nghiệm.' },
-      { id: '12', icon: 'icon-mask', name: 'STYLE 30', meta: 'PARKER WARDROBE', source: 'GAMBIT APP', tone: 'gold', href: './field/apps/style30/index.html', desc: 'Khám phá phối đồ và xây dựng phong cách cá nhân.' }
-      ,{ id: '14', icon: 'icon-clock', name: 'AMBIENT FOCUS', meta: 'SOUNDSCAPES · POMODORO', source: 'GAMBIT APP', tone: 'blue', href: './field/apps/someday/index.html', desc: 'Âm thanh thư giãn và Pomodoro cho buổi tập trung.' }
+      { id: '03', icon: 'icon-arena', name: 'GYM OS', meta: 'WORKOUT · HEVY OS', source: 'NOTION', tone: 'red', href: './field/apps/gym/index.html', desc: 'Quản lý bài tập, giáo án và lịch sử luyện tập.' },
+      { id: '04', icon: 'icon-bolt', name: 'DOPAMINE MENU', meta: 'SPIDER-SENSE PICK', source: 'GAMBIT CLOUD', tone: 'red', href: './field/apps/dopamine/index.html', desc: 'Chọn hoạt động giúp nạp lại năng lượng và đổi tâm trạng.' },
+      { id: '05', icon: 'icon-database', name: 'PARKER FINANCE', meta: 'VELA CASH FLOW', source: 'GAMBIT APP', tone: 'green', href: './field/apps/finance/index.html', desc: 'Theo dõi thu chi, ngân sách và kế hoạch tài chính.' },
+      { id: '06', icon: 'icon-book', name: 'ENGLISH 32', meta: 'GRAMMAR · FLASHCARDS', source: 'GAMBIT APP', tone: 'blue', href: './field/apps/english/index.html', desc: 'Học ngữ pháp, ôn flashcard và tra cứu từ vựng.' },
+      { id: '07', icon: 'icon-book', name: 'PARKER JOURNAL', meta: 'FIELD NOTES', source: 'NOTION', tone: 'blue', href: './field/apps/journal/index.html', desc: 'Ghi chép suy nghĩ, trải nghiệm và bài học mỗi ngày.' },
+      { id: '08', icon: 'icon-dice', name: 'ORACLE', meta: 'REFLECTION CARDS', source: 'GAMBIT APP', tone: 'violet', href: './field/apps/oracle/index.html', desc: 'Rút bài và dành thời gian tự chiêm nghiệm.' },
+      { id: '09', icon: 'icon-mask', name: 'STYLE 30', meta: 'PARKER WARDROBE', source: 'GAMBIT APP', tone: 'gold', href: './field/apps/style30/index.html', desc: 'Khám phá phối đồ và xây dựng phong cách cá nhân.' },
+      { id: '10', icon: 'icon-clock', name: 'AMBIENT FOCUS', meta: 'SOUNDSCAPES · POMODORO', source: 'GAMBIT APP', tone: 'blue', href: './field/apps/someday/index.html', desc: 'Âm thanh thư giãn và Pomodoro cho buổi tập trung.' }
     ];
     return `
       <section class="spider-system-command">
-        <div><span>SPIDER LIFE OS // DAILY TOOLS</span><strong>CÔNG CỤ CHO MỖI NGÀY</strong><small>Chọn công cụ để sắp xếp lịch, chăm sóc bản thân và theo dõi cuộc sống. Các công cụ mở ngay trong Spider.</small></div>
+        <div><span>GAMBIT // DAILY TOOLS</span><strong>CÔNG CỤ GAMBIT</strong><small>Các công cụ mở rộng chạy trực tiếp trong Spider (đã tách riêng khỏi Thời gian, Nhiệm vụ và Thói quen).</small></div>
         <div class="spider-system-count"><b>${apps.length}</b><span>APPS</span></div>
       </section>
       <div class="spider-app-grid" aria-label="Danh sách ứng dụng Gambit">
