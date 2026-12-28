@@ -596,8 +596,11 @@ body[data-mode=native] .battle-prompt {
   background:linear-gradient(180deg,#0c1420 0%,#080e16 100%) !important;
   border-right:1px solid rgba(148,184,208,.14) !important;
   display:flex !important;
+  flex-direction:row !important;
   flex-wrap:wrap !important;
   align-items:center !important;
+  align-content:flex-start !important;
+  min-height:0 !important;
   gap:6px 10px !important;
   padding:8px 14px !important;
 }
@@ -609,9 +612,12 @@ body[data-mode=native] .battle-prompt > strong {
 }
 body[data-mode=native] #battle-message {
   color:#9cb4c5 !important;
-  flex:1 1 240px;
+  flex:0 1 auto !important;
+  min-height:0 !important;
+  margin:0 !important;
   font-size:11px !important;
 }
+body[data-mode=native] .v4-controls { margin-top:0 !important; }
 body[data-mode=native] .scene-actions {
   display:flex;
   flex-wrap:wrap;
