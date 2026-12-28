@@ -37,7 +37,6 @@ export function renderFieldApp(id) {
   return `<section class="spider-field-app" data-field-app="${id}" aria-label="${app.title}">
     <div role="toolbar" class="spider-field-toolbar" aria-label="Điều hướng ứng dụng">
     <h2 class="spider-field-app-title">${app.title}</h2>
-    ${id === 'timetable' ? '<button type="button" class="spider-field-app-settings" data-field-app-settings aria-label="Mở cài đặt Timetable" title="Mở cài đặt Timetable"><span aria-hidden="true">⚙</span></button>' : ''}
     ${app.backend ? '<button type="button" class="spider-field-app-connection" data-notion-connect data-connection-state="unknown" aria-label="Kiểm tra kết nối Notion" title="Kiểm tra kết nối Notion"><span aria-hidden="true">◉</span></button>' : ''}
     ${!app.launcher ? '<button type="button" class="spider-field-app-return" data-field-app-back aria-label="Trở về Spider Apps" title="Trở về Spider Apps"><span aria-hidden="true">←</span></button>' : ''}
     </div>
@@ -63,8 +62,7 @@ export function bindFieldApps(controller, content) {
   const backLabel=controller.panelSection==='FIELD'&&controller.fieldAppId?'Về Spider Apps':'Về Home';
   back?.setAttribute('aria-label',backLabel);back?.setAttribute('title',backLabel);
   const frame = content.querySelector('[data-field-app-frame]');
-  content.querySelector('[data-field-app-settings]')?.addEventListener('click', () => frame?.contentWindow?.postMessage({type:'spider:open-app-settings'},new URL(frame.src,location.href).origin));
-  content.querySelector('[data-notion-connect]')?.addEventListener('click', () => controller.selectSection('SETTINGS'));
+  content.querySelector('[data-notion-connect]')?.addEventListener('click', () => controller.selectSection('QUESTS'));
   frame?.addEventListener('load', () => {
     content.querySelector('.spider-field-app-loading')?.setAttribute('hidden', '');
   }, { once: true });

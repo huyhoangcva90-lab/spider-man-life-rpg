@@ -1106,7 +1106,7 @@ function action(a) {
   if (a === "more") {
     dialog(
       "View",
-      `<div class="sg-actions"><button type="button" data-option="month" class="secondary">Month</button><button type="button" data-option="timeline" class="secondary">Day timeline</button><button type="button" data-option="settings" class="secondary">Settings</button><button type="button" data-option="tva-settings" class="secondary">TVA appearance & sound</button></div>`,
+      `<div class="sg-actions"><button type="button" data-option="month" class="secondary">Month</button><button type="button" data-option="timeline" class="secondary">Day timeline</button><button type="button" data-option="settings" class="secondary">Settings</button></div>`,
       () => {},
     );
     each(

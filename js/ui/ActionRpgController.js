@@ -88,7 +88,7 @@ export class ActionRpgController {
       const field = document.querySelector('[data-field-app-frame]');
       if (field) field.src = field.src;
       void this.checkNotionSession();
-      if (this.panelSection === 'SETTINGS') this.renderPanel();
+      if (this.panelSection === 'QUESTS') this.renderPanel();
     });
     this.bus.on('OPEN_FIELD_APP',({id})=>this.openEmbeddedFieldApp(id));
     window.addEventListener('message', event => {
@@ -100,7 +100,7 @@ export class ActionRpgController {
         window.dispatchEvent(new Event('spider:session-linked'));return;
       }
       if (event.origin === location.origin && event.source === personalFrame?.contentWindow && event.data?.type === 'spider:open-connection') {
-        this.selectSection('SETTINGS'); return;
+        this.selectSection('QUESTS'); return;
       }
       if (event.origin === location.origin && event.source === personalFrame?.contentWindow && event.data?.type === 'spider:personal-home') {
         this.returnToHome(); return;
@@ -143,7 +143,7 @@ export class ActionRpgController {
       const fieldOrigin = frame ? new URL(frame.src, location.href).origin : null;
       if (![location.origin, 'https://gambit-d9b.pages.dev'].includes(event.origin) || event.origin !== fieldOrigin || event.source !== frame?.contentWindow) return;
       if (event.data?.type === 'spider:field-request') { void relayFieldRequest(event, frame); return; }
-      if (event.data?.type === 'spider:open-connection') { this.selectSection('SETTINGS'); return; }
+      if (event.data?.type === 'spider:open-connection') { this.selectSection('QUESTS'); return; }
       if(event.data?.type==='spider:notion-changed'){
         void this.homePersonalStore.refresh();
         void this.notionPresenter?.refresh({force:true});
@@ -203,14 +203,7 @@ export class ActionRpgController {
     document.getElementById('arena-open-habits')?.addEventListener('click', () => this.selectSection('HABITS'));
     document.getElementById('action-rpg-screen')?.addEventListener('pointerdown', () => this.playIntroOnce(), { once: true });
     document.querySelectorAll('.hud-avatar,.hud-stat--level').forEach(control => {
-      if (document.documentElement.hasAttribute('data-pk-embed')) { control.disabled = true; return; }
       control.addEventListener('click', () => this.selectSection('HERO'));
-    });
-    document.getElementById('btn-footer-settings')?.addEventListener('click', () => {
-      this.panelSection = 'SETTINGS';
-      this.panelTab = 'GAME';
-      this.openPanel('SETTINGS');
-      this.updateRoute();
     });
 
     document.addEventListener('visibilitychange', () => {
@@ -578,7 +571,7 @@ export class ActionRpgController {
     if (FIELD_APPS[appId]) { this.openEmbeddedFieldApp(appId); return; }
     const section = url.searchParams.get('game');
     const tab = url.searchParams.get('tab');
-    if (!['HOME', 'ARENA', 'QUESTS', 'HERO', 'HABITS', 'FIELD', 'ARCHIVE', 'CHRONICLE', 'SETTINGS', 'CITY'].includes(section)) return;
+    if (!['HOME', 'ARENA', 'QUESTS', 'HERO', 'HABITS', 'FIELD', 'ARCHIVE', 'CHRONICLE', 'CITY'].includes(section)) return;
     this.selectSection(section, false);
     if (section !== 'CITY' && tab) {
       this.panelTab = tab;
@@ -804,8 +797,7 @@ export class ActionRpgController {
       HABITS: 'APP',
       FIELD: 'SYSTEMS',
       ARCHIVE: this.pendingTab || 'BACKPACKS',
-      CHRONICLE: 'RHYTHM',
-      SETTINGS: 'GAME'
+      CHRONICLE: 'RHYTHM'
     };
     this.pendingTab = null;
     return map[section] || 'TODO';
@@ -831,8 +823,7 @@ export class ActionRpgController {
       HABITS: 'SPIDER LIFE // HABITS',
       FIELD: 'SPIDER OS // FIELD SYSTEMS',
       ARCHIVE: 'BỘ SƯU TẬP',
-      CHRONICLE: 'PETER PARKER CHRONICLE', 
-      SETTINGS: 'GAME SETTINGS & SAVE' 
+      CHRONICLE: 'PETER PARKER CHRONICLE'
     };
 
     if (kicker) kicker.textContent = 'SPIDEY LIFE // RPG HUB';
@@ -845,8 +836,7 @@ export class ActionRpgController {
       HABITS: ['APP'],
       FIELD: ['SYSTEMS', 'TIME', 'GYM', 'PLACES', 'JOURNAL', 'ENEMIES'],
       ARCHIVE: ['BACKPACKS', 'INVENTORY', 'SHOP', 'SKILLTREE', 'SPIDERVERSE', 'SUITS', 'GADGETS', 'BADGES', 'BESTIARY'],
-      CHRONICLE: ['RHYTHM', 'JOURNAL', 'GYM'],
-      SETTINGS: this.notionPresenter ? ['GAME'] : ['GAME', 'SAVE']
+      CHRONICLE: ['RHYTHM', 'JOURNAL', 'GYM']
     };
 
     const tabNames = tabMap[this.panelSection] || ['TODO'];
@@ -917,7 +907,6 @@ export class ActionRpgController {
       case 'FIELD': return this.renderFieldSection();
       case 'ARCHIVE': return this.renderArchiveSection();
       case 'CHRONICLE': return this.renderChronicleSection();
-      case 'SETTINGS': return this.renderSettings();
       default: return this.renderQuestsSection();
     }
   }

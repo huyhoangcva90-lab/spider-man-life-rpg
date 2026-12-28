@@ -351,10 +351,4 @@ export class NotionGamePresenter {
     const view = this.view();
     return `<div class="notion-view-banner"><div><strong>BOSS / MINION ĐƯỢC LIÊN KẾT TRONG NOTION</strong><p>Giữ nguyên tên, ảnh và HP của từng bản ghi.</p></div>${link(HERO_URL, 'CHỌN MỤC TIÊU')}</div><div class="notion-record-grid">${(this.data?.enemies || []).map((enemy) => this.recordCard(enemy, enemy.Boss, view.enemies.some((record) => sameId(record.id, enemy.id)) ? 'MỤC TIÊU HERO' : 'ĐỊCH LIÊN KẾT MISSION', ENEMY_ART[enemy.id.replace(/-/g, '')]?.image || enemy['Idle Pose'] || enemy.Image, `HP ${n(enemyHp(enemy))} / ${n(enemy['Max HP'])}`)).join('')}</div>`;
   }
-
-  renderPresentationSettings() {
-    const settings = this.ui.engine.state.settings;
-    return `<div class="notion-view-banner"><div><strong>HIỂN THỊ & ÂM THANH</strong><p>Chỉ thay đổi cách trình bày. Tiến độ, chiêu và chỉ số lấy từ Notion.</p></div>${link(HERO_URL, 'HERO NOTION')}</div><div class="notion-record-grid">${[['sfx', 'Bật âm thanh'], ['music', 'Nhạc'], ['reduceMotion', 'Giảm chuyển động']].map(([key, label]) => `<label class="notion-record-card"><span>${label}</span><input type="checkbox" data-setting="${key}" ${settings[key] ? 'checked' : ''}></label>`).join('')}<label class="notion-record-card">Âm lượng<input type="range" min="0" max="1" step="0.1" data-setting="volume" value="${settings.volume}"></label></div><section class="game-card"><h3>BA ÂM THANH SPIDER</h3><p>Nhạc hiệu mở đầu và hai câu thoại thông báo. Đây là âm thanh của giao diện, không phải nhạc nền Ambient Focus.</p><div class="pixel-card-footer"><button class="pixel-action-btn" data-sound-preview="jingle">Nhạc hiệu Spider</button><button class="pixel-action-btn" data-sound-preview="activity">Another day, another sighting</button><button class="pixel-action-btn" data-sound-preview="fresh">Calling all webheads</button><button class="pixel-action-btn" data-sound-stop>Dừng âm thanh</button></div><p data-sound-status role="status">Chọn một đoạn để nghe thử.</p></section>`;
-
-  }
 }

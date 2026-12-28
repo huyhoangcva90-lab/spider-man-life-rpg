@@ -34,7 +34,6 @@
   <link rel="stylesheet" href="./css/combat-characters.css?build=animated-enemies-2" />
   <link rel="stylesheet" href="./css/arena-maps.css?build=arena-maps-1" />
   <link rel="stylesheet" href="./css/cosmic-enemy-team.css?build=four-spiders-1" />
-  <link rel="stylesheet" href="./css/pk-embed.css?build=pk-embed-1" />
   <link rel="stylesheet" href="./css/notion-game-view.css?build=battle-flow-2" />
   <link rel="stylesheet" href="./css/tracker-map.css?build=tracker-map-1" />
   <link rel="stylesheet" href="./css/shared-tracker-shell.css?build=shared-shell-1" />
@@ -120,7 +119,7 @@
           </div>
 
         <section class="action-rpg-screen notion-battle-home battle-lab-home" id="action-rpg-screen" aria-label="Trận đang chọn trong Notion">
-          <iframe class="battle-lab-home__frame" title="Battle · trận đấu Notion" data-battle-src="./battle-lab/index.html?embed=1&amp;notion=1"></iframe><script>if(!document.documentElement.hasAttribute("data-pk-embed")){const f=document.querySelector("[data-battle-src]");f.src=f.dataset.battleSrc;}</script>
+          <iframe class="battle-lab-home__frame" title="Battle · trận đấu Notion" src="./battle-lab/index.html?embed=1&amp;notion=1"></iframe>
           <div class="quest-directive"><span>MAIN QUEST</span><strong id="hud-main-quest">Đang đọc nhiệm vụ từ Notion</strong><em id="hud-quest-progress">NOTION</em><div class="arena-turn-banner" aria-live="polite"><small>YOUR TURN</small><strong id="arena-turn-value">01</strong><span id="arena-turn-tip">Hoàn thành Habit để nạp Energy</span><button type="button" id="arena-open-habits" hidden>MỞ LIFE 66</button></div></div>
           <div class="action-combat-stage" id="action-combat-stage">
             <div class="combat-vfx-layer" id="combat-vfx-layer" aria-hidden="true"></div>
@@ -168,7 +167,6 @@
           <button data-tracker-section="HABITS">THÓI QUEN <span>↗</span></button>
           <button data-tracker-section="FIELD">GAMBIT FIELD <span>↗</span></button>
           <button data-tracker-section="CITY">BẢN ĐỒ <span>↗</span></button>
-          <button data-tracker-section="SETTINGS">CÀI ĐẶT <span>↗</span></button>
         </aside>
         <aside class="tracker-corner-menu tracker-corner-menu--right" id="tracker-map-alerts" aria-label="Lối tắt Spider" hidden inert>
           <strong>LỐI TẮT</strong>
@@ -177,7 +175,6 @@
           <button data-tracker-app="timetable">LỊCH TRONG NGÀY <span>↗</span></button>
 
           <button data-tracker-app="finance">TÀI CHÍNH <span>↗</span></button>
-          <button data-tracker-section="SETTINGS">ÂM THANH & HIỂN THỊ <span>↗</span></button>
           <button data-tracker-event="ACTIVITY_LOG">NHẬT KÝ ĐỊA ĐIỂM <span>↗</span></button>
           <button data-tracker-event="UNLOCATED_QUEUE">NOTION CHƯA ĐỊNH VỊ <span>↗</span></button>
         </aside>
