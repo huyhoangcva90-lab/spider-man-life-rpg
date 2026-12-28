@@ -134,7 +134,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   refreshNotionBtn.onclick=async()=>{if(liveBusy)return;liveBusy=true;renderLiveBattle();try{await liveClient.refresh({fresh:true});showMessage('Đã đồng bộ dữ liệu từ Notion.');}catch(err){showMessage(err.message);}finally{liveBusy=false;renderLiveBattle();}};
 
   questLink.href='/?game=QUESTS';questLink.target='_top';questLink.textContent='Về Quest';
-  $('result').append(actions);
+  document.querySelector('.battle-prompt').append(actions);
  }
  const defaultLocation=locationLabel.innerHTML;
  let linkedEncounter=null;
@@ -512,8 +512,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   $('targets').replaceChildren(...battle.enemies.map((enemy,i)=>{const button=document.createElement('button');button.dataset.target=i;button.style.left=foeX(i)/canvas.width*100+'%';button.setAttribute('aria-label','Chọn '+enemy.name+', HP '+finite(enemy.hp)+'/'+finite(enemy.maxHp));button.setAttribute('aria-pressed',String(i===battle.target));button.disabled=liveBusy||playing||!!enemyAction||enemy.hp===0;button.onclick=()=>{battle.target=i;setTarget(i);renderLiveBattle();};return button;}));
   renderEnemyPlates(battle.enemies);
   const finished=!!battle.result&&!playing&&!enemyAction;
-  const ready=!battle.result&&p['Battle Status']!=='Ongoing';
-  $('result').hidden=(!finished&&!ready)||liveBusy;
+  $('result').hidden=!finished||liveBusy;
   progressBattle.hidden=false;
 
   const mUrl=liveData.mission?.sourceUrl;

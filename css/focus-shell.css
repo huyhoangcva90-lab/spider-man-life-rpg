@@ -54,4 +54,7 @@ html:not([data-pk-embed]) .game-primary-nav button.active>span{display:block;pos
  html:not([data-pk-embed]) body[data-field-immersive="true"] #game-panel-backdrop{
   bottom:8px!important;
  }
+ html:not([data-pk-embed]) body[data-game-section]:not([data-field-immersive="true"]) #game-panel-backdrop .game-panel{
+  padding-left:52px!important;
+ }
 }

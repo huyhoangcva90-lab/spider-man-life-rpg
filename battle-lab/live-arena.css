@@ -595,9 +595,54 @@ body[data-mode=native] .battle-console {
 body[data-mode=native] .battle-prompt {
   background:linear-gradient(180deg,#0c1420 0%,#080e16 100%) !important;
   border-right:1px solid rgba(148,184,208,.14) !important;
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  gap:6px 10px !important;
+  padding:8px 14px !important;
 }
-body[data-mode=native] .battle-prompt strong { color:#efe7d6 !important; font-weight:650; }
-body[data-mode=native] #battle-message { color:#9cb4c5 !important; }
+body[data-mode=native] .battle-prompt > strong {
+  color:#efe7d6 !important;
+  font-weight:650;
+  font-size:14px !important;
+  margin-right:auto;
+}
+body[data-mode=native] #battle-message {
+  color:#9cb4c5 !important;
+  flex:1 1 240px;
+  font-size:11px !important;
+}
+body[data-mode=native] .scene-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  align-items:center;
+}
+body[data-mode=native] .scene-actions a,
+body[data-mode=native] .scene-actions button,
+body[data-mode=native] .battle-prompt button,
+body[data-mode=native] .live-session-connect {
+  flex:0 0 auto !important;
+  width:auto !important;
+  min-height:30px !important;
+  padding:4px 10px !important;
+  font-size:11px !important;
+  font-weight:600;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  border:1px solid rgba(148,184,208,.26) !important;
+  border-radius:3px !important;
+  background:#111b28 !important;
+  color:#e4dccb !important;
+}
+body[data-mode=native] .scene-actions a:hover,
+body[data-mode=native] .scene-actions button:hover,
+body[data-mode=native] .battle-prompt button:hover,
+body[data-mode=native] .live-session-connect:hover {
+  border-color:#e6be78 !important;
+  background:#182536 !important;
+}
 body[data-mode=native] .battle-loadout {
   background:#080d15 !important;
 }
