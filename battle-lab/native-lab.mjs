@@ -337,6 +337,11 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   const heroEffects=[...(hero.effects||[])];
   if(Number.isFinite(hero.barrier)&&hero.barrier>0&&!heroEffects.some(e=>/barrier|shield/i.test(e.name)))heroEffects.unshift({name:'Barrier',potency:hero.barrier});
   effectChips($('hero-effects-bar'),heroEffects);
+  const turnOrderEl=$('live-turn-order');
+  if(turnOrderEl&&battle?.enemies){
+   const chips=[{label:'SPIDER',hero:true,dead:hero.hp===0},...battle.enemies.map(e=>({label:e.name,hero:false,dead:e.hp===0}))];
+   turnOrderEl.innerHTML=chips.map(c=>`<span class="hud-turn-chip ${c.hero?'is-hero':''} ${c.dead?'is-dead':''}">${c.label}</span>`).join('');
+  }
  }
  function renderEnemyPlates(enemies){
   const finite=value=>Number.isFinite(value)?value:'—';
@@ -486,6 +491,12 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   v4Controls.querySelector('[data-daily-reset]').hidden=true;
   v4Controls.querySelector('[data-energy-exchange]').hidden=true;
   const resources=liveData.dailyEnergy,needsReset=!!resources&&resources.day!==resources.resetDay,ongoing=p['Battle Status']==='Ongoing';
+  const endTurnBtn=$('btn-end-turn');
+  if(endTurnBtn){
+   endTurnBtn.hidden=!ongoing||!liveData.writerKnown;
+   endTurnBtn.disabled=locked;
+   endTurnBtn.onclick=()=>void sendBattleControl('wait');
+  }
   const reset=v4Controls.querySelector('[data-daily-reset]'),sleep=reset.querySelector('select');
   reset.hidden=!needsReset||ongoing||!liveData.writerKnown;
   sleep.disabled=locked;reset.querySelector('button').disabled=locked||!sleep.value;
