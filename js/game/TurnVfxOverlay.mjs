@@ -31,7 +31,17 @@ const EFFECT_MAP = {
   burn: 'status/burning.js',
   stun: 'status/stunned.js',
   bleed: 'status/bleeding.js',
-  poison: 'status/poisoned.js'
+  poison: 'status/poisoned.js',
+  antivenom: 'ice/frost-nova.js',
+  cleanse: 'holy/heal.js',
+  break: 'impacts/ground-slam.js',
+  spidersense: 'holy/halo.js'
+};
+
+const PRESET_OPTIONS = {
+  antivenom: { palette: ['#0b1117', '#1e293b', '#38bdf8', '#bae6fd', '#f0f9ff', '#ffffff'] },
+  cleanse: { palette: ['#0f172a', '#38bdf8', '#bae6fd', '#ffffff'] },
+  spidersense: { palette: ['#7c2d12', '#f59e0b', '#fde047', '#ffffff'] }
 };
 
 export class TurnVfxOverlay {
@@ -96,7 +106,7 @@ export class TurnVfxOverlay {
       const [core, mod] = await Promise.all([this.ensureCore(), this.loadEffect(kind)]);
       const x = Math.round(xRatio * this.width);
       const y = Math.round(yRatio * this.height);
-      const fx = core.createFx(mod, { x, y, ...options });
+      const fx = core.createFx(mod, { x, y, ...(PRESET_OPTIONS[kind] || {}), ...options });
       const duration = Number(mod.meta?.duration) || 0.75;
       this.active.push({ fx, elapsed: 0, duration });
       if (!this.raf) {

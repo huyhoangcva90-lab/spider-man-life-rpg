@@ -6,6 +6,7 @@ import { personalAppRoute } from './PersonalAppRoutes.mjs?build=real-quest-googl
 import { SpiderPersonalStore } from '../../life-reset/js/spider-personal-store.mjs';
 import { homeNotionPreview, homeTodayDashboard } from './HomeNotionPreview.mjs?build=canonical-quests-2';
 import { linkGambitSession } from '../integrations/GambitSessionLink.mjs';
+import { TurnVfxOverlay } from '../game/TurnVfxOverlay.mjs';
 
 export class ActionRpgController {
   constructor(eventBus, engine, soundController, mapEngine) {
@@ -622,7 +623,8 @@ export class ActionRpgController {
     else if (result.victory?.next) this.animateEnemy('enter', 550);
     else if (result.targetClear) this.animateEnemy('defeat', 800, result.targetIndex);
     else if (result.damage > 0) this.animateEnemy('hurt', 440, result.targetIndex);
-    for (const hit of result.splashHits || []) this.animateEnemy(hit.defeated ? 'defeat' : 'hurt', hit.defeated ? 800 : 440, hit.index);
+    if (result.damage > 0 || result.phaseChanged || result.targetClear) this.playArenaVfx(result.damage >= 35 ? 'crit' : 'slash', 0.72, 0.65);
+    for (const hit of result.splashHits || []) { this.animateEnemy(hit.defeated ? 'defeat' : 'hurt', hit.defeated ? 800 : 440, hit.index); this.playArenaVfx('lightning', 0.78, 0.62); }
     if (result.heroDamage && result.attackerId) {
       const attackerIndex = result.snapshot.opponents.findIndex((foe) => foe.id === result.attackerId && foe.hp > 0);
       if (attackerIndex >= 0) window.setTimeout(() => this.animateEnemy('attack', 480, attackerIndex), 300);
@@ -634,6 +636,13 @@ export class ActionRpgController {
     else if (result.questReward) this.toast(`QUEST CLEAR // +${result.questReward.xp} XP +${result.questReward.coins} COINS`);
     else if (result.victory) this.toast(result.victory.boss ? 'CHAPTER BOSS DEFEATED!' : `WAVE CLEAR // NEXT: ${result.victory.next}`);
     else if (result.targetClear) this.toast(`K.O. ${result.targetClear.enemy} // CÒN ${result.targetClear.remaining} ĐỊCH`);
+  }
+
+  playArenaVfx(kind, xRatio = 0.72, yRatio = 0.65) {
+    const stage = document.getElementById('action-combat-stage');
+    if (!stage) return;
+    if (!this.turnVfx || this.turnVfx.container !== stage) this.turnVfx = new TurnVfxOverlay(stage);
+    void this.turnVfx.play(kind, xRatio, yRatio);
   }
 
   currentArenaMap() {

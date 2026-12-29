@@ -269,3 +269,52 @@ test('Frozen critPending is NOT consumed when rounded damage is 0 or Barrier abs
  assert.equal(hpHit.result.hits[0].damage,60);
  assert.equal(hpHit.state.enemies[0].effects.length,0);
 });
+
+test('Auto-Dodge triggers 0-BP On Dodge Reaction skills without spending a player turn',()=>{
+ const s=state();
+ s.hero.stats.dodge=100;
+ s.hero.focus=20;
+ s.skills.push(
+  {id:'perfect-dodge',type:'Reaction',target:'Self',ready:true,power:0,scaling:'None',cls:'None',bp:0,focus:0,cooldown:0,trigger:'On Dodge',focusGain:10,effects:[]},
+  {id:'web-counter',type:'Reaction',target:'Single Enemy',ready:true,power:40,scaling:'None',cls:'Physical',bp:0,focus:0,cooldown:0,trigger:'On Dodge',effects:[{id:'web',name:'Webbed',duration:1,potency:25}]}
+ );
+ const r=wait(s);
+ assert.equal(r.result.counters[0].outcome,'Dodge');
+ assert.equal(r.state.hero.focus,30);
+ const counterHits=r.result.hits.filter(h=>h.reaction&&h.trigger==='On Dodge');
+ assert.equal(counterHits.length,2);
+ assert.equal(r.state.enemies[0].hp,460);
+ assert.ok(r.state.enemies[0].effects.some(e=>e.name==='Webbed'));
+});
+
+test('Cleanse removes debuffs and Anti-Venom deals 1.5x damage + 2x Break Buildup vs Symbiote',()=>{
+ const s=state();
+ s.hero.effects=[{id:'burn',name:'Burn',remaining:2,potency:10,born:0},{id:'poison',name:'Poison',remaining:0,potency:5,stacks:2,born:0}];
+ s.skills[0]={id:'skill',type:'Active',target:'Self',ready:true,power:0,scaling:'None',cls:'None',bp:1,focus:0,cooldown:0,trigger:'On Use',effects:[{id:'cleanse',name:'Cleanse',duration:0,potency:0}]};
+ const cleansed=use(s);
+ assert.equal(cleansed.state.hero.effects.length,0);
+ assert.ok(cleansed.result.effectEvents.some(e=>e.name==='Cleanse'&&e.removed===2));
+
+ cleansed.state.enemies[0].name='Symbiote — Brute';
+ cleansed.state.enemies[0].breakMax=50;
+ cleansed.state.skills[0]={id:'skill',type:'Active',target:'Single Enemy',ready:true,power:100,scaling:'None',cls:'True',bp:1,focus:0,cooldown:0,trigger:'On Hit',antiSymbiote:true,effects:[{id:'brk',name:'Break Buildup',duration:0,buildup:20,thresholdEffect:{id:'broken',name:'Broken',duration:1}}]};
+ const struck=use(cleansed.state);
+ assert.equal(struck.result.hits[0].damage,150);
+ assert.equal(struck.state.enemies[0].breakMeter,40);
+});
+
+test('Enemy nextIntent flags heavy Ultimate moves for Spider-Sense warning',()=>{
+ const s=state();
+ s.enemies[0].skills=[{id:'boss-ult',name:'Maximum Havoc',type:'Ultimate',power:150,cls:'Physical',cooldown:1,effects:[]}];
+ const r=wait(s);
+ assert.equal(r.state.enemies[0].nextIntent,null);
+ s.enemies[0].skills.push({id:'boss-jab',name:'Jab',type:'Basic',power:60,cls:'Physical',cooldown:0,effects:[]});
+ const r2=wait(s);
+ assert.equal(r2.state.enemies[0].nextIntent.heavy,false);
+ assert.equal(r2.state.enemies[0].nextIntent.skillId,'boss-jab');
+ const s2=state();
+ s2.enemies[0].skills=[{id:'boss-ult',name:'Maximum Havoc',type:'Ultimate',power:150,cls:'Physical',cooldown:0,effects:[]}];
+ const r3=wait(s2);
+ assert.equal(r3.result.intents[0].heavy,true);
+ assert.equal(r3.state.enemies[0].nextIntent.heavy,true);
+});

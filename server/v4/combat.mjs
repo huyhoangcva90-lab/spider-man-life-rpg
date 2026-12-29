@@ -17,9 +17,11 @@ const supportedEffects=new Set([
  'Webbed','Web Buildup','Shock','Stun','Bleed','Burn','Poison','Regeneration',
  'Spider-Sense','Smoke','Guarded','Barrier','Airborne','Strengthened','Weakened',
  'Vulnerable','Armor Break','Corrosion','Marked / Spider-Tracer','Exposed',
- 'Anti-Heal','Healing Amplification','Break Buildup','Chill','Chilled','Frozen'
+ 'Anti-Heal','Healing Amplification','Break Buildup','Chill','Chilled','Frozen',
+ 'Cleanse'
 ]);
-export function validateEffects(skills){for(const s of skills){if(s.effects?.length&&!['On Use','On Hit','On Crit',null,''].includes(s.trigger))throw fail('Trigger chưa hỗ trợ: '+s.trigger);for(const e of s.effects||[])if(!supportedEffects.has(e.name))throw fail('Effect cần resolver riêng: '+e.name);}}
+const cleanseDebuffs=new Set(['Burn','Poison','Bleed','Corrosion','Weakened','Vulnerable','Armor Break','Chilled','Webbed','Web Buildup','Shock']);
+export function validateEffects(skills){for(const s of skills){if(s.effects?.length&&!['On Use','On Hit','On Crit','On Dodge','On Hit Taken',null,''].includes(s.trigger))throw fail('Trigger chưa hỗ trợ: '+s.trigger);for(const e of s.effects||[])if(!supportedEffects.has(e.name))throw fail('Effect cần resolver riêng: '+e.name);}}
 function effects(actor){return actor.effects||(actor.effects=[]);}
 const active=(actor,name)=>effects(actor).find(e=>e.name===name&&e.remaining>0);
 const potency=(actor,name)=>active(actor,name)?.potency??0;
@@ -39,8 +41,10 @@ function strike(attacker,target,skill,raw,rng){
  const outcome=frozenCrit?'Crit':hitRoll*100>=accuracy?'Miss':dodgeRoll*100<dodgeChance?'Dodge':critRoll*100<critChance?'Crit':'Hit';
  const corrosion=active(target,'Corrosion'),corrosionPenalty=corrosion?(corrosion.secondary??0)*corrosion.stacks:0;
  const physicalDef=target.stats.def*(active(target,'Guarded')?.potency||1)*percentFactor(-potency(target,'Armor Break')-corrosionPenalty);
+ const isAntiSymbiote=Boolean(skill.antiSymbiote||(skill.effects||[]).some(e=>e.name==='Cleanse'||e.name==='Anti-Heal'))&&Boolean(target.symbiote||/symbiote|venom|carnage|knull/i.test(target.name||''));
+ const effectiveRaw=raw*(isAntiSymbiote?1.5:1);
  const result=['Hit','Crit'].includes(outcome)?damage({
-  raw:raw*outgoing,cls:skill.cls,def:physicalDef,mdef:target.stats.mdef,
+  raw:effectiveRaw*outgoing,cls:skill.cls,def:physicalDef,mdef:target.stats.mdef,
   barrier:target.barrier,hp:target.hp,crit:outcome==='Crit',
   critDamage:attacker.stats.critDamage+(exposed?.secondary??0),pierce:skill.pierce||0,bonus:potency(target,'Vulnerable')
  }):{hp:target.hp,barrier:target.barrier,loss:0,absorbed:0};
@@ -51,12 +55,21 @@ function strike(attacker,target,skill,raw,rng){
 function applyEffects(target,skill,hit,turn,events,{isHero=false}={}){
  if(skill.trigger==='On Hit'&&!['Hit','Crit'].includes(hit.outcome)||skill.trigger==='On Crit'&&hit.outcome!=='Crit')return;
  for(const definition of skill.effects||[]){
+  if(definition.name==='Cleanse'){
+   const before=effects(target).length;
+   target.effects=effects(target).filter(x=>!cleanseDebuffs.has(x.name));
+   const removed=before-target.effects.length;
+   events.push({targetId:target.id,name:'Cleanse',removed});
+   continue;
+  }
   if(definition.name==='Break Buildup'&&(!target.breakMax||target.hp<=0||!['Hit','Crit'].includes(hit.outcome)))continue;
   if(target.immune?.includes(definition.id))continue;
   // Snapshot resist/weak only when the catalog supplies a numeric multiplier.
   if(target.resist?.includes(definition.id)||target.weak?.includes(definition.id))throw fail('Kháng/yếu effect chưa có hệ số được cấu hình: '+definition.name);
   if(definition.name==='Break Buildup'){
-   applyBreak(target,definition,turn,events);
+   const isAntiSymbiote=Boolean(skill.antiSymbiote||(skill.effects||[]).some(e=>e.name==='Cleanse'||e.name==='Anti-Heal'))&&Boolean(target.symbiote||/symbiote|venom|carnage|knull/i.test(target.name||''));
+   const breakDef=isAntiSymbiote?{...definition,buildup:number(definition.buildup,'Break buildup')*2}:definition;
+   applyBreak(target,breakDef,turn,events);
    continue;
   }
   if(['Web Buildup','Chill'].includes(definition.name)&&!['Hit','Crit'].includes(hit.outcome))continue;
@@ -194,15 +207,37 @@ export function resolveTurn(snapshot,input,{rng=Math.random,now=Date.now(),wait=
   if(!move)continue;
   validateEffects([move]);
   const hit=strike(enemy,hero,move,number(enemy.atk,'enemy ATK')*number(move.power,'enemy Power')/100,rng);applyEffects(hero,move,hit,state.turn,effectEvents,{isHero:true});counters.push({...hit,attackerId:enemy.id});
+  const reactTrigger=hit.outcome==='Dodge'?'On Dodge':['Hit','Crit'].includes(hit.outcome)?'On Hit Taken':null;
+  if(reactTrigger&&hero.hp>0){
+   for(const reaction of (state.skills||[]).filter(s=>s.ready&&s.type==='Reaction'&&s.trigger===reactTrigger&&(s.bp||0)===0&&(hero.cooldowns[s.id]||0)===0)){
+    validateEffects([reaction]);
+    const rAttr=reaction.scaling&&reaction.scaling!=='None'?number(state.attributes[reaction.scaling],'Attribute '+reaction.scaling)*number(reaction.scalingRate||0,'Scaling Rate'):0;
+    const rRaw=number(reaction.power||0,'Power')+rAttr;
+    const rTarget=reaction.target==='Self'?hero:enemy;
+    if(rTarget.hp>0){
+     const rHit=rTarget===hero?{targetId:hero.id,skillId:reaction.id,outcome:'Hit',damage:0}:strike(hero,enemy,reaction,rRaw,rng);
+     applyEffects(rTarget,reaction,rHit,state.turn,effectEvents,{isHero:rTarget===hero});
+     if(reaction.focusGain)hero.focus=Math.min(hero.maxFocus||100,(hero.focus||0)+reaction.focusGain);
+     hits.push({...rHit,reaction:true,trigger:reactTrigger});
+    }
+   }
+  }
   enemy.cooldowns[move.id]=number(move.cooldown,'enemy Cooldown')+1;
  }
  let effectDamage=0;for(const actor of [hero,...state.enemies])effectDamage+=endStep(actor,state.turn,effectEvents,ticks);
  for(const actor of [hero,...state.enemies])tickCooldown(actor);
  if(!wait)hero.cooldowns[skill.id]=number(skill.cooldown,'Cooldown');
+ const intents=[];
+ for(const enemy of state.enemies){
+  if(enemy.hp<=0){enemy.nextIntent=null;continue;}
+  const nextMove=enemy.skills.find(s=>(enemy.cooldowns[s.id]||0)===0)||null;
+  enemy.nextIntent=nextMove?{skillId:nextMove.id,name:nextMove.name||nextMove.id,power:Number(nextMove.power||0),type:nextMove.type||'Active',heavy:nextMove.type==='Ultimate'||Number(nextMove.power||0)>=130}:null;
+  if(enemy.nextIntent)intents.push({enemyId:enemy.id,...enemy.nextIntent});
+ }
  state.turn++;
  state.status=hero.hp===0?'Defeat':state.enemies.every(e=>e.hp===0)?'Victory':'Ongoing';
- if(state.status!=='Ongoing')for(const actor of [hero,...state.enemies]){if(active(actor,'Barrier'))actor.barrier=0;actor.effects=[];actor.cooldowns={};}
- return {state,result:{hits,counters,effectDamage,effectEvents,ticks,skipped,status:state.status}};
+ if(state.status!=='Ongoing')for(const actor of [hero,...state.enemies]){if(active(actor,'Barrier'))actor.barrier=0;actor.effects=[];actor.cooldowns={};actor.nextIntent=null;}
+ return {state,result:{hits,counters,effectDamage,effectEvents,ticks,skipped,intents,status:state.status}};
 }
 export function convertEnergy(snapshot,amount){
  const state=structuredClone(snapshot);
