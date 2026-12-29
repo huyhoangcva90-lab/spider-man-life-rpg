@@ -624,12 +624,11 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   statusVfx.retain(new Set([next.profile.id,...next.enemies.map(enemy=>enemy.rawId)]));
   liveData=next;battle={hero:next.hero,enemies:next.enemies,target:Math.max(0,next.enemies.findIndex(enemy=>enemy.rawId===oldId)),round:next.round,phase:'player',result:next.result};
   loadout=commandDeck(next.profile,next.skills,next.gadgets,next.runtime?.formSkillIds);
-  const key=next.map?.['Map Key'];arena.dataset.linkedMap=['rooftop','subway','lab'].includes(key)?key:'rooftop';locationLabel.textContent=next.map?.Map||next.map?.District||'LIVE BATTLE';
-  const pixelBackground=next.map?.['Battle Pixel Background'];
-  const background=pixelBackground||next.map?.['Battle Background'];
-  if(typeof background==='string'&&(background.startsWith('https://')||background.startsWith('/assets/'))){
-   if(mapBackdrop.getAttribute('src')!==background){mapBackdrop.hidden=false;arena.setAttribute('data-notion-background','');arena.toggleAttribute('data-pixel-background',!!pixelBackground);mapBackdrop.src=background;}
-  }else{mapBackdrop.hidden=true;mapBackdrop.removeAttribute('src');arena.removeAttribute('data-notion-background');arena.removeAttribute('data-pixel-background');}
+  const defaultPixelMaps=['rooftop','subway','lab'];
+  if(!arena.dataset.randomPixelMap){arena.dataset.randomPixelMap=defaultPixelMaps[Math.floor(Math.random()*defaultPixelMaps.length)];}
+  arena.dataset.linkedMap=arena.dataset.randomPixelMap;
+  locationLabel.textContent=({rooftop:'MANHATTAN ROOFTOP',subway:'SUBWAY PATROL',lab:'OSCORP LAB'})[arena.dataset.linkedMap]||'MANHATTAN ROOFTOP';
+  mapBackdrop.hidden=true;mapBackdrop.removeAttribute('src');arena.removeAttribute('data-notion-background');arena.removeAttribute('data-pixel-background');
   if(authForm)authForm.hidden=true;
   if(liveConnect)liveConnect.hidden=true;
   if(sandboxButton)sandboxButton.hidden=false;

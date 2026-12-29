@@ -5,7 +5,7 @@ import { NOTION_GAME_DATABASES, queryAllNotionPages } from '../integrations/noti
 import { heroGlyph, heroPanelGlyph, heroSkillGlyph } from './HeroGlyphs.mjs';
 const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HERO_NOTION_URL='https://www.notion.so/'+HERO_PAGE_ID.replaceAll('-','');
-const SETTINGS={SUITS:['suits','Suit','Equipped Suit'],SKILLS:['skills','Skill',null],MAPS:['maps','Map','Current Map'],BADGES:['badges','Medal','🎖️ Badges & Medals']};
+const SETTINGS={SUITS:['suits','Suit','Equipped Suit'],SKILLS:['skills','Skill',null],BADGES:['badges','Medal','🎖️ Badges & Medals']};
 function skillStats(record){
   if(!record||skillGroup(record)==='passive')return [];
   const fields=record['Cost Ready']===true
@@ -53,7 +53,7 @@ export class HeroLoadout {
   equipped(){
     const p=this.profile(),label=(kind,title,ids)=>(ids||[]).map(id=>(this.catalog[kind]||[]).find(r=>sameId(r.id,id))?.[title]).filter(Boolean);
     const skills=Object.entries(p).filter(([key])=>/^Skill Slot \d+$/.test(key)).flatMap(([,ids])=>label('skills','Skill',ids));
-    const items=[['SUITS','Trang phục',label('suits','Suit',p['Equipped Suit']).join(', ')||'Chưa chọn'],['SKILLS','Chiêu đã chọn',skills.join(' · ')||'Chưa chọn'],['MAPS','Map',label('maps','Map',p['Current Map']).join(', ')||'Chưa chọn'],['BADGES','Huy hiệu',label('badges','Medal',p['🎖️ Badges & Medals']).join(' · ')||'Chưa chọn']];
+    const items=[['SUITS','Trang phục',label('suits','Suit',p['Equipped Suit']).join(', ')||'Chưa chọn'],['SKILLS','Chiêu đã chọn',skills.join(' · ')||'Chưa chọn'],['BADGES','Huy hiệu',label('badges','Medal',p['🎖️ Badges & Medals']).join(' · ')||'Chưa chọn']];
     return '<section class="hero-equipped" aria-label="Build đang dùng"><div class="hero-build-heading"><h3>BUILD ĐANG DÙNG</h3></div><div class="hero-equipped-slots">'+items.map(([tab,title,value])=>'<button type="button" data-loadout-tab="'+tab+'" class="'+(tab===this.tab?'is-current':'')+'">'+heroPanelGlyph(tab)+'<span><small>'+title+'</small><strong>'+e(value)+'</strong></span></button>').join('')+'</div></section>';
   }
   render(tab){

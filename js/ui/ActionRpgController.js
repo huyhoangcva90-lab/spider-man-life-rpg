@@ -835,7 +835,7 @@ export class ActionRpgController {
     const tabMap = {
       HOME: [],
       QUESTS: ['APP'],
-      HERO: this.notionPresenter ? ['PROFILE', 'SUITS', 'SKILLS', 'MAPS', 'BADGES'] : ['PROFILE', 'SUITS', 'ROSTER', 'SKILLS', 'GADGETS', 'MAPS', 'BADGES'],
+      HERO: this.notionPresenter ? ['PROFILE', 'SUITS', 'SKILLS', 'BADGES'] : ['PROFILE', 'SUITS', 'ROSTER', 'SKILLS', 'GADGETS', 'BADGES'],
       HABITS: ['APP'],
       FIELD: ['SYSTEMS', 'PLACES', 'GYM', 'JOURNAL'],
       ARCHIVE: ['BACKPACKS', 'INVENTORY', 'SHOP', 'SKILLTREE', 'SPIDERVERSE', 'SUITS', 'GADGETS', 'BADGES', 'BESTIARY'],

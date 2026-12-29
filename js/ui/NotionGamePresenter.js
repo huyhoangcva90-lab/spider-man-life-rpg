@@ -353,7 +353,7 @@ export class NotionGamePresenter {
   }
 
   renderHero(tab) {
-    if (['SUITS','SKILLS','MAPS','BADGES'].includes(tab)) return this.loadout.render(tab);
+    if (['SUITS','SKILLS','BADGES'].includes(tab)) return this.loadout.render(tab);
     return heroCharacterScreen({view:this.view(),profile:this.loadout.profile(),catalog:this.loadout.catalog,confirmed:this.vitalsConfirmed,mode:this.mode})+`<details class="hero-mission-brief"><summary>NHIỆM VỤ & CÁC ĐỢT ĐỐI THỦ</summary>${this.missionContent()}</details>`;
   }
 
