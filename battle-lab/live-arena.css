@@ -16,19 +16,20 @@ body[data-live-notion][data-mode=native] .hud {
 }
 body[data-mode=native] .arena .hud-hero-block.hero-plate {
   position: absolute;
-  left: clamp(12px, 10%, 110px);
-  bottom: 10px;
+  left: clamp(12px, 11%, 130px);
+  bottom: 5%;
   z-index: 16;
   display: flex !important;
   flex-direction: column;
-  gap: 4px;
-  width: clamp(150px, 19%, 210px);
-  padding: 6px 8px;
-  border: 1px solid rgba(116, 228, 236, 0.32);
-  border-radius: 4px;
-  background: rgba(8, 13, 27, 0.86);
-  box-shadow: 2px 3px 0 #040914;
+  gap: 3px;
+  width: clamp(135px, 17%, 205px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   text-align: center;
+  text-shadow: 1px 1px #03101b;
 }
 body[data-mode=native] .arena .hero-plate > strong {
   display: block;
@@ -36,17 +37,18 @@ body[data-mode=native] .arena .hero-plate > strong {
   font: 700 11px/1.2 'Silkscreen', monospace;
   letter-spacing: 0.04em;
   padding-bottom: 2px;
-  border-bottom: 1px solid rgba(255, 219, 155, 0.35);
+  border-bottom: 2px solid #ffdb9b;
+  margin-bottom: 2px;
 }
 body[data-mode=native] .arena .hero-plate .hero-resources {
   display: grid;
   grid-template-columns: 1fr;
   gap: 4px;
-  margin-top: 2px;
+  margin-top: 0;
 }
 body[data-mode=native] .arena .hero-plate .hero-resources label {
   display: grid;
-  grid-template-columns: 38px minmax(0, 1fr) auto;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
   align-items: center;
   gap: 5px;
   font: 700 9px/1 monospace;
@@ -59,7 +61,7 @@ body[data-mode=native] .arena .hero-plate .hero-resources label[hidden] {
   display: none !important;
 }
 body[data-mode=native] .arena .hero-plate .hero-resources i {
-  height: 9px;
+  height: 11px;
   overflow: hidden;
   border: 1px solid #54708d;
   background: #080d1b;
@@ -71,13 +73,13 @@ body[data-mode=native] .arena .hero-plate .hero-resources em {
   transition: width .42s ease-out;
 }
 body[data-mode=native] .arena .hero-plate .res-hp em {
-  background: repeating-linear-gradient(90deg,transparent 0 12px,#10142a7a 12px 14px), linear-gradient(#ffad86,#de434a);
+  background: repeating-linear-gradient(90deg,transparent 0 14px,#10142a7a 14px 16px), linear-gradient(#ffad86,#de434a);
 }
 body[data-mode=native] .arena .hero-plate .res-bp em {
-  background: repeating-linear-gradient(90deg,transparent 0 12px,#10142a7a 12px 14px), linear-gradient(#ffe38f,#d89c2e);
+  background: repeating-linear-gradient(90deg,transparent 0 14px,#10142a7a 14px 16px), linear-gradient(#ffe38f,#d89c2e);
 }
 body[data-mode=native] .arena .hero-plate .res-focus em {
-  background: repeating-linear-gradient(90deg,transparent 0 12px,#10142a7a 12px 14px), linear-gradient(#e08dff,#8b4bc7);
+  background: repeating-linear-gradient(90deg,transparent 0 14px,#10142a7a 14px 16px), linear-gradient(#e08dff,#8b4bc7);
 }
 body[data-mode=native] .arena .hero-plate .hero-resources b {
   font: 700 9px/1 monospace;
@@ -91,8 +93,73 @@ body[data-mode=native] .hud {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 6px 16px;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 7px 16px;
+}
+body[data-mode=native] .hud-status-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+body[data-mode=native] .hud-status-group strong {
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: #6b3039;
+  color: #ffe1b1;
+  font: 700 10px/1 monospace;
+  white-space: nowrap;
+}
+body[data-mode=native] .hud-status-group span {
+  font-size: 11px;
+  color: #c4d9e5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.foe-detail-card {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 22;
+  width: min(260px, calc(100% - 24px));
+  padding: 9px 11px;
+  border: 2px solid #040914;
+  border-radius: 5px;
+  background: rgba(11, 21, 38, 0.94);
+  box-shadow: inset 0 0 0 1px rgba(255, 216, 102, 0.4), 3px 4px 0 #040914;
+  color: #e6f0f5;
+  font-size: 11px;
+}
+.foe-detail-card[hidden] { display: none; }
+.foe-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+}
+.foe-detail-head strong {
+  color: #ffd866;
+  font: 700 12px/1.2 'Silkscreen', monospace;
+}
+.foe-detail-head button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 3px;
+  color: #d9e0df;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+.foe-detail-meta {
+  display: grid;
+  gap: 4px;
+  color: #bcd2df;
 }
 body[data-mode=native] .hud-turn-group {
   display: flex;

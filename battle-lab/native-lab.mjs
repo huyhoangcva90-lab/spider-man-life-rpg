@@ -51,9 +51,8 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  const confirmedCounters=[];
  let confirmedTicks=[];
  const liveConnect=liveMode?document.createElement('button'):null;
- const sandboxButton=liveMode?document.createElement('button'):null;
+ const sandboxButton=null;
  if(liveConnect){liveConnect.type='button';liveConnect.textContent='Use existing Gambit session';liveConnect.className='live-session-connect';liveConnect.hidden=true;document.querySelector('.battle-prompt').append(liveConnect);liveConnect.onclick=async()=>{liveConnect.disabled=true;try{await liveClient.connect();}catch(error){showMessage(error.message);}finally{liveConnect.disabled=false;}};}
- if(sandboxButton){sandboxButton.type='button';sandboxButton.textContent='Đấu thử · không ghi tiến độ';sandboxButton.className='live-session-connect';sandboxButton.hidden=true;document.querySelector('.battle-prompt').append(sandboxButton);}
  const authForm=null;
  window.addEventListener('message',event=>{
   if(event.origin===location.origin&&event.data?.type==='spider:session-changed'&&liveMode&&liveClient){
@@ -343,6 +342,15 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    turnOrderEl.innerHTML=chips.map(c=>`<span class="hud-turn-chip ${c.hero?'is-hero':''} ${c.dead?'is-dead':''}">${c.label}</span>`).join('');
   }
  }
+ function showEnemyDetailCard(enemy){
+  const card=$('foe-detail-card');
+  if(!card||!enemy){if(card)card.hidden=true;return;}
+  const fxList=(enemy.effects||[]).filter(e=>e.name!=='Break');
+  const fxText=fxList.length?fxList.map(e=>`${e.name}${e.remaining>0?' ('+e.remaining+'T)':''}`).join(' · '):'Không có hiệu ứng';
+  card.hidden=false;
+  card.innerHTML=`<div class="foe-detail-head"><strong>${enemy.name}</strong><button type="button" aria-label="Đóng chi tiết quái">×</button></div><div class="foe-detail-meta"><span>HP: <b>${Number.isFinite(enemy.hp)?enemy.hp:'—'} / ${Number.isFinite(enemy.maxHp)?enemy.maxHp:'—'}</b></span>${Number.isFinite(enemy.armor)&&enemy.armor>0?`<span>Giáp: <b>${enemy.armor}</b></span>`:''}${Number.isFinite(enemy.damage)?`<span>Sát thương: <b>${enemy.damage}</b></span>`:''}<span>Hiệu ứng: ${fxText}</span></div>`;
+  card.querySelector('button').onclick=()=>{card.hidden=true;};
+ }
  function renderEnemyPlates(enemies){
   const finite=value=>Number.isFinite(value)?value:'—';
   $('foe-plates').replaceChildren(...enemies.map((enemy,i)=>{
@@ -439,7 +447,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  function renderBattle(){if(liveMode)return renderLiveBattle();if(!gameMode())return;const hero=battle.hero;updateHeroBars(hero);put('round',String(battle.round).padStart(2,'0'));put('battle-message',battleMessage);
   for(const button of $('native-actions').children){const rule=ruleFor(button.dataset.native),reason=battle.phase==='player'&&!playing&&!enemyAction?skillReason(battle,rule):battle.result?'Trận đã kết thúc':'Đang diễn ra';button.disabled=!!reason;button.dataset.availability=!reason?'ready':reason.startsWith('Hồi')?'cooldown':reason.startsWith('Thiếu')?'energy':'busy';button.title=reason||'Dùng '+rule.name+' · luật thử '+rule.cost+' Energy';const cost=button.querySelector('small');if(cost)cost.textContent=reason&&battle.phase==='player'?reason:rule.cost+' Energy'+(rule.cd?' · CD '+rule.cd:'');}
   for(const control of $('native-controls').querySelectorAll('.native-player button,.native-player input'))control.disabled=battle.phase!=='player'||!!battle.result;
-  $('targets').replaceChildren(...battle.enemies.map((enemy,i)=>{const button=document.createElement('button');button.dataset.target=i;button.style.left=foeX(i)/canvas.width*100+'%';button.setAttribute('aria-pressed',String(i===battle.target));button.setAttribute('aria-label','Chọn mục tiêu '+enemy.name+', HP '+enemy.hp+'/'+enemy.maxHp);button.disabled=playing||!!enemyAction||enemy.hp===0||!!battle.result;button.onclick=()=>{battle.target=i;setTarget(i);renderBattle();};return button;}));
+  $('targets').replaceChildren(...battle.enemies.map((enemy,i)=>{const button=document.createElement('button');button.dataset.target=i;button.style.left=foeX(i)/canvas.width*100+'%';button.setAttribute('aria-pressed',String(i===battle.target));button.setAttribute('aria-label','Chọn mục tiêu '+enemy.name+', HP '+enemy.hp+'/'+enemy.maxHp);button.disabled=playing||!!enemyAction||enemy.hp===0||!!battle.result;button.onclick=()=>{battle.target=i;setTarget(i);renderBattle();showEnemyDetailCard(enemy);};return button;}));
   renderEnemyPlates(battle.enemies);
  }
  const glyphs={skill:['✸','⌁','✧','◇'],gadget:['⌾','⟐'],ultimate:['✺']};
@@ -518,7 +526,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
     label.textContent=finite(hero.focus)+' Tập trung'+(threshold>0?' / '+threshold:'');
    }else label.textContent=[Number.isFinite(skill?.['BP Cost'])?skill['BP Cost']+' BP':null,skill?.Cooldown>0?'CD '+skill.Cooldown:null].filter(Boolean).join(' · ')||'Xem thử';
   });
-  $('targets').replaceChildren(...battle.enemies.map((enemy,i)=>{const button=document.createElement('button');button.dataset.target=i;button.style.left=foeX(i)/canvas.width*100+'%';button.setAttribute('aria-label','Chọn '+enemy.name+', HP '+finite(enemy.hp)+'/'+finite(enemy.maxHp));button.setAttribute('aria-pressed',String(i===battle.target));button.disabled=liveBusy||playing||!!enemyAction||enemy.hp===0;button.onclick=()=>{battle.target=i;setTarget(i);renderLiveBattle();};return button;}));
+  $('targets').replaceChildren(...battle.enemies.map((enemy,i)=>{const button=document.createElement('button');button.dataset.target=i;button.style.left=foeX(i)/canvas.width*100+'%';button.setAttribute('aria-label','Chọn '+enemy.name+', HP '+finite(enemy.hp)+'/'+finite(enemy.maxHp));button.setAttribute('aria-pressed',String(i===battle.target));button.disabled=liveBusy||playing||!!enemyAction||enemy.hp===0;button.onclick=()=>{battle.target=i;setTarget(i);renderLiveBattle();showEnemyDetailCard(enemy);};return button;}));
   renderEnemyPlates(battle.enemies);
   const finished=!!battle.result&&!playing&&!enemyAction;
   $('result').hidden=!finished||liveBusy;
