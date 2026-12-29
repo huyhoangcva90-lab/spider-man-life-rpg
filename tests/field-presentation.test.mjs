@@ -16,7 +16,7 @@ test('Game and utility apps request the embedded Spider theme without changing t
  for(const id of ['launcher','gym','routine','dopamine','someday']){
   const html=renderFieldApp(id);
   assert.match(html,/spiderEmbed=1&amp;spiderTheme=spider/);
-  if(id==='launcher'){
+  if(['launcher','routine','dopamine'].includes(id)){
    assert.match(html,/data-field-frameless="true"/);
    assert.doesNotMatch(html,/spider-field-toolbar/);
   }else assert.match(html,/spider-field-toolbar/);

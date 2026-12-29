@@ -103,6 +103,7 @@
   var homeParams = new URLSearchParams(location.search);
   var isSpiderEmbed = homeParams.get("spiderEmbed") === "1";
   var isSpiderTheme = homeParams.get("spiderTheme") === "spider";
+  var isSpiderFrameless = homeParams.get("spiderFrameless") === "1";
 
   if (isSpiderEmbed) {
     var embedStyle = document.createElement("style");
@@ -110,8 +111,22 @@
       (isSpiderTheme
         ? ":root{--bg:#071426!important;--surface:#0d2239!important;--surface-2:#102c45!important;--accent:#54b6d0!important;--accent-soft:rgba(84,182,208,0.18)!important;}"
         : "") +
-      ".hub-back,[data-gambit-home]{display:none!important}";
+      (isSpiderFrameless ? "" : ".hub-back,[data-gambit-home]{display:none!important}");
     document.head.appendChild(embedStyle);
+
+    if (isSpiderFrameless) {
+      document.addEventListener("click", function (e) {
+        var backEl = e.target.closest(".hub-back, [data-gambit-home], a[href='../../index.html']");
+        if (!backEl) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "spider:gambit-home" }, location.origin);
+        } else {
+          location.href = "/";
+        }
+      }, true);
+    }
   }
 
   function verifyAuthSession() {

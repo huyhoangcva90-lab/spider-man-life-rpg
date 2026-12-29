@@ -29,15 +29,18 @@ export function fieldAppUrl(id) {
   return `${FIELD_BASE}/${id === 'launcher' ? 'index.html' : `apps/${id}/index.html`}`;
 }
 
+const FRAMELESS_APPS = new Set(['launcher', 'timetable', 'routine', 'dopamine']);
+
 export function renderFieldApp(id) {
   const app = FIELD_APPS[id];
   if (!app) return '';
   const theme = fieldAppTheme(id);
-  const src = app.src || `${FIELD_BASE}/${app.launcher ? '' : `apps/${id}/`}index.html?spiderEmbed=1&amp;spiderTheme=${theme}`;
-  if (app.launcher || id === 'timetable') {
+  const frameless = FRAMELESS_APPS.has(id);
+  const src = app.src || `${FIELD_BASE}/${app.launcher ? '' : `apps/${id}/`}index.html?spiderEmbed=1&amp;spiderTheme=${theme}${frameless ? '&amp;spiderFrameless=1' : ''}`;
+  if (frameless) {
     return `<section class="spider-field-app spider-field-app--frameless" data-field-app="${id}" data-field-frameless="true" aria-label="${app.title}">
       <p class="spider-field-app-loading" role="status">Đang mở ${app.title}…</p>
-      <iframe class="spider-field-app-frame" title="${app.title} — ${app.launcher ? 'Gambit' : 'TVA Time'}" src="${src}" data-field-app-frame></iframe>
+      <iframe class="spider-field-app-frame" title="${app.title}" src="${src}" data-field-app-frame></iframe>
     </section>`;
   }
   return `<section class="spider-field-app" data-field-app="${id}" aria-label="${app.title}">
