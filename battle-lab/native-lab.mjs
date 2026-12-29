@@ -121,13 +121,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  const locationLabel=arena.querySelector('.location');
  const mapBackdrop=document.createElement('img');
  const commandInfo=document.createElement('p');
- const progressBattle=document.createElement('a');
- const missionNotionLink=document.createElement('a');
  const refreshNotionBtn=document.createElement('button');
-
-
-
- const questLink=document.createElement('a');
  if(liveMode){
   mapBackdrop.className='notion-arena-background';mapBackdrop.alt='';mapBackdrop.hidden=true;
   arena.prepend(mapBackdrop);
