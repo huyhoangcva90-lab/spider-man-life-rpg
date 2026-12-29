@@ -233,6 +233,12 @@ function clock() {
       continue;
     }
     content += `<path class="sector ${isCurrent?'is-current':isPast?'is-past':'is-upcoming'}" transform="translate(240 240)" d="${arc(startAngle, endAngle, inner, outer)}" fill="${isPast?'#'+[1,3,5].map(i=>Math.round(parseInt(color.slice(i,i+2),16)*.5).toString(16).padStart(2,'0')).join(''):color}" opacity="${isCurrent?1:isPast?.85:s.settings.opacity}" data-event="${e.id}" tabindex="0" role="button" aria-label="Details ${esc(e.name)} ${e.start} to ${e.end}"><title>${esc(e.name)} ${e.date} ${e.start}–${e.end}</title></path>`;
+    if (e.routine && endAngle - startAngle > 0.08) {
+      const rTheta = (startAngle + endAngle) / 2;
+      const rSpot = point(rTheta, 209);
+      const rPath = activityPaths[e.routine.icon] || (e.routine.icon === 'moon' ? activityPaths.sleep : 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4');
+      eventLabels += `<g class="sg-sector-activity sg-sector-routine" transform="translate(${rSpot[0]-7} ${rSpot[1]-7}) scale(.58)"><path d="${rPath}"/></g>`;
+    }
     if (!e.routine && endAngle - startAngle > 0.10) {
       const theta = (startAngle + endAngle) / 2,
         p = point(theta, (outer + inner) / 2),
@@ -273,7 +279,7 @@ function toolbar(title = "Spider Time") {
 function operatorPanel(){
  if(!tvaKit.options.theme)return '';
  const status=sources.loading?'Reading timeline…':sources.googleConnected?'Timeline synced':'Calendar unavailable';
- return `<aside class="tva-operator" aria-label="Miss Minutes calendar assistant"><div class="tva-operator-portrait" data-companion-home>${companionMarkup()}</div><div class="tva-operator-copy"><strong>Miss Minutes</strong><p>${status}</p></div></aside>`;
+ return `<aside class="tva-operator" aria-label="Miss Minutes calendar assistant"><div class="tva-operator-portrait" data-companion-home>${companionMarkup()}</div><div class="tva-operator-copy"><strong>Miss Minutes</strong><p>${status}</p></div><div class="tva-operator-event" id="tva-operator-event"><small>Trỏ chuột hoặc chạm sự kiện để xem chi tiết</small></div></aside>`;
 }
 function dayRange() {
   const a = stamp(s.date),
@@ -392,6 +398,11 @@ function openCalendarTab(url){
  return true;
 }
 function begin(e) {
+ if (e?.routine) {
+  if (parent !== window) parent.postMessage({ type: 'spider:gambit-open', id: 'routine' }, location.origin);
+  else location.href = '../../?spiderApp=routine';
+  return;
+ }
  if(!e?.readOnly){addCalendarEvent();return;}
   if(e?.readOnly){
     showEventDetail(e);
@@ -488,12 +499,18 @@ function refreshClock() {
 }
 function showMissMinutesEvent(event){
  const copy=$('.tva-operator-copy p');
- if(!copy||!event)return;
+ const box=$('#tva-operator-event');
+ if(!event)return;
  const now=Date.now();
  const phase=event.a<=now&&now<event.b?'Đang diễn ra':event.b<=now?'Đã qua':'Sắp tới';
  const range=event.allDay?'Cả ngày':`${event.start}–${event.end}`;
  const extra=event.location?` · ${event.location}`:'';
- copy.textContent=`${phase} · ${range} · ${eventDisplayName(event)}${extra}`;
+ if(copy)copy.textContent=`${phase} · ${range} · ${eventDisplayName(event)}${extra}`;
+ if(box){
+  const sym=event.eventIcon||event.routine?.icon||'calendar';
+  box.innerHTML=`<div class="tva-oe-head">${icon(sym)}<strong>${esc(eventDisplayName(event))}</strong></div><small>${esc(phase)} · ${esc(range)} · ${esc(event.source||'Lịch')}</small><button type="button" class="tva-oe-btn">${event.routine?'Mở Nhịp sinh học →':'Mở chi tiết ↗'}</button>`;
+  box.querySelector('.tva-oe-btn').onclick=()=>begin(event);
+ }
 }
 function clearMissMinutesEvent(){
  updateActivityFeedback();
@@ -768,8 +785,12 @@ function bind() {
   each('[data-google-calendar]',b=>b.onchange=()=>{calendarConfig.selectionVersion=2;calendarConfig.calendarIds=[...document.querySelectorAll('[data-google-calendar]:checked')].map(c=>c.dataset.googleCalendar);localStorage.setItem('notionKingGoogleCalendar',JSON.stringify(calendarConfig));loadSources();});
   each("[data-action]", (b) => (b.onclick = () => action(b.dataset.action)));
   each("[data-event]", (b) => {
-    if (!b.closest("svg"))
-      b.onclick = () => begin(all().find((e) => e.id === b.dataset.event));
+    if (!b.closest("svg")) {
+      const ev = () => all().find((e) => e.id === b.dataset.event);
+      b.onpointerenter = () => { const item = ev(); if (item) showMissMinutesEvent(item); };
+      b.onfocus = b.onpointerenter;
+      b.onclick = () => { const item = ev(); if (item) { showMissMinutesEvent(item); begin(item); } };
+    }
   });
   bindClock();
   each(

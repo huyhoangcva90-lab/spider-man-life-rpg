@@ -171,3 +171,9 @@
  .sg-date-bar .round-button{width:44px;height:44px}
 }
 @media(max-width:300px){:root[data-tva=true] .sg-date-center input{font-size:12px;padding-inline:0}}
+:root[data-tva=true] .tva-operator{flex-wrap:wrap}
+:root[data-tva=true] .tva-operator-event{flex:1 0 100%;margin-top:8px;padding:8px 10px;border-radius:6px;border:1px solid rgba(201,131,61,.45);background:rgba(24,31,23,.82);color:#f4dfb1;font-size:12px;display:flex;flex-direction:column;gap:4px}
+:root[data-tva=true] .tva-operator-event .tva-oe-head{display:flex;align-items:center;gap:6px}
+:root[data-tva=true] .tva-operator-event .tva-oe-head svg{width:15px;height:15px;flex:none;color:#e69b4f}
+:root[data-tva=true] .tva-operator-event small{color:#cfc29e;font-size:11px}
+:root[data-tva=true] .tva-operator-event .tva-oe-btn{align-self:flex-start;margin-top:4px;padding:4px 10px;border:1px solid #c9833d;border-radius:4px;background:#3a4232;color:#f4dfb1;font:600 11px ui-monospace,Consolas,monospace;cursor:pointer}

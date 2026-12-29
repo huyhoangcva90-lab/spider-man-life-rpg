@@ -34,10 +34,10 @@ export function renderFieldApp(id) {
   if (!app) return '';
   const theme = fieldAppTheme(id);
   const src = app.src || `${FIELD_BASE}/${app.launcher ? '' : `apps/${id}/`}index.html?spiderEmbed=1&amp;spiderTheme=${theme}`;
-  if (app.launcher) {
+  if (app.launcher || id === 'timetable') {
     return `<section class="spider-field-app spider-field-app--frameless" data-field-app="${id}" data-field-frameless="true" aria-label="${app.title}">
       <p class="spider-field-app-loading" role="status">Đang mở ${app.title}…</p>
-      <iframe class="spider-field-app-frame" title="${app.title} — Gambit" src="${src}" data-field-app-frame></iframe>
+      <iframe class="spider-field-app-frame" title="${app.title} — ${app.launcher ? 'Gambit' : 'TVA Time'}" src="${src}" data-field-app-frame></iframe>
     </section>`;
   }
   return `<section class="spider-field-app" data-field-app="${id}" aria-label="${app.title}">

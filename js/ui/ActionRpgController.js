@@ -999,7 +999,7 @@ export class ActionRpgController {
 
   closeEmbeddedFieldApp() {
     if (this.panelSection !== 'FIELD' || !this.fieldAppId) return this.returnToHome();
-    if (['timetable', 'routine', 'launcher'].includes(this.fieldAppId)) return this.returnToHome();
+    if (['timetable', 'routine', 'dopamine', 'launcher'].includes(this.fieldAppId)) return this.returnToHome();
     this.fieldAppId = null;
     this.panelTab = 'SYSTEMS';
     this.renderPanel({ resetScroll:true });
