@@ -100,7 +100,22 @@
     document.body.appendChild(a);
   }
 
+  var homeParams = new URLSearchParams(location.search);
+  var isSpiderEmbed = homeParams.get("spiderEmbed") === "1";
+  var isSpiderTheme = homeParams.get("spiderTheme") === "spider";
+
+  if (isSpiderEmbed) {
+    var embedStyle = document.createElement("style");
+    embedStyle.textContent =
+      (isSpiderTheme
+        ? ":root{--bg:#071426!important;--surface:#0d2239!important;--surface-2:#102c45!important;--accent:#54b6d0!important;--accent-soft:rgba(84,182,208,0.18)!important;}"
+        : "") +
+      ".hub-back,[data-gambit-home]{display:none!important}";
+    document.head.appendChild(embedStyle);
+  }
+
   function verifyAuthSession() {
+    if (isSpiderEmbed) return;
     if (location.pathname === "/login" || location.pathname === "/api/auth/login") return;
     var savedToken = "";
     try { savedToken = localStorage.getItem("gambit_auth_token") || ""; } catch(e){}

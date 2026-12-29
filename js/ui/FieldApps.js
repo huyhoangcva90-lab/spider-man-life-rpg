@@ -34,11 +34,17 @@ export function renderFieldApp(id) {
   if (!app) return '';
   const theme = fieldAppTheme(id);
   const src = app.src || `${FIELD_BASE}/${app.launcher ? '' : `apps/${id}/`}index.html?spiderEmbed=1&amp;spiderTheme=${theme}`;
+  if (app.launcher) {
+    return `<section class="spider-field-app spider-field-app--frameless" data-field-app="${id}" data-field-frameless="true" aria-label="${app.title}">
+      <p class="spider-field-app-loading" role="status">Đang mở ${app.title}…</p>
+      <iframe class="spider-field-app-frame" title="${app.title} — Gambit" src="${src}" data-field-app-frame></iframe>
+    </section>`;
+  }
   return `<section class="spider-field-app" data-field-app="${id}" aria-label="${app.title}">
     <div role="toolbar" class="spider-field-toolbar" aria-label="Điều hướng ứng dụng">
+    <button type="button" class="spider-field-app-return" data-field-app-back aria-label="Về Spider" title="Về Spider"><span aria-hidden="true">←</span><span>Về Spider</span></button>
     <h2 class="spider-field-app-title">${app.title}</h2>
     ${app.backend ? '<button type="button" class="spider-field-app-connection" data-notion-connect data-connection-state="unknown" aria-label="Kiểm tra kết nối Notion" title="Kiểm tra kết nối Notion"><span aria-hidden="true">◉</span></button>' : ''}
-    ${!app.launcher ? '<button type="button" class="spider-field-app-return" data-field-app-back aria-label="Trở về Spider Apps" title="Trở về Spider Apps"><span aria-hidden="true">←</span></button>' : ''}
     </div>
     <p class="spider-field-app-loading" role="status">Đang mở ${app.title}…</p>
     <iframe class="spider-field-app-frame" title="${app.title} — Spider Field" src="${src}" data-field-app-frame></iframe>
@@ -59,7 +65,7 @@ export function bindFieldApps(controller, content) {
     controller.closeEmbeddedFieldApp();
   });
   const back=content.querySelector('[data-field-app-back]');
-  const backLabel=controller.panelSection==='FIELD'&&controller.fieldAppId?'Về Spider Apps':'Về Home';
+  const backLabel=controller.panelSection==='FIELD'&&controller.fieldAppId&&!['routine','timetable','launcher'].includes(controller.fieldAppId)?'Về Spider':'Về Home';
   back?.setAttribute('aria-label',backLabel);back?.setAttribute('title',backLabel);
   const frame = content.querySelector('[data-field-app-frame]');
   content.querySelector('[data-notion-connect]')?.addEventListener('click', () => controller.selectSection('QUESTS'));
