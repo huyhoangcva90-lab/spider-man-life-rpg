@@ -158,7 +158,7 @@ export class NotionGamePresenter {
       runtime: runtimeSnapshot
     });
     const footer = root.querySelector('.ultimate-meter');
-    if (footer) footer.innerHTML = `<span class="notion-status-dot ${this.mode === 'live' ? 'is-live' : ''}"></span><span>${e(this.sourceNote())}</span><button type="button" data-notion-history>NHẬT KÝ</button><button type="button" data-notion-refresh ${this.inFlight?'disabled':''}>${this.inFlight?'ĐANG ĐỌC…':'ĐỒNG BỘ'}</button>${link(HERO_URL, 'HERO NOTION')}`;
+    if (footer) footer.innerHTML = `<span class="notion-status-dot ${this.mode === 'live' ? 'is-live' : ''}"></span><span>${e(this.sourceNote())}</span><button type="button" data-notion-history>NHẬT KÝ</button><button type="button" data-notion-refresh ${this.inFlight?'disabled':''}>${this.inFlight?'ĐANG ĐỌC…':'ĐỒNG BỘ'}</button>`;
     root.querySelector('[data-notion-refresh]')?.addEventListener('click', () => void this.refresh({force:true}));
     root.querySelector('[data-notion-history]')?.addEventListener('click',()=>this.showCombatHistory());
     if(document.getElementById('notion-combat-history')?.open)this.renderCombatHistory();

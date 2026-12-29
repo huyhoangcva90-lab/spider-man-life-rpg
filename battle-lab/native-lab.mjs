@@ -9,10 +9,8 @@ import {installNativeNotion} from './native-notion.mjs';
 import {loadLinkedEncounter,subwayMissionId} from './linked-encounter.mjs';
 import {LiveNotionBattle,liveBattleView,liveSkillReason,liveGadgetReason,liveEffectLabel,needsPatrolSetup,expiredOngoingBattle,commandDeck} from './live-notion.mjs?build=focus-9';
 import {cueIcon,impactKind,statusCap,effectTooltip} from './battle-cues.mjs?build=status-cues-1';
-import { TurnVfxOverlay } from '../js/game/TurnVfxOverlay.mjs';
-import { EffekseerVfxOverlay } from '../js/game/EffekseerVfxOverlay.mjs';
-import { TurnActionAnimator } from '../js/game/TurnActionAnimator.mjs';
-const $=id=>document.getElementById(id),S=2.3;let GROUND=345,turnVfx=null,effekseerVfx=null,actionAnimator=null;
+import { CombatVfxManager, VFX_CATALOG } from '../js/game/CombatVfxManager.mjs';
+const $=id=>document.getElementById(id),S=2.3;let GROUND=345,vfxManager=null;
 const put=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
 export async function installNativeLab({game,getEnemies,setTarget,onModeChange}){
  let liveMode=new URLSearchParams(location.search).get('sandbox') !== '1';
@@ -107,9 +105,19 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  }
  const getTarget=()=>battle.target;
  const arena=canvas.parentElement;
- turnVfx=arena?new TurnVfxOverlay(arena):null;
- effekseerVfx=arena?new EffekseerVfxOverlay(arena):null;
- actionAnimator=arena?new TurnActionAnimator(arena):null;
+ vfxManager=arena?new CombatVfxManager(arena):null;
+ const vfxPresetSelect=$('vfx-lab-preset');
+ if(vfxPresetSelect&&vfxManager){
+  vfxPresetSelect.innerHTML=Object.keys(VFX_CATALOG).map(id=>`<option value="${id}">${id}</option>`).join('');
+  $('vfx-lab-quality')?.addEventListener('change',e=>vfxManager.setQuality(e.target.value));
+  $('vfx-lab-scale')?.addEventListener('input',e=>vfxManager.setScale(e.target.value));
+  $('vfx-lab-particles')?.addEventListener('change',e=>vfxManager.setParticlesEnabled(e.target.checked));
+  $('vfx-lab-camera')?.addEventListener('change',e=>vfxManager.setCameraEnabled(e.target.checked));
+  $('vfx-lab-preview')?.addEventListener('click',async()=>{
+   await vfxManager.play(vfxPresetSelect.value,{xRatio:foeX(getTarget())/canvas.width,yRatio:0.64,targetEl:$('foe-plates')?.children[getTarget()],skillName:vfxPresetSelect.value.toUpperCase()});
+   const t=$('vfx-lab-timing');if(t)t.textContent=`Timing: ${vfxManager.lastTimingMs} ms`;
+  });
+ }
  const locationLabel=arena.querySelector('.location');
  const mapBackdrop=document.createElement('img');
  const commandInfo=document.createElement('p');
@@ -131,55 +139,21 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   };
   commandInfo.className='battle-command-info';commandInfo.setAttribute('role','status');
   document.querySelector('.battle-loadout').append(commandInfo);
-  const actions=document.createElement('div');actions.className='scene-actions';actions.append(progressBattle,missionNotionLink,refreshNotionBtn,questLink);
-  progressBattle.href='https://www.notion.so/3d2d787636c68160915ecd84c823577f';progressBattle.target='_blank';progressBattle.rel='noreferrer';progressBattle.textContent='Mở Hero Notion ↗';
-  missionNotionLink.target='_blank';missionNotionLink.rel='noreferrer';missionNotionLink.textContent='Mở Mission Notion ↗';missionNotionLink.hidden=true;
-  refreshNotionBtn.type='button';refreshNotionBtn.textContent='Làm mới từ Notion';
-  refreshNotionBtn.onclick=async()=>{if(liveBusy)return;liveBusy=true;renderLiveBattle();try{await liveClient.refresh({fresh:true});showMessage('Đã đồng bộ dữ liệu từ Notion.');}catch(err){showMessage(err.message);}finally{liveBusy=false;renderLiveBattle();}};
-
-  questLink.href='/?game=QUESTS';questLink.target='_top';questLink.textContent='Về Quest';
+  refreshNotionBtn.type='button';refreshNotionBtn.textContent='Đồng bộ';
+  refreshNotionBtn.onclick=async()=>{if(liveBusy)return;liveBusy=true;renderLiveBattle();try{await liveClient.refresh({fresh:true});showMessage('Đã đồng bộ dữ liệu.');}catch(err){showMessage(err.message);}finally{liveBusy=false;renderLiveBattle();}};
+  const actions=document.createElement('div');actions.className='scene-actions';actions.append(refreshNotionBtn);
   document.querySelector('.battle-prompt').append(actions);
  }
  const defaultLocation=locationLabel.innerHTML;
  let linkedEncounter=null;
- const loadButton=document.createElement('button');
- loadButton.type='button';
- loadButton.id='native-load-encounter';
- loadButton.textContent='Tải Subway Patrol từ Notion';
- const missionLink=document.createElement('a');
- missionLink.href='https://www.notion.so/'+subwayMissionId;
- missionLink.target='_blank';
- missionLink.rel='noreferrer';
- missionLink.textContent='Mission trong Notion ↗';
- const restoreButton=document.createElement('button');
- restoreButton.type='button';
- restoreButton.textContent='Về đội hình mẫu';
- restoreButton.hidden=true;
- $('native-reset').after(loadButton,missionLink,restoreButton);
- restoreButton.onclick=()=>{
-  linkedEncounter=null;
-  resetBattle();
- };
- loadButton.onclick=async()=>{
-  loadButton.disabled=true;
-  showMessage('Reading map and encounter…');
-  try{
-   const encounter=await loadLinkedEncounter();
-   await Promise.all(encounter.enemies.map(async enemy=>{
-    const image=new Image();
-    image.src=enemy.sprite;
-    await image.decode();
-    images[enemy.sprite]=image;
-   }));
-   if(!gameMode())return;
-   linkedEncounter=encounter;
-   resetBattle();
-  }catch(error){
-   if(gameMode())showMessage(error.message);
-  }finally{
-   loadButton.disabled=false;
-  }
- };
+ const restoreButton={hidden:true};
+ const missionLink={hidden:true};
+ const progressBattle={hidden:true};
+ const missionNotionLink={hidden:true};
+ const questLink={hidden:true};
+ if(false){
+  void loadLinkedEncounter;void subwayMissionId;
+ }
  const ruleFor=id=>SKILLS.find(skill=>skill.id===loadout.find(entry=>entry.id===id)?.rule);
  const gameMode=()=>document.body.dataset.mode==='native';
  const showMessage=message=>{battleMessage=message;put('battle-message',message);};
@@ -605,12 +579,20 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
      if(foe.breakMeter>=(foe.breakMax||100)){foe.breakMeter=0;addFx('Explosion',1);addFx('Vulnerable',2);foe.hp=Math.max(0,foe.hp-15);}
     }
    }
-   for(const ev of events){const fxKind=selected.kind==='web'||selected.kind==='pull'?'web':selected.kind==='special'?'lightning':ev.damage>=35?'crit':'slash';turnVfx?.play(fxKind,foeX(ev.target)/canvas.width,0.68);void effekseerVfx?.play(fxKind,foeX(ev.target)/canvas.width,0.64);actionAnimator?.animateTargetHit({stage:arena,targetEl:$('foe-plates')?.children[ev.target],heavy:ev.damage>=35});}
+   for(const ev of events){
+    const fxKind=selected.kind==='web'?'web-shot':selected.kind==='pull'?'web-pull':selected.kind==='special'?'electric-shock':ev.damage>=35?'critical-hit':'slash';
+    const xRatio=foeX(ev.target)/canvas.width;
+    void vfxManager?.play(fxKind,{xRatio,yRatio:0.64,targetEl:$('foe-plates')?.children[ev.target],damageText:ev.damage>0?(ev.damage>=35?`CRIT −${ev.damage}`:`−${ev.damage}`):'',variant:ev.damage>=35?'crit':'damage',skillName:selected.kind==='special'?selected.name:''});
+    const foe=battle.enemies[ev.target];
+    if(foe&&foe.hp>0)vfxManager?.setPersistentStatuses('foe-'+ev.target,xRatio,0.66,foe.effects||[]);
+   }
   }else{
    battle.hero.bp=Math.min(battle.hero.maxBp||10,(battle.hero.bp||0)+2);
    battle.hero.effects=[...(battle.hero.effects||[]).filter(e=>e.name!=='Spider-Sense'&&e.name!=='Barrier'),{name:'Spider-Sense',remaining:2},{name:'Barrier',remaining:2}];
    showMessage(selected.name+' · kích hoạt Giác Quan Nhện & Lá Chắn');
    impact([{text:'SPIDER-SENSE!',x:245}]);
+   void vfxManager?.play('shield',{xRatio:245/canvas.width,yRatio:0.64,damageText:'SHIELD +2',variant:'shield'});
+   vfxManager?.setPersistentStatuses('hero',245/canvas.width,0.66,battle.hero.effects||[]);
   }
   renderBattle();
  }
@@ -623,7 +605,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  }
  function nextEnemy(){const index=enemyQueue.shift();if(index===undefined){enemyAction=null;nextPlayerTurn(battle);tickLocalEffects();setTarget(battle.target);elapsed=0;showMessage('Lượt '+battle.round+' · chọn mục tiêu và chiêu tiếp theo.');renderMoves();renderBattle();return;}const enemy=battle.enemies[index],meta=game.enemies[enemy.id],plan=enemyPlan(meta,enemy.id,battle.round);enemyAction={index,plan,elapsed:0,resolved:false,result:null};if(enemy.bound>0||enemy.airborne>1){enemyAction.result=enemyTurn(battle,index);enemyAction.resolved=true;enemyAction.plan.duration=.65;showMessage(enemy.name+' bỏ lượt.');}else showMessage(enemy.name+' đang tấn công.');renderBattle();}
  function resolveEnemy(){if(!enemyAction||enemyAction.resolved)return;enemyAction.result=enemyTurn(battle,enemyAction.index);enemyAction.resolved=true;const enemy=battle.enemies[enemyAction.index],result=enemyAction.result;showMessage(result.evaded?'Spider-Man né đòn của '+enemy.name:enemy.name+' gây '+(result.damage||0)+' sát thương.');impact([{text:result.evaded?'DODGE!':'−'+(result.damage||0),x:245}],'enemy');
-  turnVfx?.play(result.evaded?'shield':'hit',245/canvas.width,0.68);void effekseerVfx?.play(result.evaded?'shield':'hit',245/canvas.width,0.64);actionAnimator?.shakeStage(arena,result.evaded?2:5);renderBattle();}
+  void vfxManager?.play(result.evaded?'perfect-dodge':'melee-impact',{xRatio:245/canvas.width,yRatio:0.64,damageText:result.evaded?'DODGE!':`−${result.damage||0}`,variant:result.evaded?'dodged':'damage'});renderBattle();}
  const groups=[['all','Tất cả'],['basic','Combo / cận chiến'],['web','Webbings / Web-Pull'],['air','Trên không'],['defense','Né / đu tơ'],['special','Web Shooters']];
  const foeX=i=>liveMode&&canvas.clientWidth<500?(battle.enemies.length===1?590:battle.enemies.length===2?475+i*230:415+i*165):(battle.enemies.length===1?825:battle.enemies.length===2?700+i*285:650+i*220);
  const reactionTail=Math.max(...Object.values(game.enemies).map(a=>sequenceDuration(a,['Downbounce','Downgetup'])))+1.4;
@@ -662,19 +644,51 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   }
   const image=images[enemy.sprite];
   const size=250;
-  const knockedDown=['Kd','Kdfall','Downbounce','Down'].includes(clip);
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   ctx.save();
   ctx.translate(x,y);
   if(flip)ctx.scale(-1,1);
-  if(knockedDown)ctx.rotate(-.38);
-  else if(clip.startsWith('Attack'))ctx.rotate(-Math.sin(Math.min(1,age/.28)*Math.PI)*.14);
-  if(clip==='Hitstun'){
-   const kick=Math.max(0,1-age/.24);
-   ctx.translate(13*kick,-6*kick);ctx.rotate(.12*kick);
-   ctx.filter='brightness('+String(1+kick*.85)+')';
+  if(!reduced){
+   if(clip==='Down'||enemy.hp===0){
+    ctx.translate(-22,-18);
+    ctx.rotate(-1.38);
+    ctx.filter='grayscale(0.55) brightness(0.72)';
+   }else if(clip==='Kd'||clip==='Kdfall'){
+    const prog=Math.min(1,age/0.45);
+    ctx.translate(-12*prog,-14*prog);
+    ctx.rotate(-0.35-prog*0.85);
+   }else if(clip==='Downbounce'){
+    const bounce=Math.abs(Math.sin(Math.min(1,age/0.35)*Math.PI))*14;
+    ctx.translate(-20,-16-bounce);
+    ctx.rotate(-1.32);
+   }else if(clip==='Downgetup'){
+    const up=Math.min(1,age/0.45);
+    ctx.translate(-20*(1-up),-16*(1-up));
+    ctx.rotate(-1.32*(1-up));
+   }else if(clip==='Hitstun'){
+    const kick=Math.max(0,1-age/0.24);
+    ctx.translate(14*kick,-7*kick);
+    ctx.rotate(0.14*kick);
+    ctx.scale(1-0.06*kick,1+0.06*kick);
+    ctx.filter='brightness('+String(1+kick*0.9)+')';
+   }else if(clip.startsWith('Attack')){
+    const swing=Math.sin(Math.min(1,age/0.3)*Math.PI);
+    ctx.translate(-12*swing,-4*swing);
+    ctx.rotate(-0.14*swing);
+   }else if(clip==='Walk'){
+    const hop=Math.abs(Math.sin(age*10))*6;
+    ctx.translate(0,-hop);
+    ctx.rotate(-0.06);
+   }else{
+    const breathe=1+Math.sin(age*3.2)*0.025;
+    ctx.scale(1/breathe,breathe);
+   }
+  }else if(['Kd','Kdfall','Downbounce','Down'].includes(clip)||enemy.hp===0){
+   ctx.translate(-20,-16);
+   ctx.rotate(-1.3);
   }
   if(idleImage&&idleImage.width===idle.width*idle.frames&&idleImage.height===idle.height){
-   const frame=clip==='Idle'?idleFrame(idle,age,matchMedia('(prefers-reduced-motion: reduce)').matches):0;
+   const frame=clip==='Idle'?idleFrame(idle,age,reduced):0;
    const height=Math.min(218,idle.height*1.8),width=height*idle.width/idle.height;
    ctx.drawImage(idleImage,frame*idle.width,0,idle.width,idle.height,-width/2,-height,width,height);
   }else if(image)ctx.drawImage(image,-size/2,-size+30,size,size);
