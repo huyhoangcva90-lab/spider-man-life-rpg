@@ -6,7 +6,7 @@ export function questObjectiveName(q,data={}){
  const description=linked.length===1?linked[0].description?.trim():'';
  return description||String(q.title||q.name||'').split(/\s+—\s+/)[0]||'Open objective';
 }
-export function dailyQuestBoard({quests,data,esc,icon,isBusy=()=>false}){
+export function dailyQuestBoard({quests,data,esc,icon,isBusy=()=>false,readOnly=false}){
  const sorted=[...quests].sort((a,b)=>Number(!!a.done)-Number(!!b.done));
  const done=quests.filter(q=>q.done).length;
  const rows=sorted.map(q=>{
@@ -16,7 +16,7 @@ export function dailyQuestBoard({quests,data,esc,icon,isBusy=()=>false}){
   const status=q.done?'Done':goals.some(g=>g.verified==null)?'Pending':'';
   const name=questObjectiveName(q,data);
   const metadata=[measurement,status].filter(Boolean).join(' · ');
-  const action=q.done?'data-quest-detail':'data-quest-complete';
+  const action=q.done||readOnly?'data-quest-detail':'data-quest-complete';
   return `<li class="daily-objective-row${q.done?' is-complete':''}" data-quest-id="${esc(q.id)}">
    <button type="button" class="daily-objective-button" ${action}="${esc(q.id)}" ${isBusy(q)?'disabled':''}>
     <span class="daily-objective-name">${esc(name)}</span>

@@ -1,62 +1,66 @@
 /**
- * CombatVfxManager — Unified Combat VFX coordinator.
- * Orchestrates Pixelfx (TurnVfxOverlay), EffekseerForWeb (EffekseerVfxOverlay),
- * GSAP (TurnActionAnimator), floating damage numbers, hit-stop, and target highlights.
+ * CombatVfxManager — Unified 7-phase Combat VFX coordinator.
+ * Orchestrates VfxCatalog, ProceduralCombatCanvas (pooled particles, Web/Elemental/Shield),
+ * Pixelfx (TurnVfxOverlay), EffekseerForWeb (EffekseerVfxOverlay),
+ * GSAP (TurnActionAnimator), BattleCamera2D, UltimateCinematic, and Floating Combat Text.
  */
 
+import { VFX_CATALOG, VFX_PHASES, QUALITY_LEVELS, resolveVfxSpec } from './vfx/VfxCatalog.mjs';
+import { ProceduralCombatCanvas } from './vfx/ProceduralCombatCanvas.mjs';
+import { BattleCamera2D } from './vfx/BattleCamera2D.mjs';
+import { UltimateCinematic } from './vfx/UltimateCinematic.mjs';
 import { TurnVfxOverlay } from './TurnVfxOverlay.mjs';
 import { EffekseerVfxOverlay } from './EffekseerVfxOverlay.mjs';
 import { TurnActionAnimator } from './TurnActionAnimator.mjs';
 
-export const VFX_CATALOG = Object.freeze({
-  'melee-impact': { pixel: 'hit', effekseer: 'impact', shake: 4, hitStopMs: 60, heavy: false },
-  'web-projectile': { pixel: 'web', effekseer: 'web', shake: 3, hitStopMs: 0, heavy: false },
-  'web-pull': { pixel: 'web', effekseer: 'pull', shake: 5, hitStopMs: 50, heavy: false },
-  'web-zip': { pixel: 'slash', effekseer: 'dash', shake: 4, hitStopMs: 40, heavy: false },
-  'air-launch': { pixel: 'slam', effekseer: 'launch', shake: 7, hitStopMs: 80, heavy: true },
-  'dodge': { pixel: 'parry', effekseer: 'dodge', shake: 0, hitStopMs: 0, heavy: false },
-  'critical': { pixel: 'crit', effekseer: 'crit', shake: 9, hitStopMs: 90, heavy: true },
-  'stun': { pixel: 'stun', effekseer: 'hit', shake: 4, hitStopMs: 40, heavy: false },
-  'shield': { pixel: 'shield', effekseer: 'shield', shake: 0, hitStopMs: 0, heavy: false },
-  'poison': { pixel: 'poison', effekseer: 'water', shake: 2, hitStopMs: 0, heavy: false },
-  'electricity': { pixel: 'lightning', effekseer: 'lightning', shake: 6, hitStopMs: 70, heavy: true },
-  'symbiote': { pixel: 'shadow', effekseer: 'barrage', shake: 7, hitStopMs: 70, heavy: true },
-  'heal': { pixel: 'heal', effekseer: 'heal', shake: 0, hitStopMs: 0, heavy: false },
-  'aura': { pixel: 'blessing', effekseer: 'aura', shake: 0, hitStopMs: 0, heavy: false },
-  'ultimate': { pixel: 'arcane', effekseer: 'ultimate', shake: 10, hitStopMs: 100, heavy: true },
-  'transformation': { pixel: 'flame', effekseer: 'aura', shake: 6, hitStopMs: 80, heavy: true }
-});
-
-const ALIAS_MAP = Object.freeze({
-  impact: 'melee-impact',
-  hit: 'melee-impact',
-  kick: 'melee-impact',
-  slash: 'melee-impact',
-  web: 'web-projectile',
-  pull: 'web-pull',
-  dash: 'web-zip',
-  swing: 'web-zip',
-  launch: 'air-launch',
-  crit: 'critical',
-  lightning: 'electricity',
-  special: 'electricity',
-  barrage: 'ultimate',
-  shadow: 'symbiote'
-});
-
-export function resolveVfxSpec(vfxId = 'melee-impact') {
-  const key = ALIAS_MAP[vfxId] || vfxId;
-  return { id: key in VFX_CATALOG ? key : 'melee-impact', ...(VFX_CATALOG[key] || VFX_CATALOG['melee-impact']) };
-}
+export { VFX_CATALOG, VFX_PHASES, QUALITY_LEVELS, resolveVfxSpec };
 
 export class CombatVfxManager {
-  constructor(stage, { enablePixel = true, enableEffekseer = true } = {}) {
+  constructor(stage, { enablePixel = true, enableEffekseer = true, quality = 'high' } = {}) {
     this.stage = stage;
+    this.quality = QUALITY_LEVELS[quality] ? quality : 'high';
+    this.speed = 1;
+    this.scale = 1;
+    this.lastTimingMs = 0;
+
+    this.procedural = stage ? new ProceduralCombatCanvas(stage, { quality: this.quality }) : null;
     this.pixel = enablePixel && stage ? new TurnVfxOverlay(stage) : null;
     this.effekseer = enableEffekseer && stage ? new EffekseerVfxOverlay(stage) : null;
     this.animator = stage ? new TurnActionAnimator(stage) : null;
+    this.camera = stage ? new BattleCamera2D(stage) : null;
+    this.ultimate = stage ? new UltimateCinematic(stage) : null;
   }
 
+  setQuality(level) {
+    if (!QUALITY_LEVELS[level]) return;
+    this.quality = level;
+    this.procedural?.setQuality(level);
+  }
+
+  setParticlesEnabled(flag) {
+    if (this.procedural) this.procedural.enabled = Boolean(flag);
+  }
+
+  setCameraEnabled(flag) {
+    this.camera?.setEnabled(flag);
+  }
+
+  setScale(scale) {
+    const val = Math.max(0.4, Math.min(2.5, Number(scale) || 1));
+    this.scale = val;
+    if (this.procedural) this.procedural.scale = val;
+  }
+
+  setSpeed(speed) {
+    const val = Math.max(0.25, Math.min(3, Number(speed) || 1));
+    this.speed = val;
+    if (this.procedural) this.procedural.speed = val;
+  }
+
+  /**
+   * Spawn floating combat text with distinct style per damage/feedback type:
+   * damage | crit | blocked | absorbed | miss | dodged | heal | shield | dot | combo | status
+   */
   spawnFloatingText(xRatio = 0.72, yRatio = 0.5, text = '', variant = 'damage') {
     if (!this.stage || !text) return;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
@@ -66,37 +70,97 @@ export class CombatVfxManager {
     node.style.left = `${Math.round(xRatio * 100)}%`;
     node.style.top = `${Math.round(yRatio * 100)}%`;
     this.stage.appendChild(node);
-    setTimeout(() => node.remove(), 900);
+    setTimeout(() => node.remove(), Math.round(920 / Math.max(0.5, this.speed)));
   }
 
-  async play(vfxId, { xRatio = 0.72, yRatio = 0.64, targetEl = null, damageText = '', variant = 'damage', onHitStop = null } = {}) {
+  setPersistentStatuses(actorKey, xRatio, yRatio, statuses = []) {
+    this.procedural?.setPersistentStatuses(actorKey, xRatio, yRatio, statuses);
+  }
+
+  playShieldBreak(xRatio = 0.24, yRatio = 0.62) {
+    this.procedural?.playShieldBreak(xRatio, yRatio);
+    this.spawnFloatingText(xRatio, Math.max(0.2, yRatio - 0.14), 'SHIELD BREAK!', 'blocked');
+  }
+
+  /**
+   * Play a complete VFX sequence with optional phase callbacks (anticipation..dissolve).
+   */
+  async play(vfxId, {
+    xRatio = 0.72,
+    yRatio = 0.64,
+    sourceX = 0.24,
+    sourceY = 0.62,
+    targetEl = null,
+    damageText = '',
+    variant = 'damage',
+    skillName = '',
+    onPhase = null,
+    onHitStop = null
+  } = {}) {
+    const startMs = performance.now();
     const spec = resolveVfxSpec(vfxId);
+    const tier = QUALITY_LEVELS[this.quality] || QUALITY_LEVELS.high;
+
+    if (typeof onPhase === 'function') onPhase('anticipation', spec);
+
+    if (spec.category === 'ultimate' && skillName) {
+      this.camera?.cinematicZoom(xRatio, yRatio);
+      await this.ultimate?.play({ skillName, speed: this.speed });
+    }
+
+    if (typeof onPhase === 'function') onPhase('cast', spec);
+    if (typeof onPhase === 'function') onPhase('travel', spec);
+
+    this.procedural?.playPreset(spec, { sx: sourceX, sy: sourceY, tx: xRatio, ty: yRatio });
+
+    if (tier.allowEffekseer) {
+      void this.effekseer?.play(spec.effekseer, xRatio, yRatio, { scale: this.scale, speed: this.speed });
+    }
     void this.pixel?.play(spec.pixel, xRatio, yRatio);
-    void this.effekseer?.play(spec.effekseer, xRatio, yRatio);
+
+    if (typeof onPhase === 'function') onPhase('impact', spec);
 
     if (targetEl) {
-      this.animator?.animateTargetHit({ stage: this.stage, targetEl, heavy: spec.heavy });
-    } else if (spec.shake > 0) {
-      this.animator?.shakeStage(this.stage, spec.shake);
+      this.animator?.animateTargetHit({
+        stage: this.stage,
+        targetEl,
+        heavy: spec.hitStopMs >= 70
+      });
+    }
+    if (spec.cameraPreset && spec.cameraPreset !== 'none') {
+      this.camera?.impactShake(spec.cameraPreset);
     }
 
     if (damageText) {
       this.spawnFloatingText(xRatio, Math.max(0.2, yRatio - 0.14), damageText, variant);
     }
 
+    if (typeof onPhase === 'function') onPhase('reaction', spec);
+
     if (spec.hitStopMs > 0 && typeof onHitStop === 'function') {
-      await onHitStop(spec.hitStopMs);
+      await onHitStop(Math.round(spec.hitStopMs / Math.max(0.5, this.speed)));
     }
+
+    if (spec.category === 'ultimate') {
+      this.camera?.returnToNeutral(0.28);
+    }
+
+    if (typeof onPhase === 'function') onPhase('dissolve', spec);
+    this.lastTimingMs = Math.round((performance.now() - startMs) * 100) / 100;
     return spec;
   }
 
   stopAll() {
+    this.ultimate?.skip();
+    this.camera?.returnToNeutral(0.15);
+    this.procedural?.clear();
     this.effekseer?.stopAll();
     this.animator?.stopAll();
   }
 
   dispose() {
     this.stopAll();
+    this.procedural?.dispose();
     this.effekseer?.dispose();
   }
 }

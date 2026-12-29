@@ -94,6 +94,8 @@ export function effectTooltip(effect){
  if(effect?.name==='Frozen'&&(typeof effect.skipPending==='boolean'||typeof effect.critPending==='boolean')){
   if(effect.skipPending)parts.push('Bỏ 1 hành động');
   if(effect.critPending)parts.push(statusDescriptions.Frozen);
+  if(effect.remaining>0)parts.push(`Còn ${effect.remaining} lượt`);
+  if(effect.stacks>1)parts.push(`×${effect.stacks} tầng`);
   return parts.join(' · ');
  }
  if(effect?.remaining>0)parts.push(`Còn ${effect.remaining} lượt`);

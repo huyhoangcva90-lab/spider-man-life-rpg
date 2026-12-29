@@ -5,14 +5,21 @@ test('Native information layouts keep their presentation inside the shared Spide
  for(const id of ['finance','timetable','journal','english']){
   assert.equal(fieldAppTheme(id),'original');
   assert.match(renderFieldApp(id),id==='timetable'?/life-reset\/time\/index.html/:/spiderTheme=original/);
-  assert.match(renderFieldApp(id),/spider-field-toolbar/);
+  const html=renderFieldApp(id);
+  if(id==='timetable'){
+   assert.match(html,/data-field-frameless="true"/);
+   assert.doesNotMatch(html,/spider-field-toolbar/);
+  }else assert.match(html,/spider-field-toolbar/);
  }
 });
 test('Game and utility apps request the embedded Spider theme without changing their app routes',()=>{
  for(const id of ['launcher','gym','routine','dopamine','someday']){
   const html=renderFieldApp(id);
   assert.match(html,/spiderEmbed=1&amp;spiderTheme=spider/);
-  assert.match(html,/spider-field-toolbar/);
+  if(id==='launcher'){
+   assert.match(html,/data-field-frameless="true"/);
+   assert.doesNotMatch(html,/spider-field-toolbar/);
+  }else assert.match(html,/spider-field-toolbar/);
  }
  assert.equal(renderFieldApp('unknown'),'');
 });

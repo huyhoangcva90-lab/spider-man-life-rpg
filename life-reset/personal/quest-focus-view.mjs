@@ -40,7 +40,7 @@ export function questFocusView({store,state,esc,icon,category,art}){
  const daily=list.filter(q=>category(q)==='daily');
  const completed=isToday?all.filter(q=>!isQuestSample(q)&&q.done&&q.completedAt&&Number.isFinite(Date.parse(q.completedAt))&&vietnamDay(new Date(q.completedAt))===day&&matching(q)):[];
  const dailyDone=completed.filter(q=>category(q)==='daily'),boardQuests=[...daily,...dailyDone],useBoard=isToday&&boardQuests.length>0;
- const dailyContent=useBoard?dailyQuestBoard({quests:boardQuests,data:store.data,esc,icon,isBusy:busy}):daily.map(q=>`<article class="quest-66-card quest-daily-card" data-quest-id="${esc(q.id)}">${dailyQuestPanel({q,data:store.data,esc,icon,art:questLinkedArt(q,store.data,art),fallback:art({...q,imageUrl:null}),action:action(q,true)})}</article>`).join('');
+ const dailyContent=useBoard?dailyQuestBoard({quests:boardQuests,data:store.data,esc,icon,isBusy:busy,readOnly:store.readOnly}):daily.map(q=>`<article class="quest-66-card quest-daily-card" data-quest-id="${esc(q.id)}">${dailyQuestPanel({q,data:store.data,esc,icon,art:questLinkedArt(q,store.data,art),fallback:art({...q,imageUrl:null}),action:action(q,true)})}</article>`).join('');
  const connection=store.loading&&!store.writable.has('quests')?'<p class="quest-source-status" role="status">Reading Quests…</p>':!store.connected?`<div class="quest-source-status" role="alert"><p>${esc(store.status||'Saved view · connect to update progress')}</p><button data-connect>Kết nối</button></div>`:!store.writable.has('quests')?`<div class="quest-source-status" role="alert"><p>${esc(store.status||'Quest read unavailable')}</p><button data-refresh>Retry</button></div>`:'';
  const row=q=>{
   const quantity=q.done?'Done':questMetrics(q,store.data).quantity;

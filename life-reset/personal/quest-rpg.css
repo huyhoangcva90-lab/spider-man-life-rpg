@@ -1,0 +1,89 @@
+/* Quest content only; the host frame, Notion actions and bucket rules are unchanged. */
+@font-face { font-family: 'Quest UI'; src: url('../../assets/fonts/spider-vietnam-400.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Quest UI'; src: url('../../assets/fonts/spider-vietnam-600.ttf') format('truetype'); font-weight: 600 900; font-display: swap; }
+body.quest { --q-paper: #f2ead5; background: #0a1927; }
+body.quest, body.quest :is(button, input, select, textarea, h1, h2, h3, p, small, summary) { font-family: 'Quest UI', system-ui, sans-serif !important; }
+body.quest .quest-restored-layout { background: #0a1927 !important; padding: 0 !important; width: 100%; max-width: 100% !important; }
+body.quest .quest-restored-layout main { width: 100%; max-width: 1160px; margin: auto; padding: 30px 24px 100px; }
+body.quest .quest-page-heading { padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid #36556a; }
+body.quest .quest-page-heading h1 { font-size: clamp(28px, 3vw, 36px); letter-spacing: -.025em; }
+body.quest .quest-66-date { font-size: 12px; color: #b2c6d1; }
+body.quest .quest-source-status { background: #122b3b; border-color: #486b80; color: #c9d9e2; font-size: 13px; line-height: 1.7; }
+body.quest .quest-source-status button { min-height: 44px; padding: 8px 12px; color: #b7e3e6; }
+body.quest .daily-objectives-board {
+  max-width: none !important;
+  border: 1px solid #6a9caf !important;
+  border-radius: 3px 14px 3px 3px !important;
+  box-shadow: inset 0 0 0 3px #0a1927 !important;
+  background: #112d40 !important;
+}
+body.quest .daily-board-heading { padding-block: 20px; gap: 12px; }
+body.quest .daily-board-heading h2 { font-size: 20px; }
+body.quest .daily-board-summary { flex-shrink: 0; color: #a8d3df; }
+body.quest .daily-section-label { color: #e6ca8b; margin-bottom: 12px; }
+body.quest .daily-section-label h2 { font-size: 17px; }
+body.quest .quest-track + .quest-track { margin-top: 24px; }
+body.quest .quest-today-list { border: 1px solid #35556a; background: #102839; border-radius: 3px; }
+body.quest .daily-objective-button { min-height: 68px; padding: 12px; line-height: 1.6; gap: 12px; }
+body.quest .quest-today-list .daily-objective-button { padding: 14px; }
+body.quest .daily-objective-progress { font-size: 12px; }
+body.quest .daily-reward-badges { flex-wrap: wrap; flex-shrink: 0; max-width: 48%; }
+body.quest .daily-reward { border-radius: 3px; padding: 4px 6px; font-size: 12px; color: #f1d89a; background: #263642; }
+body.quest .quest-view-picker summary { border-radius: 3px; min-height: 46px; color: #c1e9ed; }
+body.quest .quest-view-options { border-radius: 3px; box-shadow: 0 6px 0 #06111b80; }
+body.quest .quest-view-options button { font-size: 14px; }
+body.quest .quest-view-options button[aria-pressed=true] { border-left: 3px solid #e6ca8b; }
+body.quest .quest-restored-cards { gap: 18px; }
+body.quest .quest-restored-cards .quest-66-card { border-radius: 3px 14px 3px 3px; border-color: #506b7e; }
+body.quest .quest-restored-cards .quest-name { line-height: 1.5; overflow-wrap: anywhere; }
+body.quest .quest-restored-cards .quest-meta { font-size: 12px; line-height: 1.6; }
+body.quest :is(#detail, #connection, #views) {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(800px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 110px);
+  border: 1px solid #8cb6c5;
+  border-radius: 3px 14px 3px 3px;
+  background: #102638;
+  color: #f2ead5;
+}
+body.quest dialog::backdrop { background: #030c16d9; }
+body.quest .quest-66-detail-art { aspect-ratio: 2.4; }
+body.quest .quest-66-detail-close {
+  position: sticky;
+  display: block;
+  margin: 10px 10px -54px auto;
+  top: 10px;
+  right: auto;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 3px;
+  z-index: 5;
+}
+body.quest .quest-66-detail-art > .quest-66-detail-close { position: absolute; right: 10px; margin: 0; }
+body.quest .quest-66-detail-body { padding: 24px; }
+body.quest .quest-66-detail-body h2 { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.4; overflow-wrap: anywhere; }
+body.quest .quest-66-detail-body p { font-size: 14px; line-height: 1.8; }
+body.quest .quest-66-detail-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; border: 1px solid #4a7085; color: #b9e0e7; font-size: 13px; }
+body.quest :is(button, summary, a, input, select):focus-visible { outline: 2px solid #f0d28c !important; outline-offset: 3px; }
+@media (min-width: 900px) {
+  body.quest .quest-board-content.with-daily { grid-template-columns: minmax(320px, .9fr) minmax(0, 1.4fr); gap: 24px; }
+  body.quest .quest-board-content.with-daily:has(>.daily-quest-section:only-child) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  body.quest .quest-restored-layout main { padding: 20px 14px 100px; }
+  body.quest .quest-page-heading { align-items: center; gap: 10px; }
+  body.quest .daily-objective-button { flex-wrap: wrap; }
+  body.quest .daily-objective-name { flex-basis: calc(100% - 40px); }
+  body.quest .daily-objective-action { margin-left: auto; }
+  body.quest .daily-reward-badges { max-width: 100%; }
+  body.quest .daily-objective-progress { max-width: 100%; text-align: left; }
+  body.quest .quest-today-list .daily-objective-button { flex-wrap: nowrap; }
+  body.quest .quest-today-list .daily-objective-name { flex-basis: auto; }
+  body.quest .quest-66-detail-body { padding: 20px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.quest *, body.quest *::before, body.quest *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

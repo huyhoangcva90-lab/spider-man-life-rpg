@@ -1,0 +1,23 @@
+.spider-system-command { border:1px solid #46596d; border-top:3px solid #8cd5df; background:#142235; padding:18px; box-shadow:none; }
+.spider-system-command strong { font-family:'Spider Vietnam','Be Vietnam Pro',system-ui,sans-serif; }
+.gambit-tool-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-top:18px; }
+.gambit-tool-group { min-width:0; padding:16px; border:1px solid #46596d; background:#0b1523; }
+.gambit-tool-group h3 { margin:0 0 12px; color:#c0d3df; font:600 15px/1.4 'Spider Vietnam','Be Vietnam Pro',system-ui,sans-serif; }
+.gambit-tool-group .spider-app-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin:0; }
+.gambit-tool-group .spider-app-card { display:grid; grid-template-columns:42px minmax(0,1fr) auto; grid-template-rows:auto auto; min-height:118px; padding:12px; gap:7px 12px; border:1px solid #46596d; background:#142235; box-shadow:none; transition:none; }
+.gambit-tool-group .spider-app-card:hover,.gambit-tool-group .spider-app-card:focus-visible { transform:none; border-color:var(--app-accent,#8cd5df); box-shadow:inset 3px 0 var(--app-accent,#8cd5df); }
+.gambit-tool-group .spider-app-card:focus-visible { outline:2px solid #e3bd7e; outline-offset:3px; }
+.gambit-tool-group .spider-app-icon { grid-column:1; grid-row:1; width:40px; height:40px; color:var(--app-accent,#8cd5df); border:1px solid #46596d; background:#0b1523; box-shadow:none; }
+.gambit-tool-group .spider-app-copy { grid-column:2; grid-row:1; gap:4px; }
+.gambit-tool-group .spider-app-copy strong { color:#f0e9d8; font:700 14px/1.4 'Spider Vietnam','Be Vietnam Pro',system-ui,sans-serif; }
+.gambit-tool-group .spider-app-copy small { font:500 9px/1.4 'Spider Vietnam','Be Vietnam Pro',system-ui,sans-serif; }
+.gambit-tool-group .spider-app-copy em { color:#b3c2d0; font-size:12px; }
+.gambit-tool-group .spider-app-source { grid-column:2; grid-row:2; border:0; padding:0; font:500 11px/1.4 'Spider Vietnam','Be Vietnam Pro',system-ui,sans-serif; }
+.gambit-tool-group .spider-app-arrow { grid-column:3; grid-row:1 / span 2; align-self:center; }
+@media(max-width:760px) { .gambit-tool-groups { grid-template-columns:minmax(0,1fr); gap:14px; } }
+@media(max-width:480px) {
+ .gambit-tool-group { padding:10px; }
+ .gambit-tool-group .spider-app-card { padding:10px; gap:6px 10px; }
+ .gambit-tool-group .spider-app-copy strong { font-size:13px; }
+ .gambit-tool-group h3 { font-size:14px; }
+}

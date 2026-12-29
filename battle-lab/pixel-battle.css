@@ -1,0 +1,69 @@
+body[data-mode=native] .arena { isolation:isolate; background-color:#292043; }
+body[data-mode=native] .arena canvas.pixel-rooftop { position:absolute; inset:0; width:100%; height:100%; z-index:0; object-fit:fill; image-rendering:pixelated; pointer-events:none; }
+body[data-mode=native] .arena[data-notion-background] .pixel-rooftop { display:none; }
+body[data-mode=native] .arena #stage { position:relative; z-index:1; }
+body[data-mode=native] .arena canvas.pixel-status-layer { position:absolute; inset:0; object-fit:contain; pointer-events:none; z-index:2; }
+body[data-mode=native] .arena .location { z-index:3; }
+body[data-mode=native] .arena #foe-plates { z-index:8; }
+body[data-mode=native] .arena #targets { z-index:6; }
+body[data-mode=native] .arena #targets button { bottom:calc(100% - var(--actor-foot,var(--scene-ground,76.66%)) - 40px); }
+body[data-mode=native] .arena .hud-hero-block.hero-plate {
+  left:14px; top:12px; bottom:auto; transform:none; width:min(240px,48%);
+  background:#191629ee; border:1px solid #d1a17b; border-radius:2px; box-shadow:2px 2px #130f1a;
+}
+body[data-mode=native] .arena .hero-plate .hero-resources { width:100%; padding:3px 6px; }
+body[data-mode=native] .arena .hero-plate .hero-resources i { display:block; width:100%; }
+body[data-mode=native] .arena .hero-plate .hero-resources .res-bp em { background:linear-gradient(#a7eaff,#4f9ccd); }
+body[data-mode=native] .arena .hero-plate .hero-resources .res-focus em { background:linear-gradient(#ffda9a,#dfa354); }
+body[data-mode=native] .arena .location { left:auto; right:12px; max-width:47%; color:#ffdbb0; text-align:right; }
+body[data-mode=native] .arena #foe-plates > .enemy-status-hud {
+  top:min(calc(var(--actor-foot,var(--scene-ground,76.66%)) + 5px),calc(100% - 55px)) !important; bottom:auto !important;
+  width:var(--foe-hud-width,16%); min-width:0; padding:3px 4px; border:1px solid #a57c68;
+  background:#1b172aeF; border-radius:2px; box-shadow:1px 2px #13101b; text-align:left; color:#fff0cb;
+}
+body[data-mode=native] .arena #foe-plates > .enemy-status-hud.is-target { border-color:#ffd592; }
+body[data-mode=native] .arena #foe-plates > .enemy-status-hud strong {
+  display:block; padding:0 1px; border:0; background:none; color:#fff0cb; box-shadow:none;
+  font:700 clamp(8px,1.05vw,13px)/1.25 system-ui,sans-serif; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.enemy-hud-meter { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:3px; color:#f2d1ad; font-size:clamp(7px,.8vw,10px); line-height:1.25; }
+body[data-mode=native] .arena #foe-plates .enemy-hud-track { display:block; min-width:0; margin:2px 0; height:5px !important; border:0; background:#100f18; border-radius:0; }
+body[data-mode=native] .arena #foe-plates .enemy-hud-track em { background:linear-gradient(#ff8382,#db4c5b) !important; transition:width .25s ease; }
+body[data-mode=native] .arena #foe-plates .enemy-hud-meter:not(:nth-child(2)) em { background:#e5a85e !important; }
+body[data-mode=native] .arena #foe-plates small { margin:0; text-align:right; white-space:nowrap; }
+.enemy-status-hud .v4-enemy-effects { display:flex; flex-wrap:wrap; min-height:0; gap:2px; }
+.enemy-status-hud .v4-enemy-effects:empty { display:none; }
+body[data-mode=native] .arena .v4-effect-chip { pointer-events:auto; display:inline-flex; align-items:center; min-width:15px; min-height:15px; padding:0 2px; border-radius:2px; background:#251d30; color:#fff0cb; gap:2px; font-size:8px; }
+.v4-effect-turn { color:#ffe0a7; }
+.v4-effect-stack { color:#a6daf8; }
+body[data-mode=native] .arena #targets button[aria-pressed=true]::after { border-top-color:#ffe198; filter:drop-shadow(1px 2px #412531); }
+body[data-live-notion][data-mode=native] #native-actions > button[data-slot] {
+  border:1px solid #a57c68; background:#1a192c; border-radius:2px; box-shadow:2px 2px #0c111e; min-height:84px;
+}
+body[data-live-notion][data-mode=native] #native-actions > button[data-slot=ultimate] { border-color:#ffd18a; background:#312134; }
+body[data-live-notion][data-mode=native] #native-actions > button[data-unavailable=true] { background:#211e2c; }
+body[data-live-notion][data-mode=native] #native-actions > button[data-unavailable=true] small { color:#ffc19f !important; }
+body[data-live-notion][data-mode=native] #native-actions .action-index { min-height:29px; width:100%; place-items:center; overflow:hidden; }
+body[data-live-notion][data-mode=native] #native-actions .action-index :is(canvas,img) { width:100%; height:clamp(29px,5vw,66px); object-fit:cover; image-rendering:pixelated; }
+body[data-live-notion][data-mode=native] #native-actions .action-index img { object-fit:contain; }
+body[data-mode=native] .battle-prompt { border-left:2px solid #dbad7d; }
+.battle-vfx-options { display:flex; align-items:center; gap:8px; margin:5px 0; font-size:11px; }
+.battle-vfx-options select { background:#221d2f; color:#ffecc9; border:1px solid #937666; padding:3px; }
+.battle-settings,.battle-motion-options { display:flex; align-items:center; flex-wrap:wrap; gap:6px; font-size:11px; }
+.battle-settings .scene-actions { margin:0; }
+body[data-live-notion][data-mode=native] .battle-prompt .v4-controls[hidden] { display:none!important; }
+body[data-mode=native][data-reduced-motion] .arena #foe-plates .enemy-hud-track em { transition:none; }
+body[data-mode=native] #native-impact [data-kind=heal] { color:#9af2ad; }
+body[data-mode=native] #native-impact [data-kind=defeat] { color:#ffd28b; }
+@media(max-width:600px) {
+  body[data-mode=native] .arena canvas.pixel-rooftop { object-fit:cover; }
+  body[data-mode=native] .arena .hud-hero-block.hero-plate { left:6px; top:6px; width:46%; }
+  body[data-mode=native] .arena .location { right:6px; max-width:44%; }
+  body[data-mode=native] .arena #foe-plates > .enemy-status-hud { padding:2px; }
+  body[data-mode=native] .arena #foe-plates .enemy-hud-meter { grid-template-columns:minmax(0,1fr) auto; }
+  body[data-mode=native] .arena #foe-plates .enemy-hud-meter > span { grid-column:1 / -1; }
+  body[data-live-notion][data-mode=native] #native-actions > button[data-slot] { min-height:62px; }
+  .battle-settings { gap:4px 7px; justify-content:center; }
+  .battle-settings .battle-vfx-options,.battle-settings .battle-motion-options { font-size:10px; }
+}
+@media(prefers-reduced-motion:reduce) { body[data-mode=native] .arena #foe-plates .enemy-hud-track em { transition:none; } }

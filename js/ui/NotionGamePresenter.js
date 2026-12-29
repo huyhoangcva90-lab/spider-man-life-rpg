@@ -1,4 +1,5 @@
 import {renderGameTicker} from './GameTicker.mjs';
+import {BestiaryScreen} from './BestiaryScreen.mjs';
 import {NotionCollections} from './NotionCollections.mjs?build=codex-1';
 import {heroCharacterScreen} from './HeroCharacterScreen.mjs?build=hero-icons-2';
 import { enemyHp } from '../game/NotionEnemyVitals.mjs';
@@ -39,6 +40,7 @@ export class NotionGamePresenter {
     this.logTracker=new CombatLogTracker();this.playbackQueue=[];this.playingLogs=false;
     this.loadout = new HeroLoadout(this);
     this.collections = new NotionCollections(this);
+    this.bestiary = new BestiaryScreen(this,ENEMY_ART);
   }
 
   async init() {
@@ -375,7 +377,6 @@ export class NotionGamePresenter {
   }
 
   renderEnemyRecords() {
-    const view = this.view();
-    return `<div class="notion-view-banner"><div><strong>BOSS / MINION ĐƯỢC LIÊN KẾT TRONG NOTION</strong><p>Giữ nguyên tên, ảnh và HP của từng bản ghi.</p></div>${link(HERO_URL, 'CHỌN MỤC TIÊU')}</div><div class="notion-record-grid">${(this.data?.enemies || []).map((enemy) => this.recordCard(enemy, enemy.Boss, view.enemies.some((record) => sameId(record.id, enemy.id)) ? 'MỤC TIÊU HERO' : 'ĐỊCH LIÊN KẾT MISSION', ENEMY_ART[enemy.id.replace(/-/g, '')]?.image || enemy['Idle Pose'] || enemy.Image, `HP ${n(enemyHp(enemy))} / ${n(enemy['Max HP'])}`)).join('')}</div>`;
+    return this.bestiary.render();
   }
 }

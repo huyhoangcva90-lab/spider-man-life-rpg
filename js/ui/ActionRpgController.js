@@ -1053,13 +1053,19 @@ export class ActionRpgController {
       { id: '09', icon: 'icon-mask', name: 'STYLE 30', meta: 'PARKER WARDROBE', source: 'GAMBIT APP', tone: 'gold', href: './field/apps/style30/index.html', desc: 'Khám phá phối đồ và xây dựng phong cách cá nhân.' },
       { id: '10', icon: 'icon-clock', name: 'AMBIENT FOCUS', meta: 'SOUNDSCAPES · POMODORO', source: 'GAMBIT APP', tone: 'blue', href: './field/apps/someday/index.html', desc: 'Âm thanh thư giãn và Pomodoro cho buổi tập trung.' }
     ];
+    const groups = [
+      {label:"Lịch và phục hồi",ids:["02","04","10"]},
+      {label:"Vận động và khám phá",ids:["01","03"]},
+      {label:"Học và ghi chép",ids:["06","07"]},
+      {label:"Tài chính và cá nhân",ids:["05","08","09"]}
+    ];
     return `
       <section class="spider-system-command">
-        <div><span>GAMBIT // DAILY TOOLS</span><strong>CÔNG CỤ GAMBIT</strong><small>Các công cụ mở rộng chạy trực tiếp trong Spider (đã tách riêng khỏi Thời gian, Nhiệm vụ và Thói quen).</small></div>
+        <div><span>GAMBIT // DAILY TOOLS</span><strong>CÔNG CỤ GAMBIT</strong><small>Mở công cụ theo hoạt động bạn cần thực hiện.</small></div>
         <div class="spider-system-count"><b>${apps.length}</b><span>APPS</span></div>
       </section>
-      <div class="spider-app-grid" aria-label="Danh sách ứng dụng Gambit">
-        ${apps.map((app) => {
+      <div class="gambit-tool-groups" aria-label="Danh sách ứng dụng Gambit">
+        ${groups.map(group=>`<section class="gambit-tool-group" aria-label="${group.label}"><h3>${group.label}</h3><div class="spider-app-grid">${apps.filter(app=>group.ids.includes(app.id)).map((app) => {
           const attrs = app.map
             ? 'button type="button" data-open-map-system'
             : app.section
@@ -1067,13 +1073,12 @@ export class ActionRpgController {
             : `a href="${app.href}"${app.external ? ' target="_blank" rel="noopener noreferrer"' : ''}`;
           const closeTag = app.map || app.section ? 'button' : 'a';
           return `<${attrs} class="spider-app-card spider-app-card--${app.tone}">
-            <span class="spider-app-index">${app.id}</span>
             <span class="spider-app-icon" aria-hidden="true"><svg><use href="#${app.icon}"></use></svg></span>
             <span class="spider-app-copy"><small>${app.meta}</small><strong>${app.name}</strong><em>${app.desc}</em></span>
             <span class="spider-app-source">${app.external ? 'Mở tab mới ↗' : 'Mở công cụ →'}</span>
             <span class="spider-app-arrow" aria-hidden="true">↗</span>
           </${closeTag}>`;
-        }).join('')}
+        }).join('')}</div></section>`).join('')}
       </div>`;
   }
 
@@ -2068,6 +2073,7 @@ export class ActionRpgController {
     this.notionPresenter?.loadout?.bind(content);
     this.notionPresenter?.bindPortrait?.(content);
     this.notionPresenter?.collections?.bind(content);
+    this.notionPresenter?.bestiary?.bind(content);
     content.querySelector('[data-open-collection]')?.addEventListener('click',()=>this.selectSection('ARCHIVE'));
     content.querySelector('[data-open-quests]')?.addEventListener('click', () => this.selectSection('QUESTS'));
     content.querySelectorAll('[data-open-hero-maps]').forEach((button) => button.addEventListener('click', () => {

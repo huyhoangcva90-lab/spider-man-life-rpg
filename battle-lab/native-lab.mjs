@@ -7,8 +7,13 @@ import {createBattle,SKILLS,skillReason,beginSkill,resolveSkill,beginEnemyPhase,
 import {enemyPlan} from './choreography.mjs';
 import {installNativeNotion} from './native-notion.mjs';
 import {loadLinkedEncounter,subwayMissionId} from './linked-encounter.mjs';
-import {LiveNotionBattle,liveBattleView,liveSkillReason,liveGadgetReason,liveEffectLabel,needsPatrolSetup,expiredOngoingBattle,commandDeck} from './live-notion.mjs?build=focus-9';
-import {cueIcon,impactKind,statusCap,effectTooltip} from './battle-cues.mjs?build=status-cues-1';
+import {LiveNotionBattle,liveBattleView,liveSkillReason,liveGadgetReason,liveEffectLabel,needsPatrolSetup,expiredOngoingBattle,commandDeck} from './live-notion.mjs?build=pixel-battle-1';
+import {cueIcon,impactKind,statusCap} from './battle-cues.mjs?build=pixel-battle-1';
+import { enemyHUDCenters, enemyStatusHUD, openEnemyDetails, renderStatusChips } from './EnemyStatusHUD.mjs';
+import { drawRooftop, createStandIn } from './PixelRooftop.mjs';
+import { PixelStatusVFX } from './PixelStatusVFX.mjs';
+import { pixelCommandArt } from './PixelCommandArt.mjs';
+import { CombatLogTracker } from '../js/game/CombatLogPlayback.mjs';
 import { CombatVfxManager, VFX_CATALOG } from '../js/game/CombatVfxManager.mjs';
 const $=id=>document.getElementById(id),S=2.3;let GROUND=345,vfxManager=null;
 const put=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
@@ -16,10 +21,33 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  let liveMode=new URLSearchParams(location.search).get('sandbox') !== '1';
  if(liveMode){document.body.dataset.liveNotion='loading';document.querySelector('.battle-eyebrow').textContent='NOTION · CHẾ ĐỘ XEM';document.querySelector('.battle-prompt>strong').textContent='Chiêu & trạng thái từ Notion';document.querySelector('.hud-note').innerHTML='<b>NOTION VIEW</b><span>Thực hiện và lưu trong Notion.</span>';document.querySelector('.loadout-heading').textContent='CHIÊU ĐANG GẮN TRONG HERO';}
  const canvas=$('stage'),ctx=canvas.getContext('2d'),moves=techniques(game),images={};
+ const rooftop=document.createElement('canvas');
+ rooftop.className='pixel-rooftop';rooftop.width=320;rooftop.height=128;rooftop.setAttribute('aria-hidden','true');
+ drawRooftop(rooftop);canvas.before(rooftop);
+ const standIn=createStandIn();
+ const statusLayer=document.createElement('canvas');statusLayer.className='pixel-status-layer';statusLayer.setAttribute('aria-hidden','true');canvas.after(statusLayer);
+ const statusContext=statusLayer.getContext('2d');
+ const statusVfx=new PixelStatusVFX(),motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+ const reduceToggle=document.createElement('input');reduceToggle.type='checkbox';
+ const reduceMotion=()=>motionPreference.matches||reduceToggle.checked;
+ const applyMotionPreference=()=>{
+  const reduced=reduceMotion();
+  document.body.toggleAttribute('data-reduced-motion',reduced);
+  vfxManager?.setCameraEnabled(!reduced);
+ };
+ reduceToggle.onchange=applyMotionPreference;motionPreference.addEventListener('change',applyMotionPreference);applyMotionPreference();
+ const feedbackLog=new CombatLogTracker();
+ const longPress=new Map();
+ let visualHoldUntil=0,frameId=0,pausedByPage=false;
+ function clearVisuals(){statusVfx.clear();vfxManager?.stopAll();for(const timer of longPress.values())clearTimeout(timer);longPress.clear();}
+ addEventListener('pagehide',()=>{pausedByPage=true;cancelAnimationFrame(frameId);clearVisuals();});
+ addEventListener('pageshow',()=>{if(pausedByPage){pausedByPage=false;last=0;frameId=requestAnimationFrame(tick);}});
  function alignScene(){
  if(liveMode){const width=canvas.clientWidth<500?800:1200,height=canvas.clientWidth<500?Math.max(450,Math.round(width*canvas.clientHeight/Math.max(1,canvas.clientWidth))):450;if(canvas.width!==width)canvas.width=width;if(canvas.height!==height)canvas.height=height;GROUND=Math.round(height*345/450);canvas.parentElement.style.setProperty('--scene-ground',(GROUND/height*100)+'%');}
 
  const scale=Math.min(canvas.clientWidth/canvas.width,canvas.clientHeight/canvas.height),width=canvas.width*scale,height=canvas.height*scale,arena=canvas.parentElement;
+ if(statusLayer.width!==canvas.width)statusLayer.width=canvas.width;
+ if(statusLayer.height!==canvas.height)statusLayer.height=canvas.height;
  arena.style.setProperty('--scene-left',((canvas.clientWidth-width)/2)+'px');arena.style.setProperty('--scene-top',((canvas.clientHeight-height)/2)+'px');arena.style.setProperty('--arena-background-height',(((canvas.clientHeight-height)/2+GROUND*scale)*700/512)+'px');arena.style.setProperty('--scene-width',width+'px');arena.style.setProperty('--scene-height',height+'px');
  }
  new ResizeObserver(alignScene).observe(canvas);alignScene();
@@ -70,8 +98,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  }
  if(v4Controls){
   v4Controls.className='v4-controls';
-  v4Controls.innerHTML=`<div class="v4-hero-effects" aria-label="Hiệu ứng đang có trên Spider"></div>
-   <button type="button" data-v4="close-expired" hidden>Đóng trận qua ngày</button>
+  v4Controls.innerHTML=`<button type="button" data-v4="close-expired" hidden>Đóng trận qua ngày</button>
    <div data-daily-reset hidden><label>Giấc ngủ
     <select aria-label="Chất lượng giấc ngủ">
      <option value="">Chọn chất lượng</option><option value="poor">Kém · 8 EN</option><option value="average">Vừa · 9 EN</option><option value="good">Tốt · 10 EN</option>
@@ -86,6 +113,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  async function sendBattleControl(action){
   if(!liveData||liveBusy||playing||enemyAction||liveClient?.pending)return;
   liveBusy=true;renderLiveBattle();
+  rememberHealth();
   try{
    if(['patrol','convert'].includes(action)&&needsPatrolSetup(liveData))await liveClient.control('initialize');
    const receipt=action==='daily-reset'?await liveClient.resetDailyEnergy(v4Controls.querySelector('[data-daily-reset] select').value):
@@ -104,7 +132,16 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  }
  const getTarget=()=>battle.target;
  const arena=canvas.parentElement;
+ const visualOptions=document.createElement('label');visualOptions.className='battle-vfx-options';visualOptions.textContent='Chất lượng VFX';
+ const quality=document.createElement('select');quality.setAttribute('aria-label','Chất lượng VFX');
+ for(const [value,label] of [['low','Thấp'],['medium','Vừa'],['high','Cao']])quality.add(new Option(label,value));
+ quality.value='medium';quality.onchange=()=>{statusVfx.quality=quality.value;vfxManager?.setQuality(quality.value);};
+ visualOptions.append(quality);
+ const motionOptions=document.createElement('label');motionOptions.className='battle-motion-options';motionOptions.append(reduceToggle,'Giảm chuyển động');
+ const settings=document.createElement('div');settings.className='battle-settings';settings.append(visualOptions,motionOptions);
+ document.querySelector('.battle-prompt').append(settings);
  vfxManager=arena?new CombatVfxManager(arena):null;
+ applyMotionPreference();
  const vfxPresetSelect=$('vfx-lab-preset');
  if(vfxPresetSelect&&vfxManager){
   vfxPresetSelect.innerHTML=Object.keys(VFX_CATALOG).map(id=>`<option value="${id}">${id}</option>`).join('');
@@ -135,7 +172,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   refreshNotionBtn.type='button';refreshNotionBtn.textContent='Đồng bộ';
   refreshNotionBtn.onclick=async()=>{if(liveBusy)return;liveBusy=true;renderLiveBattle();try{await liveClient.refresh({fresh:true});showMessage('Đã đồng bộ dữ liệu.');}catch(err){showMessage(err.message);}finally{liveBusy=false;renderLiveBattle();}};
   const actions=document.createElement('div');actions.className='scene-actions';actions.append(refreshNotionBtn);
-  document.querySelector('.battle-prompt').append(actions);
+  settings.append(actions);
  }
  const defaultLocation=locationLabel.innerHTML;
  let linkedEncounter=null;
@@ -150,10 +187,19 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  const ruleFor=id=>SKILLS.find(skill=>skill.id===loadout.find(entry=>entry.id===id)?.rule);
  const gameMode=()=>document.body.dataset.mode==='native';
  const showMessage=message=>{battleMessage=message;put('battle-message',message);};
- let healthBeforeTurn=new Map();
+ let healthBeforeTurn=new Map(),shieldBeforeTurn=new Map();
  function rememberHealth(){
   healthBeforeTurn=new Map(battle.enemies.map(enemy=>[enemy.rawId,enemy.hp]));
   healthBeforeTurn.set(liveData?.profile.id,battle.hero.hp);
+  shieldBeforeTurn=new Map(battle.enemies.map(enemy=>[enemy.rawId,enemy.barrier]));
+  shieldBeforeTurn.set(liveData?.profile.id,battle.hero.barrier);
+ }
+ function shieldBreak(hit,actor){
+  const previous=shieldBeforeTurn.get(hit.targetId);
+  if(actor?.barrier!==0||!(previous>0)||hit.absorbed!==previous)return false;
+  shieldBeforeTurn.delete(hit.targetId);
+  statusVfx.trigger(hit.targetId,'Barrier',clock);
+  return true;
  }
  function showHealthLoss(targetId){
   const hero=targetId===liveData?.profile.id;
@@ -163,7 +209,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   const previous=healthBeforeTurn.get(targetId);
   if(!fill||!actor||!Number.isFinite(previous)||!Number.isFinite(actor.hp)||!Number.isFinite(actor.maxHp)||previous<=actor.hp||actor.maxHp<=0)return;
   healthBeforeTurn.delete(targetId);
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(reduceMotion())return;
   const trail=document.createElement('span');
   trail.className='hp-hit-trail';
   const start=Math.max(0,actor.hp/actor.maxHp)*100;
@@ -174,7 +220,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  }
  function impact(labels,tone='hero'){
   const layer=$('native-impact');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced=reduceMotion();
   const rows=new Map();
   const markers=labels.map(({text,x,kind,effect})=>{
    const marker=document.createElement('span');
@@ -200,6 +246,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    animation.onfinish=()=>marker.remove();
   }
   if(reduced||!markers.some(marker=>marker.dataset.impact==='hit'))return;
+  visualHoldUntil=performance.now()+45;
   $('stage').animate([{transform:'translateX(0)'},{transform:'translateX(4px)'},{transform:'translateX(-3px)'},{transform:'translateX(0)'}],{duration:180});
  }
  function hitCaption(hit){
@@ -209,20 +256,31 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   return hit.absorbed>0?'CHẶN!':null;
  }
  function showConfirmedHits({log,target}){
-  const hits=log.combat?.hits;
-  if(!hits){
+  const hits=log.combat?.hits||[];
+  if(!log.combat){
    const text=hitCaption({outcome:log.Outcome,damage:log['Direct Damage']});
    if(log['Direct Damage']>0)showHealthLoss(battle.enemies[target]?.rawId);
-   if(text)impact([{text,x:foeX(target),kind:impactKind({outcome:log.Outcome,damage:log['Direct Damage']})}]);
+   if(text)impact([{text,x:enemyDisplayX(target),kind:impactKind({outcome:log.Outcome,damage:log['Direct Damage']})}]);
    return;
   }
   const labels=hits.flatMap(hit=>{
    const index=battle.enemies.findIndex(enemy=>enemy.rawId===hit.targetId);
    const text=hitCaption(hit);
    if(index>=0&&hit.damage>0)showHealthLoss(hit.targetId);
-   return text&&index>=0?[{text,x:foeX(index),kind:impactKind(hit)}]:[];
+   if(index<0)return [];
+   const x=enemyDisplayX(index),result=text?[{text,x,kind:impactKind(hit)}]:[];
+   if(shieldBreak(hit,battle.enemies[index]))result.push({text:'VỠ KHIÊN',x,kind:'block'});
+   return result;
   });
+  const strikeCount=new Map();
+  for(const hit of hits){if(hit.damage>0)strikeCount.set(hit.targetId,(strikeCount.get(hit.targetId)||0)+1);}
+  for(const [id,count] of strikeCount){
+   const x=enemyCuePosition(id);
+   if(x!==null&&count>1)labels.push({text:`COMBO ×${count}`,x});
+   if(x!==null&&battle.enemies.find(enemy=>enemy.rawId===id)?.hp===0)labels.push({text:'HẠ GỤC',kind:'defeat',x});
+  }
   for(const event of log.combat?.effectEvents||[]){
+   if(!event.consumed)statusVfx.trigger(event.targetId,event.name,clock);
    const x=enemyCuePosition(event.targetId),cue=statusCap(event);
    if(cue&&x!==null)labels.push({...cue,x});
   }
@@ -234,7 +292,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  }
  function enemyCuePosition(targetId){
   const index=battle.enemies.findIndex(enemy=>enemy.rawId===targetId);
-  return index<0?null:foeX(index);
+  return index<0?null:enemyDisplayX(index);
  }
  let confirmedHeroEffects=[];
  function queueCounters(log){
@@ -259,9 +317,11 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
     const isHero=liveData.profile.id===tick.targetId;
     const value=tick.healing>0?'+'+tick.healing:tick.damage>0?'−'+tick.damage:null;
     if(tick.damage>0)showHealthLoss(tick.targetId);
-    return value&&(isHero||index>=0)?[{text:value,x:isHero?245:foeX(index),effect:tick.name}]:[];
+    if(value)statusVfx.trigger(tick.targetId,tick.name,clock);
+    return value&&(isHero||index>=0)?[{text:value,x:isHero?245:enemyDisplayX(index),effect:tick.name,kind:tick.healing>0?'heal':undefined}]:[];
    });
    for(const event of confirmedHeroEffects){
+    if(!event.consumed)statusVfx.trigger(event.targetId,event.name,clock);
     const cue=statusCap(event);
     if(cue)labels.push({...cue,x:245});
    }
@@ -275,28 +335,11 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   enemyAction.resolved=true;
   const text=hitCaption(enemyAction.result);
   if(enemyAction.result.damage>0)showHealthLoss(liveData?.profile.id);
-  if(text)impact([{text,x:245,kind:impactKind(enemyAction.result)}],'enemy');
+  const labels=text?[{text,x:245,kind:impactKind(enemyAction.result)}]:[];
+  if(shieldBreak(enemyAction.result,battle.hero))labels.push({text:'VỠ KHIÊN',x:245,kind:'block'});
+  if(labels.length)impact(labels,'enemy');
  }
- function effectChips(container, effects){
-  container.replaceChildren(...effects.map(effect=>{
-   const chip=document.createElement('span');
-   const name=effect.name||'';
-   const tone=/Freeze|Frozen|Chill|Frost/.test(name)?'ice':/Break|Burst|Explosion|Rage/.test(name)?'burst':/Shock|Stun/.test(name)?'electric':/Web/.test(name)?'web':/Burn|Bleed/.test(name)?'damage':/Poison|Corrosion/.test(name)?'poison':/Vulnerable|Exposed|Marked|Weaken/.test(name)?'debuff':/Spider-Sense|Airborne/.test(name)?'sense':'guard';
-   chip.className='v4-effect-chip';
-   chip.dataset.tone=tone;
-   const tip=effectTooltip(effect);
-   chip.dataset.tooltip=tip;
-   chip.title=tip;
-   chip.tabIndex=0;
-   chip.setAttribute('aria-label',tip);
-   const badge=effect.remaining>0?String(effect.remaining):effect.stacks>1?`×${effect.stacks}`:effect.meter>0?`${Math.round(effect.meter)}%`:'';
-   chip.append(cueIcon(document,{effect:name}));
-   if(badge){const num=document.createElement('span');num.textContent=badge;chip.append(num);}
-
-   if(effect.meter>0)chip.style.setProperty('--effect-meter',Math.min(effect.meter,100)+'%');
-   return chip;
-  }));
- }
+ const effectChips=renderStatusChips;
  function defringeSprite(img){
   try{
    const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
@@ -339,100 +382,100 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   const turnOrderEl=$('live-turn-order');
   if(turnOrderEl&&battle?.enemies){
    const chips=[{label:'SPIDER',hero:true,dead:hero.hp===0},...battle.enemies.map(e=>({label:e.name,hero:false,dead:e.hp===0}))];
-   turnOrderEl.innerHTML=chips.map(c=>`<span class="hud-turn-chip ${c.hero?'is-hero':''} ${c.dead?'is-dead':''}">${c.label}</span>`).join('');
+   turnOrderEl.replaceChildren(...chips.map(chip=>{const node=document.createElement('span');node.className='hud-turn-chip';node.classList.toggle('is-hero',chip.hero);node.classList.toggle('is-dead',chip.dead);node.textContent=chip.label;return node;}));
   }
  }
- function showEnemyDetailCard(enemy){
-  const card=$('foe-detail-card');
-  if(!card||!enemy){if(card)card.hidden=true;return;}
-  const fxList=(enemy.effects||[]).filter(e=>e.name!=='Break');
-  const fxText=fxList.length?fxList.map(e=>`${e.name}${e.remaining>0?' ('+e.remaining+'T)':''}`).join(' · '):'Không có hiệu ứng';
-  card.hidden=false;
-  card.innerHTML=`<div class="foe-detail-head"><strong>${enemy.name}</strong><button type="button" aria-label="Đóng chi tiết quái">×</button></div><div class="foe-detail-meta"><span>HP: <b>${Number.isFinite(enemy.hp)?enemy.hp:'—'} / ${Number.isFinite(enemy.maxHp)?enemy.maxHp:'—'}</b></span>${Number.isFinite(enemy.armor)&&enemy.armor>0?`<span>Giáp: <b>${enemy.armor}</b></span>`:''}${Number.isFinite(enemy.damage)?`<span>Sát thương: <b>${enemy.damage}</b></span>`:''}<span>Hiệu ứng: ${fxText}</span></div>`;
-  card.querySelector('button').onclick=()=>{card.hidden=true;};
+
+ const enemyKey=(enemy,index)=>enemy.rawId||String(index);
+ const hudWidth=count=>Math.min(18,47/Math.max(1,count));
+ const foeAnchors=[];
+ const currentTargetButton=key=>[...$('targets').children].find(button=>button.dataset.enemyKey===key);
+ function showEnemyDetailCard(enemy,index,{focus=true}={}){
+  const card=$('foe-detail-card'),key=enemyKey(enemy,index);
+  card.dataset.enemyKey=key;
+  openEnemyDetails(card,enemy,()=>{
+   const trigger=currentTargetButton(key);
+   return trigger&&!trigger.disabled?trigger:refreshNotionBtn;
+  },{focus});
+ }
+ function renderTargets(enemies,disabled,onSelect){
+  const group=$('targets');
+  const previous=new Map([...group.children].map(button=>[button.dataset.enemyKey,button]));
+  for(const [index,enemy] of enemies.entries()){
+   const key=enemyKey(enemy,index);
+   const button=previous.get(key)||document.createElement('button');
+   previous.delete(key);
+   button.type='button';button.dataset.target=index;button.dataset.enemyKey=key;
+   button.style.left=foeX(index)/canvas.width*100+'%';
+   button.setAttribute('aria-label','Chọn '+enemy.name+', HP '+(enemy.hp??'—')+'/'+(enemy.maxHp??'—'));
+   button.setAttribute('aria-pressed',String(index===battle.target));
+   button.disabled=disabled||enemy.hp===0;
+   button.onclick=()=>{battle.target=index;setTarget(index);onSelect();showEnemyDetailCard(enemy,index);};
+   if(group.children[index]!==button)group.insertBefore(button,group.children[index]||null);
+  }
+  for(const button of previous.values())button.remove();
  }
  function renderEnemyPlates(enemies){
-  const finite=value=>Number.isFinite(value)?value:'—';
-  $('foe-plates').replaceChildren(...enemies.map((enemy,i)=>{
-   const plate=document.createElement('div');
-   plate.style.left=foeX(i)/canvas.width*100+'%';
-   plate.className=(enemy.hp===0?'is-dead ':'')+(i===battle.target?'is-target':'');
-   const name=document.createElement('strong'),bar=document.createElement('i'),fill=document.createElement('em'),value=document.createElement('small');
-   name.textContent=enemy.name;
-   fill.style.width=(enemy.maxHp>0&&Number.isFinite(enemy.hp)?enemy.hp/enemy.maxHp*100:0)+'%';
-   bar.append(fill);value.textContent=finite(enemy.hp)+' / '+finite(enemy.maxHp);
-   plate.append(name,bar,value);
-   const breakFx=(enemy.effects||[]).find(e=>e.name==='Break');
-   const breakMax=Number.isFinite(enemy.breakMax)?enemy.breakMax:breakFx?.maxMeter;
-   const breakVal=Number.isFinite(enemy.breakMeter)?enemy.breakMeter:(breakFx?.meter||0);
-   if(breakMax>0&&breakVal>0){
-    const bWrap=document.createElement('div');bWrap.className='foe-break-bar';
-    const bLabel=document.createElement('span');bLabel.textContent='NỔ';
-    const bTrack=document.createElement('i'),bFill=document.createElement('em');
-    const pct=Math.max(0,Math.min(100,Math.round(breakVal/breakMax*100)));
-    bFill.style.width=pct+'%';bTrack.append(bFill);
-    const bVal=document.createElement('span');bVal.textContent=pct+'%';
-    bWrap.append(bLabel,bTrack,bVal);
-    plate.append(bWrap);
+  const group=$('foe-plates');
+  group.style.setProperty('--foe-hud-width',hudWidth(enemies.length)+'%');
+  const previous=new Map([...group.children].map(plate=>[plate.dataset.enemyKey,plate]));
+  for(const [index,enemy] of enemies.entries()){
+   const key=enemyKey(enemy,index);
+   const plate=enemyStatusHUD(enemy,index===battle.target,previous.get(key));
+   previous.delete(key);
+   plate.dataset.enemyKey=key;
+   plate.style.left=foeX(index)/canvas.width*100+'%';
+   if(group.children[index]!==plate)group.insertBefore(plate,group.children[index]||null);
+  }
+  for(const plate of previous.values())plate.remove();
+  const card=$('foe-detail-card');
+  if(!card.hidden){
+   const index=enemies.findIndex((enemy,i)=>enemyKey(enemy,i)===card.dataset.enemyKey);
+   if(index>=0)showEnemyDetailCard(enemies[index],index,{focus:false});
+   else{
+    const wasFocused=card.contains(document.activeElement);
+    card.hidden=true;
+    if(wasFocused)($('targets').querySelector('button:not(:disabled)')||refreshNotionBtn).focus();
    }
-   const effect=document.createElement('div');effect.className='v4-enemy-effects';
-   effectChips(effect,(enemy.effects||[]).filter(e=>e.name!=='Break'));
-   plate.append(effect);
-   return plate;
-  }));
+  }
  }
- function paintStatusAura(actor,x,y){
-  if(!liveMode||actor.hp<=0)return;
-  const active=new Set(actor.effects.filter(effect=>effect.remaining>0||effect.name==='Poison'&&effect.stacks>0).map(effect=>effect.name));
-  if(!active.size)return;
-  const web=active.has('Webbed'),shocked=active.has('Shock'),stunned=active.has('Stun');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,phase=reduced?0:clock;
-  ctx.save();
-  if(web){
-   ctx.strokeStyle='#c3f4ffcc';
-   ctx.lineWidth=2;
-   const height=y-43;
-   for(let spoke=0;spoke<8;spoke++){
-    const angle=spoke*Math.PI/4;
-    ctx.beginPath();ctx.moveTo(x,height);ctx.lineTo(x+48*Math.cos(angle),height+35*Math.sin(angle));ctx.stroke();
-   }
-   for(const radius of [15,29,43]){
-    ctx.beginPath();
-    for(let point=0;point<8;point++){const angle=point*Math.PI/4;ctx.lineTo(x+radius*Math.cos(angle),height+radius*.73*Math.sin(angle));}
-    ctx.closePath();ctx.stroke();
-   }
+ function moveEnemyHUD(index,x,y){
+  const anchor=foeAnchors[index]||(foeAnchors[index]={});
+  anchor.x=x;anchor.y=y;anchor.key=enemyKey(battle.enemies[index],index);
+ }
+ function enemyDisplayX(index){
+  const enemy=battle.enemies[index],anchor=foeAnchors[index];
+  return enemy&&anchor?.key===enemyKey(enemy,index)?anchor.x:foeX(index);
+ }
+ function updateEnemyHUDPositions(){
+  const count=battle.enemies.length;
+  const plates=$('foe-plates').children,buttons=$('targets').children;
+  const centers=enemyHUDCenters(foeAnchors.slice(0,count).map(anchor=>anchor.x/canvas.width*100),hudWidth(count),Math.min(1.4,8/Math.max(1,count)));
+  for(let i=0;i<count;i++){
+   const {x,y}=foeAnchors[i],target=buttons[i],plate=plates[i];
+   if(!plate||!target)continue;
+   const left=centers[i]+'%',foot=y/canvas.height*100+'%';
+   const actorLeft=x/canvas.width*100+'%';
+   if(plate.style.left!==left)plate.style.left=left;
+   if(target.style.left!==actorLeft)target.style.left=actorLeft;
+   for(const element of [plate,target])if(element.style.getPropertyValue('--actor-foot')!==foot)element.style.setProperty('--actor-foot',foot);
   }
-  if(shocked){
-   const offset=Math.floor(phase*8)%3*4;
-   ctx.strokeStyle='#a8deff';ctx.lineWidth=3;
-   for(const side of [-1,1]){
-    ctx.beginPath();ctx.moveTo(x+side*31,y-109+offset);ctx.lineTo(x+side*51,y-85+offset);ctx.lineTo(x+side*33,y-80+offset);ctx.lineTo(x+side*55,y-52+offset);ctx.stroke();
-   }
-  }
-  if(stunned){
-   ctx.fillStyle='#ffe391';
-   for(let star=0;star<3;star++){
-    const at=phase*3+star*2.094,cx=x+33*Math.cos(at),cy=y-137+8*Math.sin(at);
-    ctx.fillRect(cx-2,cy-6,4,12);ctx.fillRect(cx-6,cy-2,12,4);
-   }
-  }
-  if(active.has('Barrier')||active.has('Guarded')){
-   ctx.strokeStyle='#abf4dbbb';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(x,y-67,47,63,0,0,Math.PI*2);ctx.stroke();
-  }
-  const particles=[['Burn','#ffab69'],['Bleed','#fc7181'],['Poison','#b3e078'],['Regeneration','#85f0b8'],['Smoke','#c9c8db']];
-  for(const [name,color] of particles){
-   if(!active.has(name))continue;
-   ctx.fillStyle=color;
-   for(let i=0;i<6;i++){
-    const travel=(phase*.75+i/6)%1;
-    ctx.globalAlpha=1-travel*.75;
-    ctx.fillRect(x-42+i*16+Math.sin(travel*6+i)*6,y-16-travel*78,4+i%3,5);
-   }
-  }
-  ctx.restore();
+ }
+ function paintStatusAura(actor,x,y,index){
+  const id=actor.rawId||(actor===battle.hero?liveData?.profile.id:'sandbox-'+index)||'hero';
+  statusVfx.paint(statusContext,id,actor.effects||[],x,y,clock,{reduced:reduceMotion(),alive:actor.hp!==0});
+ }
+ function paintTargetIndicator(enemy,index,x,y){
+  if(index!==battle.target||enemy.hp===0)return;
+  const idle=enemy.idle,small=canvas.clientWidth<500;
+  const height=idle?Math.min(218,idle.height*1.8):enemy.live&&images[enemy.sprite]?(small?170:218):enemy.live?(small?112:144):158;
+  const head=Math.max(16,Math.round(y-height-16));
+  x=Math.round(x);
+  ctx.fillStyle='#ffda83';ctx.fillRect(x-2,head-9,4,6);
+  ctx.beginPath();ctx.moveTo(x-9,head-3);ctx.lineTo(x+9,head-3);ctx.lineTo(x,head+7);ctx.fill();
  }
  function paintCounterTrace(active){
-  if(!liveMode||!active.plan.ranged||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!liveMode||!active.plan.ranged||reduceMotion())return;
   const progress=(active.elapsed-active.plan.impactAt+.22)/.22;
   if(progress<0||progress>1)return;
   const origin=foeX(active.index)-45;
@@ -447,19 +490,23 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  function renderBattle(){if(liveMode)return renderLiveBattle();if(!gameMode())return;const hero=battle.hero;updateHeroBars(hero);put('round',String(battle.round).padStart(2,'0'));put('battle-message',battleMessage);
   for(const button of $('native-actions').children){const rule=ruleFor(button.dataset.native),reason=battle.phase==='player'&&!playing&&!enemyAction?skillReason(battle,rule):battle.result?'Trận đã kết thúc':'Đang diễn ra';button.disabled=!!reason;button.dataset.availability=!reason?'ready':reason.startsWith('Hồi')?'cooldown':reason.startsWith('Thiếu')?'energy':'busy';button.title=reason||'Dùng '+rule.name+' · luật thử '+rule.cost+' Energy';const cost=button.querySelector('small');if(cost)cost.textContent=reason&&battle.phase==='player'?reason:rule.cost+' Energy'+(rule.cd?' · CD '+rule.cd:'');}
   for(const control of $('native-controls').querySelectorAll('.native-player button,.native-player input'))control.disabled=battle.phase!=='player'||!!battle.result;
-  $('targets').replaceChildren(...battle.enemies.map((enemy,i)=>{const button=document.createElement('button');button.dataset.target=i;button.style.left=foeX(i)/canvas.width*100+'%';button.setAttribute('aria-pressed',String(i===battle.target));button.setAttribute('aria-label','Chọn mục tiêu '+enemy.name+', HP '+enemy.hp+'/'+enemy.maxHp);button.disabled=playing||!!enemyAction||enemy.hp===0||!!battle.result;button.onclick=()=>{battle.target=i;setTarget(i);renderBattle();showEnemyDetailCard(enemy);};return button;}));
+  renderTargets(battle.enemies,playing||!!enemyAction||!!battle.result,renderBattle);
   renderEnemyPlates(battle.enemies);
  }
- const glyphs={skill:['✸','⌁','✧','◇'],gadget:['⌾','⟐'],ultimate:['✺']};
+ let renderedDeck='';
  function renderLiveMoves(){
-  $('native-actions').replaceChildren(...loadout.map(({skill,gadget,slot,index})=>{
+  const signature=JSON.stringify(loadout);
+  if(signature===renderedDeck){renderLiveBattle();return;}
+  renderedDeck=signature;
+  for(const timer of longPress.values())clearTimeout(timer);longPress.clear();
+  $('native-actions').replaceChildren(...loadout.map(({skill,gadget,slot,index},artIndex)=>{
    const button=document.createElement('button');button.type='button';button.dataset.slot=slot;
    if(skill)button.dataset.skill=skill.id;
    if(gadget)button.dataset.gadget=gadget.id;
    const icon=document.createElement('span'),name=document.createElement('strong'),note=document.createElement('small');
-   icon.className='action-index';icon.setAttribute('aria-hidden','true');icon.textContent=glyphs[slot][index-1];
+   icon.className='action-index';icon.setAttribute('aria-hidden','true');icon.append(pixelCommandArt(artIndex));
    const art=skill?.image||gadget?.Image;
-   if(typeof art==='string'&&art.startsWith('https://')){
+   if(typeof art==='string'&&(art.startsWith('https://')||art.startsWith('/assets/'))){
     const image=document.createElement('img');image.alt='';image.src=art;
     image.onload=()=>icon.replaceChildren(image);
    }
@@ -473,8 +520,13 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    button.title=details;
    const showDetails=()=>{commandInfo.textContent=[details,button.dataset.reason].filter(Boolean).join(' · ');};
    button.onpointerenter=button.onfocus=showDetails;
+   let held=false;
+   const cancelPress=()=>{clearTimeout(longPress.get(button));longPress.delete(button);};
+   button.onpointerdown=event=>{held=false;if(event.pointerType==='touch')longPress.set(button,setTimeout(()=>{longPress.delete(button);held=true;showDetails();},450));};
+   button.onpointerup=button.onpointercancel=button.onpointerleave=cancelPress;
    button.onclick=()=>{
     showDetails();
+    if(held){held=false;return;}
     if(button.getAttribute('aria-disabled')==='true')return;
     if(gadget){commandInfo.textContent=[details,'Dùng trực tiếp trong Notion.'].filter(Boolean).join(' · ');showMessage('Gadget xem chỉ số · thao tác dùng trong Notion.');return;}
     const move=moves.find(candidate=>candidate.id===skill?.visual?.key);
@@ -490,10 +542,9 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   const hero=battle.hero,finite=value=>Number.isFinite(value)?value:'—';updateHeroBars(hero);put('round',String(battle.round));
   const expired=expiredOngoingBattle(liveData);
   put('phase',battle.result==='victory'?'CHIẾN THẮNG':battle.result==='defeat'?'THẤT BẠI':'XEM NOTION');
-  put('turn-tip',expired?'Trận đã qua ngày · cập nhật lại trong Notion.':'Đồng bộ chỉ đọc từ Notion · bấm chiêu để xem hoạt ảnh.');
+  put('turn-tip',expired?'Trận đã qua ngày · cập nhật lại trong Notion.':'Bấm chiêu để xem hoạt ảnh. Kết thúc lượt gửi lệnh khi khả dụng.');
   if(liveConnect)liveConnect.hidden=liveData.writerKnown;
   const p=liveData.profile,locked=liveBusy||playing||!!enemyAction||!!liveClient?.pending;
-  effectChips(v4Controls.querySelector('.v4-hero-effects'),hero.effects);
   const closeButton=v4Controls.querySelector('[data-v4="close-expired"]');
   v4Controls.querySelector('[data-v4="close-expired"]').hidden=true;
   v4Controls.querySelector('[data-daily-reset]').hidden=true;
@@ -510,13 +561,16 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   sleep.disabled=locked;reset.querySelector('button').disabled=locked||!sleep.value;
   const exchange=v4Controls.querySelector('[data-energy-exchange]'),amount=exchange.querySelector('input');
   exchange.hidden=needsReset||ongoing||!liveData.writerKnown||!!liveData.runtime?.nextWave||!(hero.energy>=1);
+  v4Controls.hidden=closeButton.hidden&&reset.hidden&&exchange.hidden;
   amount.max=Math.floor(hero.energy);amount.disabled=locked;
   exchange.querySelector('button').disabled=locked||!Number.isSafeInteger(amount.valueAsNumber)||amount.valueAsNumber<1||amount.valueAsNumber>hero.energy;
   [...$('native-actions').children].forEach((button,index)=>{
    const {skill,gadget,slot}=loadout[index],label=button.querySelector('small');
    const reason=skill?(expired?'Trận đã qua ngày.':liveSkillReason(p,hero,skill)):gadget?liveGadgetReason(liveData,gadget):'Not equipped';
+   const cooldown=skill?hero.cooldowns?.[skill.id]:undefined;
    button.dataset.reason=reason||'';
-   button.setAttribute('aria-disabled','false');
+   button.dataset.unavailable=String(!!reason);
+   button.setAttribute('aria-disabled',String(locked));
    if(gadget){
     label.textContent=`Còn ${gadget['Stock'] ?? 0} · Xem`;
    }else if(slot==='ultimate'){
@@ -524,9 +578,9 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
     focus.max=threshold>0?threshold:100;
     focus.value=Number.isFinite(hero.focus)?hero.focus:0;
     label.textContent=finite(hero.focus)+' Tập trung'+(threshold>0?' / '+threshold:'');
-   }else label.textContent=[Number.isFinite(skill?.['BP Cost'])?skill['BP Cost']+' BP':null,skill?.Cooldown>0?'CD '+skill.Cooldown:null].filter(Boolean).join(' · ')||'Xem thử';
+   }else label.textContent=[Number.isFinite(skill?.['BP Cost'])?skill['BP Cost']+' BP':null,cooldown>0?'Hồi '+cooldown+'L':null].filter(Boolean).join(' · ')||'Xem thử';
   });
-  $('targets').replaceChildren(...battle.enemies.map((enemy,i)=>{const button=document.createElement('button');button.dataset.target=i;button.style.left=foeX(i)/canvas.width*100+'%';button.setAttribute('aria-label','Chọn '+enemy.name+', HP '+finite(enemy.hp)+'/'+finite(enemy.maxHp));button.setAttribute('aria-pressed',String(i===battle.target));button.disabled=liveBusy||playing||!!enemyAction||enemy.hp===0;button.onclick=()=>{battle.target=i;setTarget(i);renderLiveBattle();showEnemyDetailCard(enemy);};return button;}));
+  renderTargets(battle.enemies,liveBusy||playing||!!enemyAction,renderLiveBattle);
   renderEnemyPlates(battle.enemies);
   const finished=!!battle.result&&!playing&&!enemyAction;
   $('result').hidden=!finished||liveBusy;
@@ -557,6 +611,11 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    loadEnemyImage(enemy.sprite).catch(()=>{enemy.sprite='missing';}),
    loadEnemyImage(enemy.idle?.path).catch(()=>{enemy.idle=null;})
   ]));
+  const freshFeedback=feedbackLog.update(data.logs||[],next.profile['Battle ID']);
+  const receipt=freshFeedback.at(-1);
+  if(receipt&&!liveClient?.busy)rememberHealth();
+  if(liveData?.profile['Battle ID']!==next.profile['Battle ID'])statusVfx.clear();
+  statusVfx.retain(new Set([next.profile.id,...next.enemies.map(enemy=>enemy.rawId)]));
   liveData=next;battle={hero:next.hero,enemies:next.enemies,target:Math.max(0,next.enemies.findIndex(enemy=>enemy.rawId===oldId)),round:next.round,phase:'player',result:next.result};
   loadout=commandDeck(next.profile,next.skills,next.gadgets,next.runtime?.formSkillIds);
   const key=next.map?.['Map Key'];arena.dataset.linkedMap=['rooftop','subway','lab'].includes(key)?key:'rooftop';locationLabel.textContent=next.map?.Map||next.map?.District||'LIVE BATTLE';
@@ -568,7 +627,11 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   if(authForm)authForm.hidden=true;
   if(liveConnect)liveConnect.hidden=true;
   if(sandboxButton)sandboxButton.hidden=false;
-  document.body.dataset.liveNotion='ready';showLiveReceipt(data.logs?.[0]);showMessage('Đã đồng bộ từ Notion · bấm chiêu để xem hoạt ảnh, không ghi vào Notion.');renderLiveMoves();
+  document.body.dataset.liveNotion='ready';showLiveReceipt(data.logs?.[0]);showMessage('Đã đồng bộ từ Notion · bấm chiêu để xem hoạt ảnh.');renderLiveMoves();
+  if(receipt&&!liveClient?.busy&&!playing&&!enemyAction){
+   if(receipt.combat?.counters?.length||receipt.combat?.ticks?.length){queueCounters(receipt);playNextCounter();}
+   if(receipt.combat?.hits?.length||receipt.combat?.effectEvents?.length)showConfirmedHits({log:receipt,target:battle.target});
+  }
  }
  async function useLiveMove(move){
   if(liveBusy||playing||enemyAction)return;const target=battle.enemies[battle.target];if(!target)return;liveBusy=true;showMessage('Đang gửi '+move.name+' tới Notion…');renderLiveBattle();
@@ -636,7 +699,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   renderBattle();
  }
  function finishAction(){if(liveMode){playing=false;liveImpact=null;playNextCounter();return;}resolveAction();action=null;playing=false;if(battle.result){finishBattle();return;}beginEnemyPhase(battle);enemyQueue=battle.enemies[battle.target]?.hp>0?[battle.target]:[];nextEnemy();}
- function finishBattle(){playing=false;enemyAction=null;$('result').hidden=false;put('result-title',battle.result==='victory'?'CHIẾN THẮNG':'SPIDER BỊ HẠ');put('result-copy','Trận thử kết thúc sau '+battle.round+' lượt · HP Spider '+battle.hero.hp+'/'+battle.hero.maxHp);showMessage(battle.result==='victory'?'Đã hạ toàn bộ đối thủ.':'Spider-Man hết HP.');renderBattle();}
+ function finishBattle(){clearVisuals();playing=false;enemyAction=null;$('result').hidden=false;put('result-title',battle.result==='victory'?'CHIẾN THẮNG':'SPIDER BỊ HẠ');put('result-copy','Trận thử kết thúc sau '+battle.round+' lượt · HP Spider '+battle.hero.hp+'/'+battle.hero.maxHp);showMessage(battle.result==='victory'?'Đã hạ toàn bộ đối thủ.':'Spider-Man hết HP.');renderBattle();}
  function tickLocalEffects(){
   const decay=list=>(list||[]).map(e=>e.remaining>0?{...e,remaining:e.remaining-1}:e).filter(e=>!(e.remaining===0&&!e.meter));
   battle.hero.effects=decay(battle.hero.effects);
@@ -646,7 +709,13 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  function resolveEnemy(){if(!enemyAction||enemyAction.resolved)return;enemyAction.result=enemyTurn(battle,enemyAction.index);enemyAction.resolved=true;const enemy=battle.enemies[enemyAction.index],result=enemyAction.result;showMessage(result.evaded?'Spider-Man né đòn của '+enemy.name:enemy.name+' gây '+(result.damage||0)+' sát thương.');impact([{text:result.evaded?'DODGE!':'−'+(result.damage||0),x:245}],'enemy');
   void vfxManager?.play(result.evaded?'perfect-dodge':'melee-impact',{xRatio:245/canvas.width,yRatio:0.64,damageText:result.evaded?'DODGE!':`−${result.damage||0}`,variant:result.evaded?'dodged':'damage'});renderBattle();}
  const groups=[['all','Tất cả'],['basic','Combo / cận chiến'],['web','Webbings / Web-Pull'],['air','Trên không'],['defense','Né / đu tơ'],['special','Web Shooters']];
- const foeX=i=>liveMode&&canvas.clientWidth<500?(battle.enemies.length===1?590:battle.enemies.length===2?475+i*230:415+i*165):(battle.enemies.length===1?825:battle.enemies.length===2?700+i*285:650+i*220);
+ const foeX=i=>{
+  const count=battle.enemies.length;
+  if(!liveMode)return count===1?825:count===2?700+i*285:650+i*220;
+  if(count<=1)return Math.round(canvas.width*.74);
+  const step=.49/count;
+  return Math.round(canvas.width*(.49+step*(i+.5)));
+ };
  const reactionTail=Math.max(...Object.values(game.enemies).map(a=>sequenceDuration(a,['Downbounce','Downgetup'])))+1.4;
  const returnTime=.55;
  const totalTime=()=>Math.max(timeline.duration+returnTime+(selected.clips.includes('Attack4')?reactionTail:1),defense?.end||0);
@@ -676,14 +745,18 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
  function sprite(meta,clip,t,x,y,scale=S,flip=false,loop=false){const f=sampleSequence(meta,[clip],t,loop);paintFrame(meta,f,x,y,scale,flip);return f;}
  function drawMinion(enemy,meta,clip,age,x,y,loop,flip=true){
   const idle=enemy.idle,idleImage=idle&&images[idle.path];
-  if(enemy.live&&(!enemy.sprite||!images[enemy.sprite])&&!idleImage){ctx.fillStyle="#a8c7d5";ctx.font="18px sans-serif";ctx.textAlign="center";ctx.fillText("Chưa có sprite",x,y-60);return;}
+  if(enemy.live&&(!enemy.sprite||!images[enemy.sprite])&&!idleImage){
+   const size=canvas.clientWidth<500?112:144;
+   ctx.drawImage(standIn,Math.round(x-size/2),Math.round(y-size),size,size);
+   return;
+  }
   if(!enemy.sprite){
    sprite(meta,clip,age,x,y,S,flip,loop);
    return;
   }
   const image=images[enemy.sprite];
-  const size=250;
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const size=canvas.clientWidth<500?170:218;
+  const reduced=reduceMotion();
   ctx.save();
   ctx.translate(x,y);
   if(flip)ctx.scale(-1,1);
@@ -730,10 +803,20 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    const frame=clip==='Idle'?idleFrame(idle,age,reduced):0;
    const height=Math.min(218,idle.height*1.8),width=height*idle.width/idle.height;
    ctx.drawImage(idleImage,frame*idle.width,0,idle.width,idle.height,-width/2,-height,width,height);
-  }else if(image)ctx.drawImage(image,-size/2,-size+30,size,size);
+  }else if(image){
+   const scale=size/Math.max(image.width,image.height);
+   const width=Math.round(image.width*scale),height=Math.round(image.height*scale);
+   ctx.drawImage(image,-Math.round(width/2),-height,width,height);
+  }
   ctx.restore();
  }
- function paintFrame(meta,f,x,y,scale=S,flip=false){const [sx,sy,w,h]=f.rect;ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);ctx.drawImage(images[meta.texture],sx,sy,w,h,Math.round(f.pos[0]*scale),Math.round(f.pos[1]*scale),w*scale,h*scale);ctx.restore();}
+ function paintFrame(meta,f,x,y,scale=S,flip=false){
+  const image=images[meta.texture];if(!image||!f)return;
+  const [sx,sy,w,h]=f.rect;
+  ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);
+  ctx.drawImage(image,sx,sy,w,h,Math.round(f.pos[0]*scale),Math.round(f.pos[1]*scale),Math.round(w*scale),Math.round(h*scale));
+  ctx.restore();
+ }
  function rope(from,to){const f=game.fx.webPull.clips.Web.frames[0],[sx,sy,w,h]=f.rect;ctx.save();ctx.translate(...from);ctx.rotate(Math.atan2(to[1]-from[1],to[0]-from[0]));const length=Math.hypot(to[0]-from[0],to[1]-from[1]);for(let x=0;x<length;x+=w*S){const size=Math.min(w*S,length-x);ctx.drawImage(images[game.fx.webPull.texture],sx,sy,w,h,x,-h*S/2,size,h*S);}ctx.restore();}
  function shadow(x,w=38){ctx.fillStyle='#02091066';ctx.beginPath();ctx.ellipse(x,GROUND,w,7,0,0,Math.PI*2);ctx.fill();}
  function motion(t,tech=selected,tl=timeline){if(t>tl.duration){const end=motion(tl.duration,tech,tl),q=Math.min(1,(t-tl.duration)/returnTime);return {x:end.x+(245-end.x)*q,y:end.y+(GROUND-end.y)*q};}const tx=foeX(getTarget()),step=sampleTimeline(game.hero,tl,Math.min(t,tl.duration)).step,local=Math.max(0,t-step.start);const keys={Attack1:'PlayerAttack1',Attack2:'PlayerAttack2',Attack3:'SpidermanAttack3',Attack4:'SpidermanAttack4finisher',Attackair:'SpidermanAirAttack'},stats=game.attacks[keys[step.clip]];let x=tx-(tech.kind==='combo'?230:205),y=GROUND;
@@ -754,7 +837,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    out.push({time:at,type:'melee',clip:ev.clip,launch:ev.clip==='Attack4',x:pulledX(at,selected,timeline)});
   }return out;
  }
- function draw(){if(defense&&battle.enemies[getTarget()]?.id!==defense.enemyId){defense=prepareDefense(selected);timeline=defense.timeline;elapsed=0;}ctx.clearRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingEnabled=false;const t=Math.min(elapsed,timeline.duration),pose=sampleTimeline(game.hero,timeline,t),hero=motion(elapsed),target=getTarget(),hits=liveMode?(liveImpact?.log.combat?.hits||[]).filter(hit=>hit.damage>0).map(hit=>({time:impactAt,type:'melee',targetId:hit.targetId,x:foeX(battle.enemies.findIndex(enemy=>enemy.rawId===hit.targetId))})):contacts(),shots=[];
+ function draw(){if(!reduceMotion()&&performance.now()<visualHoldUntil)return;if(defense&&battle.enemies[getTarget()]?.id!==defense.enemyId){defense=prepareDefense(selected);timeline=defense.timeline;elapsed=0;}ctx.clearRect(0,0,canvas.width,canvas.height);statusContext.clearRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingEnabled=false;const t=Math.min(elapsed,timeline.duration),pose=sampleTimeline(game.hero,timeline,t),hero=motion(elapsed),target=getTarget(),hits=liveMode?(liveImpact?.log.combat?.hits||[]).filter(hit=>hit.damage>0).map(hit=>({time:impactAt,type:'melee',targetId:hit.targetId,x:foeX(battle.enemies.findIndex(enemy=>enemy.rawId===hit.targetId))})):contacts(),shots=[];
   for(const ev of timeline.events.filter(e=>e.type==='shoot'&&e.time<=elapsed)){
    const m=motion(ev.time),start=[m.x+ev.anchor[0]*S,m.y+ev.anchor[1]*S],special=selected.kind==='special',index=timeline.events.filter(e=>e.type==='shoot').indexOf(ev),dir=special?game.attacks.SpidermanSpecialAttack.ProjectileAttackSteps[index%6].Direction:{X:1,Y:0},stats=game.attacks[special?'SpidermanSpecialProjectile':'SpidermanPowerProjectile'],dx=dir.X,dy=dir.Y,age=elapsed-ev.time,speed=stats.MaxSpeed.X*S,acc=stats.Acceleration.X*S,dist=acc?impulseDistance({_args:[speed,-acc]},Math.min(age,speed/acc)):speed*age;
    const travel=acc?(age<speed/acc?.5*acc*age*age:speed*(age-speed/acc/2)):dist;
@@ -766,24 +849,26 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    const impact=hits.filter(h=>h.time<=elapsed&&(liveMode?h.targetId===enemy.rawId:i===target)).at(-1);
    if(impact){const dt=elapsed-impact.time;if(impact.launch){const kd=sequenceDuration(meta,['Kd']),bounce=sequenceDuration(meta,['Downbounce']),down=.18,getup=sequenceDuration(meta,['Downgetup']),type=game.physics.KnockdownTypes.find(k=>k.Name==='Vertical_High'),v=type.KnockdownVerticalImpulse._args[0],vx=type.KnockdownHorizontalImpulse._args[0],gravity=game.physics.GravityAcceleration,flight=2*v/gravity,recoveredAt=flight+bounce+down+getup;x=impact.x+vx*Math.min(dt,flight)*S;y-=Math.max(0,(v*dt-gravity*dt*dt/2)*S);if(dt<Math.min(kd,flight)){clip='Kd';age=dt;}else if(dt<flight){clip='Kdfall';age=dt-kd;}else if(dt<flight+bounce){clip='Downbounce';age=dt-flight;}else if(dt<flight+bounce+down){clip='Down';age=dt-flight-bounce;}else if(dt<recoveredAt){clip='Downgetup';age=dt-flight-bounce-down;}else{x+=(foeX(i)-x)*Math.min(1,(dt-recoveredAt)/.45);y=GROUND;clip='Idle';age=clock;}loop=clip==='Idle';}else if(dt<sequenceDuration(meta,['Hitstun'])){clip='Hitstun';age=dt;loop=false;}}
    if(defense&&i===target){const begin=defense.begin,end=defense.attackEnd,approach=defense.approach;if(elapsed<begin){const q=Math.max(0,Math.min(1,(elapsed-begin+approach)/approach));x=defense.enemyOrigin+(defense.enemyContactX-defense.enemyOrigin)*q;clip=!defense.projectile&&q>0?'Walk':'Idle';age=clock;loop=true;}else if(elapsed<end){x=defense.enemyContactX;clip=defense.clip;age=elapsed-begin;loop=false;}else{const q=Math.min(1,(elapsed-end)/defense.returnDuration);x=defense.enemyContactX+(defense.enemyOrigin-defense.enemyContactX)*q;clip=!defense.projectile&&q<1?'Walk':'Idle';flip=clip==='Idle';age=clock;loop=true;}}
-   if(enemy.hp===0&&!playing){clip='Down';age=1;loop=false;}const plate=$('foe-plates').children[i];if(plate&&!liveMode)plate.style.left=x/canvas.width*100+'%';shadow(x,44);ctx.save();if(enemy.hp===0&&!playing)ctx.globalAlpha=.5;drawMinion(enemy,meta,clip,age,x,y,loop,flip);ctx.restore();paintStatusAura(enemy,x,y);
+   if(enemy.hp===0&&!playing){clip='Down';age=1;loop=false;}moveEnemyHUD(i,x,y);shadow(x,44);ctx.save();if(enemy.hp===0&&!playing)ctx.globalAlpha=.5;drawMinion(enemy,meta,clip,age,x,y,loop,flip);ctx.restore();paintStatusAura(enemy,x,y,i);
    const isWebHit=(impact?.type==='web'||(impact&&['web','pull'].includes(selected.kind)))&&!impact.special;
-   if(isWebHit&&elapsed-impact.time<1.5){const dt=elapsed-impact.time,fx=game.fx.webbed,start=sequenceDuration(fx,['Start']);sprite(fx,dt<start?'Start':'Active',dt<start?dt:dt-start,x,y-85,S,false,dt>=start);}
-   if(i===target){const head=y-225;ctx.fillStyle='#ffda83';ctx.fillRect(x-3,head-16,6,13);ctx.beginPath();ctx.moveTo(x-11,head-4);ctx.lineTo(x+11,head-4);ctx.lineTo(x,head+8);ctx.fill();}
+   if(!liveMode&&isWebHit&&elapsed-impact.time<1.5){const dt=elapsed-impact.time,fx=game.fx.webbed,start=sequenceDuration(fx,['Start']);sprite(fx,dt<start?'Start':'Active',dt<start?dt:dt-start,x,y-85,S,false,dt>=start);}
+   paintTargetIndicator(enemy,i,x,y);
   }
+  updateEnemyHUDPositions();
   shadow(!playing&&battle.phase==='player'?245:hero.x);const defenseOutcome=defenseResult(),hurt=defense&&defenseOutcome.hit&&elapsed>=defense.hitAt;if(!playing&&battle.phase==='player'){sprite(game.hero,'Idle',clock,245,GROUND,S,false,true);}else if(hurt&&elapsed<timeline.duration){const age=elapsed-defense.hitAt;if(age<sequenceDuration(game.hero,['Hitstun']))sprite(game.hero,'Hitstun',age,hero.x,hero.y);else sprite(game.hero,'Idle',clock,hero.x,hero.y,S,false,true);}else if(elapsed<timeline.duration){if(pose.clip==='Spidersense')sprite(game.hero,'Idle',clock,hero.x,hero.y,S,false,true);paintFrame(game.hero,pose.frame,hero.x,hero.y,S,selected.direction===1&&pose.clip==='Dodge');}else sprite(game.hero,'Idle',clock,245,GROUND,S,false,true);
   if(defense&&defenseOutcome.refill&&$('defense-overlay').checked){const age=elapsed-defense.hitAt;if(age>=0&&age<sequenceDuration(game.hero,['Spidersense']))sprite(game.hero,'Spidersense',age,hero.x,hero.y);}
   if(defense?.projectile&&elapsed>=defense.shootAt){const age=elapsed-defense.shootAt,x=defense.bulletX-age*defense.bulletSpeed,fx=game.fx.aimBullet;if(defenseOutcome.hit&&elapsed>=defense.hitAt){const death=elapsed-defense.hitAt;if(death<sequenceDuration(fx,['Projectilefend']))sprite(fx,'Projectilefend',death,defense.contactX,defense.bulletY,S,true);}else if(x>-100)sprite(fx,'Projectilef',age,x,defense.bulletY,S,true,true);}
   defenseHUD();
   if(['Attackswinging','Webswing'].includes(pose.clip)&&elapsed<timeline.duration){const anchor=pose.frame.anchors?.SwingPoint||[0,-65];rope([hero.x+anchor[0]*S,hero.y+anchor[1]*S],hero.anchor);}
+  if(liveMode)paintStatusAura(battle.hero,playing?hero.x:245,playing?hero.y:GROUND);
   if(selected.kind?.startsWith('pull')){const tug=timeline.steps.find(s=>s.clip==='Attackcharged');if(elapsed>=tug.start&&elapsed<tug.end){const hand=pose.frame.anchors?.ShootOffset||[25,-47],q=Math.min(1,(elapsed-tug.start)/.12),from=[hero.x+hand[0]*S,hero.y+hand[1]*S],to=[from[0]+(pulledX(elapsed,selected,timeline)-from[0])*q,GROUND-95];rope(from,to);sprite(game.fx.webPull,'Webtip',clock,...to,S,false,true);}}
   for(const shot of shots){const fx=game.fx[shot.special?'specialProjectile':'powerProjectile'];ctx.save();ctx.translate(shot.x,shot.y);ctx.rotate(shot.angle);sprite(fx,'Active',shot.age,0,0,S,false,true);ctx.restore();}
   const hitDur=sequenceDuration(game.fx.hitspark,['Hitsparkparticles02'])||.35;
   for(const hit of hits){const age=elapsed-hit.time;if(age>=0&&age<hitDur&&(hit.type==='melee'||hit.type==='web'))sprite(game.fx.hitspark,'Hitsparkparticles02',age,hit.x,GROUND-90,S*1.55);}
   $('native-frame').textContent=(elapsed<timeline.duration?pose.clip:'Kết thúc · đứng chờ')+' · '+elapsed.toFixed(2)+' / '+(totalTime()).toFixed(2)+' s';$('native-progress').value=String(elapsed/(totalTime()));
  }
- function drawEnemy(){const active=enemyAction,index=active.index,plan=active.plan,t=active.elapsed,enemy=battle.enemies[index];ctx.clearRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingEnabled=false;for(let i=0;i<battle.enemies.length;i++){const foe=battle.enemies[i],meta=game.enemies[foe.id],attacking=i===index&&!active.result?.bound&&!active.result?.launched;let x=foeX(i),clip=foe.hp===0?'Down':'Idle',age=clock,loop=foe.hp>0;if(attacking){const approach=Math.min(1,t/Math.max(.01,plan.approach)),back=Math.max(0,Math.min(1,(t-plan.duration+plan.returnTime)/plan.returnTime));x=foeX(i)+(plan.ranged?0:400-foeX(i))*approach*(1-back);const strike=t-plan.approach-plan.windup;if(strike>=0&&strike<plan.sourceDuration){clip=plan.clip;age=strike;loop=false;}else if(!plan.ranged&&approach<1){clip=meta.clips.Walk?'Walk':'Idle';age=clock;}}shadow(x,44);ctx.save();if(foe.hp===0)ctx.globalAlpha=.45;drawMinion(foe,meta,clip,age,x,GROUND,loop);ctx.restore();paintStatusAura(foe,x,GROUND);const plate=$('foe-plates').children[i];if(plate&&!liveMode)plate.style.left=x/canvas.width*100+'%';}shadow(245);const hit=active.resolved&&active.result?.damage>0;const age=t-plan.impactAt;const dodged=liveMode&&active.resolved&&active.result.outcome==='Dodge'&&age>=0&&age<sequenceDuration(game.hero,['Dodge']);const heroClip=dodged?'Dodge':hit&&age>=0&&age<sequenceDuration(game.hero,['Hitstun'])?'Hitstun':'Idle';sprite(game.hero,heroClip,heroClip==='Idle'?clock:age,245,GROUND,S,false,heroClip==='Idle');paintCounterTrace(active);put('native-frame',enemy.name+' · '+(active.resolved?(active.result?.evaded?'Spider né được':active.result?.damage?'-'+active.result.damage+' HP':active.result?.outcome==='Miss'?'đánh hụt':active.result?.absorbed?'bị chặn':'không mất HP'):'đang tấn công'));}
- function tick(now){if(liveMode&&document.body.dataset.liveNotion!=='ready'){requestAnimationFrame(tick);return;}if(liveImpact&&!liveImpact.emitted&&elapsed>=impactAt){liveImpact.emitted=true;showConfirmedHits(liveImpact);}const dt=last?Math.min(.05,(now-last)/1000):0;last=now;clock+=dt;if(gameMode()){$('enemy-count').disabled=playing||!!enemyAction;$('targets').style.pointerEvents=playing||enemyAction?'none':'';if(enemyAction){enemyAction.elapsed+=dt*Number($('speed').value);if(!enemyAction.resolved&&enemyAction.elapsed>=enemyAction.plan.impactAt){if(liveMode)showConfirmedCounter();else resolveEnemy();}if(enemyAction.elapsed>=enemyAction.plan.duration){if(liveMode)playNextCounter();else nextEnemy();}if(enemyAction)drawEnemy();else draw();}else{if(playing){elapsed+=dt*Number($('speed').value);if(action&&elapsed>=impactAt)resolveAction();if(elapsed>=totalTime()){elapsed=totalTime();playing=false;$('native-play').textContent='Phát';if(liveMode||action)finishAction();else{renderMoves();renderBattle();}}}draw();if(!playing&&!action&&battle.phase==='player')put('native-frame','Turn '+battle.round+' · choose action');}}requestAnimationFrame(tick);}
+ function drawEnemy(){if(!reduceMotion()&&performance.now()<visualHoldUntil)return;const active=enemyAction,index=active.index,plan=active.plan,t=active.elapsed,enemy=battle.enemies[index];ctx.clearRect(0,0,canvas.width,canvas.height);statusContext.clearRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingEnabled=false;for(let i=0;i<battle.enemies.length;i++){const foe=battle.enemies[i],meta=game.enemies[foe.id],attacking=i===index&&!active.result?.bound&&!active.result?.launched;let x=foeX(i),clip=foe.hp===0?'Down':'Idle',age=clock,loop=foe.hp>0;if(attacking){const approach=Math.min(1,t/Math.max(.01,plan.approach)),back=Math.max(0,Math.min(1,(t-plan.duration+plan.returnTime)/plan.returnTime));x=foeX(i)+(plan.ranged?0:400-foeX(i))*approach*(1-back);const strike=t-plan.approach-plan.windup;if(strike>=0&&strike<plan.sourceDuration){clip=plan.clip;age=strike;loop=false;}else if(!plan.ranged&&approach<1){clip=meta.clips.Walk?'Walk':'Idle';age=clock;}}shadow(x,44);ctx.save();if(foe.hp===0)ctx.globalAlpha=.45;drawMinion(foe,meta,clip,age,x,GROUND,loop);ctx.restore();paintStatusAura(foe,x,GROUND,i);moveEnemyHUD(i,x,GROUND);paintTargetIndicator(foe,i,x,GROUND);}updateEnemyHUDPositions();shadow(245);const hit=active.resolved&&active.result?.damage>0;const age=t-plan.impactAt;const dodged=liveMode&&active.resolved&&active.result.outcome==='Dodge'&&age>=0&&age<sequenceDuration(game.hero,['Dodge']);const heroClip=dodged?'Dodge':hit&&age>=0&&age<sequenceDuration(game.hero,['Hitstun'])?'Hitstun':'Idle';sprite(game.hero,heroClip,heroClip==='Idle'?clock:age,245,GROUND,S,false,heroClip==='Idle');if(liveMode)paintStatusAura(battle.hero,245,GROUND);paintCounterTrace(active);put('native-frame',enemy.name+' · '+(active.resolved?(active.result?.evaded?'Spider né được':active.result?.damage?'-'+active.result.damage+' HP':active.result?.outcome==='Miss'?'đánh hụt':active.result?.absorbed?'bị chặn':'không mất HP'):'đang tấn công'));}
+ function tick(now){if(liveMode&&document.body.dataset.liveNotion!=='ready'){frameId=requestAnimationFrame(tick);return;}if(liveImpact&&!liveImpact.emitted&&elapsed>=impactAt){liveImpact.emitted=true;showConfirmedHits(liveImpact);}const dt=last?Math.min(.05,(now-last)/1000):0;last=now;clock+=dt;if(gameMode()){$('enemy-count').disabled=playing||!!enemyAction;$('targets').style.pointerEvents=playing||enemyAction?'none':'';if(enemyAction){enemyAction.elapsed+=dt*Number($('speed').value);if(!enemyAction.resolved&&enemyAction.elapsed>=enemyAction.plan.impactAt){if(liveMode)showConfirmedCounter();else resolveEnemy();}if(enemyAction.elapsed>=enemyAction.plan.duration){if(liveMode)playNextCounter();else nextEnemy();}if(enemyAction)drawEnemy();else draw();}else{if(playing){elapsed+=dt*Number($('speed').value);if(action&&elapsed>=impactAt)resolveAction();if(elapsed>=totalTime()){elapsed=totalTime();playing=false;$('native-play').textContent='Phát';if(liveMode||action)finishAction();else{renderMoves();renderBattle();}}}draw();if(!playing&&!action&&battle.phase==='player')put('native-frame','Turn '+battle.round+' · choose action');}}frameId=requestAnimationFrame(tick);}
  function enterSandboxFallback(message){
   liveMode=false;
   document.body.dataset.liveNotion='ready';
@@ -812,5 +897,5 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    if(sandboxButton)sandboxButton.hidden=false;
    showMessage(error.message);
   });
- }else{await imagesReady;installNativeNotion();}requestAnimationFrame(tick);
+ }else{await imagesReady;installNativeNotion();}frameId=requestAnimationFrame(tick);
 }

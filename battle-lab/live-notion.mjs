@@ -41,7 +41,19 @@ export function liveBattleView(data,registry){
   const heroCooldowns = runtime?.hero?.cooldowns || parseJsonField(p['Cooldown State'], {});
   return {profile:p,runtime,dailyEnergy:data.dailyEnergy,hero:{hp:p.HP,maxHp:p['Max HP'],energy:p.Energy,maxEnergy:budget??p['Max Energy'],bp:p['Battle Point'],maxBp:p['Max BP']??p['Max Battle Point']??10,focus:p.Focus,maxFocus:p['Max Focus']??100,barrier:p.Barrier??runtime?.hero?.barrier??0,cooldowns:heroCooldowns,effects:heroEffects},round:p['Combat Turn']??0,
   skills:[...view.skills,...linkedRecords(data.skills,runtime?.formSkillIds).filter(skill=>!view.skills.some(base=>base.id===skill.id))].filter(skill=>!['Passive','Modifier','Formula','Keystone'].includes(skill['Skill Type'])).map(skill=>({...skill,visual:notionCombatVisual(skill)})),
-  enemies:view.enemies.map(enemy=>{const {sprite,idle,code=enemy.Boss||''}=enemyArt(enemy,registry);return {id:/AIMRifle|Gunner/i.test(code)?'aim':/Venom/i.test(code)?'venom':'bug',rawId:enemy.id,name:enemy.Boss,maxHp:enemy['Max HP'],hp:enemyHp(enemy),effects:enemyEffects(runtime?.enemies?.find(e=>e.id===enemy.id),enemy),bound:0,airborne:0,live:true,idle,sprite};}),
+  enemies:view.enemies.map(enemy=>{
+   const {sprite,idle,code=enemy.Boss||''}=enemyArt(enemy,registry);
+   const actor=runtime?.enemies?.find(item=>item.id===enemy.id);
+   const tags=value=>Array.isArray(value)?value.filter(item=>typeof item==='string'):[];
+   const modifiers=Object.entries(enemy).filter(([key,value])=>key.endsWith(' Resist')&&Number.isFinite(value)&&value!==0);
+   const elemental=entries=>entries.map(([key,value])=>key.slice(0,-7)+' '+(value>0?'+':'')+value+'%');
+   return {id:/AIMRifle|Gunner/i.test(code)?'aim':/Venom/i.test(code)?'venom':'bug',rawId:enemy.id,name:enemy.Boss,maxHp:enemy['Max HP'],hp:enemyHp(enemy),
+    effects:enemyEffects(actor,enemy),armor:enemy.DEF,barrier:actor?.barrier??enemy.Barrier,
+    breakMax:actor?.breakMax,breakMeter:actor?.breakMeter,stagger:actor?.stagger??enemy.Stagger,staggerMax:actor?.staggerMax??enemy['Max Stagger'],
+    weaknesses:[...tags(actor?.weak??enemy['Weak Effects']),...elemental(modifiers.filter(([,value])=>value<0))],
+    resistances:[...tags(actor?.resist??enemy['Resist Effects']),...elemental(modifiers.filter(([,value])=>value>0))],
+    immunities:tags(actor?.immune??enemy['Immune Effects']),bound:0,airborne:0,live:true,idle,sprite};
+  }),
   gadgets:[1,2].map(slot=>linkedRecords(data.gadgets,p[`Gadgets Slot ${slot}`])[0]||null),
   map:view.map,mission:view.missions.length===1?view.missions[0]:null,result:p['Battle Status']==='Victory'?'victory':p['Battle Status']==='Defeat'?'defeat':null,
   writerKnown:typeof p['Engine Enabled']==='boolean',writerEnabled:p['Engine Enabled']===true};

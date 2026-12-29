@@ -4,6 +4,10 @@ import {HERO_PAGE_ID,cleanId,propertyValue} from '../integrations/notion/NotionG
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stateLabel=row=>row.equipped?'Đang trang bị':row.state==='open'?({collectibles:'Đã thu thập',skillTree:'Đã học'})[row.kind]||'Đã mở':row.state==='locked'?'Chưa mở':row.kind==='spiderVerse'?'Hồ sơ':'Chưa xác nhận';
 const canChangeLoadout=status=>['Ready','Victory','Defeat'].includes(status);
+const priceMarkup=row=>{
+ const costs=Object.entries(row.quote?.costs||{}).filter(([,amount])=>Number.isFinite(amount)&&amount>0);
+ return costs.length?'<span class="codex-price" aria-label="Giá niêm yết">'+costs.map(([currency,amount])=>esc(amount+' '+currency)).join(' · ')+'</span>':'';
+};
 const notionAction=(id,label)=>`<a href="https://www.notion.so/${encodeURIComponent(cleanId(id))}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
 async function readNotionPage(path){
  const r=await fetch('/api/notion?path='+encodeURIComponent(path),{cache:'no-store',signal:AbortSignal.timeout(15000)});
@@ -81,10 +85,21 @@ export class NotionCollections{
   return notionAction(row.id,`Học trong Notion · ${row.points} AP`);
  }
  nodeRequirements(row){
-  const names=row.requires.map(id=>this.data.skillTree.find(node=>cleanId(node.id)===cleanId(id))?.name).filter(Boolean);
+  const nodes=this.data.skillTree||[];
+  const names=(row.requires||[]).map(id=>nodes.find(node=>cleanId(node.id)===cleanId(id))?.name||'Node chưa tải · '+String(id).slice(0,8));
   return [row.requirement,Number.isFinite(row.points)?`${row.points} AP`:'',
    row.attributeMin>0?`Chỉ số yêu cầu ${row.attributeMin}`:'',names.length?`Học trước ${names.join(', ')}`:'',
    !row.nodeReady&&row.state!=='open'?'Đang chờ cấu hình gameplay':''].filter(Boolean).join(' · ');
+ }
+ treeRelations(row){
+  if(row.kind!=='skillTree')return '';
+  const nodes=this.data.skillTree||[];
+  const parents=(row.requires||[]).map(id=>({id,node:nodes.find(node=>cleanId(node.id)===cleanId(id))}));
+  const children=nodes.filter(node=>(node.requires||[]).some(id=>cleanId(id)===cleanId(row.id))).map(node=>({id:node.id,node}));
+  const links=items=>items.map(({id,node})=>node
+   ?`<li><button type="button" data-tree-node="${esc(id)}"><strong>${esc(node.name)}</strong><small>${stateLabel(node)}</small></button></li>`
+   :`<li><span class="tree-missing">Node chưa tải · ${esc(String(id).slice(0,8))}</span></li>`).join('');
+  return `<section class="codex-tree-relations" aria-label="Quan hệ kỹ năng"><div><h3>Học trước</h3>${parents.length?`<ul>${links(parents)}</ul>`:'<p>Node này không có quan hệ tiên quyết trong dữ liệu đã đọc.</p>'}</div><div><h3>Mở đường đến</h3>${children.length?`<ul>${links(children)}</ul>`:'<p>Chưa có node tiếp nối trong dữ liệu đã đọc.</p>'}</div></section>`;
  }
  async readMarketState(kind){
   if(kind==='inventory')this.data.inventory=this.data.inventory.filter(row=>row.status!=='Draft'&&row.ownerIds?.some(id=>cleanId(id)===cleanId(HERO_PAGE_ID)));
@@ -115,7 +130,7 @@ export class NotionCollections{
  }
  rows(){return this.data[COLLECTIONS[this.tab].kind]||[];}
  filtered(){const q=this.query.toLocaleLowerCase('vi');return this.rows().filter(r=>(r.name+' '+r.description).toLocaleLowerCase('vi').includes(q)&&(this.filter==='all'||r.state===this.filter)&&(!this.category||r.category===this.category));}
- cards(){return this.filtered().slice(0,this.limit).map(r=>`<button type="button" class="codex-tile ${r.state==='locked'?'is-locked':''}" data-codex-item="${esc(r.id)}" aria-label="${esc(r.name)} · ${stateLabel(r)}"><span class="codex-tile-art">${r.state==='locked'?'<b aria-hidden="true">?</b>':r.image?`<img src="${esc(r.thumb||r.image)}" alt="" width="180" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'<b aria-hidden="true">✦</b>'}${r.equipped?'<i aria-label="Đang trang bị">✓</i>':''}${r.quantity!==null?`<small>×${r.quantity}</small>`:''}</span><strong>${esc(r.name)}</strong><small>${stateLabel(r)}</small></button>`).join('')||'<p class="codex-empty">Chưa có mục trong bộ lọc này.</p>';}
+ cards(){return this.filtered().slice(0,this.limit).map(r=>`<button type="button" class="codex-tile ${r.state==='locked'?'is-locked':''}" data-codex-item="${esc(r.id)}" aria-label="${esc(r.name)} · ${stateLabel(r)}"><span class="codex-tile-art">${r.state==='locked'?'<b aria-hidden="true">?</b>':r.image?`<img src="${esc(r.thumb||r.image)}" alt="" width="180" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'<b aria-hidden="true">✦</b>'}${r.equipped?'<i aria-label="Đang trang bị">✓</i>':''}${r.quantity!==null?`<small>×${r.quantity}</small>`:''}</span><strong>${esc(r.name)}</strong>${priceMarkup(r)}<small>${stateLabel(r)}</small></button>`).join('')||'<p class="codex-empty">Chưa có mục trong bộ lọc này.</p>';}
  render(tab){
   if(this.tab!==tab){this.tab=tab;this.query='';this.category='';this.filter='all';this.limit=48;}
   void this.loadSnapshot();queueMicrotask(()=>void this.refresh(tab));
@@ -139,8 +154,16 @@ export class NotionCollections{
   const d=this.dialog;d.setAttribute('aria-label',row.name);
   const requirements=row.kind==='skillTree'?this.nodeRequirements(row):row.requirement;
   const action=this.formButton(row)||this.marketButtons(row)||this.treeButton(row)||notionAction(row.id,'Mở bản ghi Notion');
-  d.innerHTML=`<form method="dialog"><button aria-label="Đóng chi tiết">×</button></form>${row.image?`<img class="codex-detail-art ${row.state==='locked'?'is-locked':''}" src="${esc(row.image)}" alt="" decoding="async" referrerpolicy="no-referrer">`:''}<p class="codex-detail-state">${stateLabel(row)}${row.category?' · '+esc(row.category):''}</p><h2>${esc(row.name)}</h2>${row.district?`<p>${esc(row.district)}</p>`:''}${row.description?`<p>${esc(row.description)}</p>`:''}${requirements?`<h3>Điều kiện</h3><p>${esc(requirements)}</p>`:''}${row.quantity!==null?`<p>Số lượng: <strong>${row.quantity}</strong></p>`:''}${['spiderVerse','shop','inventory','skillTree'].includes(row.kind)?`<p role="status" data-form-status>${esc(row.state==='locked'?row.formCheck:'')}</p>`:''}<footer>${action}${row.state==='open'&&['suits','badges'].includes(row.kind)?'<button data-codex-build>Xem trang bị</button>':''}</footer>`;
+  d.innerHTML=`<form method="dialog"><button aria-label="Đóng chi tiết">×</button></form>${row.image?`<img class="codex-detail-art ${row.state==='locked'?'is-locked':''}" src="${esc(row.image)}" alt="" decoding="async" referrerpolicy="no-referrer">`:''}<p class="codex-detail-state">${stateLabel(row)}${row.category?' · '+esc(row.category):''}</p><h2>${esc(row.name)}</h2>${priceMarkup(row)}${row.district?`<p>${esc(row.district)}</p>`:''}${row.description?`<p>${esc(row.description)}</p>`:''}${requirements?`<h3>Điều kiện</h3><p>${esc(requirements)}</p>`:''}${row.quantity!==null?`<p>Số lượng: <strong>${row.quantity}</strong></p>`:''}${['spiderVerse','shop','inventory','skillTree'].includes(row.kind)?`<p role="status" data-form-status>${esc(row.state==='locked'?row.formCheck:'')}</p>`:''}<footer>${action}${row.state==='open'&&['suits','badges'].includes(row.kind)?'<button data-codex-build>Xem trang bị</button>':''}</footer>`;
   d.querySelector('[data-codex-build]')?.addEventListener('click',()=>{d.close();const tab=row.kind==='suits'?'SUITS':'BADGES',loadout=this.p.loadout;loadout.inspectIds[tab]=row.id;loadout.query='';loadout.catalog[row.kind]||=[];if(!loadout.catalog[row.kind].some(r=>String(r.id).replaceAll('-','')===row.id.replaceAll('-','')))loadout.catalog[row.kind].push({id:row.id,[row.kind==='suits'?'Suit':'Medal']:row.name,Image:row.image,Unlocked:true,Requirement:row.requirement,sourceUrl:row.sourceUrl});this.p.ui.selectSection('HERO');this.p.ui.panelTab=tab;this.p.ui.renderPanel({resetScroll:true});this.p.ui.updateRoute();});
+  const footer=d.querySelector('footer');
+  if(footer&&row.kind==='skillTree'){
+   footer.insertAdjacentHTML('beforebegin',this.treeRelations(row));
+   d.querySelectorAll('[data-tree-node]').forEach(button=>button.addEventListener('click',()=>{
+    this.inspect(button.dataset.treeNode);
+    const heading=d.querySelector('h2');heading.tabIndex=-1;heading.focus({preventScroll:true});d.scrollTop=0;
+   }));
+  }
   if(!d.open)d.showModal();
  }
 }

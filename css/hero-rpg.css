@@ -1,0 +1,90 @@
+/* Hero content uses the existing Tracker frame and routes. */
+body[data-game-section="HERO"] #game-panel-content {
+  --hero-rpg-base:#0b1523;
+  --hero-rpg-panel:#142235;
+  --hero-rpg-line:#46596d;
+  --hero-rpg-text:#f0e9d8;
+  --hero-rpg-muted:#b3c2d0;
+  --hero-rpg-cyan:#8cd5df;
+  --hero-rpg-gold:#e3bd7e;
+  font-family:'Spider Vietnam','Be Vietnam Pro',system-ui,sans-serif;
+}
+body[data-game-section="HERO"] .hero-character-screen {
+  max-width:none;
+  --hero-paper:var(--hero-rpg-text);
+  --hero-muted:var(--hero-rpg-muted);
+  --hero-line:var(--hero-rpg-line);
+  --hero-blue:var(--hero-rpg-cyan);
+  background:var(--hero-rpg-base);
+}
+body[data-game-section="HERO"] .hero-character-header {
+  padding:12px 20px;
+  background:var(--hero-rpg-panel);
+}
+body[data-game-section="HERO"] .hero-class-mark { transform:none; border-radius:0; }
+body[data-game-section="HERO"] .hero-character-body {
+  min-height:300px;
+  grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr);
+}
+body[data-game-section="HERO"] .hero-character-stage { min-height:300px; padding:30px 16px 62px; }
+body[data-game-section="HERO"] .hero-character-figure { min-height:210px; }
+body[data-game-section="HERO"] .hero-character-figure .hero-character-canvas { width:200px; height:244px; }
+body[data-game-section="HERO"] .hero-equipped-art { height:220px; max-width:260px; }
+body[data-game-section="HERO"] .hero-character-info { padding:16px 22px; gap:12px; }
+body[data-game-section="HERO"] .hero-vitals { gap:12px; }
+body[data-game-section="HERO"] .hero-gear-grid button { min-height:58px; background:var(--hero-rpg-panel); }
+body[data-game-section="HERO"] .hero-profile-skills { padding:12px 20px; background:var(--hero-rpg-panel); }
+body[data-game-section="HERO"] .hero-profile-links { display:flex; flex:0 0 auto; flex-wrap:wrap; align-items:center; gap:8px 18px; }
+body[data-game-section="HERO"] .hero-profile-links button { display:inline-flex; flex:0 0 auto; width:auto; max-width:none; align-items:center; gap:5px; min-height:44px; white-space:nowrap; }
+body[data-game-section="HERO"] .hero-profile-links button span { margin:0; }
+body[data-game-section="HERO"] .hero-profile-skill-slot button { background:var(--hero-rpg-base); }
+body[data-game-section="HERO"] :is(.hero-equipped,.hero-skill-deck,.hero-sync-panel) {
+  background:var(--hero-rpg-panel);border-color:var(--hero-rpg-line);
+}
+body[data-game-section="HERO"] .hero-equipped-slots>button,
+body[data-game-section="HERO"] .hero-deck-card { background:var(--hero-rpg-base); border-color:var(--hero-rpg-line); }
+body[data-game-section="HERO"] .hero-equipped-slots>button.is-current,
+body[data-game-section="HERO"] .hero-deck-card.is-inspected { border-color:var(--hero-rpg-gold); }
+body[data-game-section="HERO"] .hero-deck-slots { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+body[data-game-section="HERO"] .hero-deck-group { display:grid; grid-template-columns:minmax(0,1fr); gap:4px; min-width:0; }
+body[data-game-section="HERO"] .hero-deck-card { flex-basis:100%; max-width:none; min-height:76px; }
+body[data-game-section="HERO"] .hero-build-workbench { grid-template-columns:minmax(0,1fr) minmax(250px,.42fr); gap:18px; }
+body[data-game-section="HERO"] .hero-loadout-grid:not(.hero-skill-list) { grid-template-columns:repeat(auto-fill,minmax(138px,1fr)); gap:12px; }
+body[data-game-section="HERO"] .hero-loadout-tile { border:1px solid var(--hero-rpg-line); background:var(--hero-rpg-panel); padding:8px; box-shadow:none; }
+body[data-game-section="HERO"] .hero-loadout-tile img { height:148px; background:var(--hero-rpg-base); }
+body[data-game-section="HERO"] .hero-loadout-tile strong { font-size:12px; color:var(--hero-rpg-text); }
+body[data-game-section="HERO"] .hero-loadout-tile small { font-size:9px; color:var(--hero-rpg-muted); }
+body[data-game-section="HERO"] .hero-loadout-tile.is-equipped { border-color:var(--hero-rpg-gold); }
+body[data-game-section="HERO"] .hero-loadout-tile.is-inspected,
+body[data-game-section="HERO"] .hero-skill-row.is-inspected { background:#203b4c; border-color:var(--hero-rpg-cyan); box-shadow:inset 3px 0 var(--hero-rpg-cyan); }
+body[data-game-section="HERO"] .hero-build-preview { border:1px solid var(--hero-rpg-line); border-top:3px solid var(--hero-rpg-cyan); background:var(--hero-rpg-panel); box-shadow:none; padding:16px; }
+body[data-game-section="HERO"] .hero-preview-art { height:175px; background:var(--hero-rpg-base); }
+body[data-game-section="HERO"] .hero-build-preview h3 { font-size:20px; color:var(--hero-rpg-text); }
+body[data-game-section="HERO"] .hero-build-preview .hero-equip-action { background:#25384a; color:var(--hero-rpg-gold); border:1px solid var(--hero-rpg-gold); justify-content:center; text-decoration:none; }
+body[data-game-section="HERO"] .hero-skill-row { background:var(--hero-rpg-panel); border-color:var(--hero-rpg-line); min-height:65px; }
+body[data-game-section="HERO"] .hero-skill-row.is-equipped { border-left-color:var(--hero-rpg-gold); }
+body[data-game-section="HERO"] .hero-skill-categories button { min-height:44px; background:var(--hero-rpg-base); }
+body[data-game-section="HERO"] .hero-skill-categories button[aria-pressed=true] { background:#25384a; border-color:var(--hero-rpg-cyan); color:var(--hero-rpg-cyan); }
+@media(max-width:900px) {
+  body[data-game-section="HERO"] .hero-character-body { grid-template-columns:minmax(0,1fr) minmax(260px,1fr); }
+  body[data-game-section="HERO"] .hero-build-workbench { grid-template-columns:minmax(0,1fr) minmax(220px,.8fr); gap:12px; }
+  body[data-game-section="HERO"] .hero-deck-slots { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+  body[data-game-section="HERO"] .hero-character-header { padding:10px 12px; }
+  body[data-game-section="HERO"] .hero-character-stage { min-height:214px; padding:22px 10px 52px; }
+  body[data-game-section="HERO"] .hero-character-figure { min-height:154px; }
+  body[data-game-section="HERO"] .hero-character-figure .hero-character-canvas { width:145px; height:176px; }
+  body[data-game-section="HERO"] .hero-equipped-art { height:155px; max-width:190px; }
+  body[data-game-section="HERO"] .hero-character-info { padding:12px; }
+  body[data-game-section="HERO"] .hero-profile-skills { padding:12px; }
+  body[data-game-section="HERO"] .hero-profile-skills>header { align-items:start; flex-wrap:wrap; }
+  body[data-game-section="HERO"] .hero-profile-links { gap:4px 12px; }
+  body[data-game-section="HERO"] .hero-loadout-grid:not(.hero-skill-list) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  body[data-game-section="HERO"] .hero-loadout-tile img { height:110px; }
+  body[data-game-section="HERO"] .hero-build-preview { padding:10px; }
+  body[data-game-section="HERO"] .hero-preview-art { height:112px; }
+  body[data-game-section="HERO"] .hero-build-preview h3 { font-size:16px; }
+  body[data-game-section="HERO"] .hero-equipped-slots { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  body[data-game-section="HERO"] .hero-deck-card { min-height:65px; }
+}

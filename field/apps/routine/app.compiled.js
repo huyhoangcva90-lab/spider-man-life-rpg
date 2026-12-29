@@ -583,6 +583,7 @@ function App() {
     back,
     children
   }) => React.createElement("div", {
+    className: "routine-editor",
     style: {
       background: 'var(--bg)',
       minHeight: '100vh',
@@ -590,7 +591,7 @@ function App() {
     }
   }, React.createElement("div", {
     style: {
-      maxWidth: 430,
+      maxWidth: 'var(--routine-content-width, 430px)',
       margin: '0 auto',
       background: 'var(--surface)',
       minHeight: '100vh',
@@ -632,7 +633,7 @@ function App() {
   }, React.createElement("div", {
     className: "routine-frame",
     style: {
-      maxWidth: 430,
+      maxWidth: 'var(--routine-content-width, 430px)',
       margin: '0 auto',
       minHeight: '100vh',
       position: 'relative',
@@ -678,11 +679,15 @@ function App() {
       lineHeight: 1.5
     }
   }, "Build a steady rhythm, one sequence at a time.")), React.createElement("div", {
+    className: "routine-grid",
     style: {
       padding: '12px 20px 80px'
     }
   }, RR.map(r => React.createElement("div", {
     className: "routine-card",
+    role: "button",
+    tabIndex: 0,
+    onKeyDown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } },
     key: r.id,
     onClick: () => {
       setSid(r.id);
@@ -785,6 +790,7 @@ function App() {
     const now = rotSt || new Date();
     const range = `${fT(now)} – ${fT(addM(now, tot(sel.tasks)))} (${tot(sel.tasks)}m)`;
     return React.createElement("div", {
+      className: 'routine-detail',
       style: {
         background: 'var(--bg)',
         minHeight: '100vh',
@@ -792,7 +798,7 @@ function App() {
       }
     }, React.createElement("div", {
       style: {
-        maxWidth: 430,
+        maxWidth: 'var(--routine-content-width, 430px)',
         margin: '0 auto',
         background: 'var(--surface)',
         minHeight: '100vh',
@@ -856,6 +862,10 @@ function App() {
         paddingBottom: 120
       }
     }, sel.tasks.map((t, i) => React.createElement("div", {
+      className: 'routine-task-row',
+      role: 'button',
+      tabIndex: 0,
+      onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } },
       key: t.id,
       onClick: () => {
         setTf({
@@ -944,7 +954,7 @@ function App() {
         left: '50%',
         transform: 'translateX(-50%)',
         width: '100%',
-        maxWidth: 430,
+        maxWidth: 'var(--routine-content-width, 430px)',
         background: 'rgba(14,20,32,.92)',
         backdropFilter: 'blur(20px)',
         WebkitBackdropFilter: 'blur(20px)',
@@ -1046,6 +1056,7 @@ function App() {
     const nextStart = fSt && nextT ? fT(addM(fSt, tasks.slice(0, ci + 1).reduce((a, t) => a + t.dur, 0))) : null;
     const allEnds = fSt ? fT(addM(fSt, tot(tasks))) : null;
     return React.createElement("div", {
+      className: 'routine-focus',
       style: {
         background: 'var(--bg)',
         minHeight: '100vh',
@@ -1053,7 +1064,7 @@ function App() {
       }
     }, React.createElement("div", {
       style: {
-        maxWidth: 430,
+        maxWidth: 'var(--routine-content-width, 430px)',
         margin: '0 auto',
         display: 'flex',
         flexDirection: 'column',
@@ -1297,6 +1308,9 @@ function App() {
         isD = done.includes(idx);
       return React.createElement("div", {
         key: t.id,
+        role: 'button',
+        tabIndex: 0,
+        onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } },
         onClick: () => jumpToTask(idx, tasks),
         className: `step-chip ${isCur ? 'active' : isD ? 'done-step' : ''}`
       }, React.createElement("span", null, t.emoji), React.createElement("div", null, t.name), React.createElement("small", null, t.dur, "m"));

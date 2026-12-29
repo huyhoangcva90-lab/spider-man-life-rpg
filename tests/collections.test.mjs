@@ -68,3 +68,16 @@ test('Skill Tree shows pending AP and a learning action only for a configured no
  c.modes.skillTree='cached';
  assert.equal(c.treeSummary(),'');
 });
+
+test('Skill Tree relations retain unresolved prerequisites and use actual directed links',()=>{
+ const c=new NotionCollections({});
+ const parent={id:'a',kind:'skillTree',name:'Tech Scaling',state:'open',requires:[]};
+ const child={id:'b',kind:'skillTree',name:'Electric Web',state:'locked',requires:['a','missing']};
+ c.data.skillTree=[parent,child,{id:'c',kind:'skillTree',name:'Other',state:'unknown'}];
+ assert.match(c.treeRelations(parent),/data-tree-node="b"/);
+ assert.doesNotMatch(c.treeRelations(parent),/data-tree-node="c"/);
+ assert.match(c.treeRelations(child),/data-tree-node="a"/);
+ assert.match(c.treeRelations(child),/Node chưa tải · missing/);
+ assert.match(c.nodeRequirements(child),/Tech Scaling.*missing/);
+ assert.doesNotThrow(()=>c.nodeRequirements(c.data.skillTree[2]));
+});

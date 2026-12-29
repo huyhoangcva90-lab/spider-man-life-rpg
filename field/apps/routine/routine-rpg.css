@@ -1,0 +1,84 @@
+/* Routine presentation only. Timer, task ordering and storage stay in app.compiled.js. */
+:root {
+  --routine-content-width: 1120px;
+  --bg: #081421;
+  --surface: #0d2031;
+  --surface-2: #122c3f;
+  --ink: #f1ead4;
+  --muted: #aec0ce;
+  --line: #314c60;
+  --accent: #8fd4df;
+  --accent-soft: #153847;
+  --shadow: none;
+}
+html, body, button, input, select, textarea {
+  font-family: 'Gambit Sans', system-ui, sans-serif !important;
+}
+body { color: var(--ink); }
+* { box-sizing: border-box; }
+h1, h2 { overflow-wrap: anywhere; }
+button, [role=button] { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+.routine-frame { border-inline: 0 !important; }
+.routine-frame > div:first-of-type { padding-top: 36px !important; }
+.routine-frame h1 { color: var(--ink) !important; }
+.routine-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+.routine-card {
+  min-width: 0;
+  min-height: 112px;
+  margin: 0 !important;
+  border-radius: 3px 14px 3px 3px !important;
+  border-color: var(--line) !important;
+  border-left: 3px solid #7396a9 !important;
+  box-shadow: none !important;
+  transition: border-color .15s, background .15s !important;
+}
+.routine-card > div:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
+.routine-card > div:last-child > div { color: #ecd398 !important; background: #263341 !important; }
+.routine-card:hover { transform: none !important; background: var(--surface-2) !important; border-color: var(--accent) !important; }
+.routine-mark, .task-mark {
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+.routine-grid > button { grid-column: 1 / -1; border-radius: 3px !important; color: var(--ink) !important; }
+.routine-detail, .routine-editor { --routine-content-width: 860px; }
+.routine-focus { --routine-content-width: 760px; }
+.routine-focus > div { padding-bottom: 90px; }
+.routine-editor > div { padding-bottom: 70px; }
+.routine-detail > div, .routine-editor > div, .routine-focus > div { border-inline: 0 !important; }
+.routine-task-row { min-height: 76px; }
+.routine-task-row:hover { background: var(--surface-2); }
+.routine-task-row > span:first-of-type { min-width: 0; overflow-wrap: anywhere; }
+.routine-task-row > span:last-of-type { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.routine-detail .primary-action, .routine-detail .secondary-action, .routine-detail .accent-action {
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+.routine-editor input { color: var(--ink) !important; border-radius: 3px !important; min-height: 46px; }
+.routine-editor button { border-radius: 3px !important; }
+.routine-focus .bottom-step-bar { margin-inline: 0; }
+.routine-editor > div > div:last-child > button:last-child { color: #081421 !important; }
+.step-chip { border-radius: 3px !important; }
+.step-chip.active { box-shadow: none !important; transform: none !important; border-color: #e7c778 !important; }
+@media (min-width: 1000px) {
+  .routine-frame > div:first-of-type { padding-block: 46px 20px !important; }
+  .routine-frame h1 { font-size: 36px !important; }
+}
+@media (max-width: 620px) {
+  .routine-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-inline: 14px !important; }
+  .routine-card { padding: 14px 12px !important; gap: 10px !important; min-height: 96px; }
+  .routine-card > div:last-child { gap: 4px !important; }
+  .routine-card > div:last-child > div { padding-inline: 6px !important; }
+  .routine-mark { width: 40px !important; height: 40px !important; }
+  .routine-frame > div:first-of-type { padding: 26px 14px 8px !important; }
+  .routine-task-row { padding-inline: 14px !important; }
+  .routine-task-row > span:last-of-type { margin-right: 0 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
