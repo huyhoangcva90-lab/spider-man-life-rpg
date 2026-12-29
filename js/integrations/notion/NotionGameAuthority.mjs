@@ -5,7 +5,7 @@ export const cleanId = (id) => String(id || '').replace(/-/g, '').toLowerCase();
 export const sameId = (a, b) => Boolean(a && b && cleanId(a) === cleanId(b));
 export const relationIds = (value) => Array.isArray(value) ? value.filter((id) => typeof id === 'string') : [];
 export const linkedRecords = (records, ids) => relationIds(ids).map((id) => (records || []).find((record) => sameId(record.id, id))).filter(Boolean);
-export const skillIds = (profile) => [...new Set(Object.entries(profile || {}).filter(([key]) => /^Skill Slot \d+$/.test(key)).flatMap(([, ids]) => relationIds(ids)))];
+export const skillIds = (profile) => [...new Set(Object.entries(profile || {}).filter(([key]) => /^(Skill Slot \d+|Skills|Combat Skills|Ultimate)$/i.test(key)).flatMap(([, ids]) => relationIds(ids)))];
 export const gadgetIds = profile => [1,2].flatMap(slot=>relationIds(profile?.[`Gadgets Slot ${slot}`]));
 export function encounterWaves(mission) {
   const waves = [];

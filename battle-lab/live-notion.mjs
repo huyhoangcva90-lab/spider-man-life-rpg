@@ -5,8 +5,13 @@ import {combatResolution} from '../js/game/CombatLogPlayback.mjs';
 import {resolveEnemyAsset} from './enemy-asset-resolver.mjs';
 import {linkGambitSession} from '../js/integrations/GambitSessionLink.mjs';
 const KEY='spider_live_battle_request_v1';
-function enemyEffects(enemy){
- const effects=enemy?.effects||[];
+function parseJsonField(raw, fallback) {
+ if (Array.isArray(raw) || (raw && typeof raw === 'object')) return raw;
+ if (typeof raw !== 'string' || !raw.trim()) return fallback;
+ try { return JSON.parse(raw); } catch { return fallback; }
+}
+function enemyEffects(enemy, notionEnemy){
+ const effects=enemy?.effects||parseJsonField(notionEnemy?.['Effect State'],[]);
  return enemy?.breakMax>0?[...effects,{name:'Break',meter:enemy.breakMeter,maxMeter:enemy.breakMax}]:effects;
 }
 function publishedProxy(url, expected){
@@ -32,9 +37,11 @@ export function liveBattleView(data,registry){
  if(!Number.isFinite(p.HP)||!Number.isFinite(p['Max HP']))throw Error('Chưa xác nhận được HP Hero trong Notion.');
  const runtime=data.runtime?.battleId===p['Battle ID']?data.runtime:null;
   const budget=data.dailyEnergy?.day===data.dailyEnergy?.resetDay?data.dailyEnergy?.budget:null;
-  return {profile:p,runtime,dailyEnergy:data.dailyEnergy,hero:{hp:p.HP,maxHp:p['Max HP'],energy:p.Energy,maxEnergy:budget??p['Max Energy'],bp:p['Battle Point'],focus:p.Focus,cooldowns:runtime?.hero?.cooldowns||{},effects:runtime?.hero?.effects||[]},round:p['Combat Turn']??0,
+  const heroEffects = runtime?.hero?.effects || parseJsonField(p['Effect State'], []);
+  const heroCooldowns = runtime?.hero?.cooldowns || parseJsonField(p['Cooldown State'], {});
+  return {profile:p,runtime,dailyEnergy:data.dailyEnergy,hero:{hp:p.HP,maxHp:p['Max HP'],energy:p.Energy,maxEnergy:budget??p['Max Energy'],bp:p['Battle Point'],maxBp:p['Max BP']??p['Max Battle Point']??10,focus:p.Focus,maxFocus:p['Max Focus']??100,barrier:p.Barrier??runtime?.hero?.barrier??0,cooldowns:heroCooldowns,effects:heroEffects},round:p['Combat Turn']??0,
   skills:[...view.skills,...linkedRecords(data.skills,runtime?.formSkillIds).filter(skill=>!view.skills.some(base=>base.id===skill.id))].filter(skill=>!['Passive','Modifier','Formula','Keystone'].includes(skill['Skill Type'])).map(skill=>({...skill,visual:notionCombatVisual(skill)})),
-  enemies:view.enemies.map(enemy=>{const {sprite,idle,code=enemy.Boss||''}=enemyArt(enemy,registry);return {id:/AIMRifle|Gunner/i.test(code)?'aim':/Venom/i.test(code)?'venom':'bug',rawId:enemy.id,name:enemy.Boss,maxHp:enemy['Max HP'],hp:enemyHp(enemy),effects:enemyEffects(runtime?.enemies?.find(e=>e.id===enemy.id)),bound:0,airborne:0,live:true,idle,sprite};}),
+  enemies:view.enemies.map(enemy=>{const {sprite,idle,code=enemy.Boss||''}=enemyArt(enemy,registry);return {id:/AIMRifle|Gunner/i.test(code)?'aim':/Venom/i.test(code)?'venom':'bug',rawId:enemy.id,name:enemy.Boss,maxHp:enemy['Max HP'],hp:enemyHp(enemy),effects:enemyEffects(runtime?.enemies?.find(e=>e.id===enemy.id),enemy),bound:0,airborne:0,live:true,idle,sprite};}),
   gadgets:[1,2].map(slot=>linkedRecords(data.gadgets,p[`Gadgets Slot ${slot}`])[0]||null),
   map:view.map,mission:view.missions.length===1?view.missions[0]:null,result:p['Battle Status']==='Victory'?'victory':p['Battle Status']==='Defeat'?'defeat':null,
   writerKnown:typeof p['Engine Enabled']==='boolean',writerEnabled:p['Engine Enabled']===true};

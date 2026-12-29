@@ -298,6 +298,30 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    return chip;
   }));
  }
+ function defringeSprite(img){
+  try{
+   const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+   if(!w||!h)return img;
+   const c=document.createElement('canvas');c.width=w;c.height=h;
+   const cx=c.getContext('2d',{willReadFrequently:true});if(!cx)return img;
+   cx.drawImage(img,0,0);
+   const data=cx.getImageData(0,0,w,h),px=data.data;
+   const isWhite=(idx)=>px[idx]>205&&px[idx+1]>205&&px[idx+2]>205&&Math.max(px[idx],px[idx+1],px[idx+2])-Math.min(px[idx],px[idx+1],px[idx+2])<28;
+   for(let y=0;y<h;y++){
+    for(let x=0;x<w;x++){
+     const i=(y*w+x)*4,a=px[i+3];
+     if(a===0)continue;
+     if(a<245&&isWhite(i)){px[i+3]=0;continue;}
+     if(isWhite(i)){
+      const n=[x>0?px[i-4+3]:0,x<w-1?px[i+4+3]:0,y>0?px[i-w*4+3]:0,y<h-1?px[i+w*4+3]:0];
+      if(n.some(na=>na===0))px[i+3]=0;
+     }
+    }
+   }
+   cx.putImageData(data,0,0);
+   return c;
+  }catch{return img;}
+ }
  function updateHeroBars(hero){
   const finite=value=>Number.isFinite(value)?value:'—';
   const bp=Number.isFinite(hero.bp)?hero.bp:0,maxBp=Number.isFinite(hero.maxBp)?hero.maxBp:10;
@@ -310,7 +334,9 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   if($('hero-bp-bar'))$('hero-bp-bar').style.width=Math.max(0,Math.min(100,bp/Math.max(1,maxBp)*100))+'%';
   $('hero-energy-bar').style.width=(hero.maxEnergy>0?Math.max(0,Math.min(100,hero.energy/hero.maxEnergy*100)):0)+'%';
   if($('hero-focus-bar'))$('hero-focus-bar').style.width=Math.max(0,Math.min(100,focus/Math.max(1,maxFocus)*100))+'%';
-  effectChips($('hero-effects-bar'),hero.effects);
+  const heroEffects=[...(hero.effects||[])];
+  if(Number.isFinite(hero.barrier)&&hero.barrier>0&&!heroEffects.some(e=>/barrier|shield/i.test(e.name)))heroEffects.unshift({name:'Barrier',potency:hero.barrier});
+  effectChips($('hero-effects-bar'),heroEffects);
  }
  function renderEnemyPlates(enemies){
   const finite=value=>Number.isFinite(value)?value:'—';
@@ -506,7 +532,7 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   const [registry]=await Promise.all([registryReady,imagesReady]);const next=liveBattleView(data,registry),oldId=battle.enemies[battle.target]?.rawId;
   async function loadEnemyImage(path){
    if(!path||path==='missing'||images[path])return;
-   const image=new Image();image.src=path;await image.decode();images[path]=image;
+   const image=new Image();image.src=path;await image.decode();images[path]=defringeSprite(image);
   }
   await Promise.all(next.enemies.flatMap(enemy=>[
    loadEnemyImage(enemy.sprite).catch(()=>{enemy.sprite='missing';}),
@@ -722,7 +748,8 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
    if(impact){const dt=elapsed-impact.time;if(impact.launch){const kd=sequenceDuration(meta,['Kd']),bounce=sequenceDuration(meta,['Downbounce']),down=.18,getup=sequenceDuration(meta,['Downgetup']),type=game.physics.KnockdownTypes.find(k=>k.Name==='Vertical_High'),v=type.KnockdownVerticalImpulse._args[0],vx=type.KnockdownHorizontalImpulse._args[0],gravity=game.physics.GravityAcceleration,flight=2*v/gravity,recoveredAt=flight+bounce+down+getup;x=impact.x+vx*Math.min(dt,flight)*S;y-=Math.max(0,(v*dt-gravity*dt*dt/2)*S);if(dt<Math.min(kd,flight)){clip='Kd';age=dt;}else if(dt<flight){clip='Kdfall';age=dt-kd;}else if(dt<flight+bounce){clip='Downbounce';age=dt-flight;}else if(dt<flight+bounce+down){clip='Down';age=dt-flight-bounce;}else if(dt<recoveredAt){clip='Downgetup';age=dt-flight-bounce-down;}else{x+=(foeX(i)-x)*Math.min(1,(dt-recoveredAt)/.45);y=GROUND;clip='Idle';age=clock;}loop=clip==='Idle';}else if(dt<sequenceDuration(meta,['Hitstun'])){clip='Hitstun';age=dt;loop=false;}}
    if(defense&&i===target){const begin=defense.begin,end=defense.attackEnd,approach=defense.approach;if(elapsed<begin){const q=Math.max(0,Math.min(1,(elapsed-begin+approach)/approach));x=defense.enemyOrigin+(defense.enemyContactX-defense.enemyOrigin)*q;clip=!defense.projectile&&q>0?'Walk':'Idle';age=clock;loop=true;}else if(elapsed<end){x=defense.enemyContactX;clip=defense.clip;age=elapsed-begin;loop=false;}else{const q=Math.min(1,(elapsed-end)/defense.returnDuration);x=defense.enemyContactX+(defense.enemyOrigin-defense.enemyContactX)*q;clip=!defense.projectile&&q<1?'Walk':'Idle';flip=clip==='Idle';age=clock;loop=true;}}
    if(enemy.hp===0&&!playing){clip='Down';age=1;loop=false;}const plate=$('foe-plates').children[i];if(plate&&!liveMode)plate.style.left=x/canvas.width*100+'%';shadow(x,44);ctx.save();if(enemy.hp===0&&!playing)ctx.globalAlpha=.5;drawMinion(enemy,meta,clip,age,x,y,loop,flip);ctx.restore();paintStatusAura(enemy,x,y);
-   if(impact?.type==='web'&&!impact.special&&elapsed-impact.time<1.5){const dt=elapsed-impact.time,fx=game.fx.webbed,start=sequenceDuration(fx,['Start']);sprite(fx,dt<start?'Start':'Active',dt<start?dt:dt-start,x,y-85,S,false,dt>=start);}
+   const isWebHit=(impact?.type==='web'||(impact&&['web','pull'].includes(selected.kind)))&&!impact.special;
+   if(isWebHit&&elapsed-impact.time<1.5){const dt=elapsed-impact.time,fx=game.fx.webbed,start=sequenceDuration(fx,['Start']);sprite(fx,dt<start?'Start':'Active',dt<start?dt:dt-start,x,y-85,S,false,dt>=start);}
    if(i===target){const head=y-225;ctx.fillStyle='#ffda83';ctx.fillRect(x-3,head-16,6,13);ctx.beginPath();ctx.moveTo(x-11,head-4);ctx.lineTo(x+11,head-4);ctx.lineTo(x,head+8);ctx.fill();}
   }
   shadow(!playing&&battle.phase==='player'?245:hero.x);const defenseOutcome=defenseResult(),hurt=defense&&defenseOutcome.hit&&elapsed>=defense.hitAt;if(!playing&&battle.phase==='player'){sprite(game.hero,'Idle',clock,245,GROUND,S,false,true);}else if(hurt&&elapsed<timeline.duration){const age=elapsed-defense.hitAt;if(age<sequenceDuration(game.hero,['Hitstun']))sprite(game.hero,'Hitstun',age,hero.x,hero.y);else sprite(game.hero,'Idle',clock,hero.x,hero.y,S,false,true);}else if(elapsed<timeline.duration){if(pose.clip==='Spidersense')sprite(game.hero,'Idle',clock,hero.x,hero.y,S,false,true);paintFrame(game.hero,pose.frame,hero.x,hero.y,S,selected.direction===1&&pose.clip==='Dodge');}else sprite(game.hero,'Idle',clock,245,GROUND,S,false,true);
@@ -732,7 +759,8 @@ export async function installNativeLab({game,getEnemies,setTarget,onModeChange})
   if(['Attackswinging','Webswing'].includes(pose.clip)&&elapsed<timeline.duration){const anchor=pose.frame.anchors?.SwingPoint||[0,-65];rope([hero.x+anchor[0]*S,hero.y+anchor[1]*S],hero.anchor);}
   if(selected.kind?.startsWith('pull')){const tug=timeline.steps.find(s=>s.clip==='Attackcharged');if(elapsed>=tug.start&&elapsed<tug.end){const hand=pose.frame.anchors?.ShootOffset||[25,-47],q=Math.min(1,(elapsed-tug.start)/.12),from=[hero.x+hand[0]*S,hero.y+hand[1]*S],to=[from[0]+(pulledX(elapsed,selected,timeline)-from[0])*q,GROUND-95];rope(from,to);sprite(game.fx.webPull,'Webtip',clock,...to,S,false,true);}}
   for(const shot of shots){const fx=game.fx[shot.special?'specialProjectile':'powerProjectile'];ctx.save();ctx.translate(shot.x,shot.y);ctx.rotate(shot.angle);sprite(fx,'Active',shot.age,0,0,S,false,true);ctx.restore();}
-  for(const hit of hits){const age=elapsed-hit.time;if(age>=0&&age<.25&&hit.type==='melee')sprite(game.fx.hitspark,'Hitsparkparticles02',age,hit.x-45,GROUND-95,S*1.5);}
+  const hitDur=sequenceDuration(game.fx.hitspark,['Hitsparkparticles02'])||.35;
+  for(const hit of hits){const age=elapsed-hit.time;if(age>=0&&age<hitDur&&(hit.type==='melee'||hit.type==='web'))sprite(game.fx.hitspark,'Hitsparkparticles02',age,hit.x,GROUND-90,S*1.55);}
   $('native-frame').textContent=(elapsed<timeline.duration?pose.clip:'Kết thúc · đứng chờ')+' · '+elapsed.toFixed(2)+' / '+(totalTime()).toFixed(2)+' s';$('native-progress').value=String(elapsed/(totalTime()));
  }
  function drawEnemy(){const active=enemyAction,index=active.index,plan=active.plan,t=active.elapsed,enemy=battle.enemies[index];ctx.clearRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingEnabled=false;for(let i=0;i<battle.enemies.length;i++){const foe=battle.enemies[i],meta=game.enemies[foe.id],attacking=i===index&&!active.result?.bound&&!active.result?.launched;let x=foeX(i),clip=foe.hp===0?'Down':'Idle',age=clock,loop=foe.hp>0;if(attacking){const approach=Math.min(1,t/Math.max(.01,plan.approach)),back=Math.max(0,Math.min(1,(t-plan.duration+plan.returnTime)/plan.returnTime));x=foeX(i)+(plan.ranged?0:400-foeX(i))*approach*(1-back);const strike=t-plan.approach-plan.windup;if(strike>=0&&strike<plan.sourceDuration){clip=plan.clip;age=strike;loop=false;}else if(!plan.ranged&&approach<1){clip=meta.clips.Walk?'Walk':'Idle';age=clock;}}shadow(x,44);ctx.save();if(foe.hp===0)ctx.globalAlpha=.45;drawMinion(foe,meta,clip,age,x,GROUND,loop);ctx.restore();paintStatusAura(foe,x,GROUND);const plate=$('foe-plates').children[i];if(plate&&!liveMode)plate.style.left=x/canvas.width*100+'%';}shadow(245);const hit=active.resolved&&active.result?.damage>0;const age=t-plan.impactAt;const dodged=liveMode&&active.resolved&&active.result.outcome==='Dodge'&&age>=0&&age<sequenceDuration(game.hero,['Dodge']);const heroClip=dodged?'Dodge':hit&&age>=0&&age<sequenceDuration(game.hero,['Hitstun'])?'Hitstun':'Idle';sprite(game.hero,heroClip,heroClip==='Idle'?clock:age,245,GROUND,S,false,heroClip==='Idle');paintCounterTrace(active);put('native-frame',enemy.name+' · '+(active.resolved?(active.result?.evaded?'Spider né được':active.result?.damage?'-'+active.result.damage+' HP':active.result?.outcome==='Miss'?'đánh hụt':active.result?.absorbed?'bị chặn':'không mất HP'):'đang tấn công'));}
