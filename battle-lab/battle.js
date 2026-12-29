@@ -45,7 +45,7 @@ shadow(hx,ground,50);for(let i=0;i<state.enemies.length;i++){
  if(attack&&skill.effect==='pull'&&i===target&&!reduce){const pull=Math.max(0,Math.min(1,(elapsed-current.plan.impactAt)/.35)),back=Math.max(0,Math.min(1,(elapsed-current.plan.impactAt-.85)/.45));x-=100*pull*(1-back);}
  const frame=sampleSequence(meta,clips,sampleTime,loop),[sx,sy,w,h]=frame.rect,[ox,oy]=frame.pos,scale=1.85;
  shadow(x,ground,45);ctx.save();if(enemy.hp===0&&(!reaction||time-reaction.start>=reaction.duration))ctx.globalAlpha=.45;ctx.translate(x,y);ctx.scale(-1,1);ctx.drawImage(actorImages[i],sx,sy,w,h,ox*scale,oy*scale,w*scale,h*scale);ctx.restore();
- if(i===target&&enemy.hp>0&&!state.result){const head=y-180-22+(reduce?0:Math.sin(time*4)*4);ctx.fillStyle='#ffda83';ctx.shadowColor='#ffb94e';ctx.shadowBlur=10;ctx.fillRect(x-4,head-26,8,18);ctx.beginPath();ctx.moveTo(x-13,head-10);ctx.lineTo(x+13,head-10);ctx.lineTo(x,head+8);ctx.closePath();ctx.fill();ctx.shadowBlur=0;}}
+ if(i===target&&enemy.hp>0&&!state.result){const head=y-155;ctx.fillStyle='#ffd866';ctx.beginPath();ctx.moveTo(x-6,head-4);ctx.lineTo(x+6,head-4);ctx.lineTo(x,head+4);ctx.closePath();ctx.fill();}}
 
 if(heroReaction&&time-heroReaction.start<heroReaction.duration){heroClips=heroReaction.clips;heroTime=time-heroReaction.start;heroLoop=false;if(!reduce&&['fall','ko'].includes(heroReaction.kind))hx-=Math.sin(Math.min(1,heroTime/heroReaction.duration)*Math.PI)*35;}
 else if(state.result){heroClips=state.result==='victory'?['Selectscreen']:['Down'];heroTime=state.result==='victory'?time:100;heroLoop=state.result==='victory';}
