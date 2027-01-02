@@ -555,6 +555,10 @@ export class LifeVignette {
     if (id==='habit_yoga_rooftop') {
       r(216,224,62,6,'#1c3242');
       r(217,224,60,2,'#3c707e');
+      if (effects) {
+        const pulse = Math.round((Math.sin(t * 1.6) + 1) * 10);
+        r(228, 222, 38, 1, `rgba(126,232,216,${0.25 + pulse * 0.02})`);
+      }
     }
     if (id==='habit_yoga_rooftop' || id==='habit_fitness') {
       drawLifeSprite(art.ctx,this.sprites,'prop_fitness',328,231,{height:15});
@@ -571,7 +575,8 @@ export class LifeVignette {
       }
     } else if (id==='habit_wake_sunrise' || id==='habit_fitness' || puttingAway) {
       const standId = (id==='habit_wake_sunrise' || id==='habit_fitness') ? 'civilian_stand_sunrise' : 'civilian_stand_mirror';
-      if (drawLifeSprite(art.ctx, this.sprites, standId, 246, 234 + breathe, { height: 72 })) {
+      const sway = effects ? Math.round(Math.sin(t * 2.1)) : 0;
+      if (drawLifeSprite(art.ctx, this.sprites, standId, 246 + sway, 234 + breathe, { height: 72 + (id === 'habit_wake_sunrise' && effects ? Math.round(Math.sin(t * 1.4)) : 0) })) {
         this.canvas.dataset.sprite = standId;
       } else {
         spiderActor(art,246,226+breathe,{pose,t,scale:1.15});
@@ -603,13 +608,16 @@ export class LifeVignette {
       if(!drawLifeSprite(art.ctx,this.sprites,'prop_skincare',330,196,{height:22})) {
         r(241,163,10,13,'#c9c0ab'); r(251,164,7,3,'#a5c3b3');
       }
-      if (!drawLifeSprite(art.ctx, this.sprites, 'civilian_stand_sink', 272, 266 + Math.round(hand * 0.3), { height: 112, filter: 'saturate(.88) brightness(.94)' })) {
+      if (!drawLifeSprite(art.ctx, this.sprites, 'civilian_stand_sink', 272 + Math.round(hand * 0.25), 266 + Math.round(hand * 0.35), { height: 112, filter: 'saturate(.88) brightness(.94)' })) {
         this.seated(271,229,t,'cool',false);
         art.line(277,205,289,193,'#476472',6); art.line(289,193,284+hand,179,'#cb9781',4);
       } else {
         this.canvas.dataset.sprite = 'civilian_stand_sink';
       }
-      if(effects) r(285,179+wrap(t*9,8),1,2,'#ddfcf6');
+      if(effects) {
+        r(285,179+wrap(t*9,8),1,2,'#ddfcf6');
+        r(279+Math.round(hand*0.4),173+wrap(t*7,6),2,1,'#f2ffff99');
+      }
       return;
     }
     this.gradient('#485265','#817681');

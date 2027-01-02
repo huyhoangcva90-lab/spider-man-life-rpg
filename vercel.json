@@ -59,6 +59,10 @@
     {
       "source": "/api/game-state",
       "destination": "/api/game-state.mjs"
+    },
+    {
+      "source": "/api/life-evidence",
+      "destination": "/api/life-evidence.mjs"
     }
   ],
   "functions": {
@@ -84,6 +88,9 @@
       "maxDuration": 60
     },
     "api/habit-check.mjs": {
+      "maxDuration": 60
+    },
+    "api/life-evidence.mjs": {
       "maxDuration": 60
     }
   }

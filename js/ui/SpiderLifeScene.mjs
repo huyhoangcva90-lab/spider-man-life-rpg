@@ -9,6 +9,7 @@ import { lifeReceiptScope, readLifeReceipts, readPizzaCombo } from '../game/life
 import { LifeVignette, vignetteFor } from '../game/life/LifeVignettes.mjs';
 import { loadPixelPlate } from '../game/life/LifePixelArt.mjs';
 import { ROOFTOP_RESTS, SUIT_PRESETS, resolveSuitFilter } from '../game/life/LifeRooftopRest.mjs';
+import { LifeAudio } from '../game/life/LifeAudio.mjs';
 import { loadLifeSpriteBank } from '../game/life/LifeSpriteAssets.mjs';
 
 const SETTINGS_KEY = 'spidey-life-animation-v5';
@@ -22,7 +23,7 @@ export function spiderLifeMarkup() {
       <div class="spider-life__scene-top"><div><span data-life-location>MANHATTAN · NEW YORK</span><h3 data-life-scene-title>Web Swing</h3></div><label class="spider-life__field">Hoạt cảnh<select data-life-activity aria-label="Chọn City Activity hoặc Habit"><option value="">Web Swing</option></select></label></div>
       <div class="spider-life__viewport"><canvas data-life-canvas role="img" aria-label="Spider-Man đu tơ giữa các mái nhà New York"></canvas><p data-life-loading role="status">Đang tải hoạt cảnh…</p><div class="spider-life__unavailable" data-life-unavailable hidden></div></div>
       <div class="spider-life__scene-bottom"><strong data-life-action>Web Swing</strong><span data-life-state>Idle</span><button type="button" data-life-pause aria-pressed="false">Tạm dừng cảnh</button></div>
-      <div class="spider-life__environment"><label>Ánh sáng<select data-life-time aria-label="Thời điểm trong hoạt cảnh"><option value="auto">Theo cảnh</option><option value="dawn">Bình minh</option><option value="day">Ban ngày</option><option value="dusk">Hoàng hôn</option><option value="night">Ban đêm</option></select></label><label>Mưa<select data-life-weather aria-label="Hiệu ứng mưa"><option value="clear">Mặc định</option><option value="rain">Thêm mưa</option></select></label><label>Outfit<select data-life-suit aria-label="Chọn bộ Suit Spider-Man">${Object.entries(SUIT_PRESETS).map(([key, item]) => `<option value="${key}">${item.label}</option>`).join('')}</select></label><label class="spider-life__check"><input type="checkbox" data-life-reduced>Giảm chuyển động</label><label class="spider-life__check"><input type="checkbox" data-life-effects>Hiệu ứng</label></div>
+      <div class="spider-life__environment"><label>Ánh sáng<select data-life-time aria-label="Thời điểm trong hoạt cảnh"><option value="auto">Theo cảnh</option><option value="dawn">Bình minh</option><option value="day">Ban ngày</option><option value="dusk">Hoàng hôn</option><option value="night">Ban đêm</option></select></label><label>Mưa<select data-life-weather aria-label="Hiệu ứng mưa"><option value="clear">Mặc định</option><option value="rain">Thêm mưa</option></select></label><label>Outfit<select data-life-suit aria-label="Chọn bộ Suit Spider-Man">${Object.entries(SUIT_PRESETS).map(([key, item]) => `<option value="${key}">${item.label}</option>`).join('')}</select></label><label class="spider-life__check"><input type="checkbox" data-life-reduced>Giảm chuyển động</label><label class="spider-life__check"><input type="checkbox" data-life-effects>Hiệu ứng</label><button type="button" data-life-mute aria-pressed="false">Âm thanh: Tắt</button><input type="range" min="0" max="100" value="25" data-life-volume aria-label="Âm lượng hoạt cảnh"></div>
     </div><aside class="spider-life__brief" aria-label="Nhiệm vụ thực tế">
       <span class="spider-life__connection" data-life-sync role="status">Đang đọc dữ liệu…</span>
       <div class="spider-life__source-fields"><label class="spider-life__field">NGUỒN TIẾN TRÌNH<select data-life-source-kind aria-label="Nguồn tiến trình thực tế">${Object.entries(LIFE_SOURCE_KINDS).map(([key,label]) => `<option value="${key}">${label}</option>`).join('')}</select></label><label class="spider-life__field"><span data-life-source-label>QUEST OBJECTIVE</span><select data-life-quest aria-label="Chọn mục tiêu thực tế"><option value="">Chưa gắn mục tiêu · chỉ xem hoạt cảnh</option></select></label></div>
@@ -40,9 +41,10 @@ export class SpiderLifeScene {
     this.root = root; this.store = store; this.focus = focus; this.refreshSource = refresh;
     this.machine = new ActivityStateMachine(); this.time = 0; this.lastTimestamp = null; this.raf = 0;
     this.sceneState = new LifeSceneStateV6();
+    this.audio = new LifeAudio();
     this.media = matchMedia('(prefers-reduced-motion: reduce)'); this.destroyed = false;
     let saved; try { saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'); } catch { saved = {}; }
-    this.settings = { activity: '', quest: '', sourceKind: 'quests', timeOfDay: 'auto', weather: 'clear', suit: 'auto', suitByGroup: {}, effects: true, paused: false, ...saved };
+    this.settings = { activity: '', quest: '', sourceKind: 'quests', timeOfDay: 'auto', weather: 'clear', suit: 'auto', suitByGroup: {}, effects: true, paused: false, sound: false, volume: 0.25, ...saved };
     if (!Object.hasOwn(LIFE_SOURCE_KINDS, this.settings.sourceKind)) this.settings.sourceKind = 'quests';
     if (!['auto','dawn','day','dusk','night'].includes(this.settings.timeOfDay)) this.settings.timeOfDay = 'auto';
     if (!['clear','rain'].includes(this.settings.weather)) this.settings.weather = 'clear';
@@ -50,8 +52,8 @@ export class SpiderLifeScene {
     if (!this.settings.suitByGroup || typeof this.settings.suitByGroup !== 'object') this.settings.suitByGroup = {};
     this.time = Math.max(0, Math.min(Number(saved?.animationTime) || 0, 86400));
     this.settings.reduced = saved?.reduced ?? this.media.matches;
-    this.onVisibility = () => { if (document.hidden) this.persist(); this.schedule(); };
-    this.onPageHide = () => { this.persist(); cancelAnimationFrame(this.raf); this.raf = 0; this.lastTimestamp = null; };
+    this.onVisibility = () => { if (document.hidden) this.persist(); this.audio.applyGain(); this.schedule(); };
+    this.onPageHide = () => { this.persist(); this.audio.applyGain(); cancelAnimationFrame(this.raf); this.raf = 0; this.lastTimestamp = null; };
     this.onPageShow = () => this.schedule();
     this.onMotion = () => { this.settings.reduced = this.media.matches; this.controls(); this.schedule(); };
     document.addEventListener('visibilitychange', this.onVisibility);
@@ -169,6 +171,13 @@ export class SpiderLifeScene {
     this.el('effects').checked = Boolean(this.settings.effects);
     this.el('pause').setAttribute('aria-pressed', String(Boolean(this.settings.paused)));
     this.text('pause', this.settings.paused ? 'Tiếp tục cảnh' : 'Tạm dừng cảnh');
+    if (this.el('mute')) {
+      this.el('mute').setAttribute('aria-pressed', String(Boolean(this.settings.sound)));
+      this.text('mute', this.settings.sound ? 'Âm thanh: Bật' : 'Âm thanh: Tắt');
+    }
+    if (this.el('volume')) this.el('volume').value = String(Math.round((Number(this.settings.volume) || 0.25) * 100));
+    this.audio.setVolume(this.settings.volume);
+    this.audio.setEnabled(this.settings.sound);
   }
   bind() {
     this.el('source-kind').addEventListener('change', event => {
@@ -202,6 +211,14 @@ export class SpiderLifeScene {
     });
     this.el('pause').addEventListener('click', () => {
       this.settings.paused = !this.settings.paused; this.persist(); this.controls(); this.refresh(); this.schedule();
+    });
+    this.el('mute')?.addEventListener('click', () => {
+      this.settings.sound = !this.settings.sound; this.persist(); this.controls(); this.schedule();
+    });
+    this.el('volume')?.addEventListener('input', event => {
+      this.settings.volume = Math.max(0, Math.min(1, Number(event.target.value) / 100));
+      this.audio.setVolume(this.settings.volume);
+      this.persist();
     });
     this.el('refresh').addEventListener('click', async () => {
       this.el('refresh').disabled = true;
@@ -238,6 +255,7 @@ export class SpiderLifeScene {
         if (this.destroyed || this.objective?.id !== objective || event.target.files?.[0] !== file) return;
         const ref = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
         this.text('photo-note', `Ảnh đọc được (${dimensions}). KAREN: ${tip} Mã đối chiếu photo:${ref}. Chờ xác nhận.`);
+        void this.stageEvidence('Photo', `photo_${ref.slice(0, 24)}`, 1);
       } catch { if (!this.destroyed) this.text('photo-note', 'Không đọc được ảnh trên thiết bị.'); }
     });
     this.el('anki').addEventListener('change', async event => {
@@ -249,6 +267,7 @@ export class SpiderLifeScene {
         const summary = inspectAnkiSummary(JSON.parse(await file.text()));
         if (!this.destroyed && this.photoKey === current && event.target.files?.[0] === file) {
           this.text('anki-note', `${summary.day}: ${summary.reviewedCards} thẻ riêng biệt. Bản nháp chờ đối chiếu.`);
+          void this.stageEvidence('Anki', `anki_${summary.day}_${summary.reviewedCards}`, summary.reviewedCards);
         }
       } catch {
         if (!this.destroyed && this.photoKey === current) this.text('anki-note', 'Không đọc được bản tóm tắt Anki hợp lệ.');
@@ -381,6 +400,9 @@ export class SpiderLifeScene {
     const suitFilter = resolveSuitFilter(suitKey, group);
     const pose = this.renderer.draw(this.time, { ...this.settings, stationary, suitFilter, focusRunning: Boolean(this.focus().running),
       activityName: this.scene?.cueName || this.activityName, sceneId: this.scene?.sceneId });
+    const audioProfile = this.settings.weather === 'rain' || ['study', 'mirror'].includes(canvas.dataset.art) ? 'rain'
+      : ['lab', 'jet', 'finance'].includes(canvas.dataset.art) ? 'lab' : 'wind';
+    this.audio.sync({ profile: audioProfile, active: !this.settings.paused && !stationary });
     if (this.settings.effects && !stationary && (phase === 'travel' || phase === 'enter')) {
       const ctx = canvas.getContext('2d');
       ctx.save();
@@ -419,8 +441,27 @@ export class SpiderLifeScene {
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...this.settings, animationTime: this.time })); }
     catch { this.text('focus-note', 'Không lưu được cài đặt cảnh trên thiết bị này.'); }
   }
+  async stageEvidence(type, ref, amount) {
+    const sourceId = this.objective?.record?.id;
+    if (!sourceId || typeof fetch !== 'function') return;
+    try {
+      await fetch('/api/life-evidence', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sourceId,
+          occurrenceId: `${sourceId}_${new Date().toISOString().slice(0, 10)}`,
+          idempotencyKey: `${type}_${ref}`,
+          type,
+          ref,
+          observedAt: new Date().toISOString(),
+          amount
+        })
+      });
+    } catch {}
+  }
   destroy() {
-    this.persist(); this.destroyed = true; cancelAnimationFrame(this.raf); clearInterval(this.clock);
+    this.persist(); this.destroyed = true; this.audio.destroy(); cancelAnimationFrame(this.raf); clearInterval(this.clock);
     document.removeEventListener('visibilitychange', this.onVisibility); this.media.removeEventListener('change', this.onMotion);
     globalThis.removeEventListener?.('pagehide', this.onPageHide); globalThis.removeEventListener?.('pageshow', this.onPageShow);
   }
