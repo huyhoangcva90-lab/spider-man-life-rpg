@@ -115,7 +115,7 @@ export class WebSwingScene {
       const roof = i * CITY_TETHER.block / 2 - offset;
       if (anchor > -160 && anchor < 480) {
         if (this.sprites?.has('swing_tower')) {
-          drawLifeSprite(c, this.sprites, 'swing_tower', anchor - 8, 236, { height: 236 - top });
+          drawLifeSprite(c, this.sprites, 'swing_tower', anchor - 8, 236, { height: 236 - top, filter: hour === 'night' ? 'brightness(0.84) saturate(0.88)' : 'none' });
         } else {
           masonry(art,anchor,top,70,236-top,'#5b495c','#2f3043','#9a7980',i+10);
           masonry(art,anchor+70,top+57,42,236-(top+57),'#493d53','#27283d','#785e71',i+8);
@@ -130,7 +130,7 @@ export class WebSwingScene {
       }
       if (roof > -240 && roof < 480) {
         if (this.sprites?.has('swing_rooftop')) {
-          drawLifeSprite(c, this.sprites, 'swing_rooftop', roof + 16, 270, { height: 173 });
+          drawLifeSprite(c, this.sprites, 'swing_rooftop', roof + 16, 270, { height: 173, filter: hour === 'night' ? 'brightness(0.84) saturate(0.88)' : 'none' });
         } else {
           masonry(art,roof+20,175,205,95,'#3c3349','#1c2235','#8c6a76',i);
           r(roof+17,174,209,3,'#a77d80'); r(roof+21,180,203,2,'#2b2638');
@@ -165,7 +165,8 @@ export class WebSwingScene {
       const [sx, sy, sw, sh] = frame.rect, [px, py] = frame.pos;
       const scale = LIFE_HERO_SCALE / 2;
       c.save(); c.translate(Math.round(x), Math.round(y)); c.rotate(angle || 0);
-      if (suitFilter && suitFilter !== 'none') c.filter = suitFilter;
+      const heroFilter = suitFilter && suitFilter !== 'none' ? suitFilter : (hour === 'night' ? 'brightness(0.90) contrast(1.08)' : 'none');
+      if (heroFilter !== 'none') c.filter = heroFilter;
       c.drawImage(this.assets.hero, sx, sy, sw, sh, Math.round(px * scale), Math.round(py * scale), Math.round(sw * scale), Math.round(sh * scale));
       c.restore();
     } else {

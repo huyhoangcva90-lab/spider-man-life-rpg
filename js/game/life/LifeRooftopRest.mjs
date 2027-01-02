@@ -148,5 +148,7 @@ export function drawRooftopRest(art, plate, scene, t, hour, effects, weather, sp
     drawSeatedSpider(art,seat.x,seat.y,scene.suit,t,{effects,phone:scene.tile===3});
   }
   c.canvas.dataset.sprite=`spider_chill_${scene.suit}`;
+  if (hour === 'dawn') r(0, 0, 480, 270, 'rgba(255,184,140,0.06)');
+  else if (hour === 'night') r(0, 0, 480, 270, 'rgba(16,27,62,0.10)');
   return phone ? 'Xem điện thoại trên dầm thép' : 'Ngồi nhìn thành phố';
 }

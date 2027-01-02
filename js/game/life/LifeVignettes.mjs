@@ -116,6 +116,17 @@ export class LifeVignette {
     c.restore();
   }
 
+  moodFilter(hour, kind = '') {
+    const map = {
+      dawn: 'sepia(0.14) saturate(1.06) brightness(0.95)',
+      dusk: 'sepia(0.20) saturate(1.04) brightness(0.92)',
+      night: 'brightness(0.86) contrast(1.10) saturate(0.90)',
+      lab: 'brightness(0.85) contrast(1.12) saturate(0.90)',
+      mirror: 'brightness(0.90) contrast(1.06) saturate(0.88)'
+    };
+    return map[kind] || map[hour] || 'none';
+  }
+
   // Seated from behind, shoulders overlap the foreground desk instead of floating over its edge.
   drawChair(x, y) {
     const { r } = this;
@@ -297,7 +308,8 @@ export class LifeVignette {
     const { art, r } = this;
     const colors = finance ? ['#e9b282','#8ecbb0','#c0a3db'] : ['#79cfcc','#85a7d0','#84d4b7'];
     const tint = colors[index];
-    r(x-3,y-3,w+6,h+6,'#131c2b'); r(x,y,w,h,'#12303e'); r(x,y,w,2,'#385f6b'); r(x+6,y+7,w-12,1,'#376574');
+    r(x-2,y-2,w+4,h+4,'rgba(12,20,33,0.65)'); r(x,y,w,h,'rgba(11,29,42,0.78)');
+    r(x,y,w,1,'rgba(98,214,206,0.35)'); r(x+6,y+7,w-12,1,'#376574');
     const c = art.ctx;
     c.font='7px monospace'; c.fillStyle=tint;
     c.fillText((finance ? ['BUDGET','CASH FLOW','ALLOCATION'] : ['INPUT','WORKBENCH','SIGNAL'])[index],x+6,y+17);
@@ -306,9 +318,10 @@ export class LifeVignette {
       for (let i=0;i<5;i++) r(x+6+i*12,y+h-7,8,-(8+seed(i+4)*15),i%2?tint:'#4c8491');
     } else if (index===1) {
       for(let k=0;k<3;k++) r(x+7,y+38+k*7,w-15,1,'#2d535d');
-      for(let i=0;i<11;i++) {
-        const a=y+47+Math.sin(i*1.63)*7-i*.8, b=y+47+Math.sin((i+1)*1.63)*7-(i+1)*.8;
-        art.line(x+8+i*7,a,x+15+i*7,b,tint);
+      const steps = 14, dx = (w - 16) / steps;
+      for(let i=0;i<steps;i++) {
+        const a=y+47+Math.sin(i*1.35 + t*0.4)*7, b=y+47+Math.sin((i+1)*1.35 + t*0.4)*7;
+        art.line(x+8+i*dx,a,x+8+(i+1)*dx,b,tint);
       }
       if (finance) { c.fillStyle='#dce5c9'; c.fillText('DEMO 8.4 / 6.1',x+w-66,y+27); }
       r(x+14+wrap(t*15,w-29),y+36,1,22,'#d1f2d878');
@@ -400,12 +413,13 @@ export class LifeVignette {
       c.lineTo(284,182); c.quadraticCurveTo(304,185,301,202); c.lineTo(282,270); c.lineTo(232,270); c.closePath(); c.clip();
       drawPlateTile(c,this.plate,tile); c.restore();
     } else {
-      this.drawChair(243, 226);
+      this.drawChair(243, 233);
       if (this.view.id === 'habit_deep_work_lab') {
         const waveT = this.focusRunning ? t * 2.2 : t * 0.5;
         r(213, 83, this.focusRunning ? 68 : 26, 3, this.focusRunning ? '#6ff5d2' : '#658696');
         for (let i = 0; i < 6; i++) r(213 + i * 9, 138 - Math.round(Math.abs(Math.sin(waveT + i)) * 8), 5, 4, this.focusRunning ? '#94ffe4' : '#4a6b7a');
-        if (this.drawHeroFrame('Idle', 243, 226, { scale: 0.66, t, filter: this.suitFilter })) {
+        const labFilter = this.suitFilter && this.suitFilter !== 'none' ? this.suitFilter : this.moodFilter('night', 'lab');
+        if (this.drawHeroFrame('Idle', 243, 235, { scale: 0.84, t, filter: labFilter })) {
           this.canvas.dataset.sprite = 'cosmic_hero';
           return this.focusRunning ? 'Đang Focus · máy trạm công nghệ' : 'Chuẩn bị Focus tại máy trạm';
         }
@@ -578,8 +592,10 @@ export class LifeVignette {
       const frameId = puttingAway
         ? 'civilian_stand_mirror'
         : stretchFrames[Math.floor(t * (id === 'habit_yoga_rooftop' ? 0.8 : 1.3)) % stretchFrames.length];
-      if (drawLifeSprite(art.ctx, this.sprites, frameId, 246, 234 + breathe, { scale: puttingAway ? 72 / 619 : 72 / 361 })) {
+      const roofFilter = this.moodFilter(hour, hour === 'dawn' ? 'dawn' : 'dusk');
+      if (drawLifeSprite(art.ctx, this.sprites, frameId, 246, 238 + breathe, { scale: puttingAway ? 90 / 619 : 90 / 361, filter: roofFilter })) {
         this.canvas.dataset.sprite = frameId;
+        if (hour === 'dawn') r(0, 0, 480, 270, 'rgba(255,198,152,0.06)');
       } else {
         spiderActor(art,246,226+breathe,{pose,t,scale:1.15});
       }
@@ -612,11 +628,12 @@ export class LifeVignette {
       }
       const washFrames = ['civilian_wash_1', 'civilian_wash_2', 'civilian_wash_3', 'civilian_wash_1'];
       const washId = washFrames[Math.floor(t * 1.4) % washFrames.length];
-      if (!drawLifeSprite(art.ctx, this.sprites, washId, 272, 266, { scale: 112 / 346, filter: 'saturate(.88) brightness(.94)' })) {
+      if (!drawLifeSprite(art.ctx, this.sprites, washId, 272, 268, { scale: 146 / 346, filter: this.moodFilter(hour, 'mirror') })) {
         this.seated(271,229,t,'cool',false);
         art.line(277,205,289,193,'#476472',6); art.line(289,193,284+hand,179,'#cb9781',4);
       } else {
         this.canvas.dataset.sprite = washId;
+        r(218, 42, 130, 125, 'rgba(255,226,182,0.06)');
       }
       if(effects) {
         r(285,179+wrap(t*9,8),1,2,'#ddfcf6');
