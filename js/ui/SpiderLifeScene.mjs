@@ -398,8 +398,13 @@ export class SpiderLifeScene {
     const group = this.scene?.suitGroup || 'Patrol';
     const suitKey = this.settings.suitByGroup?.[group] || this.settings.suit || 'auto';
     const suitFilter = resolveSuitFilter(suitKey, group);
+    const previousAction = this.el('canvas').dataset.action;
     const pose = this.renderer.draw(this.time, { ...this.settings, stationary, suitFilter, focusRunning: Boolean(this.focus().running),
       activityName: this.scene?.cueName || this.activityName, sceneId: this.scene?.sceneId });
+    if (pose.action && pose.action !== previousAction && !stationary && !this.settings.paused) {
+      if (/Web Shoot|Swing/i.test(pose.action)) this.audio.playCue('web');
+      else if (/Focus/i.test(pose.action)) this.audio.playCue('focus');
+    }
     const audioProfile = this.settings.weather === 'rain' || ['study', 'mirror'].includes(canvas.dataset.art) ? 'rain'
       : ['lab', 'jet', 'finance'].includes(canvas.dataset.art) ? 'lab' : 'wind';
     this.audio.sync({ profile: audioProfile, active: !this.settings.paused && !stationary });

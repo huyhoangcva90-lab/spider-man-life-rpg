@@ -87,6 +87,26 @@ export class LifeAudio {
     this.master.gain.setTargetAtTime(target, this.ctx.currentTime, 0.12);
   }
 
+  playCue(kind = 'enter') {
+    if (!this.enabled || !this.active || globalThis.document?.hidden || !this.ctx || !this.master) return;
+    try {
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = kind === 'web' ? 'triangle' : 'sine';
+      const f0 = kind === 'web' ? 520 : kind === 'focus' ? 660 : 440;
+      const f1 = kind === 'web' ? 240 : kind === 'focus' ? 880 : 554;
+      osc.frequency.setValueAtTime(f0, now);
+      osc.frequency.exponentialRampToValueAtTime(f1, now + 0.14);
+      gain.gain.setValueAtTime(Math.max(0.001, this.volume * 0.12), now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+      osc.connect(gain);
+      gain.connect(this.master);
+      osc.start(now);
+      osc.stop(now + 0.17);
+    } catch {}
+  }
+
   destroy() {
     try { this.source?.stop(); } catch {}
     try { this.ctx?.close(); } catch {}
