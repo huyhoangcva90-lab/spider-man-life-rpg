@@ -17,7 +17,7 @@
       "impact",
       "mobility"
     ],
-    "image": "./assets/skill-icons/web-strike.svg",
+    "image": "./assets/skill-icons/web-strike.jpg",
     "description": "Bắn tơ neo vào mục tiêu rồi lao tới đá mở giao tranh, dùng để rút ngắn khoảng cách và phá nhịp súng."
   },
   {
@@ -60,7 +60,7 @@
       "knockback",
       "impact"
     ],
-    "image": "./assets/skill-icons/swing-kick.svg",
+    "image": "./assets/skill-icons/swing-kick.jpg",
     "description": "Đu tơ lấy đà tung song phi quét ngang, đẩy kẻ địch văng vào tường hoặc đồng bọn."
   },
   {
@@ -228,7 +228,7 @@
       "combo",
       "impact"
     ],
-    "image": "./assets/skill-icons/maximum-spider.svg",
+    "image": "./assets/skill-icons/maximum-spider.jpg",
     "description": "Tuyệt chiêu lao liên hoàn đa hướng, khóa mục tiêu trong chuỗi va chạm tốc độ cao trước cú đá kết thúc."
   },
   {
@@ -249,7 +249,7 @@
       "area",
       "focus"
     ],
-    "image": "./assets/skill-icons/spider-barrage.svg",
+    "image": "./assets/skill-icons/spider-barrage.jpg",
     "description": "Tiêu hao đầy Focus để tung chuỗi đòn tay chân và quăng tơ dồn dập, gây sát thương lớn lên boss."
   },
   {
@@ -312,7 +312,7 @@
       "launch",
       "traversal"
     ],
-    "image": "./assets/skill-icons/charge-jump.svg",
+    "image": "./assets/skill-icons/charge-jump.jpg",
     "description": "Nén lực bật cao để vào trạng thái không chiến hoặc vượt địa hình nhanh."
   },
   {
@@ -352,7 +352,7 @@
       "traversal",
       "launch"
     ],
-    "image": "./assets/skill-icons/slingshot-launch.svg",
+    "image": "./assets/skill-icons/slingshot-launch.jpg",
     "description": "Kéo căng hai sợi tơ như ná cao su rồi phóng đi cực nhanh, mở đầu giao tranh hoặc truy đuổi."
   },
   {
@@ -373,7 +373,7 @@
       "traversal",
       "focus"
     ],
-    "image": "./assets/skill-icons/loop-de-loop.svg",
+    "image": "./assets/skill-icons/loop-de-loop.jpg",
     "description": "Vòng người lấy đà quanh điểm neo để tích tốc độ và nạp Focus bằng kỹ thuật di chuyển mạo hiểm."
   },
   {
@@ -437,7 +437,7 @@
       "sense",
       "dodge"
     ],
-    "image": "./assets/skill-icons/danger-sense.svg",
+    "image": "./assets/skill-icons/danger-sense.jpg",
     "description": "Giác quan nhện cảnh báo đòn hiểm, tăng khung né đúng lúc trước khi bị đánh trúng."
   },
   {
@@ -457,7 +457,7 @@
       "dodge",
       "slow"
     ],
-    "image": "./assets/skill-icons/perfect-dodge.svg",
+    "image": "./assets/skill-icons/perfect-dodge.jpg",
     "description": "Né vào khoảnh khắc cuối khiến thời gian chậm lại ngắn, mở phản công an toàn."
   },
   {
@@ -477,7 +477,7 @@
       "parry",
       "stun"
     ],
-    "image": "./assets/skill-icons/spider-sense-parry.svg",
+    "image": "./assets/skill-icons/spider-sense-parry.jpg",
     "description": "Gạt đòn cận chiến bằng phản xạ nhện, làm đối thủ lộ sơ hở và choáng nhẹ."
   },
   {
@@ -498,7 +498,7 @@
       "counter",
       "impact"
     ],
-    "image": "./assets/skill-icons/perfect-counter.svg",
+    "image": "./assets/skill-icons/perfect-counter.jpg",
     "description": "Ngay sau né chuẩn, trả đòn bằng cú đá hoặc elbow strike vào điểm yếu."
   },
   {
@@ -584,7 +584,7 @@
       "stealth",
       "takedown"
     ],
-    "image": "./assets/skill-icons/perch-takedown.svg",
+    "image": "./assets/skill-icons/perch-takedown.jpg",
     "description": "Treo ngược mục tiêu từ vị trí cao, loại khỏi giao tranh mà không báo động nhóm còn lại."
   },
   {
@@ -605,7 +605,7 @@
       "stealth",
       "impact"
     ],
-    "image": "./assets/skill-icons/wall-takedown.svg",
+    "image": "./assets/skill-icons/wall-takedown.jpg",
     "description": "Bám tường chờ mục tiêu đi ngang rồi kéo giật triệt hạ sát vách."
   },
   {
@@ -793,7 +793,7 @@
       "symbiote",
       "impact"
     ],
-    "image": "./assets/skill-icons/symbiote-punch.svg",
+    "image": "./assets/skill-icons/symbiote-punch.jpg",
     "description": "Nắm đấm symbiote nặng, đánh xuyên phòng thủ và đẩy lùi mục tiêu đơn."
   },
   {
@@ -815,7 +815,7 @@
       "area",
       "knockback"
     ],
-    "image": "./assets/skill-icons/symbiote-blast.svg",
+    "image": "./assets/skill-icons/symbiote-blast.jpg",
     "description": "Bùng nổ xúc tu đen quanh người, quét sạch nhóm địch đang áp sát."
   },
   {
@@ -836,7 +836,7 @@
       "symbiote",
       "pull"
     ],
-    "image": "./assets/skill-icons/symbiote-yank.svg",
+    "image": "./assets/skill-icons/symbiote-yank.jpg",
     "description": "Xúc tu kéo nhiều mục tiêu gom vào một điểm để chuẩn bị slam hoặc finisher."
   },
   {
@@ -858,7 +858,7 @@
       "rage",
       "combo"
     ],
-    "image": "./assets/skill-icons/symbiote-surge.svg",
+    "image": "./assets/skill-icons/symbiote-surge.jpg",
     "description": "Tạm thời đổi nhịp chiến đấu sang hung bạo, tăng sát thương cận chiến và kháng stagger."
   },
   {
@@ -1024,7 +1024,7 @@
       "pull",
       "overload"
     ],
-    "image": "./assets/skill-icons/reverse-flux.svg",
+    "image": "./assets/skill-icons/reverse-flux.jpg",
     "description": "Kéo điện trường ngược vào tâm, gom địch và làm quá tải thiết bị trên người chúng."
   },
   {
@@ -1045,7 +1045,7 @@
       "area",
       "stun"
     ],
-    "image": "./assets/skill-icons/thunder-burst.svg",
+    "image": "./assets/skill-icons/thunder-burst.jpg",
     "description": "Nổ điện xanh diện rộng, ngắt chuỗi tấn công của cả nhóm địch."
   },
   {
@@ -1066,7 +1066,7 @@
       "finisher",
       "area"
     ],
-    "image": "./assets/skill-icons/mega-venom-blast.svg",
+    "image": "./assets/skill-icons/mega-venom-blast.jpg",
     "description": "Miles giải phóng toàn bộ điện sinh học thành vụ nổ khổng lồ, quét sạch vòng vây."
   },
   {
