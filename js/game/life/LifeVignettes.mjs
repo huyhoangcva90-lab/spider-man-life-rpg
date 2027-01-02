@@ -573,11 +573,13 @@ export class LifeVignette {
       if (!this.drawHeroFrame('Idle', 277, 218 + breathe, { scale: 0.68, angle: -Math.PI / 2, t, filter: this.suitFilter })) {
         spiderActor(art,277,218+breathe,{pose:'stand',scale:1.15,angle:-Math.PI/2});
       }
-    } else if (id==='habit_wake_sunrise' || id==='habit_fitness' || puttingAway) {
-      const standId = (id==='habit_wake_sunrise' || id==='habit_fitness') ? 'civilian_stand_sunrise' : 'civilian_stand_mirror';
-      const sway = effects ? Math.round(Math.sin(t * 2.1)) : 0;
-      if (drawLifeSprite(art.ctx, this.sprites, standId, 246 + sway, 234 + breathe, { height: 72 + (id === 'habit_wake_sunrise' && effects ? Math.round(Math.sin(t * 1.4)) : 0) })) {
-        this.canvas.dataset.sprite = standId;
+    } else if (id==='habit_wake_sunrise' || id==='habit_fitness' || id==='habit_yoga_rooftop' || puttingAway) {
+      const stretchFrames = ['civilian_stretch_1', 'civilian_stretch_2', 'civilian_stretch_3', 'civilian_stretch_2'];
+      const frameId = puttingAway
+        ? 'civilian_stand_mirror'
+        : stretchFrames[Math.floor(t * (id === 'habit_yoga_rooftop' ? 0.8 : 1.3)) % stretchFrames.length];
+      if (drawLifeSprite(art.ctx, this.sprites, frameId, 246, 234 + breathe, { scale: puttingAway ? 72 / 619 : 72 / 361 })) {
+        this.canvas.dataset.sprite = frameId;
       } else {
         spiderActor(art,246,226+breathe,{pose,t,scale:1.15});
       }
@@ -608,11 +610,13 @@ export class LifeVignette {
       if(!drawLifeSprite(art.ctx,this.sprites,'prop_skincare',330,196,{height:22})) {
         r(241,163,10,13,'#c9c0ab'); r(251,164,7,3,'#a5c3b3');
       }
-      if (!drawLifeSprite(art.ctx, this.sprites, 'civilian_stand_sink', 272 + Math.round(hand * 0.25), 266 + Math.round(hand * 0.35), { height: 112, filter: 'saturate(.88) brightness(.94)' })) {
+      const washFrames = ['civilian_wash_1', 'civilian_wash_2', 'civilian_wash_3', 'civilian_wash_1'];
+      const washId = washFrames[Math.floor(t * 1.4) % washFrames.length];
+      if (!drawLifeSprite(art.ctx, this.sprites, washId, 272, 266, { scale: 112 / 346, filter: 'saturate(.88) brightness(.94)' })) {
         this.seated(271,229,t,'cool',false);
         art.line(277,205,289,193,'#476472',6); art.line(289,193,284+hand,179,'#cb9781',4);
       } else {
-        this.canvas.dataset.sprite = 'civilian_stand_sink';
+        this.canvas.dataset.sprite = washId;
       }
       if(effects) {
         r(285,179+wrap(t*9,8),1,2,'#ddfcf6');

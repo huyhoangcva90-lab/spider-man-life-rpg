@@ -16,10 +16,10 @@ export const roofTiles = [
 ];
 
 const palettes = [
-  ['#321e30','#aa3948','#dd6b5d','#354e77','#7593af','#e8dce1'],
-  ['#181c2c','#8d2943','#e65b64','#1f3b61','#4d88ac','#f5ede5'],
-  ['#202033','#a63c47','#ee765a','#283b61','#6789a0','#fff2e3'],
-  ['#392738','#ad3f46','#f18669','#385980','#91a3b9','#ffeadd']
+  ['#281826','#a83545','#e06a5c','#2c456e','#6d8eb0','#e9eef2'], // 0: Tobey (classic crimson & navy, silver-white eyes)
+  ['#161a29','#912740','#e85963','#1b355c','#4a84ab','#f7f1ea'], // 1: Andrew (deep scarlet & midnight blue, large white eyes)
+  ['#171822','#b6323e','#f06b59','#1f2330','#4a5166','#ffffff'], // 2: Tom (upgraded red & charcoal-black)
+  ['#2b1e2e','#b43d46','#f28265','#2e558a','#7ea6d6','#fff6eb']  // 3: Brand New Day (bright red & royal blue)
 ];
 
 export function drawSeatedSpider(art,x,y,suit,t, { effects = true, phone = false } = {}) {
@@ -138,13 +138,15 @@ export function drawRooftopRest(art, plate, scene, t, hour, effects, weather, sp
     drawLifeSprite(c,sprites,'fx_motes',240+Math.sin(t*.5)*24,127+Math.cos(t*.7)*4,{height:15,alpha:.43});
   }
   const phone = scene.tile===3 && wrap(t,12)>5;
-  const activeFilter = suitFilter && suitFilter !== 'none' ? suitFilter : (suitFilters[scene.suit] || 'none');
-  if (drawCosmicHero(c, assets, 'Land', seat.x + 4, seat.y + 2, { scale: 0.72, t, filter: activeFilter })) {
-    if (phone) { r(seat.x + 22, seat.y - 26, 5, 8, '#1a1f2e'); r(seat.x + 23, seat.y - 25, 3, 5, '#9ed9db'); }
-    c.canvas.dataset.sprite='cosmic_hero';
+  const customFilter = suitFilter && !Object.values(SUIT_PRESETS).slice(1, 5).some(p => p.filter === suitFilter) ? suitFilter : 'none';
+  if (customFilter !== 'none') {
+    c.save();
+    c.filter = customFilter;
+    drawSeatedSpider(art,seat.x,seat.y,scene.suit,t,{effects,phone:scene.tile===3});
+    c.restore();
   } else {
     drawSeatedSpider(art,seat.x,seat.y,scene.suit,t,{effects,phone:scene.tile===3});
-    c.canvas.dataset.sprite='spider_seated_drawn';
   }
+  c.canvas.dataset.sprite=`spider_chill_${scene.suit}`;
   return phone ? 'Xem điện thoại trên dầm thép' : 'Ngồi nhìn thành phố';
 }

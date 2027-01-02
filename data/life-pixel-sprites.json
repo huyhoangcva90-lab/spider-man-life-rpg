@@ -62,6 +62,18 @@
         "civilian_stand_mirror": { "rect": [574,98,191,619], "anchor": [96,619] },
         "civilian_stand_sunrise": { "rect": [943,42,231,675], "anchor": [116,675] }
       }
+    },
+    {
+      "file": "assets/life-scenes/nyc-civilian-actions-web.png",
+      "size": [1248, 832],
+      "frames": {
+        "civilian_wash_1": { "rect": [155,49,119,346], "anchor": [60,346] },
+        "civilian_wash_2": { "rect": [565,57,141,338], "anchor": [70,338] },
+        "civilian_wash_3": { "rect": [980,49,126,346], "anchor": [63,346] },
+        "civilian_stretch_1": { "rect": [114,466,214,345], "anchor": [107,345] },
+        "civilian_stretch_2": { "rect": [538,450,176,361], "anchor": [88,361] },
+        "civilian_stretch_3": { "rect": [960,438,139,373], "anchor": [70,373] }
+      }
     }
   ]
 }
