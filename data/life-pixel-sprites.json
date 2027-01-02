@@ -1,0 +1,67 @@
+{
+  "source": "https://chatgpt.com/c/6b38ea3c-f640-83ec-8f75-f92d19c8f7c6",
+  "sheets": [
+    {
+      "file": "assets/life-scenes/nyc-props-effects-web.png",
+      "size": [1448, 1086],
+      "frames": {
+        "prop_pizza": { "rect": [51,112,283,230], "anchor": [141,228] },
+        "prop_camera": { "rect": [386,111,311,209], "anchor": [151,117] },
+        "prop_parcel": { "rect": [770,103,262,244], "anchor": [131,243] },
+        "prop_postcard": { "rect": [1087,110,314,234], "anchor": [157,117] },
+        "prop_lamp": { "rect": [78,422,250,300], "anchor": [105,297] },
+        "prop_notebook": { "rect": [354,498,357,217], "anchor": [178,204] },
+        "prop_mug": { "rect": [792,426,224,285], "anchor": [87,283] },
+        "prop_scanner": { "rect": [1082,426,305,284], "anchor": [151,282] },
+        "fx_flash": { "rect": [94,814,171,188], "anchor": [86,95] },
+        "fx_wind": { "rect": [403,844,261,133], "anchor": [130,66] },
+        "fx_scan": { "rect": [778,834,218,144], "anchor": [109,72] },
+        "fx_motes": { "rect": [1163,837,159,142], "anchor": [80,71] }
+      }
+    },
+    {
+      "file": "assets/life-scenes/nyc-civilian-sprites-web.png",
+      "size": [1536, 1024],
+      "frames": {
+        "civilian_work_1": { "rect": [158,30,254,439], "anchor": [55,291] },
+        "civilian_work_2": { "rect": [647,30,257,439], "anchor": [55,291] },
+        "civilian_lean": { "rect": [1123,47,254,422], "anchor": [56,274] },
+        "civilian_write": { "rect": [151,549,261,436], "anchor": [56,286] },
+        "civilian_read": { "rect": [640,550,264,435], "anchor": [57,286] },
+        "civilian_work_3": { "rect": [1133,550,258,436], "anchor": [52,286] }
+      }
+    },
+    {
+      "file": "assets/life-scenes/nyc-activity-equipment-web.png",
+      "size": [1774, 887],
+      "frames": {
+        "prop_microscope": { "rect": [97,47,258,379], "anchor": [129,376] },
+        "prop_circuit": { "rect": [473,117,392,262], "anchor": [196,250] },
+        "prop_spectrograph": { "rect": [910,98,387,296], "anchor": [194,293] },
+        "prop_fitness": { "rect": [1348,123,404,268], "anchor": [202,265] },
+        "prop_skincare": { "rect": [31,539,374,285], "anchor": [187,282] },
+        "prop_headphones": { "rect": [514,493,301,347], "anchor": [151,344] },
+        "prop_projector": { "rect": [941,552,335,247], "anchor": [168,244] },
+        "prop_capsule": { "rect": [1364,526,375,298], "anchor": [188,295] }
+      }
+    },
+    {
+      "file": "assets/life-scenes/nyc-swing-buildings-web.png",
+      "size": [1344, 756],
+      "frames": {
+        "swing_tower": { "rect": [66,135,318,486], "anchor": [0,486] },
+        "swing_rooftop": { "rect": [446,144,452,477], "anchor": [0,477] },
+        "swing_rail": { "rect": [964,345,310,276], "anchor": [0,276] }
+      }
+    },
+    {
+      "file": "assets/life-scenes/nyc-civilian-standing-web.png",
+      "size": [1344, 756],
+      "frames": {
+        "civilian_stand_sink": { "rect": [180,98,212,619], "anchor": [106,619] },
+        "civilian_stand_mirror": { "rect": [574,98,191,619], "anchor": [96,619] },
+        "civilian_stand_sunrise": { "rect": [943,42,231,675], "anchor": [116,675] }
+      }
+    }
+  ]
+}

@@ -34,3 +34,12 @@ html:not([data-pk-embed]) #tracker-main .game-hud-strip{display:none!important}
 html:not([data-pk-embed]) body[data-game-section] #tracker-main #game-panel-backdrop,
 html:not([data-pk-embed]) body[data-game-section]:has(.habit-app-frame) #tracker-main #game-panel-backdrop{top:var(--shell-clearance)!important}
 html:not([data-pk-embed]) #tracker-main>.game-primary-nav{display:grid!important;visibility:visible!important;z-index:75}
+/* Every Gambit app opens as a true full-viewport frameless app without Spider chrome. */
+html:not([data-pk-embed]) body[data-field-standalone="true"] .tracker-viewport{padding:0!important}
+html:not([data-pk-embed]) body[data-field-standalone="true"] .tracker-device-frame{display:block!important;width:100vw!important;height:100dvh!important;max-width:none!important;border:0!important;box-shadow:none!important}
+html:not([data-pk-embed]) body[data-field-standalone="true"] :is(.claw-slice-frame,.frame-top-bar,.frame-bottom-bar,.brand-plaque,.game-hud-strip){display:none!important}
+html:not([data-pk-embed]) body[data-field-standalone="true"] #tracker-main>.game-primary-nav{display:none!important}
+html:not([data-pk-embed]) body[data-field-standalone="true"] .frame-main-content{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important}
+html:not([data-pk-embed]) body[data-field-standalone="true"] #tracker-main #game-panel-backdrop,
+html:not([data-pk-embed]) body[data-field-standalone="true"] #game-panel-backdrop{position:fixed!important;inset:0!important;top:0!important;bottom:0!important;width:100vw!important;height:100dvh!important;z-index:20000!important}
+html:not([data-pk-embed]) body[data-field-standalone="true"] #game-panel-content{scrollbar-gutter:auto!important;overflow:hidden!important}

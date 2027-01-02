@@ -8,6 +8,7 @@ export function normalizeHabitPlan(page) {
   const formulaNumber = property => typeof property?.formula?.number === 'number' && Number.isFinite(property.formula.number) ? property.formula.number : null;
   return {
     id: page.id,
+    sceneId: (p['Scene ID']?.rich_text || []).map(part => part.plain_text || part.text?.content || '').join(''),
     name: (p.Name?.title || []).map(part => part.plain_text || part.text?.content || '').join(''),
     habitIds: (p.Habits?.relation || []).map(item => cleanId(item.id)),
     archived: !!(page.archived || page.in_trash || p.Archied?.checkbox),
@@ -38,13 +39,13 @@ function notionDay(value) {
 
 // Daily.Habits is the inverse of Habits.Days used by the existing Notion streak.
 // Never infer completion from a page title, created_time, or unrelated Daily checkboxes.
-export function indexDailyHistory(pages, habitIds) {
+export function indexDailyHistory(pages, habitIds, property = 'Habits') {
   const history = Object.fromEntries(habitIds.map(id => [cleanId(id), []]));
   for (const page of pages) {
     if (page.archived || page.in_trash) continue;
     const day = notionDay(page.properties?.Date?.date?.start);
     if (!day) continue;
-    for (const { id } of page.properties?.Habits?.relation || []) {
+    for (const { id } of page.properties?.[property]?.relation || []) {
       const key = cleanId(id);
       if (history[key]) history[key].push(day);
     }
@@ -52,7 +53,8 @@ export function indexDailyHistory(pages, habitIds) {
   return Object.fromEntries(Object.entries(history).map(([id, days]) => [id, [...new Set(days)].sort()]));
 }
 
-export async function readDailyHabitHistory(habitIds, fetcher = fetch) {
+export async function readDailyHabitHistory(habitIds, fetcher = fetch, property = 'Habits') {
+  if (!['Habits', 'Abstinence Habits'].includes(property)) throw Error('Unknown Daily relation');
   const ids = [...new Set(habitIds.map(cleanId))].filter(id => /^[a-f0-9]{32}$/.test(id));
   if (!ids.length) return {};
   const pages = [];
@@ -61,14 +63,14 @@ export async function readDailyHabitHistory(habitIds, fetcher = fetch) {
   do {
     const response = await notionReadRequest(`/api/notion?path=${encodeURIComponent(`/v1/databases/${DAILY_DATABASE_ID}/query`)}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ page_size: 100, filter: { property: 'Habits', relation: { is_not_empty: true } }, ...(cursor ? { start_cursor: cursor } : {}) })
+      body: JSON.stringify({ page_size: 100, filter: { property, relation: { is_not_empty: true } }, ...(cursor ? { start_cursor: cursor } : {}) })
     },fetcher);
     if (!response.ok) throw new Error(`Không đọc được lịch sử Notion (HTTP ${response.status})`);
     const payload = await response.json();
     if (!payload.ok || !Array.isArray(payload.data?.results)) throw new Error('Phản hồi lịch sử Notion không hợp lệ');
     for (const page of payload.data.results) {
       // An incomplete relation must not silently produce incomplete statistics.
-      if (page.properties?.Habits?.has_more) throw new Error('Quan hệ Daily bị rút gọn; chưa thể xác nhận đầy đủ lịch sử');
+      if (page.properties?.[property]?.has_more) throw new Error('Quan hệ Daily bị rút gọn; chưa thể xác nhận đầy đủ lịch sử');
       pages.push(page);
     }
     cursor = payload.data.has_more ? payload.data.next_cursor : null;

@@ -1,0 +1,10 @@
+/* Opt-in art review only. Normal battle layout and controls stay as they are. */
+html body.spider-app--battle:has(#vfx-lab:target) main>aside.panel{display:block!important;position:fixed!important;right:12px!important;bottom:12px!important;top:auto!important;width:min(310px,calc(100vw - 24px))!important;max-height:42dvh!important;overflow:auto!important;z-index:10000!important;background:#10202ef5!important;border:1px solid #506777!important;border-radius:6px!important;padding:16px!important;margin:0!important;box-sizing:border-box!important}
+html body.spider-app--battle:has(#vfx-lab:target) main>aside.panel>:not(#vfx-lab){display:none!important}
+html body.spider-app--battle #vfx-lab:target{display:block!important;margin:0!important;border:0!important;padding:0!important}
+html body.spider-app--battle #vfx-lab:target>summary{display:list-item!important;cursor:pointer;color:#dfb18d}
+html body.spider-app--battle #vfx-lab:target>label{display:flex!important;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:12px 0!important;color:#e2e8ec!important;font:12px/1.6 system-ui,sans-serif!important}
+html body.spider-app--battle #vfx-lab:target select,html body.spider-app--battle #vfx-lab:target button{min-height:44px!important;max-width:100%;font:14px/1.5 system-ui,sans-serif!important}
+html body.spider-app--battle #vfx-lab:target .vfx-review-note,html body.spider-app--battle #vfx-lab:target #vfx-lab-timing{display:block!important;color:#b1c7d0!important;font:11px/1.7 system-ui,sans-serif!important}
+html body.spider-app--battle #vfx-lab:target a{display:inline-flex;min-height:44px;align-items:center;color:#b9dceb;font-size:12px}
+html body.spider-app--battle #vfx-lab:target :is(button,select,input,a,summary):focus-visible{outline:2px solid #efbd98!important;outline-offset:3px!important}

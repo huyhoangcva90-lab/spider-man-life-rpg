@@ -18,7 +18,7 @@ export class SpiderPersonalStore {
     this.linkSession=linkSession;
     this.view=view;
     this.readOnly=readOnly;
-    this.busy=new Set(); this.writable=new Set(); this.connected=false; this.loading=false;
+    this.busy=new Set(); this.writable=new Set(); this.readable=new Set(); this.connected=false; this.loading=false;
     this.revision=0; this.request=0; this.status='Checking Notion session…'; this.data=read(storage,PERSONAL_CACHE_KEY);
     for(const kind of ['habits','tasks','activeQuests','habitPlans','quests'])this.data[kind]=Array.isArray(this.data[kind])?this.data[kind].filter(item=>item&&typeof item==='object'&&!Array.isArray(item)):[];
     this.inFlight=null;this.inFlightRevision=null;this.refreshAfterFlight=false;this.cacheWarning='';
@@ -35,7 +35,7 @@ export class SpiderPersonalStore {
     return this.inFlight;
   }
   async readCycle(){
-    const request=++this.request, revision=this.revision; this.loading=true; this.writable.clear();this.notify();
+    const request=++this.request, revision=this.revision; this.loading=true; this.writable.clear();this.readable.clear();this.notify();
     try {
       let session=await this.sessionReader({force:true});
       if(!session?.connected&&await this.linkSession())session=await this.sessionReader({force:true});
@@ -44,9 +44,9 @@ export class SpiderPersonalStore {
       if(!this.connected)throw Error('Dùng kết nối Gambit / Notion hiện có để tải dữ liệu.');
       const specs=[['habits',NOTION_GAME_DATABASES.habits],['tasks',NOTION_GAME_DATABASES.masterCalendar],['activeQuests',NOTION_GAME_DATABASES.activeQuests],['profile',NOTION_GAME_DATABASES.heroProfile],['habitPlans',HABIT_PLANNER_DATABASE_ID],['quests',NOTION_GAME_DATABASES.quests]].filter(([kind])=>
         this.view==='quests'?['quests','habits','habitPlans'].includes(kind):this.view==='habits'?kind==='habits'||kind==='habitPlans':true);
-      const next={...this.data},errors=[];const writable=new Set();
+      const next={...this.data},errors=[];const writable=new Set(),readable=new Set();
       const current=()=>request===this.request&&revision===this.revision;
-      const publish=()=>{if(current()){this.data={...next};this.writable=new Set(writable);this.persist();this.notify();}};
+      const publish=()=>{if(current()){this.data={...next};this.writable=new Set(writable);this.readable=new Set(readable);this.persist();this.notify();}};
       // Show each collection as soon as it arrives. Slow calendars/history must not hide Habits.
       const results=await Promise.allSettled(specs.map(async([kind,id])=>{
         const pages=await queryAllNotionPages(id,this.fetcher);if(!current())return;
@@ -54,20 +54,31 @@ export class SpiderPersonalStore {
         else if(kind==='profile'){const p=pages.map(normalizeNotionCatalogPage)[0];next.heroXp=typeof p?.Exp==='number'?p.Exp:null;}
         else if(kind==='habitPlans')next.habitPlans=pages.map(normalizeHabitPlan).filter(p=>!p.archived);
         else {next[kind]=pages.filter(p=>!p.archived&&!p.in_trash).map(p=>normalizeNotionPage(p,kind==='tasks'?'masterCalendar':kind));writable.add(kind==='tasks'?'masterCalendar':kind);}
+        readable.add(kind==='tasks'?'masterCalendar':kind);
         this.status='Syncing Notion…';publish();
         if(kind==='habits'&&this.view!=='quests'){
-          try {const history=await readDailyHabitHistory(next.habits.map(h=>h.rawId),this.fetcher);if(!current())return;next.remoteHabitHistory=history;next.habitHistorySyncedAt=new Date().toISOString();next.habitSyncedAt=next.habitHistorySyncedAt;writable.add('habits');publish();}
+          try {const history=await readDailyHabitHistory(next.habits.map(h=>h.rawId),this.fetcher);if(!current())return;next.remoteHabitHistory=history;next.habitHistorySyncedAt=new Date().toISOString();next.habitSyncedAt=next.habitHistorySyncedAt;writable.add('habits');readable.add('habitHistory');publish();}
           catch{errors.push('lịch sử Habit');}
+          const badHabits = next.habits.filter(habit => habit.category === 'Bad Habit');
+          if (badHabits.length) {
+            try {
+              const history = await readDailyHabitHistory(badHabits.map(habit => habit.rawId), this.fetcher, 'Abstinence Habits');
+              if (!current()) return;
+              next.remoteAbstinenceHistory = history;
+              readable.add('abstinenceHistory');
+              publish();
+            } catch { errors.push('lịch sử ngày kiềm chế'); }
+          }
         }
       }));
       results.forEach((r,i)=>{if(r.status==='rejected')errors.push(specs[i][0]);});
       if(request!==this.request||revision!==this.revision)return;
       if(results.every(r=>r.status==='rejected'))throw Error('Chưa tải được dữ liệu Notion. Bản lưu vẫn được giữ.');
-      next.syncedAt=new Date().toISOString();this.data=next;this.writable=writable;
+      next.syncedAt=new Date().toISOString();this.data=next;this.writable=writable;this.readable=readable;
       this.persist();
       this.status=errors.length?'Partially synced · Not loaded: '+errors.join(', '):'Notion updated · '+new Date().toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit'});
       if(this.cacheWarning)this.status+=' · '+this.cacheWarning;
-    } catch(error){if(request===this.request){this.writable.clear();this.status=error.message;}}
+    } catch(error){if(request===this.request){this.writable.clear();this.readable.clear();this.status=error.message;}}
     finally{if(request===this.request){this.loading=false;this.notify();}}
   }
   async connect(accessCode){const r=await this.fetcher('/api/notion-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accessCode})});if(!r.ok)throw Error('Chưa mở được kết nối. Kiểm tra mật khẩu Gambit đang dùng.');await this.refresh();}

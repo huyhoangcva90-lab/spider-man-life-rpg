@@ -38,7 +38,7 @@ export class CombatVfxManager {
   }
 
   setParticlesEnabled(flag) {
-    if (this.procedural) this.procedural.enabled = Boolean(flag);
+    this.procedural?.setEnabled(flag);
   }
 
   setCameraEnabled(flag) {
@@ -111,12 +111,12 @@ export class CombatVfxManager {
     if (typeof onPhase === 'function') onPhase('cast', spec);
     if (typeof onPhase === 'function') onPhase('travel', spec);
 
-    this.procedural?.playPreset(spec, { sx: sourceX, sy: sourceY, tx: xRatio, ty: yRatio });
+    const sourceImpact=this.procedural?.playPreset(spec, { sx: sourceX, sy: sourceY, tx: xRatio, ty: yRatio, variant });
 
-    if (tier.allowEffekseer) {
+    if (tier.allowEffekseer && !sourceImpact?.replaceLegacyImpact) {
       void this.effekseer?.play(spec.effekseer, xRatio, yRatio, { scale: this.scale, speed: this.speed });
     }
-    void this.pixel?.play(spec.pixel, xRatio, yRatio);
+    if(!sourceImpact?.replaceLegacyImpact)void this.pixel?.play(spec.pixel, xRatio, yRatio);
 
     if (typeof onPhase === 'function') onPhase('impact', spec);
 

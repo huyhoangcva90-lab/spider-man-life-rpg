@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spider Life · VFX gốc</title><link rel="stylesheet" href="./source-vfx.css"></head>
+<body>
+  <header><div><small>SPIDER LIFE / SOURCE ART</small><h1>Thư viện hiệu ứng gốc</h1><p>Tơ nhện, bụi, hit spark và trạng thái từ bộ game Marvel trên máy.</p></div><nav aria-label="Điều hướng"><a href="../?game=LIFE">← Spider Life</a><a href="./clip-library.html">Sprite nhân vật</a><a href="./?mode=native&amp;sandbox=1#vfx-lab">Thử overlay Combat</a></nav></header>
+  <main><aside aria-label="Chọn bộ VFX"><label for="vfx-search">TÌM HIỆU ỨNG</label><input id="vfx-search" type="search" placeholder="Webbed, Regen, Dust…"><p id="vfx-count" role="status">Đang đọc thư viện…</p><div id="vfx-packs"></div></aside>
+    <section class="viewer" aria-labelledby="vfx-title"><div class="viewer-heading"><div><small id="vfx-family">MARVEL COSMIC INVASION</small><h2 id="vfx-title">Đang tải…</h2></div><span id="vfx-metadata"></span></div>
+      <div class="stage-wrap"><canvas id="vfx-stage" width="960" height="540" role="img" aria-label="Xem trước VFX pixel"></canvas><p id="vfx-load" role="status">Đang tải atlas…</p></div>
+      <div class="controls"><label>Clip<select id="vfx-clip" aria-label="Chọn clip VFX"></select></label><button type="button" id="vfx-play" aria-pressed="false">Phát</button><button type="button" id="vfx-prev" aria-label="Frame trước">←</button><button type="button" id="vfx-next" aria-label="Frame tiếp">→</button><label>Tốc độ<select id="vfx-speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><label>Tỷ lệ<select id="vfx-scale"><option value="1">1×</option><option value="2">2×</option><option value="3" selected>3×</option><option value="4">4×</option></select></label></div>
+      <div class="frame-controls"><label for="vfx-frame">KHUNG HÌNH</label><input id="vfx-frame" type="range" min="0" max="0" value="0"><output id="vfx-frame-label">—</output></div>
+      <div class="toggles"><label><input id="vfx-loop" type="checkbox" checked>Lặp clip</label><label><input id="vfx-actor" type="checkbox" checked>Nhân vật tham chiếu</label><label><input id="vfx-reduced" type="checkbox">Giảm chuyển động</label><a id="vfx-download" download>Tải atlas PNG ↓</a></div>
+      <p id="vfx-source" class="source"></p><p class="note">Bản xem art độc lập. Không chạy trận, cấp thưởng, ghi Notion hoặc phát âm thanh.</p><details><summary>Nguồn chưa dùng như animation tự chạy</summary><ul id="vfx-omitted"></ul></details>
+    </section>
+  </main><script type="module" src="./source-vfx-viewer.mjs"></script>
+</body></html>

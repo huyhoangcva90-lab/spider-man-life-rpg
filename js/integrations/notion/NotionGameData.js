@@ -1,7 +1,7 @@
 export * from './NotionRecords.mjs?build=quest-direction-2';
 import { notionReadRequest } from './NotionReadRequest.mjs';
 
-export async function queryAllNotionPages(databaseId, fetcher = fetch) {
+export async function queryAllNotionPages(databaseId, fetcher = fetch, filter) {
   const results = [];
   const cursors = new Set();
   let cursor;
@@ -9,7 +9,7 @@ export async function queryAllNotionPages(databaseId, fetcher = fetch) {
     const response = await notionReadRequest(`/api/notion?path=${encodeURIComponent(`/v1/databases/${databaseId}/query`)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ page_size: 100, ...(cursor ? { start_cursor: cursor } : {}) })
+      body: JSON.stringify({ page_size: 100, ...(filter ? { filter } : {}), ...(cursor ? { start_cursor: cursor } : {}) })
     },fetcher);
     if (!response.ok) throw new Error(`Notion proxy HTTP ${response.status}`);
     const payload = await response.json();

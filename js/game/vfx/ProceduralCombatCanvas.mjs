@@ -4,16 +4,21 @@
  */
 
 import { QUALITY_LEVELS } from './VfxCatalog.mjs';
+import { SourceImpactVfx } from './SourceImpactVfx.mjs';
 
 const MAX_PARTICLES = 240;
 
 export class ProceduralCombatCanvas {
-  constructor(container, { quality = 'high' } = {}) {
+  constructor(container, { quality = 'high', nativeImpacts = new SourceImpactVfx() } = {}) {
     this.container = container;
     this.quality = quality;
     this.enabled = true;
     this.scale = 1;
     this.speed = 1;
+    this.nativeImpacts = nativeImpacts;
+    this.disposed = false;
+    this.visualTime = 0;
+    this.motionPreference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
 
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'procedural-vfx-canvas';
@@ -49,6 +54,25 @@ export class ProceduralCombatCanvas {
       : null;
     if (this.observer && container) this.observer.observe(container);
     this.resize();
+    this.onVisibility = () => {
+      if(document.hidden)this.clearTransient();
+      else if(this.reduced()||!this.enabled)this.paintStaticStatuses();
+      else this.ensureLoop();
+    };
+    this.onMotion = () => {this.clearTransient();if(this.reduced())this.paintStaticStatuses();else this.ensureLoop();};
+    document.addEventListener('visibilitychange',this.onVisibility);
+    this.motionPreference?.addEventListener?.('change',this.onMotion);
+  }
+
+  reduced(){return this.motionPreference?.matches===true;}
+  setEnabled(flag){
+    this.enabled=Boolean(flag);this.clearTransient();
+    if(!this.enabled||this.reduced())this.paintStaticStatuses();else this.ensureLoop();
+  }
+  paintStaticStatuses(){
+    if(this.disposed||document.hidden||!this.ctx||!this.canvas.isConnected)return;
+    this.ctx.clearRect(0,0,this.width,this.height);
+    for(const entry of this.persistentStatuses.values())this.drawPersistentStatuses(this.ctx,this.px(entry.xRatio),this.py(entry.yRatio),entry.statuses,0);
   }
 
   setQuality(level) {
@@ -63,6 +87,7 @@ export class ProceduralCombatCanvas {
     this.canvas.width = Math.round(this.width * dpr);
     this.canvas.height = Math.round(this.height * dpr);
     this.ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if(this.reduced()||!this.enabled)this.paintStaticStatuses();
   }
 
   allocParticle(cfg) {
@@ -104,7 +129,8 @@ export class ProceduralCombatCanvas {
   }
 
   ensureLoop() {
-    if (!this.raf && this.canvas.isConnected) {
+    const work=this.effects.length||this.nativeImpacts.active||this.persistentStatuses.size||this.pool.some(p=>p.active);
+    if (!this.raf && !this.disposed && !document.hidden && this.enabled && !this.reduced() && work && this.canvas.isConnected) {
       this.lastTs = performance.now();
       this.raf = requestAnimationFrame((ts) => this.tick(ts));
     }
@@ -113,14 +139,14 @@ export class ProceduralCombatCanvas {
   px(ratio) { return ratio * this.width; }
   py(ratio) { return ratio * this.height; }
 
-  playPreset(spec, { sx = 0.24, sy = 0.62, tx = 0.74, ty = 0.62 } = {}) {
-    if (!this.enabled || !this.canvas.isConnected) return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  playPreset(spec, { sx = 0.24, sy = 0.62, tx = 0.74, ty = 0.62, variant = 'damage' } = {}) {
+    if (!this.enabled || this.disposed || document.hidden || !this.canvas.isConnected || this.reduced()) return;
 
     const x1 = this.px(sx), y1 = this.py(sy);
     const x2 = this.px(tx), y2 = this.py(ty);
     const pal = spec.palette || ['#ffffff', '#8bd9f5'];
-    const dur = (spec.duration || 500) / 1000 / Math.max(0.25, this.speed);
+    // Tick advances by speed once; durations stay in original effect seconds.
+    const dur = (spec.duration || 500) / 1000;
 
     if (spec.category === 'web') {
       this.effects.push({
@@ -166,7 +192,9 @@ export class ProceduralCombatCanvas {
     const hitX = spec.sourceAnchor === 'hero:center' ? x1 : x2;
     const hitY = spec.sourceAnchor === 'hero:center' ? y1 : y2;
 
-    this.burstParticles(hitX, hitY, spec.id === 'ultimate' ? 28 : 16, pal, {
+    const native=this.nativeImpacts.play(spec.id,{xRatio:hitX/this.width,yRatio:hitY/this.height,scale:this.scale,variant,
+      limit:this.quality==='low'?8:this.quality==='medium'?16:24});
+    if(!native)this.burstParticles(hitX, hitY, spec.id === 'ultimate' ? 28 : 16, pal, {
       speed: spec.id === 'ultimate' ? 260 : 190,
       kind: pKind,
       gravity: grav
@@ -178,17 +206,22 @@ export class ProceduralCombatCanvas {
         x: hitX, y: hitY,
         palette: pal,
         elapsed: 0,
-        duration: 0.36 / Math.max(0.25, this.speed)
+        duration: 0.36
       });
     }
 
     this.ensureLoop();
+    return {replaceLegacyImpact:native?.replacesLegacy===true};
   }
 
   playShieldBreak(xRatio, yRatio) {
+    if(!this.enabled||this.disposed||document.hidden||this.reduced())return;
     const x = this.px(xRatio), y = this.py(yRatio);
-    this.effects.push({ kind: 'shield-break', x, y, palette: ['#ffffff', '#72f1b8', '#ffd166'], elapsed: 0, duration: 0.45 });
-    this.burstParticles(x, y, 20, ['#ffffff', '#72f1b8', '#7ce8ff'], { kind: 'shard', speed: 240, gravity: 280 });
+    const native=this.nativeImpacts.play('shield-break',{xRatio,yRatio,scale:this.scale,limit:8});
+    if(!native){
+      this.effects.push({ kind: 'shield-break', x, y, palette: ['#ffffff', '#72f1b8', '#ffd166'], elapsed: 0, duration: 0.45 });
+      this.burstParticles(x, y, 20, ['#ffffff', '#72f1b8', '#7ce8ff'], { kind: 'shard', speed: 240, gravity: 280 });
+    }
     this.ensureLoop();
   }
 
@@ -197,13 +230,16 @@ export class ProceduralCombatCanvas {
       this.persistentStatuses.delete(actorKey);
     } else {
       this.persistentStatuses.set(actorKey, { xRatio, yRatio, statuses: statuses.slice(0, 3) });
-      this.ensureLoop();
     }
+    if(this.reduced()||!this.enabled)this.paintStaticStatuses();
+    else {this.ensureLoop();if(!this.raf&&!document.hidden)this.ctx?.clearRect(0,0,this.width,this.height);}
   }
 
   tick(ts) {
+    if(this.disposed||document.hidden||!this.enabled||this.reduced()){this.raf=0;return;}
     const dt = Math.min(0.05, Math.max(0.001, (ts - this.lastTs) / 1000)) * this.speed;
     this.lastTs = ts;
+    this.visualTime += dt;
     const ctx = this.ctx;
     if (!ctx || !this.canvas.isConnected) { this.raf = 0; return; }
 
@@ -218,11 +254,14 @@ export class ProceduralCombatCanvas {
       if (fx.elapsed < fx.duration) nextEffects.push(fx);
     }
     this.effects = nextEffects;
+    const native=this.nativeImpacts.paint(ctx,dt,this.width,this.height);
+    this.canvas.dataset.sourceImpactCount=String(native.drawn);
+    if(native.lastClip)this.canvas.dataset.sourceImpact=native.lastClip;
 
     // 2. Draw persistent status overlays (subtle, non-obscuring)
     for (const entry of this.persistentStatuses.values()) {
       const cx = this.px(entry.xRatio), cy = this.py(entry.yRatio);
-      this.drawPersistentStatuses(ctx, cx, cy, entry.statuses, ts / 1000);
+      this.drawPersistentStatuses(ctx, cx, cy, entry.statuses, this.visualTime);
     }
 
     // 3. Update & draw pooled particles
@@ -260,7 +299,7 @@ export class ProceduralCombatCanvas {
       ctx.restore();
     }
 
-    if (this.effects.length || activeParticles > 0 || this.persistentStatuses.size > 0) {
+    if (this.effects.length || this.nativeImpacts.active || activeParticles > 0 || this.persistentStatuses.size > 0) {
       this.raf = requestAnimationFrame((nextTs) => this.tick(nextTs));
     } else {
       this.raf = 0;
@@ -433,15 +472,22 @@ export class ProceduralCombatCanvas {
     ctx.restore();
   }
 
-  clear() {
+  clearTransient() {
+    if(this.raf)cancelAnimationFrame(this.raf);this.raf=0;
     this.effects = [];
-    this.persistentStatuses.clear();
+    this.nativeImpacts.clear();
     for (const p of this.pool) p.active = false;
     this.ctx?.clearRect(0, 0, this.width, this.height);
+    this.canvas.dataset.sourceImpactCount='0';
+  }
+  clear() {
+    this.clearTransient();this.persistentStatuses.clear();
   }
 
   dispose() {
-    if (this.raf) cancelAnimationFrame(this.raf);
+    this.disposed=true;this.clear();
+    document.removeEventListener('visibilitychange',this.onVisibility);
+    this.motionPreference?.removeEventListener?.('change',this.onMotion);
     this.observer?.disconnect();
     this.canvas.remove();
   }

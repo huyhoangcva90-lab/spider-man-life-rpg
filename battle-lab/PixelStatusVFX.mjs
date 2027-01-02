@@ -1,3 +1,5 @@
+import { SourceVfxAtlas } from '../js/game/vfx/SourceVfxAtlas.mjs';
+
 const groups = {
   web: ['Webbed','Web Buildup','Marked','Marked / Spider-Tracer'],
   ice: ['Freeze','Frozen','Chill','Chilled','Slow'],
@@ -69,7 +71,7 @@ function drawStatus(ctx, family, x, y, time, size, quality, phase) {
 }
 
 export class PixelStatusVFX {
-  constructor() { this.actors=new Map();this.quality='medium'; }
+  constructor({ native = new SourceVfxAtlas() } = {}) { this.actors=new Map();this.quality='medium';this.native=native; }
   trigger(actorId,name,now) {
     const actor=this.actors.get(actorId);
     if(actor)actor.triggers.set(name,now);
@@ -85,26 +87,27 @@ export class PixelStatusVFX {
     const current=new Set(effects.filter(effect=>effect.remaining>0||effect.stacks>0||effect.meter>0||effect.potency>0||effect.skipPending||effect.critPending).map(effect=>effect.name));
     for(const name of current)if(!actor.states.has(name)||actor.states.get(name).end!==null)actor.states.set(name,{start:now,end:null});
     for(const [name,state] of actor.states)if(!current.has(name)&&state.end===null)state.end=now;
-    const draw=(name,phase,progress)=>{
+    const draw=(name,phase,progress,age)=>{
       if(reduced&&phase==='expire')return;
       const {family,color}=specFor(name);
       ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2;
       ctx.globalAlpha=phase==='expire'?(1-progress)*.65:phase==='loop'?.72:1-progress*.3;
+      if(this.native?.drawStatus(ctx,name,Math.round(x),Math.round(y),{age,phase,reduced})) { ctx.restore();return; }
       drawStatus(ctx,family,Math.round(x),Math.round(y),reduced?0:now,progress,this.quality,reduced?'loop':phase);
       ctx.restore();
     };
     for(const [name,state] of actor.states){
       if(state.end!==null){
         const progress=(now-state.end)/transientTime;
-        if(progress>=1)actor.states.delete(name);else draw(name,'expire',progress);
+        if(progress>=1)actor.states.delete(name);else draw(name,'expire',progress,now-state.end);
       }else{
         const progress=(now-state.start)/transientTime;
-        draw(name,progress>=1?'loop':'apply',Math.min(1,progress));
+        draw(name,progress>=1?'loop':'apply',Math.min(1,progress),now-state.start);
       }
     }
     for(const [name,when] of actor.triggers){
       const progress=(now-when)/transientTime;
-      if(progress>=1)actor.triggers.delete(name);else draw(name,'trigger',progress);
+      if(progress>=1)actor.triggers.delete(name);else draw(name,'trigger',progress,now-when);
     }
   }
 }

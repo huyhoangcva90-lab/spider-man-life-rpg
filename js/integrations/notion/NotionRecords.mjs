@@ -3,6 +3,7 @@ import { parseHabitStreak } from './NotionHabitHistory.mjs';
 export const TECH_SCALING_NODE='3e2d787636c68117adc9e0a405ac1079';
 
 export const NOTION_GAME_DATABASES = {
+  cityActivities: '82d6b20536254a23b4b9055c745a3463',
   masterCalendar: '272d787636c681d9ae35d494508b25d0',
   habits: '272d787636c681a29bf8e4d5e588e173',
   goals: '272d787636c681729e4df3566c0d933d',
@@ -76,6 +77,9 @@ export function normalizeNotionPage(page, kind) {
   const base = { id: page.id, title, name: title, sourceUrl: page.url || '', editedAt: page.last_edited_time || null, imageUrl: notionValue(properties['Ảnh Quest']) || page.cover?.external?.url || page.cover?.file?.url || null };
   if (kind === 'quests') return {
     ...base, status, type: named(properties.Type),
+    v6: { instanceKey: text(properties['Quest Instance Key']), evidenceType: named(properties['Evidence Type']),
+      evidenceRef: text(properties['Evidence Ref']), verifiedAt: properties['Evidence Verified At']?.date?.start || null,
+      rewardKey: text(properties['Activity Reward Key']), battleId: text(properties['Combat Instance ID']) },
     done: questFormulaFlag(properties.Done) === true || status === 'Complete',
     targetAmount: properties['Target Amount']?.number ?? null,
     currentAmount: properties['Current Amount']?.number ?? null,
@@ -123,6 +127,8 @@ export function normalizeNotionPage(page, kind) {
   };
   if (kind === 'habits') return {
     ...base,
+    sceneId: text(properties['Scene ID']),
+    evidenceType: named(properties['Evidence Type']),
     status,
     category: named(properties.Type) || named(properties.Category) || 'Habit',
     priority: named(properties.Priority),
@@ -145,6 +151,14 @@ export function normalizeNotionPage(page, kind) {
     priority: named(properties.Priority) || 'Bình thường',
     type: named(properties.Type) || 'Work',
     gameEnabled: Boolean(properties['Game Enabled']?.checkbox),
+    archived: Boolean(properties.Archived?.checkbox),
+    calendar: named(properties.Calendar),
+    plannedMinutes: properties['Planned Minutes']?.number ?? null,
+    verifiedMinutes: properties['Verified Minutes']?.number ?? null,
+    deepWorkMinutes: properties['Deep Work Minutes']?.number ?? null,
+    startedAt: properties.Start?.date?.start || null,
+    endedAt: properties.End?.date?.start || null,
+    cityActivityIds: notionValue(properties['City Activity']) || [],
     gameXp: properties['Game XP']?.number ?? null,
     coverUrl: page.cover?.external?.url || page.cover?.file?.url || null
   };

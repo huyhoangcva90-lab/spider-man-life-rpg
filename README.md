@@ -8,6 +8,7 @@
 - Brand guide: [`docs/SPIDEY_LIFE_BRAND_GUIDE.md`](docs/SPIDEY_LIFE_BRAND_GUIDE.md)
 - Phạm vi từng chức năng, tránh xây trùng: [`docs/FEATURE_OWNERSHIP.md`](docs/FEATURE_OWNERSHIP.md)
 - LXXXV architecture audit: [`docs/APP_V6_AUDIT_LXXXV.md`](docs/APP_V6_AUDIT_LXXXV.md)
+- Hero’s Vision V5: [`audit, Web Swing và asset gốc`](docs/hero-vision-v5/README.md). Mở `?game=LIFE` hoặc nút Spider Life để xem bản local đang nghiệm thu.
 
 ## Luồng chính
 

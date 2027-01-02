@@ -29,7 +29,21 @@ export function fieldAppUrl(id) {
   return `${FIELD_BASE}/${id === 'launcher' ? 'index.html' : `apps/${id}/index.html`}`;
 }
 
-const FRAMELESS_APPS = new Set(['launcher', 'timetable', 'routine', 'dopamine']);
+const FRAMELESS_APPS = new Set([
+  'launcher',
+  'routine',
+  'dopamine',
+  'timetable',
+  'gym',
+  'habits',
+  'journal',
+  'todo',
+  'finance',
+  'english',
+  'oracle',
+  'style30',
+  'someday',
+]);
 
 export function renderFieldApp(id) {
   const app = FIELD_APPS[id];

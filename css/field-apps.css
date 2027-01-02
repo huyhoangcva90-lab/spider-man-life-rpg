@@ -36,6 +36,9 @@ body[data-field-immersive="true"] #game-panel-content { position:relative; width
 body[data-field-standalone="true"] .spider-field-app {
   grid-template-rows:58px minmax(0,1fr);
 }
+body[data-field-standalone="true"] .spider-field-app[data-field-frameless="true"] {
+  grid-template-rows:minmax(0,1fr);
+}
 body[data-field-standalone="true"] .spider-field-toolbar {
   gap:8px;
   min-height:58px;

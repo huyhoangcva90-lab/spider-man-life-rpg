@@ -1,0 +1,809 @@
+{
+  "schemaVersion": 1,
+  "source": "https://app.notion.com/p/82d6b20536254a23b4b9055c745a3463",
+  "auditedAt": "2027-01-01",
+  "activities": [
+    {
+      "id": "3ddd787636c68113a248f0542911f65f",
+      "name": "🐈 Black Cat Stakeout",
+      "game": "Spider-Man 2018",
+      "family": "Investigation / Recon",
+      "modules": [
+        "Investigation",
+        "Photography"
+      ],
+      "tags": [
+        "Work",
+        "Personal"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681149b91fa62cd89de1c",
+      "name": "🔥 Miles Side Mission",
+      "game": "Miles Morales",
+      "family": "Side Story / Special",
+      "modules": [
+        "Investigation",
+        "Web Swing",
+        "None / Ambient"
+      ],
+      "tags": [
+        "Creative",
+        "Personal",
+        "Community"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c68114b636e483c9048e7a",
+      "name": "📱 FNSM Request",
+      "game": "Spider-Man 2",
+      "family": "Request / Community",
+      "modules": [
+        "Web Swing",
+        "Web Repair",
+        "Photography"
+      ],
+      "tags": [
+        "Community",
+        "Personal",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c68118aac4daa9a9ffd374",
+      "name": "🎧 Sound Sample",
+      "game": "Miles Morales",
+      "family": "Discovery / Memory",
+      "modules": [
+        "Sound Matching",
+        "Signal Scan"
+      ],
+      "tags": [
+        "Creative",
+        "Study"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c6811f90a6f610aa86f880",
+      "name": "📸 Photo Op",
+      "game": "Spider-Man 2",
+      "family": "Discovery / Memory",
+      "modules": [
+        "Photography"
+      ],
+      "tags": [
+        "Creative",
+        "Personal"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c68123bc8ff4a6c1d1cf42",
+      "name": "📸 Secret Photo Op",
+      "game": "Spider-Man 2018",
+      "family": "Discovery / Memory",
+      "modules": [
+        "Photography",
+        "Signal Scan"
+      ],
+      "tags": [
+        "Creative",
+        "Personal"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c6812dbce5f7b070d4e6cd",
+      "name": "🏛️ Cultural Museum Mission",
+      "game": "Spider-Man 2",
+      "family": "Request / Community",
+      "modules": [
+        "Investigation",
+        "Photography",
+        "None / Ambient"
+      ],
+      "tags": [
+        "Study",
+        "Community",
+        "Creative"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c68131b8e5d5c3dee6976c",
+      "name": "🎒 Backpack Hunt",
+      "game": "Spider-Man 2018",
+      "family": "Collectible Hunt",
+      "modules": [
+        "Signal Scan",
+        "Web Swing"
+      ],
+      "tags": [
+        "Study",
+        "Personal"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c68135bae6de99fe0604c4",
+      "name": "🥷 Taskmaster Stealth Challenge",
+      "game": "Spider-Man 2018",
+      "family": "Training / Challenge",
+      "modules": [
+        "Investigation",
+        "Precision Challenge"
+      ],
+      "tags": [
+        "Work",
+        "Study"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c6813ebb63c9a3b1154c46",
+      "name": "🚁 Taskmaster Drone Challenge",
+      "game": "Spider-Man 2018",
+      "family": "Training / Challenge",
+      "modules": [
+        "Drone Pilot",
+        "Chase",
+        "Web Swing"
+      ],
+      "tags": [
+        "Work",
+        "Fitness"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681418498dca713518d00",
+      "name": "📦 Underground Cache",
+      "game": "Miles Morales",
+      "family": "Collectible Hunt",
+      "modules": [
+        "Signal Scan",
+        "Circuit Puzzle"
+      ],
+      "tags": [
+        "Coding",
+        "Work",
+        "Personal"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681478364c8a695164e5b",
+      "name": "🛡️ Sable Crime",
+      "game": "Spider-Man 2018",
+      "family": "Crime",
+      "modules": [
+        "City Defense",
+        "Turn-Based Combat"
+      ],
+      "tags": [
+        "Work",
+        "Deep Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c6814a96f0e65de9493b36",
+      "name": "🔥 Named Side Mission",
+      "game": "Spider-Man 2018",
+      "family": "Side Story / Special",
+      "modules": [
+        "Investigation",
+        "Web Swing",
+        "Turn-Based Combat"
+      ],
+      "tags": [
+        "Personal",
+        "Creative",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c6814c9bdcdbab0c1803b1",
+      "name": "🖤 Symbiote Nest",
+      "game": "Spider-Man 2",
+      "family": "Base / Combat",
+      "modules": [
+        "City Defense",
+        "Turn-Based Combat"
+      ],
+      "tags": [
+        "Deep Work",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c6814fb88ae4deaa40b760",
+      "name": "💣 Taskmaster Bomb Challenge",
+      "game": "Spider-Man 2018",
+      "family": "Training / Challenge",
+      "modules": [
+        "Chase",
+        "Circuit Puzzle",
+        "Precision Challenge"
+      ],
+      "tags": [
+        "Work",
+        "Deep Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c68155a537c163b1b60217",
+      "name": "🕊️ Pigeon Hunt",
+      "game": "Spider-Man 2018",
+      "family": "Investigation / Recon",
+      "modules": [
+        "Chase",
+        "Web Swing"
+      ],
+      "tags": [
+        "Running",
+        "Personal"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c6815d9326f32806a36ac9",
+      "name": "📺 Screwball Challenge (DLC)",
+      "game": "Spider-Man 2018",
+      "family": "Training / Challenge",
+      "modules": [
+        "Precision Challenge",
+        "Photography",
+        "Turn-Based Combat"
+      ],
+      "tags": [
+        "Creative",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c6815f8a98fdf45d428dc7",
+      "name": "🥊 Taskmaster Combat Challenge",
+      "game": "Spider-Man 2018",
+      "family": "Training / Challenge",
+      "modules": [
+        "Turn-Based Combat",
+        "Precision Challenge"
+      ],
+      "tags": [
+        "Fitness",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c6815fadced6d3b62cc178",
+      "name": "🕷️ Spider-Bot Hunt",
+      "game": "Spider-Man 2",
+      "family": "Collectible Hunt",
+      "modules": [
+        "Signal Scan",
+        "Web Swing"
+      ],
+      "tags": [
+        "Coding",
+        "Personal",
+        "Study"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c68165baa6db0595009a52",
+      "name": "⏱️ Time Capsule",
+      "game": "Miles Morales",
+      "family": "Discovery / Memory",
+      "modules": [
+        "Signal Scan",
+        "None / Ambient"
+      ],
+      "tags": [
+        "Personal",
+        "Study"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c6816aa2a2fc588d55c268",
+      "name": "🟢 Mysterium",
+      "game": "Spider-Man 2",
+      "family": "Training / Challenge",
+      "modules": [
+        "Precision Challenge",
+        "Turn-Based Combat"
+      ],
+      "tags": [
+        "Work",
+        "Fitness"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681738adedf852655407e",
+      "name": "⛺ Prisoner Camp",
+      "game": "Spider-Man 2018",
+      "family": "Base / Combat",
+      "modules": [
+        "Investigation",
+        "Turn-Based Combat",
+        "City Defense"
+      ],
+      "tags": [
+        "Deep Work",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c68175932add40b8d1861d",
+      "name": "👁️ Hunter Blind",
+      "game": "Spider-Man 2",
+      "family": "Investigation / Recon",
+      "modules": [
+        "Signal Scan",
+        "Investigation"
+      ],
+      "tags": [
+        "Coding",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c68177a39ac73a4ba8f699",
+      "name": "🏢 Fisk Hideout",
+      "game": "Spider-Man 2018",
+      "family": "Base / Combat",
+      "modules": [
+        "Investigation",
+        "Turn-Based Combat",
+        "City Defense"
+      ],
+      "tags": [
+        "Deep Work",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c6817997aede08110b703e",
+      "name": "📦 Tech Crate Hunt",
+      "game": "Spider-Man 2",
+      "family": "Collectible Hunt",
+      "modules": [
+        "Signal Scan",
+        "Circuit Puzzle"
+      ],
+      "tags": [
+        "Coding",
+        "Creative",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c6817fa594e42f592b1219",
+      "name": "💌 Postcard Hunt",
+      "game": "Miles Morales",
+      "family": "Investigation / Recon",
+      "modules": [
+        "Investigation",
+        "Photography",
+        "Web Swing"
+      ],
+      "tags": [
+        "Personal",
+        "Creative"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c68180b9bef588fbbfa3b8",
+      "name": "🧪 Octavius Spectrograph Project",
+      "game": "Spider-Man 2018",
+      "family": "Research / Lab",
+      "modules": [
+        "Gene Splicing",
+        "Circuit Puzzle"
+      ],
+      "tags": [
+        "Study",
+        "Coding"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c68191a2aede0c4405ac06",
+      "name": "🥷 Spider-Training: Stealth",
+      "game": "Miles Morales",
+      "family": "Training / Challenge",
+      "modules": [
+        "Investigation",
+        "Precision Challenge"
+      ],
+      "tags": [
+        "Study",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681a4861ed13f7004000c",
+      "name": "🏹 Hunter Base",
+      "game": "Spider-Man 2",
+      "family": "Base / Combat",
+      "modules": [
+        "Signal Scan",
+        "Investigation",
+        "Turn-Based Combat"
+      ],
+      "tags": [
+        "Deep Work",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681a7882afb73a8bad27b",
+      "name": "🔬 Research Station",
+      "game": "Spider-Man 2018",
+      "family": "Research / Lab",
+      "modules": [
+        "Signal Scan",
+        "Web Repair",
+        "Circuit Puzzle"
+      ],
+      "tags": [
+        "Study",
+        "Coding",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681b28f97cbf81913ca87",
+      "name": "🌱 EMF Experiment",
+      "game": "Spider-Man 2",
+      "family": "Research / Lab",
+      "modules": [
+        "Drone Pilot",
+        "Gene Splicing",
+        "Circuit Puzzle",
+        "Web Swing"
+      ],
+      "tags": [
+        "Study",
+        "Coding",
+        "Running"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681b2ab35ea02a0e261bb",
+      "name": "🥊 Spider-Training: Combat",
+      "game": "Miles Morales",
+      "family": "Training / Challenge",
+      "modules": [
+        "Precision Challenge",
+        "Turn-Based Combat"
+      ],
+      "tags": [
+        "Fitness",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681b3b8b0e1e9c4ad42bf",
+      "name": "🔥 The Flame",
+      "game": "Spider-Man 2",
+      "family": "Side Story / Special",
+      "modules": [
+        "Investigation",
+        "City Defense",
+        "Turn-Based Combat"
+      ],
+      "tags": [
+        "Deep Work",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681ba9eaccaa1967cb7d5",
+      "name": "⛓️ Prisoner Crime",
+      "game": "Spider-Man 2018",
+      "family": "Crime",
+      "modules": [
+        "City Defense",
+        "Turn-Based Combat"
+      ],
+      "tags": [
+        "Work",
+        "Deep Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681bc8e7ecc459b6f0b3e",
+      "name": "🏴 Underground Hideout",
+      "game": "Miles Morales",
+      "family": "Base / Combat",
+      "modules": [
+        "Signal Scan",
+        "Turn-Based Combat",
+        "Circuit Puzzle"
+      ],
+      "tags": [
+        "Coding",
+        "Deep Work",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681bdb212dd5815610086",
+      "name": "👹 Demon Warehouse",
+      "game": "Spider-Man 2018",
+      "family": "Base / Combat",
+      "modules": [
+        "Investigation",
+        "Turn-Based Combat"
+      ],
+      "tags": [
+        "Deep Work",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681c49866de28cd676e01",
+      "name": "🎯 Unidentified Target",
+      "game": "Spider-Man 2",
+      "family": "Investigation / Recon",
+      "modules": [
+        "Chase",
+        "Drone Pilot",
+        "Web Swing"
+      ],
+      "tags": [
+        "Running",
+        "Coding",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681cb8900e3adb0a01d0e",
+      "name": "🛡️ Sable Outpost",
+      "game": "Spider-Man 2018",
+      "family": "Base / Combat",
+      "modules": [
+        "Investigation",
+        "City Defense",
+        "Turn-Based Combat"
+      ],
+      "tags": [
+        "Deep Work",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681cbac50caa4574d8e11",
+      "name": "🏫 Brooklyn Visions Mission",
+      "game": "Spider-Man 2",
+      "family": "Request / Community",
+      "modules": [
+        "Circuit Puzzle",
+        "Photography",
+        "None / Ambient"
+      ],
+      "tags": [
+        "Study",
+        "Creative",
+        "Community"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681cc85f0c0047990b0da",
+      "name": "📱 FNSM Request",
+      "game": "Miles Morales",
+      "family": "Request / Community",
+      "modules": [
+        "Web Swing",
+        "Web Repair",
+        "Photography"
+      ],
+      "tags": [
+        "Community",
+        "Personal",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681ccb8c3ff7fe3c82c4a",
+      "name": "⚡ Octavius Circuit Project",
+      "game": "Spider-Man 2018",
+      "family": "Research / Lab",
+      "modules": [
+        "Circuit Puzzle",
+        "Web Repair"
+      ],
+      "tags": [
+        "Coding",
+        "Study"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681ccbc46f63026471379",
+      "name": "📡 Surveillance Tower",
+      "game": "Spider-Man 2018",
+      "family": "Investigation / Recon",
+      "modules": [
+        "Signal Scan",
+        "Circuit Puzzle"
+      ],
+      "tags": [
+        "Coding",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681ceb6bcee1dda4ae9f6",
+      "name": "🏜️ Marko's Memory",
+      "game": "Spider-Man 2",
+      "family": "Discovery / Memory",
+      "modules": [
+        "Investigation",
+        "Signal Scan"
+      ],
+      "tags": [
+        "Personal",
+        "Study"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681da9eaad42635710f53",
+      "name": "🧪 Roxxon Lab",
+      "game": "Miles Morales",
+      "family": "Base / Combat",
+      "modules": [
+        "Signal Scan",
+        "Investigation",
+        "Turn-Based Combat"
+      ],
+      "tags": [
+        "Coding",
+        "Deep Work",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681e38c95c0f67f91840d",
+      "name": "🚨 FNSM Crime",
+      "game": "Miles Morales",
+      "family": "Crime",
+      "modules": [
+        "City Defense",
+        "Turn-Based Combat"
+      ],
+      "tags": [
+        "Work",
+        "Personal"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681e4a9aedea9d0489d5e",
+      "name": "🚨 Thug Crime",
+      "game": "Spider-Man 2018",
+      "family": "Crime",
+      "modules": [
+        "City Defense",
+        "Turn-Based Combat"
+      ],
+      "tags": [
+        "Work",
+        "Personal"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681e69653c320550be374",
+      "name": "🕸️ Spider-Training: Traversal",
+      "game": "Miles Morales",
+      "family": "Training / Challenge",
+      "modules": [
+        "Web Swing",
+        "Chase",
+        "Precision Challenge"
+      ],
+      "tags": [
+        "Running",
+        "Fitness"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681ee8bc5dfc2de526e28",
+      "name": "🟣 Prowler Stash",
+      "game": "Spider-Man 2",
+      "family": "Collectible Hunt",
+      "modules": [
+        "Signal Scan",
+        "Circuit Puzzle",
+        "Investigation"
+      ],
+      "tags": [
+        "Coding",
+        "Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681f4b70ee263316fb490",
+      "name": "😈 Demon Crime",
+      "game": "Spider-Man 2018",
+      "family": "Crime",
+      "modules": [
+        "City Defense",
+        "Turn-Based Combat"
+      ],
+      "tags": [
+        "Work",
+        "Deep Work"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681f991f4e5046bcd7099",
+      "name": "🚨 City Crime",
+      "game": "Spider-Man 2",
+      "family": "Crime",
+      "modules": [
+        "City Defense",
+        "Turn-Based Combat",
+        "Chase"
+      ],
+      "tags": [
+        "Work",
+        "Personal"
+      ],
+      "active": true
+    },
+    {
+      "id": "3ddd787636c681fb9d58d59b954ad11e",
+      "name": "📷 Landmark Photo",
+      "game": "Spider-Man 2018",
+      "family": "Discovery / Memory",
+      "modules": [
+        "Photography",
+        "Web Swing"
+      ],
+      "tags": [
+        "Creative",
+        "Personal"
+      ],
+      "active": true
+    }
+  ]
+}

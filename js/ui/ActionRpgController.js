@@ -7,6 +7,7 @@ import { SpiderPersonalStore } from '../../life-reset/js/spider-personal-store.m
 import { homeNotionPreview, homeTodayDashboard } from './HomeNotionPreview.mjs?build=canonical-quests-2';
 import { linkGambitSession } from '../integrations/GambitSessionLink.mjs';
 import { TurnVfxOverlay } from '../game/TurnVfxOverlay.mjs';
+import { SpiderLifeScene, spiderLifeMarkup } from './SpiderLifeScene.mjs';
 
 export class ActionRpgController {
   constructor(eventBus, engine, soundController, mapEngine) {
@@ -222,6 +223,12 @@ export class ActionRpgController {
       this.updateRoute();
     });
 
+    // The read-only Life scene must not wait for remote combat/catalog reads.
+    // Its local art and cached objectives remain usable while Notion is slow.
+    if (new URL(location.href).searchParams.get('game') === 'LIFE') {
+      this.selectSection('LIFE', false, false);
+      void this.homePersonalStore.refresh();
+    }
     // Load rich game datasets
     await this.loadAllGameData();
     if (this.notionPresenter) await this.notionPresenter.init();
@@ -251,6 +258,7 @@ export class ActionRpgController {
   }
 
   renderHomeNotionPreview() {
+    this.lifeScene?.refresh();
     const root = document.querySelector('.notion-home-preview');
     if (!root) return;
     const view = homeNotionPreview(this.homePersonalStore);
@@ -575,7 +583,7 @@ export class ActionRpgController {
     if (FIELD_APPS[appId]) { this.openEmbeddedFieldApp(appId); return; }
     const section = url.searchParams.get('game');
     const tab = url.searchParams.get('tab');
-    if (!['HOME', 'ARENA', 'QUESTS', 'HERO', 'HABITS', 'FIELD', 'ARCHIVE', 'CHRONICLE', 'CITY'].includes(section)) return;
+    if (!['HOME', 'ARENA', 'LIFE', 'QUESTS', 'HERO', 'HABITS', 'FIELD', 'ARCHIVE', 'CHRONICLE', 'CITY'].includes(section)) return;
     this.selectSection(section, false);
     if (section !== 'CITY' && tab) {
       this.panelTab = tab;
@@ -790,6 +798,8 @@ export class ActionRpgController {
   }
 
   closePanel() {
+    this.lifeScene?.destroy();
+    this.lifeScene = null;
     const panel = document.getElementById('game-panel-backdrop');
     panel?.setAttribute('hidden', ''); 
     panel?.setAttribute('inert', '');
@@ -804,6 +814,7 @@ export class ActionRpgController {
   defaultTab(section) {
     const map = {
       HOME: 'TODAY',
+      LIFE: 'ACTIVITY',
       QUESTS: 'APP',
       HERO: 'PROFILE',
       HABITS: 'APP',
@@ -830,6 +841,7 @@ export class ActionRpgController {
 
     const titles = {
       HOME: 'HÔM NAY',
+      LIFE: 'SPIDER LIFE',
       QUESTS: 'QUESTS',
       HERO: 'HERO // LOADOUT',
       HABITS: 'SPIDER LIFE // HABITS',
@@ -843,6 +855,7 @@ export class ActionRpgController {
 
     const tabMap = {
       HOME: [],
+      LIFE: [],
       QUESTS: ['APP'],
       HERO: this.notionPresenter ? ['PROFILE', 'SUITS', 'SKILLS', 'BADGES'] : ['PROFILE', 'SUITS', 'ROSTER', 'SKILLS', 'GADGETS', 'BADGES'],
       HABITS: ['APP'],
@@ -883,17 +896,26 @@ export class ActionRpgController {
     const tabApps = { TIME:'timetable', GYM:'gym', JOURNAL:'journal' };
     const personalRoute = personalAppRoute(this.panelSection, this.panelTab);
     const personalStandalone = false;
-    const requestedApp = this.panelSection === 'FIELD' ? (this.panelTab === 'SYSTEMS' ? this.fieldAppId || 'launcher' : tabApps[this.panelTab]) : null;
+    const requestedApp = this.panelSection === 'FIELD' ? (this.panelTab === 'SYSTEMS' ? this.fieldAppId : tabApps[this.panelTab]) : null;
     if (FIELD_APPS[requestedApp] || personalStandalone) document.body.dataset.fieldImmersive = 'true';
     else delete document.body.dataset.fieldImmersive;
-    delete document.body.dataset.fieldStandalone;
+    if (FIELD_APPS[requestedApp]) document.body.dataset.fieldStandalone = 'true'; else delete document.body.dataset.fieldStandalone;
     const keepCurrentApp = requestedApp && content.querySelector('[data-field-app]')?.dataset.fieldApp === requestedApp;
     const personalKey = personalRoute ? `${personalRoute.section}:${personalRoute.view}:${personalRoute.filter || ''}` : '';
     const keepPersonalApp = personalRoute && content.querySelector('[data-personal-route]')?.dataset.personalRoute === personalKey;
     content.classList.toggle('game-panel-content--habit-app', Boolean(personalRoute));
-    if (!keepCurrentApp && !keepPersonalApp) {
+    const keepLifeScene = this.panelSection === 'LIFE' && this.lifeScene?.root?.isConnected;
+    if (keepLifeScene) this.lifeScene.refresh();
+    if (!keepCurrentApp && !keepPersonalApp && !keepLifeScene) {
+      this.lifeScene?.destroy();
+      this.lifeScene = null;
       content.innerHTML = this.renderSection();
       this.bindEvents(content);
+      const sceneRoot = content.querySelector('[data-spider-life]');
+      if (sceneRoot) {
+        this.lifeScene = new SpiderLifeScene(sceneRoot, { store: this.homePersonalStore, focus: () => this.focusSession });
+        void this.lifeScene.init();
+      }
       content.querySelectorAll('[data-home-open]').forEach((button) => button.addEventListener('click', () => this.selectSection(button.dataset.homeOpen)));
       content.querySelector('[data-home-arena]')?.addEventListener('click', () => this.selectSection('ARENA'));
       content.querySelector('[data-personal-back]')?.addEventListener('click', () => this.returnToHome());
@@ -913,6 +935,7 @@ export class ActionRpgController {
     }
     switch (this.panelSection) {
       case 'HOME': return this.renderHomeSection();
+      case 'LIFE': return spiderLifeMarkup();
       case 'QUESTS': return this.renderQuestsSection();
       case 'HERO': return this.renderHeroSection();
       case 'HABITS': return this.renderHabitSection();
@@ -1008,7 +1031,7 @@ export class ActionRpgController {
 
   closeEmbeddedFieldApp() {
     if (this.panelSection !== 'FIELD' || !this.fieldAppId) return this.returnToHome();
-    if (['timetable', 'routine', 'dopamine', 'launcher'].includes(this.fieldAppId)) return this.returnToHome();
+    return this.returnToHome();
     this.fieldAppId = null;
     this.panelTab = 'SYSTEMS';
     this.renderPanel({ resetScroll:true });
