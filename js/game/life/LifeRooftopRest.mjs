@@ -9,10 +9,10 @@ export const ROOFTOP_RESTS = Object.freeze([
 ].map(scene => Object.freeze({ ...scene, id:scene.sceneId, mode:'Ambient', profile:'chill', active:true })));
 
 export const roofTiles = [
-  { tile:[0,0,.5,.5], x:248, y:182 },
-  { tile:[.5,0,.5,.5], x:245, y:184 },
-  { tile:[0,.5,.5,.5], x:250, y:180 },
-  { tile:[.5,.5,.5,.5], x:277, y:164 }
+  { tile:[0,0,.5,.5], x:248, y:196 },
+  { tile:[.5,0,.5,.5], x:245, y:182 },
+  { tile:[0,.5,.5,.5], x:252, y:193 },
+  { tile:[.5,.5,.5,.5], x:235, y:154 }
 ];
 
 const palettes = [
